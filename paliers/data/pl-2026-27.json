@@ -2,10 +2,10 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-11-29T20:26:44Z",
-  "matchday": 12,
-  "source": "Fantasy Premier League officiel (J12)",
-  "matchesPlayed": 120,
+  "updatedAt": "2026-12-02T02:09:45Z",
+  "matchday": 13,
+  "source": "Fantasy Premier League officiel (J13)",
+  "matchesPlayed": 121,
   "teams": [
     {
       "id": "arsenal",
@@ -424,10 +424,42 @@
       "form": "WDDDD"
     },
     {
+      "id": "coventry",
+      "name": "Coventry City",
+      "short": "COV",
+      "pos": 14,
+      "mp": 13,
+      "w": 5,
+      "d": 0,
+      "l": 8,
+      "gf": 15,
+      "ga": 24,
+      "pts": 15,
+      "home": {
+        "mp": 7,
+        "w": 4,
+        "d": 0,
+        "l": 3,
+        "gf": 12,
+        "ga": 11,
+        "pts": 12
+      },
+      "away": {
+        "mp": 6,
+        "w": 1,
+        "d": 0,
+        "l": 5,
+        "gf": 3,
+        "ga": 13,
+        "pts": 3
+      },
+      "form": "WLWLW"
+    },
+    {
       "id": "nottm-forest",
       "name": "Nott'm Forest",
       "short": "NFO",
-      "pos": 14,
+      "pos": 15,
       "mp": 12,
       "w": 3,
       "d": 3,
@@ -459,13 +491,13 @@
       "id": "ipswich",
       "name": "Ipswich Town",
       "short": "IPS",
-      "pos": 15,
-      "mp": 12,
+      "pos": 16,
+      "mp": 13,
       "w": 3,
       "d": 3,
-      "l": 6,
+      "l": 7,
       "gf": 17,
-      "ga": 24,
+      "ga": 26,
       "pts": 12,
       "home": {
         "mp": 6,
@@ -477,47 +509,15 @@
         "pts": 8
       },
       "away": {
-        "mp": 6,
+        "mp": 7,
         "w": 1,
         "d": 1,
-        "l": 4,
+        "l": 5,
         "gf": 9,
-        "ga": 15,
+        "ga": 17,
         "pts": 4
       },
-      "form": "DDLLD"
-    },
-    {
-      "id": "coventry",
-      "name": "Coventry City",
-      "short": "COV",
-      "pos": 16,
-      "mp": 12,
-      "w": 4,
-      "d": 0,
-      "l": 8,
-      "gf": 13,
-      "ga": 24,
-      "pts": 12,
-      "home": {
-        "mp": 6,
-        "w": 3,
-        "d": 0,
-        "l": 3,
-        "gf": 10,
-        "ga": 11,
-        "pts": 9
-      },
-      "away": {
-        "mp": 6,
-        "w": 1,
-        "d": 0,
-        "l": 5,
-        "gf": 3,
-        "ga": 13,
-        "pts": 3
-      },
-      "form": "LWLWL"
+      "form": "DLLDL"
     },
     {
       "id": "fulham",
@@ -650,13 +650,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-01",
-      "time": "20:00",
-      "round": "J13",
-      "home": "Coventry City",
-      "away": "Ipswich Town"
-    },
-    {
       "date": "2026-12-02",
       "time": "19:30",
       "round": "J13",
@@ -788,6 +781,13 @@
       "round": "J14",
       "home": "Tottenham Hotspur",
       "away": "Arsenal"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "15:00",
+      "round": "J15",
+      "home": "Fulham",
+      "away": "Brentford"
     }
   ]
 }
