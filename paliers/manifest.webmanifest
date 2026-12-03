@@ -1,8 +1,8 @@
 {
   "id": "/Bilama54/paliers/",
-  "name": "PL Paliers 2026-27",
+  "name": "PL Paliers & Cages 2026-27",
   "short_name": "Paliers",
-  "description": "Modèle Over/Under Premier League 2026-27 par seuils absolus : attaque 1,40 / défense 1,00, score global -4 à +4, projection de buts et journal de paris. Statistiques synchronisées automatiquement.",
+  "description": "PL Paliers & Cages 2026-27 : modèle Over/Under par seuils absolus (BM/m ≥ 1,40 · BE/m ≤ 1,00) + stratégie cages inviolées (moyenne championnat vs somme CS/m → Under 3.5 / Over 1.5). Score global, projection de buts, EV/cote et journal de paris. Statistiques synchronisées automatiquement.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

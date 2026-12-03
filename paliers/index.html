@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>PL Paliers 2026-27 — Over/Under par seuils</title>
-<meta name="description" content="Modèle Over/Under Premier League 2026-27 par seuils absolus (BM/m ≥ 1,40 · BE/m ≤ 1,00) : score global -4 à +4, projection de buts et journal de paris. Données synchronisées automatiquement." />
+<title>PL Paliers &amp; Cages 2026-27 — Over/Under par seuils + cages inviolées</title>
+<meta name="description" content="PL Paliers &amp; Cages 2026-27 : modèle Over/Under par seuils absolus (BM/m ≥ 1,40 · BE/m ≤ 1,00) + stratégie cages inviolées (moyenne championnat vs somme CS/m → Under 3.5 / Over 1.5). Score global, projection, EV et journal de paris. Données synchronisées automatiquement." />
 <meta name="theme-color" content="#0b0f14" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -229,6 +229,13 @@
   details.note code{background:#0e151d;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:11px;color:#b8e6c9}
   details.note a{color:#7fb6ff}
 
+  /* ---------- Module Cages (clean sheets) ---------- */
+  .avgpill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0e2233;border:1px solid #25415e;border-radius:12px;padding:10px 12px;margin-top:12px}
+  .avgpill .lbl{font-size:12px;font-weight:800;color:#9fc6e0}
+  .avgpill .val{font-size:20px;font-weight:900;color:#bfe4f5;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .avgpill .val small{font-size:10.5px;color:#8d9bad;font-weight:700}
+  .chip.mut{background:#1a232e;border-color:#27323f;color:#95a3b4}
+
   /* ---------- Barre d'onglets ---------- */
   nav.tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -237,7 +244,7 @@
     border-top:1px solid var(--line);
     padding:6px 6px calc(6px + var(--safe-b));
   }
-  .tabbar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .tabbar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
   .tabbar button{
     appearance:none;border:0;background:transparent;color:var(--muted);font-family:inherit;
     padding:6px 2px;border-radius:11px;font-size:10.5px;font-weight:800;cursor:pointer;
@@ -268,8 +275,8 @@
 <header class="appbar">
   <div class="appbar-in">
     <div class="brand">
-      <span class="pill">1.4</span>
-      PL Paliers <small>2026-27</small>
+      <span class="pill">📐🥅</span>
+      PL Paliers &amp; Cages <small>2026-27</small>
     </div>
     <div class="spacer"></div>
     <button class="sync" id="syncBtn" data-s="idle" title="Synchroniser maintenant">
@@ -332,11 +339,62 @@
     </div>
   </section>
 
+  <!-- ================= MODULE CAGES ================= -->
+  <section id="tab-cages" class="hidden">
+    <div class="card">
+      <h2><span class="step">🥅</span>Cages inviolées &amp; moyenne PL</h2>
+      <p class="sub">Clean sheets par match · moyenne du championnat = référence</p>
+      <div class="seg neutral" id="cagesMode">
+        <button data-m="total" class="on">Global</button>
+        <button data-m="home">Domicile</button>
+        <button data-m="away">Extérieur</button>
+      </div>
+      <div class="tblwrap" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Club</th><th>J</th><th>CS</th><th>CS/m</th><th>vs moy.</th><th>BE/m</th>
+            </tr>
+          </thead>
+          <tbody id="cagesBody"></tbody>
+        </table>
+      </div>
+      <div class="avgpill">
+        <div>
+          <div class="lbl">Moyenne du championnat</div>
+          <div class="fine" id="avgDetail">—</div>
+        </div>
+        <div class="val" id="avgVal">—</div>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:#7fe0a2"></i>CS/m &gt; moyenne → cage fermée plus souvent que la norme</span>
+        <span><i class="sw" style="background:#9cc4ff"></i>CS/m &lt; moyenne → cage ouverte plus souvent</span>
+      </div>
+    </div>
+
+    <details class="note">
+      <summary>La stratégie cages en 2 étapes</summary>
+      <p><b>① Moyenne du championnat</b> : cages inviolées de toute la PL ÷ matchs joués (ex. 72 ÷ 129 = <code>0,558</code> CS/match au 03/12/2026).</p>
+      <p><b>② Confrontation</b> : somme des CS/m des deux équipes (domicile pour le recevant, extérieur pour le visiteur). Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
+    </details>
+
+    <div class="card">
+      <h2>Prochains matchs — verdict cages</h2>
+      <p class="sub" id="cagesFxSub">1 tap = match chargé dans l'analyseur (stratégie cages)</p>
+      <div id="cagesFixtures"></div>
+    </div>
+  </section>
+
   <!-- ================= ÉTAPE 2 ================= -->
   <section id="tab-analyse" class="hidden">
     <div class="card">
       <h2><span class="step">2</span>Analyseur Match : Dom vs Ext</h2>
-      <p class="sub">4 briques : Off Dom + Déf Dom + Off Ext + Déf Ext (seuils absolus)</p>
+      <p class="sub">Paliers : 4 briques (seuils absolus) · Cages : CS/m dom + ext vs moyenne PL</p>
+
+      <div class="seg" id="strategyMode" style="margin-bottom:10px">
+        <button data-s="paliers" class="on">📐 Paliers O/U 2.5</button>
+        <button data-s="cages">🥅 Cages U3.5/O1.5</button>
+      </div>
 
       <div class="seg neutral" id="analyseMode" style="margin-bottom:12px">
         <button data-m="global" class="on">Mode Global</button>
@@ -361,7 +419,7 @@
     <div class="card" id="verdictCard">
       <h2><span class="step">3</span>Score Global &amp; Verdict</h2>
       <p class="sub" id="verdictSub">Somme des 4 paliers, de −4 à +4</p>
-      <div class="gauge-scale"><span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4</span></div>
+      <div class="gauge-scale" id="gaugeScale"><span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4</span></div>
       <div class="gauge"><div class="needle" id="needle" style="left:50%"></div></div>
       <div class="verdict v-yellow" id="verdictBox">
         <div>
@@ -376,8 +434,8 @@
     <div class="card">
       <h2><span class="step">3b</span>Projection vs Ligne &amp; Cote</h2>
       <p class="sub">Buts attendus = ((BM_Dom + BE_Ext) + (BM_Ext + BE_Dom)) / 2</p>
-      <div class="grid3">
-        <div class="field"><label>Ligne</label><input id="inLine" type="number" step="0.25" value="2.5" /></div>
+      <div class="grid3" id="betFields">
+        <div class="field" id="lineField"><label>Ligne</label><input id="inLine" type="number" step="0.25" value="2.5" /></div>
         <div class="field"><label>Cote</label><input id="inOdds" type="number" step="0.01" value="1.90" /></div>
         <div class="field"><label>Mise (€)</label><input id="inStake" type="number" step="1" value="10" /></div>
       </div>
@@ -412,6 +470,7 @@
   <details class="note">
     <summary>ℹ️ Source des données &amp; synchronisation</summary>
     <p><b>Modèle par seuils</b> : attaque <code>≥ 1,40</code> but/match → <code>+1</code> OVER · <code>1,00–1,39</code> → <code>0</code> · <code>&lt; 1,00</code> → <code>−1</code> UNDER. Défense en miroir : <code>≤ 1,00</code> encaissé → <code>−1</code> · <code>1,01–1,39</code> → <code>0</code> · <code>≥ 1,40</code> → <code>+1</code>.</p>
+    <p><b>Module 🥅 Cages</b> : moyenne du championnat = cages inviolées de la PL ÷ matchs joués (0,558 CS/match au 03/12/2026). Pour une confrontation : somme des CS/m des deux équipes (dom + ext) ; somme <code>&lt;</code> moyenne → <b>Under 3.5</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5</b>. L'analyseur affiche aussi le verdict de l'autre stratégie en contrôle croisé.</p>
     <p>Données : API officielle <b>Fantasy Premier League</b> (splits Domicile/Extérieur exacts), rafraîchie toutes les 6 h par GitHub Actions et publiée sur le site. Fusion temps réel via l'API <b>ESPN</b> quand elle est plus à jour.</p>
     <p>L'app se resynchronise <b>automatiquement</b> à l'ouverture, au retour au premier plan et dès que l'Android retrouve Internet. Hors-ligne, le dernier instantané est conservé.</p>
     <p>Version <span id="buildTag">2026-27</span> · <a href="../">📊 PL par rangs</a> · <a href="../ucl/">🏆 Champions League</a> · <a href="../h2h/">🎯 H2H Scanner</a> · <a href="../dashboard-nba.html">ancien dashboard NBA</a></p>
@@ -422,6 +481,7 @@
 <nav class="tabbar">
   <div class="tabbar-in">
     <button data-tab="tiers" class="on"><span class="ico">📊</span>Paliers</button>
+    <button data-tab="cages"><span class="ico">🥅</span>Cages</button>
     <button data-tab="analyse"><span class="ico">⚖️</span>Analyse</button>
     <button data-tab="journal"><span class="ico">📒</span>Journal</button>
     <button data-tab="install" class="hidden"><span class="ico">⬇️</span>Installer</button>
@@ -437,7 +497,7 @@
    ===================================================================== */
 
 /* Instantané embarqué : permet le premier lancement 100 % hors-ligne. */
-const FALLBACK_DATA = {"season":"2026-27","league":"Premier League","slug":"eng.1","updatedAt":"2026-11-24T17:00:00Z","matchday":11,"source":"Snapshot PL 2026-27 (J11 — 24/11/2026)","teams":[{"id":"arsenal","name":"Arsenal","short":"ARS","pos":1,"mp":11,"w":9,"d":1,"l":1,"gf":17,"ga":7,"pts":28,"home":{"mp":5,"w":5,"d":0,"l":0,"gf":10,"ga":2,"pts":15},"away":{"mp":6,"w":4,"d":1,"l":1,"gf":7,"ga":5,"pts":13},"form":"WWWWD"},{"id":"brighton","name":"Brighton & Hove Albion","short":"BHA","pos":2,"mp":11,"w":7,"d":1,"l":3,"gf":26,"ga":9,"pts":22,"home":{"mp":5,"w":4,"d":1,"l":0,"gf":15,"ga":1,"pts":13},"away":{"mp":6,"w":3,"d":0,"l":3,"gf":11,"ga":8,"pts":9},"form":"WLWWL"},{"id":"man-city","name":"Manchester City","short":"MCI","pos":3,"mp":11,"w":7,"d":1,"l":3,"gf":22,"ga":14,"pts":22,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":12,"ga":8,"pts":13},"away":{"mp":5,"w":3,"d":0,"l":2,"gf":10,"ga":6,"pts":9},"form":"WLLLD"},{"id":"liverpool","name":"Liverpool","short":"LIV","pos":4,"mp":11,"w":6,"d":3,"l":2,"gf":18,"ga":10,"pts":21,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":8,"ga":6,"pts":8},"away":{"mp":5,"w":4,"d":1,"l":0,"gf":10,"ga":4,"pts":13},"form":"WWLWW"},{"id":"bournemouth","name":"AFC Bournemouth","short":"BOU","pos":5,"mp":11,"w":5,"d":3,"l":3,"gf":18,"ga":14,"pts":18,"home":{"mp":6,"w":3,"d":2,"l":1,"gf":9,"ga":4,"pts":11},"away":{"mp":5,"w":2,"d":1,"l":2,"gf":9,"ga":10,"pts":7},"form":"WWWWW"},{"id":"brentford","name":"Brentford","short":"BRE","pos":6,"mp":11,"w":4,"d":5,"l":2,"gf":20,"ga":11,"pts":17,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":14,"ga":3,"pts":13},"away":{"mp":5,"w":0,"d":4,"l":1,"gf":6,"ga":8,"pts":4},"form":"LDWLW"},{"id":"leeds","name":"Leeds United","short":"LEE","pos":7,"mp":11,"w":4,"d":5,"l":2,"gf":14,"ga":9,"pts":17,"home":{"mp":5,"w":2,"d":3,"l":0,"gf":7,"ga":3,"pts":9},"away":{"mp":6,"w":2,"d":2,"l":2,"gf":7,"ga":6,"pts":8},"form":"DDLWW"},{"id":"chelsea","name":"Chelsea","short":"CHE","pos":8,"mp":11,"w":5,"d":1,"l":5,"gf":20,"ga":20,"pts":16,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":14,"ga":12,"pts":10},"away":{"mp":5,"w":2,"d":0,"l":3,"gf":6,"ga":8,"pts":6},"form":"WLWLL"},{"id":"everton","name":"Everton","short":"EVE","pos":9,"mp":11,"w":4,"d":4,"l":3,"gf":12,"ga":14,"pts":16,"home":{"mp":5,"w":3,"d":1,"l":1,"gf":8,"ga":5,"pts":10},"away":{"mp":6,"w":1,"d":3,"l":2,"gf":4,"ga":9,"pts":6},"form":"LLWWL"},{"id":"tottenham","name":"Tottenham Hotspur","short":"TOT","pos":10,"mp":11,"w":4,"d":3,"l":4,"gf":12,"ga":11,"pts":15,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":9,"ga":6,"pts":10},"away":{"mp":5,"w":1,"d":2,"l":2,"gf":3,"ga":5,"pts":5},"form":"WWWLW"},{"id":"hull","name":"Hull City","short":"HUL","pos":11,"mp":11,"w":3,"d":5,"l":3,"gf":13,"ga":11,"pts":14,"home":{"mp":6,"w":2,"d":4,"l":0,"gf":9,"ga":5,"pts":10},"away":{"mp":5,"w":1,"d":1,"l":3,"gf":4,"ga":6,"pts":4},"form":"LDDLW"},{"id":"aston-villa","name":"Aston Villa","short":"AVL","pos":12,"mp":11,"w":3,"d":5,"l":3,"gf":14,"ga":17,"pts":14,"home":{"mp":6,"w":1,"d":3,"l":2,"gf":6,"ga":7,"pts":6},"away":{"mp":5,"w":2,"d":2,"l":1,"gf":8,"ga":10,"pts":8},"form":"WWDDD"},{"id":"newcastle","name":"Newcastle United","short":"NEW","pos":13,"mp":11,"w":3,"d":4,"l":4,"gf":15,"ga":18,"pts":13,"home":{"mp":6,"w":1,"d":3,"l":2,"gf":8,"ga":9,"pts":6},"away":{"mp":5,"w":2,"d":1,"l":2,"gf":7,"ga":9,"pts":7},"form":"LWLDD"},{"id":"coventry","name":"Coventry City","short":"COV","pos":14,"mp":11,"w":4,"d":0,"l":7,"gf":13,"ga":21,"pts":12,"home":{"mp":6,"w":3,"d":0,"l":3,"gf":10,"ga":11,"pts":9},"away":{"mp":5,"w":1,"d":0,"l":4,"gf":3,"ga":10,"pts":3},"form":"LLWLW"},{"id":"fulham","name":"Fulham","short":"FUL","pos":15,"mp":11,"w":2,"d":5,"l":4,"gf":11,"ga":13,"pts":11,"home":{"mp":5,"w":1,"d":2,"l":2,"gf":7,"ga":8,"pts":5},"away":{"mp":6,"w":1,"d":3,"l":2,"gf":4,"ga":5,"pts":6},"form":"WWDDD"},{"id":"ipswich","name":"Ipswich Town","short":"IPS","pos":16,"mp":11,"w":3,"d":2,"l":6,"gf":15,"ga":22,"pts":11,"home":{"mp":5,"w":2,"d":1,"l":2,"gf":6,"ga":7,"pts":7},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":9,"ga":15,"pts":4},"form":"LDDLL"},{"id":"nottingham-forest","name":"Nottingham Forest","short":"NFO","pos":17,"mp":11,"w":2,"d":3,"l":6,"gf":9,"ga":15,"pts":9,"home":{"mp":5,"w":1,"d":1,"l":3,"gf":3,"ga":4,"pts":4},"away":{"mp":6,"w":1,"d":2,"l":3,"gf":6,"ga":11,"pts":5},"form":"LDLWL"},{"id":"sunderland","name":"Sunderland","short":"SUN","pos":18,"mp":11,"w":2,"d":3,"l":6,"gf":8,"ga":17,"pts":9,"home":{"mp":5,"w":2,"d":1,"l":2,"gf":2,"ga":4,"pts":7},"away":{"mp":6,"w":0,"d":2,"l":4,"gf":6,"ga":13,"pts":2},"form":"LDLWD"},{"id":"man-utd","name":"Manchester United","short":"MUN","pos":19,"mp":11,"w":1,"d":5,"l":5,"gf":14,"ga":23,"pts":8,"home":{"mp":5,"w":1,"d":2,"l":2,"gf":10,"ga":11,"pts":5},"away":{"mp":6,"w":0,"d":3,"l":3,"gf":4,"ga":12,"pts":3},"form":"DLLDL"},{"id":"crystal-palace","name":"Crystal Palace","short":"CRY","pos":20,"mp":11,"w":2,"d":1,"l":8,"gf":12,"ga":27,"pts":7,"home":{"mp":5,"w":1,"d":0,"l":4,"gf":7,"ga":13,"pts":3},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":5,"ga":14,"pts":4},"form":"LLLLL"}],"fixtures":[{"date":"2026-11-27","time":"20:00","round":"J12","home":"Nottingham Forest","away":"Chelsea"},{"date":"2026-11-28","time":"15:00","round":"J12","home":"Leeds United","away":"Coventry City"},{"date":"2026-11-28","time":"15:00","round":"J12","home":"Manchester United","away":"Brentford"},{"date":"2026-11-28","time":"17:30","round":"J12","home":"Ipswich Town","away":"Aston Villa"},{"date":"2026-11-29","time":"12:00","round":"J12","home":"Everton","away":"Liverpool"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Brighton & Hove Albion","away":"Newcastle United"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Crystal Palace","away":"Hull City"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Fulham","away":"AFC Bournemouth"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Sunderland","away":"Tottenham Hotspur"},{"date":"2026-11-29","time":"16:30","round":"J12","home":"Arsenal","away":"Manchester City"}]};
+const FALLBACK_DATA = {"season":"2026-27","league":"Premier League","slug":"eng.1","updatedAt":"2026-12-03T07:04:03Z","matchday":13,"source":"Snapshot PL 2026-27 (J13 — 03/12/2026)","matchesPlayed":129,"teams":[{"id":"arsenal","name":"Arsenal","short":"ARS","pos":1,"mp":13,"w":9,"d":3,"l":1,"gf":20,"ga":10,"pts":30,"home":{"mp":6,"w":5,"d":1,"l":0,"gf":12,"ga":4,"pts":16,"cs":3},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":8,"ga":6,"pts":14,"cs":4},"form":"WWDDD","cs":7},{"id":"man-city","name":"Manchester City","short":"MCI","pos":2,"mp":13,"w":8,"d":2,"l":3,"gf":26,"ga":16,"pts":26,"home":{"mp":7,"w":5,"d":1,"l":1,"gf":14,"ga":8,"pts":16,"cs":2},"away":{"mp":6,"w":3,"d":1,"l":2,"gf":12,"ga":8,"pts":10,"cs":2},"form":"LLDDW","cs":4},{"id":"liverpool","name":"Liverpool","short":"LIV","pos":3,"mp":13,"w":7,"d":4,"l":2,"gf":21,"ga":12,"pts":25,"home":{"mp":7,"w":3,"d":2,"l":2,"gf":10,"ga":7,"pts":11,"cs":3},"away":{"mp":6,"w":4,"d":2,"l":0,"gf":11,"ga":5,"pts":14,"cs":2},"form":"LWWDW","cs":5},{"id":"brighton","name":"Brighton & Hove Albion","short":"BHA","pos":4,"mp":13,"w":7,"d":2,"l":4,"gf":26,"ga":10,"pts":23,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":15,"ga":2,"pts":13,"cs":4},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":11,"ga":8,"pts":10,"cs":4},"form":"WWLLD","cs":8},{"id":"bournemouth","name":"AFC Bournemouth","short":"BOU","pos":5,"mp":13,"w":6,"d":4,"l":3,"gf":20,"ga":15,"pts":22,"home":{"mp":7,"w":3,"d":3,"l":1,"gf":9,"ga":4,"pts":12,"cs":4},"away":{"mp":6,"w":3,"d":1,"l":2,"gf":11,"ga":11,"pts":10,"cs":1},"form":"WWWWD","cs":5},{"id":"brentford","name":"Brentford","short":"BRE","pos":6,"mp":13,"w":5,"d":6,"l":2,"gf":25,"ga":12,"pts":21,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":15,"ga":4,"pts":14,"cs":4},"away":{"mp":6,"w":1,"d":4,"l":1,"gf":10,"ga":8,"pts":7,"cs":1},"form":"WLWWD","cs":5},{"id":"leeds","name":"Leeds United","short":"LEE","pos":7,"mp":13,"w":5,"d":5,"l":3,"gf":17,"ga":11,"pts":20,"home":{"mp":6,"w":3,"d":3,"l":0,"gf":10,"ga":3,"pts":12,"cs":3},"away":{"mp":7,"w":2,"d":2,"l":3,"gf":7,"ga":8,"pts":8,"cs":2},"form":"LWWWL","cs":5},{"id":"chelsea","name":"Chelsea","short":"CHE","pos":8,"mp":13,"w":6,"d":1,"l":6,"gf":24,"ga":24,"pts":19,"home":{"mp":7,"w":4,"d":1,"l":2,"gf":16,"ga":13,"pts":13,"cs":1},"away":{"mp":6,"w":2,"d":0,"l":4,"gf":8,"ga":11,"pts":6,"cs":1},"form":"WLLLW","cs":2},{"id":"newcastle","name":"Newcastle United","short":"NEW","pos":9,"mp":13,"w":5,"d":4,"l":4,"gf":18,"ga":19,"pts":19,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":10,"ga":10,"pts":9,"cs":0},"away":{"mp":6,"w":3,"d":1,"l":2,"gf":8,"ga":9,"pts":10,"cs":3},"form":"LDDWW","cs":3},{"id":"hull","name":"Hull City","short":"HUL","pos":10,"mp":13,"w":4,"d":6,"l":3,"gf":17,"ga":14,"pts":18,"home":{"mp":7,"w":2,"d":5,"l":0,"gf":10,"ga":6,"pts":11,"cs":3},"away":{"mp":6,"w":2,"d":1,"l":3,"gf":7,"ga":8,"pts":7,"cs":1},"form":"DLWWD","cs":4},{"id":"tottenham","name":"Tottenham Hotspur","short":"TOT","pos":11,"mp":12,"w":5,"d":3,"l":4,"gf":14,"ga":11,"pts":18,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":9,"ga":6,"pts":10,"cs":3},"away":{"mp":6,"w":2,"d":2,"l":2,"gf":5,"ga":5,"pts":8,"cs":3},"form":"WWLWW","cs":6},{"id":"aston-villa","name":"Aston Villa","short":"AVL","pos":12,"mp":13,"w":4,"d":6,"l":3,"gf":18,"ga":20,"pts":18,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":8,"ga":8,"pts":9,"cs":1},"away":{"mp":6,"w":2,"d":3,"l":1,"gf":10,"ga":12,"pts":9,"cs":2},"form":"DDDDW","cs":3},{"id":"everton","name":"Everton","short":"EVE","pos":13,"mp":13,"w":4,"d":5,"l":4,"gf":14,"ga":17,"pts":17,"home":{"mp":6,"w":3,"d":2,"l":1,"gf":9,"ga":6,"pts":11,"cs":2},"away":{"mp":7,"w":1,"d":3,"l":3,"gf":5,"ga":11,"pts":6,"cs":2},"form":"WWLDL","cs":4},{"id":"coventry","name":"Coventry City","short":"COV","pos":14,"mp":13,"w":5,"d":0,"l":8,"gf":15,"ga":24,"pts":15,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":12,"ga":11,"pts":12,"cs":1},"away":{"mp":6,"w":1,"d":0,"l":5,"gf":3,"ga":13,"pts":3,"cs":1},"form":"WLWLW","cs":2},{"id":"nottm-forest","name":"Nott'm Forest","short":"NFO","pos":15,"mp":13,"w":3,"d":4,"l":6,"gf":13,"ga":18,"pts":13,"home":{"mp":6,"w":2,"d":1,"l":3,"gf":6,"ga":6,"pts":7,"cs":1},"away":{"mp":7,"w":1,"d":3,"l":3,"gf":7,"ga":12,"pts":6,"cs":0},"form":"LWLWD","cs":1},{"id":"ipswich","name":"Ipswich Town","short":"IPS","pos":16,"mp":13,"w":3,"d":3,"l":7,"gf":17,"ga":26,"pts":12,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":8,"ga":9,"pts":8,"cs":0},"away":{"mp":7,"w":1,"d":1,"l":5,"gf":9,"ga":17,"pts":4,"cs":0},"form":"DLLDL","cs":0},{"id":"fulham","name":"Fulham","short":"FUL","pos":17,"mp":12,"w":2,"d":5,"l":5,"gf":12,"ga":15,"pts":11,"home":{"mp":6,"w":1,"d":2,"l":3,"gf":8,"ga":10,"pts":5,"cs":1},"away":{"mp":6,"w":1,"d":3,"l":2,"gf":4,"ga":5,"pts":6,"cs":2},"form":"WDDDL","cs":3},{"id":"sunderland","name":"Sunderland","short":"SUN","pos":18,"mp":13,"w":2,"d":3,"l":8,"gf":9,"ga":21,"pts":9,"home":{"mp":6,"w":2,"d":1,"l":3,"gf":2,"ga":6,"pts":7,"cs":3},"away":{"mp":7,"w":0,"d":2,"l":5,"gf":7,"ga":15,"pts":2,"cs":1},"form":"LWDLL","cs":4},{"id":"man-utd","name":"Manchester United","short":"MUN","pos":19,"mp":13,"w":1,"d":5,"l":7,"gf":15,"ga":29,"pts":8,"home":{"mp":6,"w":1,"d":2,"l":3,"gf":10,"ga":15,"pts":5,"cs":0},"away":{"mp":7,"w":0,"d":3,"l":4,"gf":5,"ga":14,"pts":3,"cs":0},"form":"LDLLL","cs":0},{"id":"crystal-palace","name":"Crystal Palace","short":"CRY","pos":20,"mp":13,"w":2,"d":1,"l":10,"gf":15,"ga":32,"pts":7,"home":{"mp":6,"w":1,"d":0,"l":5,"gf":9,"ga":16,"pts":3,"cs":0},"away":{"mp":7,"w":1,"d":1,"l":5,"gf":6,"ga":16,"pts":4,"cs":1},"form":"LLLLL","cs":1}],"fixtures":[{"date":"2026-12-03","time":"20:00","round":"J13","home":"Tottenham Hotspur","away":"Fulham"},{"date":"2026-12-05","time":"12:30","round":"J14","home":"Chelsea","away":"Liverpool"},{"date":"2026-12-05","time":"15:00","round":"J14","home":"Aston Villa","away":"Crystal Palace"},{"date":"2026-12-05","time":"15:00","round":"J14","home":"AFC Bournemouth","away":"Hull City"},{"date":"2026-12-05","time":"15:00","round":"J14","home":"Leeds United","away":"Ipswich Town"},{"date":"2026-12-05","time":"15:00","round":"J14","home":"Manchester United","away":"Coventry City"},{"date":"2026-12-05","time":"17:30","round":"J14","home":"Nott'm Forest","away":"Brighton & Hove Albion"},{"date":"2026-12-05","time":"20:00","round":"J14","home":"Brentford","away":"Manchester City"},{"date":"2026-12-06","time":"14:00","round":"J14","home":"Everton","away":"Fulham"},{"date":"2026-12-06","time":"14:00","round":"J14","home":"Newcastle United","away":"Sunderland"},{"date":"2026-12-06","time":"16:30","round":"J14","home":"Tottenham Hotspur","away":"Arsenal"},{"date":"2026-12-12","time":"15:00","round":"J15","home":"Fulham","away":"Brentford"},{"date":"2026-12-12","time":"15:00","round":"J15","home":"Ipswich Town","away":"Newcastle United"},{"date":"2026-12-12","time":"15:00","round":"J15","home":"Liverpool","away":"Leeds United"},{"date":"2026-12-12","time":"17:30","round":"J15","home":"Manchester City","away":"Chelsea"},{"date":"2026-12-13","time":"14:00","round":"J15","home":"Arsenal","away":"AFC Bournemouth"},{"date":"2026-12-13","time":"14:00","round":"J15","home":"Brighton & Hove Albion","away":"Everton"},{"date":"2026-12-13","time":"14:00","round":"J15","home":"Sunderland","away":"Nott'm Forest"},{"date":"2026-12-13","time":"16:30","round":"J15","home":"Coventry City","away":"Aston Villa"},{"date":"2026-12-13","time":"19:00","round":"J15","home":"Crystal Palace","away":"Manchester United"}],"totalCleanSheets":72};
 
 const LS = {
   data: 'plpal_data_v1',
@@ -458,8 +518,10 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 const state = {
   data: null,
-  mode: 'split',        // mode de l'analyseur : split | global
+  mode: 'split',        // mode de l'analyseur paliers : split | global
   tiersMode: 'global',  // mode du tableau des paliers
+  strategy: 'paliers',  // stratégie de l'analyseur : paliers | cages
+  cagesMode: 'total',   // mode du tableau cages : total | home | away
   tab: 'tiers',
   dom: '',
   ext: '',
@@ -605,6 +667,56 @@ function defRate(team, mode, side) {
   return l && l.mp ? l.ga / l.mp : null;
 }
 
+/* ----------------------- module cages inviolées ----------------------- */
+/* Moyenne du championnat : cages inviolées de la PL ÷ matchs joués.
+   Avec les champs cs par équipe : 2 × Σcs ÷ Σmp (Σmp compte 2 équipes-matchs par match). */
+function hasCsData() {
+  return ((state.data && state.data.teams) || []).some(t => t.cs != null);
+}
+
+function leagueAvgCs() {
+  const teams = (state.data && state.data.teams) || [];
+  let totCs = 0, totMp = 0;
+  teams.forEach(t => { totCs += t.cs || 0; totMp += t.mp || 0; });
+  if (totMp) return (2 * totCs) / totMp;
+  const d = state.data;
+  return (d && typeof d.totalCleanSheets === "number" && d.matchesPlayed)
+    ? d.totalCleanSheets / d.matchesPlayed : 0;
+}
+
+/* CS/m d'une équipe selon le mode : total | home | away. */
+function csRate(team, mode) {
+  if (!team) return null;
+  const s = mode === 'home' ? team.home : mode === 'away' ? team.away : team;
+  if (!s || !s.mp) return null;
+  return (s.cs || 0) / s.mp;
+}
+
+/* Verdict de la stratégie cages : somme des CS/m vs moyenne du championnat. */
+function cagesVerdict(sum, avg) {
+  if (sum == null || avg == null || !isFinite(sum) || !isFinite(avg)) {
+    return { key: 'neutral', cls: 'v-yellow', label: 'DONNÉES INDISPONIBLES',
+      advice: "Cages inviolées absentes de l'instantané — synchronisez" };
+  }
+  if (sum < avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
+    advice: "Somme < moyenne PL : cages fermées plus souvent que la norme → match fermé attendu" };
+  if (sum > avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
+    advice: "Somme > moyenne PL : cages ouvertes plus souvent que la norme → buts attendus" };
+  return { key: 'neutral', cls: 'v-yellow', label: 'NO BET', advice: 'Somme = moyenne PL : aucun signal' };
+}
+
+function cageAnalyze() {
+  if (!state.data || !hasCsData()) return null;
+  const H = teamByKey(state.dom);
+  const A = teamByKey(state.ext);
+  if (!H || !A || H.id === A.id) return null;
+  const rH = csRate(H, 'home');
+  const rA = csRate(A, 'away');
+  const sum = (rH || 0) + (rA || 0);
+  const avg = leagueAvgCs();
+  return { H, A, rH, rA, sum, avg, verdict: cagesVerdict(sum, avg), gap: sum - avg };
+}
+
 /* ----------------------- analyse ----------------------- */
 function verdictOf(score) {
   if (score >= 2) return { cls: 'v-red', label: 'OVER 2.5 FORT', advice: 'Value OVER — 2 unités', key: 'over2' };
@@ -668,7 +780,7 @@ function kelly(p, odds, fraction) {
 function showTab(tab) {
   if (tab === 'install') { promptInstall(); return; }
   state.tab = tab;
-  ['tiers', 'analyse', 'journal'].forEach(t => {
+  ['tiers', 'cages', 'analyse', 'journal'].forEach(t => {
     const sec = $('#tab-' + t);
     if (sec) sec.classList.toggle('hidden', t !== tab);
   });
@@ -750,41 +862,109 @@ function fillSelects() {
 }
 
 /* ----------------------- rendu : analyse ----------------------- */
+function cboxHtml(lbl, val, meta) {
+  return '<div class="cbox">' +
+    '<div class="lbl">' + lbl + '</div>' +
+    '<div class="val">' + val + '</div>' +
+    '<div class="meta">' + meta + '</div>' +
+    '</div>';
+}
+
 function renderAnalysis() {
   const box = $('#compBox');
-  const a = analyse();
+  const a = analyse();        // modèle paliers (toujours calculé)
+  const c = cageAnalyze();    // module cages inviolées
+  const strat = state.strategy;
+
+  $('#analyseMode').classList.toggle('hidden', strat === 'cages');
+  $('#lineField').classList.toggle('hidden', strat === 'cages');
+  $('#betFields').style.gridTemplateColumns = strat === 'cages' ? '1fr 1fr' : '1fr 1fr 1fr';
 
   if (!a) {
     box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">En attente</div>' +
       '<div class="meta">Choisissez une équipe à domicile et une à l\'extérieur (différentes).</div></div>';
+    $('#gaugeScale').innerHTML = '<span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4</span>';
     $('#needle').style.left = '50%';
     $('#verdictBox').className = 'verdict v-yellow';
     $('#verdictLabel').textContent = 'NEUTRE';
     $('#verdictAdvice').textContent = 'Sélection incomplète';
     $('#verdictScore').textContent = '0';
+    $('#verdictSub').textContent = strat === 'cages' ? 'Cages inviolées : somme CS/m vs moyenne PL' : 'Somme des 4 paliers, de −4 à +4';
     $('#projBox').innerHTML = '';
     $('#betMetrics').innerHTML = '';
     return;
   }
 
-  box.innerHTML = a.comps.map(c => {
-    const pts = c.palier.pts;
-    const cls = c.kind === 'off'
+  if (strat === 'cages') {
+    if (!c) {
+      box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">Cages indisponibles</div>' +
+        '<div class="meta">Les cages inviolées ne sont pas dans cet instantané — touchez « Sync ».</div></div>';
+      $('#needle').style.left = '50%';
+      $('#verdictBox').className = 'verdict v-yellow';
+      $('#verdictLabel').textContent = 'DONNÉES INDISPONIBLES';
+      $('#verdictAdvice').textContent = "Cages inviolées absentes de l'instantané (source FPL)";
+      $('#verdictScore').textContent = '—';
+      $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name;
+      $('#projBox').innerHTML = '';
+      renderBetMetrics(a, null);
+      return;
+    }
+
+    const maxRate = state.data.teams.reduce((m, t) => {
+      const h = t.home && t.home.mp ? (t.home.cs || 0) / t.home.mp : 0;
+      const w = t.away && t.away.mp ? (t.away.cs || 0) / t.away.mp : 0;
+      return Math.max(m, h, w);
+    }, 0);
+    const pct = Math.min(100, Math.max(0, (c.sum / Math.max(0.1, maxRate * 2)) * 100));
+    $('#gaugeScale').innerHTML = '<span>0</span><span>moy. PL ' + fmt2(c.avg) + '</span><span>max</span>';
+    $('#needle').style.left = pct.toFixed(1) + '%';
+
+    const csH = (c.H.home && c.H.home.cs) || 0, mpH = (c.H.home && c.H.home.mp) || 0;
+    const csA = (c.A.away && c.A.away.cs) || 0, mpA = (c.A.away && c.A.away.mp) || 0;
+    box.innerHTML =
+      cboxHtml('CS/m Domicile', fmt2(c.rH), csH + ' CS / ' + mpH + ' matchs') +
+      cboxHtml('CS/m Extérieur', fmt2(c.rA), csA + ' CS / ' + mpA + ' matchs') +
+      cboxHtml('Somme des CS/m', fmt2(c.sum), 'dom + ext') +
+      cboxHtml('Moyenne du championnat', fmt2(c.avg), 'CS par match (PL)');
+
+    $('#verdictBox').className = 'verdict ' + c.verdict.cls;
+    $('#verdictLabel').textContent = c.verdict.label;
+    $('#verdictAdvice').textContent = c.verdict.advice;
+    $('#verdictScore').textContent = fmt2(c.sum);
+    $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name + ' · cages inviolées (dom + ext)';
+
+    const staleSplits = state.data.teams.some(t => t.home && t.away && (t.home.mp + t.away.mp) !== t.mp);
+    $('#projBox').innerHTML =
+      (staleSplits ? '<div class="kv" style="color:#ffd08a"><span>⚠️ Splits Dom/Ext en retard</span><span>CS partiellement estimés</span></div>' : '') +
+      '<div class="kv"><span>Projection de buts</span><span>' + fmt2(a.proj) + '</span></div>' +
+      '<div class="kv"><span>Somme CS/m (dom + ext)</span><span>' + fmt2(c.sum) + '</span></div>' +
+      '<div class="kv"><span>Moyenne PL</span><span>' + fmt2(c.avg) + '</span></div>' +
+      '<div class="kv"><span>Écart vs moyenne</span><span style="color:' + (c.gap > 0 ? '#7fe0a2' : '#9cc4ff') + '">' +
+        (c.gap >= 0 ? '+' : '') + fmt2(c.gap) + '</span></div>' +
+      '<div class="kv"><span>Contrôle 📐 paliers</span><span>' + a.verdict.label + '</span></div>';
+
+    renderBetMetrics(a, c);
+    return;
+  }
+
+  /* ---- stratégie paliers (seuils absolus) ---- */
+  box.innerHTML = a.comps.map(cn => {
+    const pts = cn.palier.pts;
+    const cls = cn.kind === 'off'
       ? (pts > 0 ? 't-pos' : pts < 0 ? 't-neg' : 't-zero')
       : (pts < 0 ? 't-def1' : pts > 0 ? 't-def3' : 't-zero');
-    const sideTxt = a.mode === 'global' ? 'global' : (c.side === 'home' ? 'dom.' : 'ext.');
+    const sideTxt = a.mode === 'global' ? 'global' : (cn.side === 'home' ? 'dom.' : 'ext.');
     return '<div class="cbox">' +
       '<span class="pts tbadge ' + cls + '">' + sp(pts) + '</span>' +
-      '<div class="lbl">' + c.label + '</div>' +
-      '<div class="val">' + fmt2(c.value) + '</div>' +
-      '<div class="meta">P' + (c.palier.palier || '—') + ' (' + c.palier.seuil + ') · ' + sideTxt + ' ' +
-      esc(c.kind === 'off' ? 'BM/m' : 'BE/m') + '</div>' +
+      '<div class="lbl">' + cn.label + '</div>' +
+      '<div class="val">' + fmt2(cn.value) + '</div>' +
+      '<div class="meta">P' + (cn.palier.palier || '—') + ' (' + cn.palier.seuil + ') · ' + sideTxt + ' ' +
+      esc(cn.kind === 'off' ? 'BM/m' : 'BE/m') + '</div>' +
       '</div>';
   }).join('');
 
-  // jauge : -4 → 0 %, +4 → 100 %
-  const pct = ((a.score + 4) / 8) * 100;
-  $('#needle').style.left = pct + '%';
+  $('#gaugeScale').innerHTML = '<span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4</span>';
+  $('#needle').style.left = ((a.score + 4) / 8) * 100 + '%';
   $('#verdictBox').className = 'verdict ' + a.verdict.cls;
   $('#verdictLabel').textContent = a.verdict.label;
   $('#verdictAdvice').textContent = a.verdict.advice + ' · ' + (a.mode === 'global' ? 'mode global' : 'split Dom/Ext');
@@ -802,27 +982,30 @@ function renderAnalysis() {
   $('#projBox').innerHTML = staleWarn +
     '<div class="kv"><span>Projection de buts</span><span>' + fmt2(a.proj) + '</span></div>' +
     '<div class="kv"><span>Moyenne ligue (ce mode)</span><span>' + fmt2(avg) + '</span></div>' +
-    '<div class="kv"><span>Ligne de référence</span><span>' + fmt2(state.line) + '</span></div>';
+    '<div class="kv"><span>Ligne de référence</span><span>' + fmt2(state.line) + '</span></div>' +
+    '<div class="kv"><span>Contrôle 🥅 cages</span><span>' + (c ? c.verdict.label : '—') + '</span></div>';
 
-  renderBetMetrics(a);
+  renderBetMetrics(a, c);
 }
 
-function renderBetMetrics(a) {
+function renderBetMetrics(a, c) {
   const box = $('#betMetrics');
   if (!a || a.proj == null) { box.innerHTML = ''; return; }
 
-  const over = a.score >= 0;
-  const pOver = poissonOver(a.proj, state.line);
+  const isCages = state.strategy === 'cages' && c;
+  const line = isCages ? (c.verdict.key === 'over' ? 1.5 : 3.5) : Number(state.line);
+  const over = isCages ? (c.verdict.key === 'over') : (a.score >= 0);
+  const pOver = poissonOver(a.proj, line);
   const pSide = over ? pOver : (1 - pOver);
   const implied = state.odds > 0 ? 1 / state.odds : null;
   const edge = (pSide != null && state.odds > 1) ? (pSide * state.odds - 1) : null;
   const k = kelly(pSide, state.odds, 0.25);
-  const diff = a.proj - state.line;
+  const diff = a.proj - line;
 
   box.innerHTML =
-    '<div class="metric"><div class="k">Écart vs ligne</div><div class="v" style="color:' +
+    '<div class="metric"><div class="k">Écart vs ligne ' + fmt2(line) + '</div><div class="v" style="color:' +
       (diff >= 0 ? '#7fe0a2' : '#9cc4ff') + '">' + (diff >= 0 ? '+' : '') + fmt2(diff) + '</div></div>' +
-    '<div class="metric"><div class="k">P(' + (over ? 'OVER' : 'UNDER') + ') modèle</div><div class="v">' +
+    '<div class="metric"><div class="k">P(' + (over ? 'OVER' : 'UNDER') + ' ' + fmt2(line) + ') modèle</div><div class="v">' +
       (pSide != null ? nf1.format(pSide * 100) + ' %' : '—') + '</div></div>' +
     '<div class="metric"><div class="k">P implicite (' + fmt2(state.odds) + ')</div><div class="v">' +
       (implied != null ? nf1.format(implied * 100) + ' %' : '—') + '</div></div>' +
@@ -831,11 +1014,27 @@ function renderBetMetrics(a) {
     '<div class="metric" style="grid-column:1/-1"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
       (k != null ? nf2.format(k * state.stake) + ' € sur ' + fmt2(state.stake) + ' €' : '—') + '</div></div>' +
     '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div style="font-size:12px;color:#b8c6d6;margin-top:2px">' +
-      betReading(a) + '</div></div>';
+      betReading(a, c) + '</div></div>';
 }
 
-function betReading(a) {
-  const diff = a.proj - state.line;
+function betReading(a, c) {
+  const isCages = state.strategy === 'cages' && c;
+  const line = isCages ? (c.verdict.key === 'over' ? 1.5 : 3.5) : Number(state.line);
+  const diff = a.proj - line;
+  if (isCages) {
+    if (c.verdict.key === 'neutral') {
+      return 'Somme des CS/m (' + fmt2(c.sum) + ') = moyenne PL (' + fmt2(c.avg) + ') : aucun signal cages (No Bet).';
+    }
+    const pOver = poissonOver(a.proj, line);
+    const probs = pOver == null ? '' :
+      ' Modèle Poisson : ' + nf1.format(pOver * 100) + ' % OVER ' + fmt2(line) + ' / ' + nf1.format((1 - pOver) * 100) + ' % UNDER.';
+    if (c.verdict.key === 'over') {
+      return 'OVER ' + fmt2(line) + ' : somme des cages inviolées ' + fmt2(c.sum) + ' > moyenne ' + fmt2(c.avg) +
+        ' (écart +' + fmt2(c.gap) + ').' + probs;
+    }
+    return 'UNDER ' + fmt2(line) + ' : somme des cages inviolées ' + fmt2(c.sum) + ' < moyenne ' + fmt2(c.avg) +
+      ' (écart −' + fmt2(Math.abs(c.gap)) + ').' + probs;
+  }
   const pick = a.score > 0 ? 'OVER' : a.score < 0 ? 'UNDER' : 'Aucun pari';
   if (a.verdict.key === 'neutral') {
     return 'Score 0 : aucun avantage statistique (No Bet). La projection ' + fmt2(a.proj) +
@@ -872,21 +1071,113 @@ function renderFixtures() {
   }).join('');
 
   $$('#fixtures .chip').forEach(b => b.addEventListener('click', () => {
-    state.dom = b.dataset.h;
-    state.ext = b.dataset.a;
     state.mode = b.dataset.fx;
-    $('#selDom').value = state.dom;
-    $('#selExt').value = state.ext;
     setModeButtons(state.mode);
-    renderAnalysis();
-    savePrefs();
-    showTab('analyse');
-    toast('Match chargé : ' + (teamByKey(state.dom) || {}).name + ' vs ' + (teamByKey(state.ext) || {}).name);
+    loadMatch(b.dataset.h, b.dataset.a);
   }));
 }
 
 function setModeButtons(mode) {
   $$('#analyseMode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+}
+
+/* ----------------------- rendu : cages ----------------------- */
+function renderCagesTable() {
+  const body = $('#cagesBody');
+  const avgVal = $('#avgVal'), avgDetail = $('#avgDetail');
+  if (!state.data) { body.innerHTML = '<tr><td colspan="7" class="empty">Chargement…</td></tr>'; return; }
+  if (!hasCsData()) {
+    body.innerHTML = '<tr><td colspan="7" class="empty">Cages inviolées indisponibles dans cet instantané — touchez « Sync » (source FPL).</td></tr>';
+    avgVal.textContent = '—';
+    avgDetail.textContent = '—';
+    return;
+  }
+  const mode = state.cagesMode;
+  const avg = leagueAvgCs();
+  const csOf = t => mode === 'home' ? (t.home && t.home.cs) || 0 : mode === 'away' ? (t.away && t.away.cs) || 0 : t.cs || 0;
+  const mpOf = t => mode === 'home' ? (t.home && t.home.mp) || 0 : mode === 'away' ? (t.away && t.away.mp) || 0 : t.mp || 0;
+  const gaOf = t => mode === 'home' ? (t.home && t.home.ga) || 0 : mode === 'away' ? (t.away && t.away.ga) || 0 : t.ga || 0;
+  const rows = state.data.teams.map(t => {
+    const cs = csOf(t), mp = mpOf(t);
+    return { t, cs, mp, r: mp ? cs / mp : null, be: mp ? gaOf(t) / mp : null };
+  }).sort((a, b) => (b.r == null ? -1 : b.r) - (a.r == null ? -1 : a.r) || b.cs - a.cs);
+
+  body.innerHTML = rows.map((row, i) => {
+    const above = row.r != null && row.r > avg;
+    const below = row.r != null && row.r < avg;
+    const dot = above ? '#7fe0a2' : below ? '#9cc4ff' : '#95a3b4';
+    const flag = row.r == null ? '<span class="tbadge t-zero">—</span>'
+      : above ? '<span class="tbadge t-pos">▲</span>'
+      : below ? '<span class="tbadge t-def1">▼</span>'
+      : '<span class="tbadge t-zero">=</span>';
+    return '<tr>' +
+      '<td><span class="pos">' + (i + 1) + '</span></td>' +
+      '<td><div class="club"><span style="color:' + dot + '">●</span>' + esc(row.t.name) + '</div></td>' +
+      '<td>' + row.mp + '</td>' +
+      '<td><b>' + row.cs + '</b></td>' +
+      '<td><b>' + fmt2(row.r) + '</b></td>' +
+      '<td>' + flag + '</td>' +
+      '<td>' + fmt2(row.be) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  avgVal.innerHTML = nf2.format(avg) + ' <small>CS / match</small>';
+  const totCs = rows.reduce((s, x) => s + x.cs, 0);
+  const totMp = rows.reduce((s, x) => s + x.mp, 0);
+  avgDetail.textContent = totCs + ' cages inviolées en ' + (totMp / 2) + ' matchs (J' + (state.data.matchday || '?') + ')';
+}
+
+function cageFixtureVerdict(f) {
+  const H = teamByKey(f.home), A = teamByKey(f.away);
+  if (!H || !A || !hasCsData()) return null;
+  const rH = csRate(H, 'home') || 0;
+  const rA = csRate(A, 'away') || 0;
+  const sum = rH + rA;
+  const avg = leagueAvgCs();
+  return { H, A, rH, rA, sum, avg, v: cagesVerdict(sum, avg) };
+}
+
+function renderCagesFixtures() {
+  const box = $('#cagesFixtures');
+  const fx = (state.data && state.data.fixtures) || [];
+  if (!fx.length) { box.innerHTML = '<div class="empty">Aucun match à venir dans l\'instantané.</div>'; return; }
+  if (!hasCsData()) { box.innerHTML = '<div class="empty">Cages inviolées indisponibles — synchronisez.</div>'; return; }
+  const round = fx[0].round || '';
+  $('#cagesFxSub').textContent = round ? round + ' · somme CS/m (dom + ext) vs moyenne PL · 1 tap = analyse' : 'somme CS/m (dom + ext) vs moyenne PL · 1 tap = analyse';
+
+  box.innerHTML = fx.map(f => {
+    const d = f.date ? f.date.slice(8, 10) + '/' + f.date.slice(5, 7) : '';
+    const p = cageFixtureVerdict(f);
+    const badge = !p ? '<span class="fine">—</span>'
+      : '<button class="chip ' + (p.v.key === 'over' ? '' : p.v.key === 'under' ? 'alt' : 'mut') +
+        '" data-fx="cages" data-h="' + esc(p.H.id) + '" data-a="' + esc(p.A.id) + '">' +
+        (p.v.key === 'under' ? 'U3.5' : p.v.key === 'over' ? 'O1.5' : '=') + ' ' + fmt2(p.sum) + '</button>';
+    return '<div class="fx">' +
+      '<div class="when">' + esc(d) + '<br>' + esc(f.time || '') + '</div>' +
+      '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) + '</div>' +
+      badge +
+      '</div>';
+  }).join('');
+
+  $$('#cagesFixtures .chip').forEach(b => b.addEventListener('click', () => {
+    loadMatch(b.dataset.h, b.dataset.a, 'cages');
+  }));
+}
+
+function setStrategyButtons() {
+  $$('#strategyMode button').forEach(b => b.classList.toggle('on', b.dataset.s === state.strategy));
+}
+
+function loadMatch(h, a, strategy) {
+  state.dom = h;
+  state.ext = a;
+  if (strategy) { state.strategy = strategy; setStrategyButtons(); }
+  $('#selDom').value = state.dom;
+  $('#selExt').value = state.ext;
+  renderAnalysis();
+  savePrefs();
+  showTab('analyse');
+  toast('Match chargé : ' + (teamByKey(state.dom) || {}).name + ' vs ' + (teamByKey(state.ext) || {}).name);
 }
 
 /* ----------------------- journal ----------------------- */
@@ -940,9 +1231,12 @@ function renderJournal() {
         '<span class="badge ' + badge + '">' + label + '</span>' +
       '</div>' +
       '<div class="l2">' +
+        '<span>' + (b.strategy === 'cages' ? '🥅 Cages' : '📐 Paliers') + '</span>' +
         '<span><b>' + esc(b.pick) + '</b> ' + fmt2(b.line) + '</span>' +
-        '<span>Score <b>' + sgn(b.score) + '</b></span>' +
-        '<span>Proj. <b>' + fmt2(b.projection) + '</b></span>' +
+        (b.strategy === 'cages'
+          ? '<span>Somme <b>' + fmt2(b.sum) + '</b> vs moy. <b>' + fmt2(b.avg) + '</b></span>'
+          : '<span>Score <b>' + (typeof b.score === 'number' ? sgn(b.score) : '—') + '</b></span>') +
+        '<span>Proj. <b>' + (b.projection != null ? fmt2(b.projection) : '—') + '</b></span>' +
         '<span>Cote ' + fmt2(b.odds) + '</span>' +
         '<span>Mise ' + nf2.format(Number(b.stake) || 0) + ' €</span>' +
         '<span>' + (b.mode === 'global' ? 'Global' : 'Split') + '</span>' +
@@ -981,24 +1275,51 @@ function renderJournal() {
 /* ----------------------- actions ----------------------- */
 function saveBet() {
   const a = analyse();
-  if (!a) { toast('Sélectionnez deux équipes différentes', true); return; }
-  const bet = {
-    id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
-    date: new Date().toISOString(),
-    dom: a.H.name,
-    ext: a.A.name,
-    mode: a.mode,
-    score: a.score,
-    verdict: a.verdict.label,
-    modele: 'Seuils 1,40 / 1,00',
-    pick: a.score > 0 ? 'OVER' : a.score < 0 ? 'UNDER' : 'NO BET',
-    projection: a.proj,
-    line: Number(state.line),
-    odds: Number(state.odds),
-    stake: Number(state.stake),
-    result: 'pending'
-  };
-  state.journal.push(bet);
+  const c = cageAnalyze();
+
+  if (state.strategy === 'cages') {
+    if (!c) { toast('Sélectionnez deux équipes différentes', true); return; }
+    if (c.verdict.key === 'neutral') { toast('No bet — rien à enregistrer', true); return; }
+    const under = c.verdict.key === 'under';
+    state.journal.push({
+      id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
+      date: new Date().toISOString(),
+      dom: c.H.name,
+      ext: c.A.name,
+      mode: 'split',
+      strategy: 'cages',
+      modele: 'Cages inviolées',
+      pick: under ? 'UNDER 3.5' : 'OVER 1.5',
+      line: under ? 3.5 : 1.5,
+      verdict: c.verdict.label,
+      score: null,
+      sum: c.sum,
+      avg: c.avg,
+      projection: (a && a.proj != null) ? a.proj : null,
+      odds: Number(state.odds),
+      stake: Number(state.stake),
+      result: 'pending'
+    });
+  } else {
+    if (!a) { toast('Sélectionnez deux équipes différentes', true); return; }
+    state.journal.push({
+      id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
+      date: new Date().toISOString(),
+      dom: a.H.name,
+      ext: a.A.name,
+      mode: a.mode,
+      strategy: 'paliers',
+      score: a.score,
+      verdict: a.verdict.label,
+      modele: 'Seuils 1,40 / 1,00',
+      pick: a.score > 0 ? 'OVER' : a.score < 0 ? 'UNDER' : 'NO BET',
+      projection: a.proj,
+      line: Number(state.line),
+      odds: Number(state.odds),
+      stake: Number(state.stake),
+      result: 'pending'
+    });
+  }
   saveJournal();
   renderJournal();
   toast('Pari enregistré dans le Journal ✓');
@@ -1015,9 +1336,10 @@ function download(name, text, type) {
 
 function exportCsv() {
   if (!state.journal.length) { toast('Journal vide', true); return; }
-  const head = ['Date', 'Domicile', 'Exterieur', 'Modele', 'Mode', 'Score', 'Verdict', 'Pari', 'Ligne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
+  const head = ['Date', 'Domicile', 'Exterieur', 'Modele', 'Strategie', 'Mode', 'Score', 'Verdict', 'Pari', 'Ligne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
   const rows = state.journal.map(b => [
     (b.date || '').slice(0, 19).replace('T', ' '), b.dom, b.ext, b.modele || 'Seuils 1,40 / 1,00',
+    b.strategy === 'cages' ? 'Cages' : 'Paliers',
     b.mode === 'global' ? 'Global' : 'Split', b.score, b.verdict, b.pick,
     String(b.line).replace('.', ','), String(fmt2(b.projection)).replace('.', ','),
     String(b.odds).replace('.', ','), String(b.stake).replace('.', ','),
@@ -1042,7 +1364,8 @@ function savePrefs() {
     localStorage.setItem(LS.prefs, JSON.stringify({
       mode: state.mode, tiersMode: state.tiersMode, tab: state.tab,
       dom: state.dom, ext: state.ext,
-      line: state.line, odds: state.odds, stake: state.stake
+      line: state.line, odds: state.odds, stake: state.stake,
+      strategy: state.strategy, cagesMode: state.cagesMode
     }));
   } catch (e) {}
 }
@@ -1052,6 +1375,8 @@ function loadPrefs() {
     const p = JSON.parse(localStorage.getItem(LS.prefs) || '{}') || {};
     if (p.mode) state.mode = p.mode;
     if (p.tiersMode) state.tiersMode = p.tiersMode;
+    if (p.strategy === 'paliers' || p.strategy === 'cages') state.strategy = p.strategy;
+    if (p.cagesMode === 'total' || p.cagesMode === 'home' || p.cagesMode === 'away') state.cagesMode = p.cagesMode;
     if (p.tab && p.tab !== 'install') state.tab = p.tab;
     if (p.dom) state.dom = p.dom;
     if (p.ext) state.ext = p.ext;
@@ -1105,7 +1430,9 @@ function setData(data, origin) {
   refreshMeta(origin);
   fillSelects();
   renderTiers();
+  renderCagesTable();
   renderFixtures();
+  renderCagesFixtures();
   renderAnalysis();
   return true;
 }
@@ -1226,7 +1553,7 @@ async function syncEspn(silent) {
 
     rateCache.clear();
     if (res.merged) refreshMeta('ESPN live');
-    renderTiers(); renderFixtures(); renderAnalysis();
+    renderTiers(); renderCagesTable(); renderFixtures(); renderCagesFixtures(); renderAnalysis();
     if (res.merged && !silent) toast('ESPN : J' + res.maxEspn + ' fusionnée ✓');
     return res;
   } catch (e) {
@@ -1311,6 +1638,7 @@ function boot() {
 
   // 3) UI
   setModeButtons(state.mode);
+  setStrategyButtons();
   $('#inLine').value = state.line;
   $('#inOdds').value = state.odds;
   $('#inStake').value = state.stake;
@@ -1318,7 +1646,7 @@ function boot() {
   $('#selExt').value = state.ext;
   updateNetUi();
   showTab(state.tab || 'tiers');
-  renderTiers(); renderFixtures(); renderAnalysis(); renderJournal();
+  renderTiers(); renderCagesTable(); renderFixtures(); renderCagesFixtures(); renderAnalysis(); renderJournal();
 
   // 4) réseau
   syncAll({ silent: true });
@@ -1349,6 +1677,20 @@ function boot() {
   $$('#analyseMode button').forEach(b => b.addEventListener('click', () => {
     state.mode = b.dataset.m;
     $$('#analyseMode button').forEach(x => x.classList.toggle('on', x === b));
+    renderAnalysis();
+    savePrefs();
+  }));
+
+  $$('#cagesMode button').forEach(b => b.addEventListener('click', () => {
+    state.cagesMode = b.dataset.m;
+    $$('#cagesMode button').forEach(x => x.classList.toggle('on', x === b));
+    renderCagesTable();
+    savePrefs();
+  }));
+
+  $$('#strategyMode button').forEach(b => b.addEventListener('click', () => {
+    state.strategy = b.dataset.s;
+    setStrategyButtons();
     renderAnalysis();
     savePrefs();
   }));
