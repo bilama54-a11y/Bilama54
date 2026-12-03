@@ -68,7 +68,8 @@ même temps.
   (`assets/www/`, copiée depuis `paliers/` au build) s'affiche avec le dernier instantané ;
 - stockage DOM activé → `Journal_Paris` persistant sur l'appareil ;
 - construit par [`build-apk.yml`](.github/workflows/build-apk.yml) (`workflow_dispatch` ou push sur
-  `main`) : APK debug signé, publié comme **artifact** (`apk-paliers-cages`) et en **Release**.
+  `main`) : APK debug signé, publié comme **artifact** (`apk-paliers-cages`), en **Release**
+  (`apk-v1.0.0`) et sur la branche `apk-dist` (fichier unique, `git show apk-dist:PL-Paliers-Cages-2026-27.apk`).
 
 > Installation : télécharger l'APK (Release GitHub ou artifact) → autoriser « Installer des applis
 > inconnues » pour le navigateur/fichier → installer. Signé en clé debug : une mise à jour avec une

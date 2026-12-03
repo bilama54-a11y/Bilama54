@@ -91,3 +91,19 @@ jobs:
           Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation." \
               --latest
           }
+
+      - name: Publier l'APK sur la branche apk-dist (récupération sans interface)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/PL-Paliers-Cages-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/PL-Paliers-Cages-2026-27.apk .
+          git add PL-Paliers-Cages-2026-27.apk
+          git commit -m "apk: build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist
