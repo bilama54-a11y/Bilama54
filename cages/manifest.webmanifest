@@ -1,0 +1,42 @@
+{
+  "id": "/Bilama54/cages/",
+  "name": "PL Cages 2026-27",
+  "short_name": "Cages",
+  "description": "Stratégie cages inviolées Premier League 2026-27 : moyenne du championnat (CS/match) vs somme des cages inviolées des deux équipes d'une confrontation → Under 3.5 ou Over 1.5. Calculateur, verdicts des prochains matchs, tableau Dom/Ext et journal de paris. Statistiques synchronisées automatiquement.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0a1015",
+  "theme_color": "#0a1015",
+  "categories": [
+    "sports",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

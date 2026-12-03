@@ -8,7 +8,13 @@ League Phase (36 clubs, 8 journées) : tiers 50/30/20 = 18/11/7, zones de qualif
 score global −4 à +4, projection de buts (ligne adaptative 2,5 / 3,5 / 4,5 / auto) et `Journal_Paris`.
 Installable sur Android, fonctionne hors-ligne. Doc : [`docs/ucl-over-under.md`](docs/ucl-over-under.md)
 
-**https://bilama54-a11y.github.io/Bilama54/paliers/** — **PL Paliers 2026-27** 📐 *(nouveau)*
+**https://bilama54-a11y.github.io/Bilama54/cages/** — **PL Cages 2026-27** 🥅 *(nouveau)*
+Stratégie **cages inviolées** : moyenne du championnat (CS/match = 72÷129 = **0,558** au 03/12) vs
+somme des cages inviolées des deux équipes d'une confrontation → somme **<** moyenne → **Under 3.5** ·
+somme **>** moyenne → **Over 1.5**. Verdicts automatiques de la journée, tableau Dom/Ext, projection,
+EV/cote et `Journal_Paris`. Doc : [`docs/pl-cages.md`](docs/pl-cages.md)
+
+**https://bilama54-a11y.github.io/Bilama54/paliers/** — **PL Paliers 2026-27** 📐
 Modèle Over/Under **à seuils absolus** : attaque `≥ 1,40` but/match → `+1` OVER · `1,00–1,39` → `0` ·
 `< 1,00` → `−1` ; défense en miroir (`≤ 1,00` → `−1`, `≥ 1,40` → `+1`). Aucun rang, aucun 50/30/20.
 Score global −4 à +4, projection vs ligne/cote, `Journal_Paris`. Doc : [`docs/pl-paliers.md`](docs/pl-paliers.md)
@@ -29,6 +35,9 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
+- **[`cages/index.html`](cages/index.html)** — **PL Cages** : stratégie cages inviolées (moyenne
+  championnat 0,558 CS/match vs somme des CS/m d'une confrontation → Under 3.5 / Over 1.5),
+  verdicts automatiques par journée, projection, EV, `Journal_Paris`.
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers** : modèle à seuils absolus (1,40 / 1,00),
   badges de paliers, mêmes projection/verdict/journal que le modèle par rangs.
 - **[`ucl/index.html`](ucl/index.html)** — **UCL Over/Under 2026-27** (déployé sur `/ucl/`) :
@@ -46,8 +55,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
 
-Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`), commite sur `main`
-puis publie la PWA et les données sur `gh-pages` (racine pour la PL, `/ucl/` pour la C1). Les deux
-workflows partagent le groupe de concurrence `gh-pages-deploy` : ils ne publient jamais en même temps.
+Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
+commite sur `main`
+puis publie la PWA et les données sur `gh-pages` (racine pour la PL, `/paliers/`, `/cages/` et `/ucl/` pour
+les autres apps). Les workflows partagent des groupes de concurrence dédiés : ils ne publient jamais en
+même temps.
 
 > Le site publié conserve l'ancien dashboard NBA sous `/dashboard-nba.html` et l'app foot 20 ligues sous `/foot.html`.

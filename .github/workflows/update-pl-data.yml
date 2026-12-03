@@ -10,6 +10,7 @@ on:
     paths:
       - 'pl/**'
       - 'paliers/**'
+      - 'cages/**'
       - 'scripts/update_pl_data.py'
       - '.github/workflows/update-pl-data.yml'
 
@@ -44,7 +45,14 @@ jobs:
           assert len(d['teams']) >= 18, 'pas assez d\'équipes'
           for t in d['teams']:
               assert t['mp'] == t['home']['mp'] + t['away']['mp'], f"splits incohérents : {t['name']}"
-          print(f"OK — J{d['matchday']} · {len(d['teams'])} équipes · {len(d.get('fixtures', []))} matchs à venir")
+              assert t.get('cs') is not None, f"cages inviolées manquantes : {t['name']}"
+              assert t['home'].get('cs') is not None and t['away'].get('cs') is not None, \
+                  f"splits CS manquants : {t['name']}"
+              assert t['cs'] == t['home']['cs'] + t['away']['cs'], f"CS incohérents : {t['name']}"
+          assert d.get('totalCleanSheets') == sum(t['cs'] for t in d['teams']), 'totalCleanSheets incohérent'
+          mp_total = sum(t['mp'] for t in d['teams']) // 2
+          print(f"OK — J{d['matchday']} · {len(d['teams'])} équipes · {len(d.get('fixtures', []))} matchs à venir · "
+                f"moyenne cages inviolées {d['totalCleanSheets'] / max(1, mp_total):.3f}/match")
           PY
 
       - name: Commit de l'instantané sur main
@@ -88,6 +96,13 @@ jobs:
              ../paliers/icon.svg ../paliers/icon-192.png ../paliers/icon-512.png \
              ../paliers/apple-touch-icon.png paliers/
           cp ../data/pl-2026-27.json paliers/data/pl-2026-27.json
+
+          # 3b. App « PL Cages » (stratégie cages inviolées → Under 3.5 / Over 1.5) sous /cages/
+          mkdir -p cages/data
+          cp ../cages/index.html ../cages/manifest.webmanifest ../cages/sw.js \
+             ../cages/icon.svg ../cages/icon-192.png ../cages/icon-512.png \
+             ../cages/apple-touch-icon.png cages/
+          cp ../data/pl-2026-27.json cages/data/pl-2026-27.json
 
           # 4. Données fraîches
           mkdir -p data
