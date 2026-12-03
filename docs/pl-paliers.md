@@ -113,3 +113,44 @@ python3 -m http.server 8000           # aperçu local : /paliers/
   (`{ off: { p1: 1.40, p2min: 1.00 }, def: { p1: 1.00, p3: 1.40 } }`).
 - Les libellés de paliers sont dans `LBL_PALIER` (usage : infobulles du tableau).
 - Le workflow `update-pl-data.yml` publie `/paliers/` en même temps que l'app PL à chaque exécution.
+
+---
+
+## 6. Module 🥅 Cages (cages inviolées)
+
+La fusion avec l'ancienne app « PL Cages » (supprimée) ajoute la **stratégie cages inviolées** :
+
+1. **Moyenne du championnat** = cages inviolées de toute la PL ÷ matchs joués
+   (72 ÷ 129 = **0,558** CS/match au 3 décembre 2026).
+2. **Confrontation** = somme des CS/m des deux équipes, chaque équipe étant mesurée là où elle joue
+   (domicile pour le recevant, extérieur pour le visiteur).
+3. **Verdict** : somme `<` moyenne → **Under 3.5 buts** · somme `>` moyenne → **Over 1.5 buts** ·
+   égalité → no bet.
+
+Dans l'app :
+
+- **onglet 🥅 Cages** : tableau CS / CS/m par club (Global / Domicile / Extérieur) avec la moyenne
+  du championnat en évidence et la comparaison `vs moy.` (▲ au-dessus, ▼ en dessous), plus les
+  verdicts de tous les prochains matchs (1 tap = chargé dans l'analyseur en stratégie cages) ;
+- **analyseur** : segment `📐 Paliers O/U 2.5` / `🥅 Cages U3.5/O1.5`. En mode cages, les briques
+  affichent CS/m Dom, CS/m Ext, la Somme et la Moyenne PL ; le verdict utilise la jauge
+  `0 → moy. PL → max` ; la ligne de pari passe automatiquement à 3.5 (Under) ou 1.5 (Over) et la
+  projection Poisson + EV + Kelly ¼ s'appliquent à cette ligne. Le verdict de l'**autre stratégie**
+  est toujours affiché en **contrôle croisé** ;
+- **Journal_Paris** : chaque pari porte un badge `📐 Paliers` ou `🥅 Cages` (paris cages : somme et
+  moyenne stockées ; export CSV avec colonne `Strategie`).
+
+Données : champs `cs` (total) et `cs` des splits `home`/`away` + `totalCleanSheets` dans
+`data/pl-2026-27.json`, calculés par `scripts/update_pl_data.py` depuis l'API Fantasy Premier League
+(vérification `cs = cs_dom + cs_ext`). La fusion ESPN live met à jour classement et calendrier mais
+**pas les cages inviolées** (non exposées par ESPN) : elles restent celles du dernier instantané FPL ;
+la moyenne est recalculée sur les matchs joués les plus récents (2 × Σcs ÷ Σmp).
+
+Un instantané sans champs `cs` (ancien cache) dégrade proprement : le module affiche
+« Cages inviolées indisponibles » et l'analyseur reste utilisable en stratégie paliers.
+
+### APK Android
+
+L'app est empaquetée en APK (WebView) par `.github/workflows/build-apk.yml` — voir le README,
+section « APK Android ».
+

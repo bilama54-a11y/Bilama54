@@ -1,0 +1,93 @@
+name: APK — PL Paliers & Cages (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'paliers/**'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Préparer les assets embarqués (repli hors-ligne)
+        run: |
+          mkdir -p android/app/src/main/assets/www/data
+          cp paliers/index.html paliers/manifest.webmanifest paliers/sw.js \
+             paliers/icon.svg paliers/icon-192.png paliers/icon-512.png \
+             paliers/apple-touch-icon.png android/app/src/main/assets/www/
+          cp data/pl-2026-27.json android/app/src/main/assets/www/data/
+          ls -la android/app/src/main/assets/www
+
+      - name: Vérifier les champs cages inviolées du JSON embarqué
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('android/app/src/main/assets/www/data/pl-2026-27.json').read_text(encoding='utf-8'))
+          assert all(t.get('cs') is not None for t in d['teams']), 'cs manquants'
+          print(f"OK — J{d['matchday']} · {d.get('totalCleanSheets')} cages inviolées embarquées")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/PL-Paliers-Cages-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-paliers-cages
+          path: dist/PL-Paliers-Cages-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-v1.0.0 "dist/PL-Paliers-Cages-2026-27.apk" --clobber
+          } || {
+            gh release create apk-v1.0.0 "dist/PL-Paliers-Cages-2026-27.apk" \
+              --title "PL Paliers & Cages 2026-27 — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA PL Paliers & Cages 2026-27.
+
+          - 📐 Paliers : Over/Under 2.5 à seuils absolus (1,40 / 1,00)
+          - 🥅 Cages : moyenne championnat vs somme CS/m → Under 3.5 / Over 1.5
+          - Fonctionne hors-ligne après le premier lancement (service worker + app embarquée)
+          - Journal_Paris stocké sur l'appareil
+
+          Installation : télécharger, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation." \
+              --latest
+          }

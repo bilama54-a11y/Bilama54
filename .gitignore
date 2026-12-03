@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .DS_Store
 .deploy/
+apk/
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/

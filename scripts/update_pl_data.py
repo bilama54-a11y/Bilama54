@@ -4,10 +4,11 @@ Met à jour data/pl-2026-27.json avec les statistiques officielles de la Premier
 
 Sources (dans l'ordre) :
   1. API officielle Fantasy Premier League — bootstrap-static + fixtures
-     -> totaux, splits Domicile/Extérieur exacts, forme, calendrier à venir.
+     -> totaux, splits Domicile/Extérieur exacts, forme, calendrier à venir,
+        cages inviolées (champs `cs`, `cs` dans les splits, `totalCleanSheets`).
   2. API publique ESPN — standings + scoreboard (secours)
-     -> totaux uniquement ; les splits Dom/Ext sont conservés depuis l'instantané
-        précédent lorsqu'ils existent.
+     -> totaux uniquement ; les splits Dom/Ext et les cages inviolées sont conservés
+        depuis l'instantané précédent lorsqu'ils existent.
 
 Aucune dépendance externe : Python 3 standard uniquement (urllib / json).
 Exécuté par .github/workflows/update-pl-data.yml toutes les 6 h et à la demande.
@@ -103,7 +104,7 @@ def fetch_json(url: str, timeout: int = 30):
 
 
 def zero_line() -> dict:
-    return {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0}
+    return {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0, "cs": 0}
 
 
 def _future_fixtures(previous: dict) -> list:
@@ -166,6 +167,12 @@ def update_from_fpl(previous: dict) -> dict:
             if event_id:
                 last_finished_event_id = max(last_finished_event_id, event_id)
 
+            # cages inviolées (clean sheets) : l'équipe qui encaisse 0 but
+            if ag == 0:
+                H["cs"] += 1; H["home"]["cs"] += 1
+            if hg == 0:
+                A["cs"] += 1; A["away"]["cs"] += 1
+
             # domicile
             H["mp"] += 1; H["gf"] += hg; H["ga"] += ag
             H["home"]["mp"] += 1; H["home"]["gf"] += hg; H["home"]["ga"] += ag
@@ -222,6 +229,7 @@ def update_from_fpl(previous: dict) -> dict:
             "pos": idx,
             "mp": t["mp"], "w": t["w"], "d": t["d"], "l": t["l"],
             "gf": t["gf"], "ga": t["ga"], "pts": t["pts"],
+            "cs": t["cs"],
             "home": t["home"],
             "away": t["away"],
             "form": "".join(t["results"][-5:]),
@@ -235,6 +243,7 @@ def update_from_fpl(previous: dict) -> dict:
         "matchday": last_finished_gw,
         "source": f"Fantasy Premier League officiel (J{last_finished_gw})",
         "matchesPlayed": finished_count,
+        "totalCleanSheets": sum(t["cs"] for t in teams.values()),
         "teams": out_teams,
         "fixtures": upcoming[:20] or _future_fixtures(previous),
     }
@@ -303,6 +312,17 @@ def update_from_espn(previous: dict) -> dict:
                 away = {"mp": max(1, mp - half), "w": 0, "d": 0, "l": 0,
                         "gf": int(round(gf * 0.45)), "ga": int(round(ga * 0.55)), "pts": 0}
 
+        # cages inviolées : report de l'instantané précédent (ESPN ne les fournit pas)
+        if isinstance(home, dict) and "cs" not in home:
+            home["cs"] = 0
+        if isinstance(away, dict) and "cs" not in away:
+            away["cs"] = 0
+        prev_cs = int((prev or {}).get("cs", 0) or 0)
+        if prev and prev.get("mp") and mp != prev["mp"]:
+            cs = int(round(prev_cs * mp / prev["mp"]))
+        else:
+            cs = prev_cs
+
         out_teams.append({
             "id": tid,
             "name": full if prev is None else prev.get("name", full),
@@ -310,6 +330,7 @@ def update_from_espn(previous: dict) -> dict:
             "pos": 0,
             "mp": mp, "w": w, "d": d, "l": l,
             "gf": gf, "ga": ga, "pts": pts,
+            "cs": cs,
             "home": home,
             "away": away,
             "form": (prev or {}).get("form", ""),
@@ -348,6 +369,7 @@ def update_from_espn(previous: dict) -> dict:
         "matchday": max_mp,
         "source": f"ESPN (J{max_mp})",
         "matchesPlayed": sum(t["mp"] for t in out_teams) // 2,
+        "totalCleanSheets": sum(t.get("cs", 0) for t in out_teams),
         "teams": out_teams,
         "fixtures": (upcoming or previous.get("fixtures", []))[:20],
     }
@@ -365,6 +387,13 @@ def sanity_check(data: dict) -> None:
     total_ga = sum(t["ga"] for t in teams)
     if total_gf != total_ga:
         raise RuntimeError(f"buts marqués ({total_gf}) != buts encaissés ({total_ga})")
+    for t in teams:
+        if t.get("splitsEstimated"):
+            continue
+        home, away = t.get("home") or {}, t.get("away") or {}
+        if "cs" in t and "cs" in home and "cs" in away:
+            if t["cs"] != home["cs"] + away["cs"]:
+                raise RuntimeError(f"cages inviolées incohérentes : {t['name']}")
 
 
 def main() -> int:

@@ -26,7 +26,8 @@
         "l": 0,
         "gf": 12,
         "ga": 4,
-        "pts": 16
+        "pts": 16,
+        "cs": 3
       },
       "away": {
         "mp": 7,
@@ -35,9 +36,11 @@
         "l": 1,
         "gf": 8,
         "ga": 6,
-        "pts": 14
+        "pts": 14,
+        "cs": 4
       },
-      "form": "WWDDD"
+      "form": "WWDDD",
+      "cs": 7
     },
     {
       "id": "man-city",
@@ -58,7 +61,8 @@
         "l": 1,
         "gf": 14,
         "ga": 8,
-        "pts": 16
+        "pts": 16,
+        "cs": 2
       },
       "away": {
         "mp": 6,
@@ -67,9 +71,11 @@
         "l": 2,
         "gf": 12,
         "ga": 8,
-        "pts": 10
+        "pts": 10,
+        "cs": 2
       },
-      "form": "LLDDW"
+      "form": "LLDDW",
+      "cs": 4
     },
     {
       "id": "liverpool",
@@ -90,7 +96,8 @@
         "l": 2,
         "gf": 10,
         "ga": 7,
-        "pts": 11
+        "pts": 11,
+        "cs": 3
       },
       "away": {
         "mp": 6,
@@ -99,9 +106,11 @@
         "l": 0,
         "gf": 11,
         "ga": 5,
-        "pts": 14
+        "pts": 14,
+        "cs": 2
       },
-      "form": "LWWDW"
+      "form": "LWWDW",
+      "cs": 5
     },
     {
       "id": "brighton",
@@ -122,7 +131,8 @@
         "l": 1,
         "gf": 15,
         "ga": 2,
-        "pts": 13
+        "pts": 13,
+        "cs": 4
       },
       "away": {
         "mp": 7,
@@ -131,9 +141,11 @@
         "l": 3,
         "gf": 11,
         "ga": 8,
-        "pts": 10
+        "pts": 10,
+        "cs": 4
       },
-      "form": "WWLLD"
+      "form": "WWLLD",
+      "cs": 8
     },
     {
       "id": "bournemouth",
@@ -154,7 +166,8 @@
         "l": 1,
         "gf": 9,
         "ga": 4,
-        "pts": 12
+        "pts": 12,
+        "cs": 4
       },
       "away": {
         "mp": 6,
@@ -163,9 +176,11 @@
         "l": 2,
         "gf": 11,
         "ga": 11,
-        "pts": 10
+        "pts": 10,
+        "cs": 1
       },
-      "form": "WWWWD"
+      "form": "WWWWD",
+      "cs": 5
     },
     {
       "id": "brentford",
@@ -186,7 +201,8 @@
         "l": 1,
         "gf": 15,
         "ga": 4,
-        "pts": 14
+        "pts": 14,
+        "cs": 4
       },
       "away": {
         "mp": 6,
@@ -195,9 +211,11 @@
         "l": 1,
         "gf": 10,
         "ga": 8,
-        "pts": 7
+        "pts": 7,
+        "cs": 1
       },
-      "form": "WLWWD"
+      "form": "WLWWD",
+      "cs": 5
     },
     {
       "id": "leeds",
@@ -218,7 +236,8 @@
         "l": 0,
         "gf": 10,
         "ga": 3,
-        "pts": 12
+        "pts": 12,
+        "cs": 3
       },
       "away": {
         "mp": 7,
@@ -227,9 +246,11 @@
         "l": 3,
         "gf": 7,
         "ga": 8,
-        "pts": 8
+        "pts": 8,
+        "cs": 2
       },
-      "form": "LWWWL"
+      "form": "LWWWL",
+      "cs": 5
     },
     {
       "id": "chelsea",
@@ -250,7 +271,8 @@
         "l": 2,
         "gf": 16,
         "ga": 13,
-        "pts": 13
+        "pts": 13,
+        "cs": 1
       },
       "away": {
         "mp": 6,
@@ -259,9 +281,11 @@
         "l": 4,
         "gf": 8,
         "ga": 11,
-        "pts": 6
+        "pts": 6,
+        "cs": 1
       },
-      "form": "WLLLW"
+      "form": "WLLLW",
+      "cs": 2
     },
     {
       "id": "newcastle",
@@ -282,7 +306,8 @@
         "l": 2,
         "gf": 10,
         "ga": 10,
-        "pts": 9
+        "pts": 9,
+        "cs": 0
       },
       "away": {
         "mp": 6,
@@ -291,9 +316,11 @@
         "l": 2,
         "gf": 8,
         "ga": 9,
-        "pts": 10
+        "pts": 10,
+        "cs": 3
       },
-      "form": "LDDWW"
+      "form": "LDDWW",
+      "cs": 3
     },
     {
       "id": "hull",
@@ -314,7 +341,8 @@
         "l": 0,
         "gf": 10,
         "ga": 6,
-        "pts": 11
+        "pts": 11,
+        "cs": 3
       },
       "away": {
         "mp": 6,
@@ -323,9 +351,11 @@
         "l": 3,
         "gf": 7,
         "ga": 8,
-        "pts": 7
+        "pts": 7,
+        "cs": 1
       },
-      "form": "DLWWD"
+      "form": "DLWWD",
+      "cs": 4
     },
     {
       "id": "tottenham",
@@ -346,7 +376,8 @@
         "l": 2,
         "gf": 9,
         "ga": 6,
-        "pts": 10
+        "pts": 10,
+        "cs": 3
       },
       "away": {
         "mp": 6,
@@ -355,9 +386,11 @@
         "l": 2,
         "gf": 5,
         "ga": 5,
-        "pts": 8
+        "pts": 8,
+        "cs": 3
       },
-      "form": "WWLWW"
+      "form": "WWLWW",
+      "cs": 6
     },
     {
       "id": "aston-villa",
@@ -378,7 +411,8 @@
         "l": 2,
         "gf": 8,
         "ga": 8,
-        "pts": 9
+        "pts": 9,
+        "cs": 1
       },
       "away": {
         "mp": 6,
@@ -387,9 +421,11 @@
         "l": 1,
         "gf": 10,
         "ga": 12,
-        "pts": 9
+        "pts": 9,
+        "cs": 2
       },
-      "form": "DDDDW"
+      "form": "DDDDW",
+      "cs": 3
     },
     {
       "id": "everton",
@@ -410,7 +446,8 @@
         "l": 1,
         "gf": 9,
         "ga": 6,
-        "pts": 11
+        "pts": 11,
+        "cs": 2
       },
       "away": {
         "mp": 7,
@@ -419,9 +456,11 @@
         "l": 3,
         "gf": 5,
         "ga": 11,
-        "pts": 6
+        "pts": 6,
+        "cs": 2
       },
-      "form": "WWLDL"
+      "form": "WWLDL",
+      "cs": 4
     },
     {
       "id": "coventry",
@@ -442,7 +481,8 @@
         "l": 3,
         "gf": 12,
         "ga": 11,
-        "pts": 12
+        "pts": 12,
+        "cs": 1
       },
       "away": {
         "mp": 6,
@@ -451,9 +491,11 @@
         "l": 5,
         "gf": 3,
         "ga": 13,
-        "pts": 3
+        "pts": 3,
+        "cs": 1
       },
-      "form": "WLWLW"
+      "form": "WLWLW",
+      "cs": 2
     },
     {
       "id": "nottm-forest",
@@ -474,7 +516,8 @@
         "l": 3,
         "gf": 6,
         "ga": 6,
-        "pts": 7
+        "pts": 7,
+        "cs": 1
       },
       "away": {
         "mp": 7,
@@ -483,9 +526,11 @@
         "l": 3,
         "gf": 7,
         "ga": 12,
-        "pts": 6
+        "pts": 6,
+        "cs": 0
       },
-      "form": "LWLWD"
+      "form": "LWLWD",
+      "cs": 1
     },
     {
       "id": "ipswich",
@@ -506,7 +551,8 @@
         "l": 2,
         "gf": 8,
         "ga": 9,
-        "pts": 8
+        "pts": 8,
+        "cs": 0
       },
       "away": {
         "mp": 7,
@@ -515,9 +561,11 @@
         "l": 5,
         "gf": 9,
         "ga": 17,
-        "pts": 4
+        "pts": 4,
+        "cs": 0
       },
-      "form": "DLLDL"
+      "form": "DLLDL",
+      "cs": 0
     },
     {
       "id": "fulham",
@@ -538,7 +586,8 @@
         "l": 3,
         "gf": 8,
         "ga": 10,
-        "pts": 5
+        "pts": 5,
+        "cs": 1
       },
       "away": {
         "mp": 6,
@@ -547,9 +596,11 @@
         "l": 2,
         "gf": 4,
         "ga": 5,
-        "pts": 6
+        "pts": 6,
+        "cs": 2
       },
-      "form": "WDDDL"
+      "form": "WDDDL",
+      "cs": 3
     },
     {
       "id": "sunderland",
@@ -570,7 +621,8 @@
         "l": 3,
         "gf": 2,
         "ga": 6,
-        "pts": 7
+        "pts": 7,
+        "cs": 3
       },
       "away": {
         "mp": 7,
@@ -579,9 +631,11 @@
         "l": 5,
         "gf": 7,
         "ga": 15,
-        "pts": 2
+        "pts": 2,
+        "cs": 1
       },
-      "form": "LWDLL"
+      "form": "LWDLL",
+      "cs": 4
     },
     {
       "id": "man-utd",
@@ -602,7 +656,8 @@
         "l": 3,
         "gf": 10,
         "ga": 15,
-        "pts": 5
+        "pts": 5,
+        "cs": 0
       },
       "away": {
         "mp": 7,
@@ -611,9 +666,11 @@
         "l": 4,
         "gf": 5,
         "ga": 14,
-        "pts": 3
+        "pts": 3,
+        "cs": 0
       },
-      "form": "LDLLL"
+      "form": "LDLLL",
+      "cs": 0
     },
     {
       "id": "crystal-palace",
@@ -634,7 +691,8 @@
         "l": 5,
         "gf": 9,
         "ga": 16,
-        "pts": 3
+        "pts": 3,
+        "cs": 0
       },
       "away": {
         "mp": 7,
@@ -643,9 +701,11 @@
         "l": 5,
         "gf": 6,
         "ga": 16,
-        "pts": 4
+        "pts": 4,
+        "cs": 1
       },
-      "form": "LLLLL"
+      "form": "LLLLL",
+      "cs": 1
     }
   ],
   "fixtures": [
@@ -789,5 +849,6 @@
       "home": "Crystal Palace",
       "away": "Manchester United"
     }
-  ]
+  ],
+  "totalCleanSheets": 72
 }
