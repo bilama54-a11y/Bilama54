@@ -34,6 +34,64 @@ Le mode par défaut est **Données gratuites réelles**. Le fichier versionné `
 est volontairement vide : aucune simulation n’y est déguisée. La collecte réelle l’alimente lors de
 la publication. La démonstration est disponible séparément dans le sélecteur Source.
 
+## Import personnel CSV, sans abonnement
+
+Depuis la page Analyse, cliquer sur **Importer mes CSV gratuitement**, puis choisir F1.csv
+(Ligue 1) et/ou E0.csv (Premier League), de la même saison. Le mode **Mes fichiers CSV · privé**
+est également accessible dans le sélecteur Source. Pas de compte, clé ou service de conversion.
+
+- Lecture locale avec `File.text()`, sans envoi réseau, backend, stockage persistant ou publication.
+  Recharger la page ou fermer l’onglet retire les fichiers de la mémoire : il faut les sélectionner
+  de nouveau. Le bouton Retirer les fichiers efface le jeu de données local, pas le journal.
+- Les CSV de l’utilisateur ne sont jamais copiés dans `matchlab/data/`, versionnés, envoyés en CI,
+  intégrés à l’artifact Pages ou mélangés avec les données OpenLigaDB / Football-Data.org.
+- Le journal et les exports sont des actions volontaires distinctes : ils peuvent conserver des
+  noms d’équipes, moyennes et historiques importés. Ils restent sous la responsabilité de
+  l’utilisateur et doivent être gardés pour son usage personnel. Le mode privé n’accorde aucune
+  autorisation de redistribution : respecter les conditions du fournisseur, notamment les
+  restrictions Football-Data.co.uk sur les produits commerciaux, certains usages automatisés/IA
+  et la republication. Aucune permission générale n’est déduite du téléchargement manuel.
+
+### Contenu et contrôles
+
+Le parseur prend en charge UTF-8/BOM, virgule ou point-virgule, CRLF et guillemets CSV, avec une
+limite de deux fichiers de 2 Mo chacun et 20 000 lignes chacun. En-têtes uniques, dates réelles
+JJ/MM/AAAA, division F1/E0, équipes distinctes, scores finaux entiers de 0 à 20, cohérence FTR si
+présent. Les scores absents ne deviennent pas zéro ; un conflit de doublons ou un mélange de
+saisons annule l’import entier. Les doublons identiques sont ignorés. Aucun HTML ou code issu
+ultérieurement des cellules n’est exécuté ; les noms sont échappés à l’affichage. Un CSV mal formé
+ne remplace pas le dernier import valide.
+
+Les colonnes HxG/AxG, HS/AS, HST/AST, HF/AF, HC/AC, HY/AY et HR/AR alimentent respectivement
+xG, tirs, tirs cadrés, fautes, corners, jaunes et rouges. Une valeur statistique absente ou invalide
+reste N/D et son absence est comptée. Les autres colonnes (dont les cotes) sont ignorées. Les
+statistiques d’un match terminé sont affichées comme telles, sans recommandations.
+
+Pour une affiche future, sélectionner le championnat et deux équipes, saisir le coup d’envoi
+**en UTC**, vérifier le calendrier et l’absence de résultats récents manquants, puis confirmer.
+Cette affiche est une saisie personnelle, non authentifiée par un fournisseur. Les moyennes de
+chaque indicateur portent sur les dix derniers matchs valides connus de l’équipe, avec `n` propre
+à chaque indicateur ; les valeurs de l’équipe à l’extérieur sont correctement réorientées.
+Les xG restent descriptifs : **le modèle des 12 marchés utilise toujours uniquement les buts**.
+
+L’heure et le fuseau du CSV ne sont pas vérifiés ; les dates sont donc traitées à la journée et
+les heures ignorées, sans leur attribuer artificiellement le fuseau UTC. L’historique d’une affiche
+exclut les résultats d’aujourd’hui UTC et les résultats postérieurs. Si une équipe a un résultat
+daté d’aujourd’hui, l’étude est suspendue jusqu’au lendemain UTC. Une date passée, un horizon
+supérieur à 14 jours, une saison différente, une confirmation absente, moins de six matchs par
+équipe, un dernier résultat absent ou vieux de plus de 14 jours, ou un import vieux de plus de
+48 h bloquent les projections. **Réimporter un vieux fichier ne prouve pas son actualité.** Même
+confirmée, l’exhaustivité de l’historique n’est pas vérifiée automatiquement. Ces contrôles ne
+valident ni les données de la source ni la fiabilité prédictive du modèle.
+
+### Vérification avec les fichiers transmis le 4 décembre 2026
+
+Test local, fichiers non incorporés au dépôt : F1.csv contient 108 matchs / 18 équipes, du
+21 août au 29 novembre 2026 ; E0.csv contient 130 matchs / 20 équipes, du 21 août au
+3 décembre 2026. Les sept paires d’indicateurs ci-dessus sont toutes renseignées et valides
+sur les 238 lignes. Aucun doublon détecté. Il s’agit d’une validation de structure et de présence,
+pas d’une certification des chiffres ou de l’exhaustivité des résultats.
+
 ## Collecte gratuite sans serveur permanent
 
 ```sh

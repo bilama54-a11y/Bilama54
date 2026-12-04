@@ -1,4 +1,5 @@
 import { analyze, markets, expectedValue } from './model.mjs';
+import { importLocalFiles, localTeams, buildLocalFixture } from './local-data.mjs';
 import { groups } from './stats.mjs';
 import { validateFreeSnapshot, unavailableSnapshot, snapshotHealth, initialFreeDate, freeSources } from './free-data.mjs';
 
@@ -28,7 +29,7 @@ const paths = {
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.info}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 let dataset, selected, result, category=0, tab='overview', activeView='analysis', busy=false, generation=0;
-let toastTimer;
+let toastTimer, localData;
 const leagueNames = {'61':'Ligue 1','39':'Premier League','140':'LaLiga','135':'Serie A','78':'Bundesliga','2':'Champions League'};
 let journal=[];
 try { const saved=JSON.parse(localStorage.getItem('matchlab-journal-v1')||'[]'); if(Array.isArray(saved)) journal=saved.filter(x=>x&&typeof x.id==='string'&&typeof x.home==='string'&&typeof x.away==='string'&&typeof x.market==='string').slice(0,500); } catch { /* Le stockage privé peut être indisponible. */ }
@@ -45,7 +46,7 @@ async function getJSON(url, timeout=180000){
  if(!response.ok) throw new Error(data.error||'La collecte a échoué.');
  return data;
 }
-function setBusy(value){busy=value;$('refresh').disabled=value;$('refresh').innerHTML=icon('refresh')+(value?($('mode').value==='free'?' Lecture du fichier…':' Chargement…'):' Actualiser les données');$('fixture-list').classList.toggle('loading',value);$('league').disabled=value;$('date').disabled=value;$('mode').disabled=value;}
+function setBusy(value){busy=value;$('refresh').disabled=value;$('refresh').innerHTML=icon('refresh')+(value?(['free','local'].includes($('mode').value)?' Lecture du fichier…':' Chargement…'):' Actualiser les données');$('fixture-list').classList.toggle('loading',value);$('league').disabled=value;$('date').disabled=value;$('mode').disabled=value;}
 function showView(view){
  activeView=view==='stats'?'analysis':view;
  for(const name of ['analysis','journal','method','sources']) $(name+'-view').hidden=name!==activeView;
@@ -69,7 +70,7 @@ function fixturesForFilter({ignoreDate=false}={}){
  if(!dataset) return [];
  return dataset.fixtures.filter(f=>f.id!=='capture'&&($('league').value==='all'||
   (f.leagueId?f.leagueId===$('league').value:f.league===leagueNames[$('league').value]))&&
-  (ignoreDate||dataset.mode!=='free'||f.date?.slice(0,10)===$('date').value));
+  (ignoreDate||!['free','local'].includes(dataset.mode)||f.date?.slice(0,10)===$('date').value));
 }
 function renderFreeStatus(){
  const data=dataset?.mode==='free'?dataset:null;
@@ -86,9 +87,10 @@ function renderFreeStatus(){
 function renderSourceState(){
  const mode=dataset?.mode||$('mode').value;
  $('demo-notice').hidden=mode!=='demo';
+ $('local-import-panel').hidden=mode!=='local';
  $('free-notice').hidden=mode!=='free';
- $('source-pill').innerHTML='<i></i> '+(mode==='free'?'Données réelles gratuites':mode==='live'?'Source API-Football':'Mode démonstration');
- $('update-label').textContent=mode==='demo'?'Données de démonstration':mode==='free'?'Instantané · collecte programmée':
+ $('source-pill').innerHTML='<i></i> '+(mode==='local'?'CSV personnel · non vérifié':mode==='free'?'Données réelles gratuites':mode==='live'?'Source API-Football':'Mode démonstration');
+ $('update-label').textContent=mode==='local'?'Import privé · pas de synchronisation':mode==='demo'?'Données de démonstration':mode==='free'?'Instantané · collecte programmée':
   dataset?.updatedAt?'Collecté à '+new Date(dataset.updatedAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC':'Collecte absente';
  $('refresh').setAttribute('aria-label',mode==='free'?'Relire le dernier instantané publié':'Actualiser les données');
  if(mode==='free')renderFreeStatus();
@@ -104,12 +106,14 @@ function renderFixtureList(){
  const fixtures=fixturesForFilter();
  // La capture reste accessible même quand la liste est filtrée.
  $('match-count').textContent=fixtures.length;
- $('fixture-list').innerHTML=fixtures.map(f=>`<button class="fixture-card ${selected?.id===f.id?'selected':''}" data-fixture="${esc(f.id)}" aria-pressed="${selected?.id===f.id}"><div class="fixture-league">${icon('ball')} ${esc(f.league)}</div><div class="fixture-pair"><span class="mini-shield">${esc(f.home[0])}</span><span>${esc(f.home)}</span><span class="vs-small">vs</span><span class="fixture-away">${esc(f.away)}</span></div><div class="fixture-time">${f.simulated?'SIMULATION · HISTORIQUES FICTIFS':esc(new Date(f.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short',timeZone:'UTC'}))+' UTC · '+esc(f.status)}</div></button>`).join('');
+ $('fixture-list').innerHTML=fixtures.map(f=>`<button class="fixture-card ${selected?.id===f.id?'selected':''}" data-fixture="${esc(f.id)}" aria-pressed="${selected?.id===f.id}"><div class="fixture-league">${icon('ball')} ${esc(f.league)}</div><div class="fixture-pair"><span class="mini-shield">${esc(f.home[0])}</span><span>${esc(f.home)}</span><span class="vs-small">vs</span><span class="fixture-away">${esc(f.away)}</span></div><div class="fixture-time">${f.simulated?'SIMULATION · HISTORIQUES FICTIFS':f.datePrecision==='day'?esc(f.date.slice(0,10))+' · heure non vérifiée · FT':esc(new Date(f.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short',timeZone:'UTC'}))+' UTC · '+esc(f.status)}</div></button>`).join('');
  $('fixture-list').querySelectorAll('[data-fixture]').forEach(e=>e.onclick=()=>selectFixture(e.dataset.fixture));
  $('empty-state').hidden=fixtures.length>0||selected?.id==='capture';
  const isFree=dataset?.mode==='free';
+ const isLocal=dataset?.mode==='local';
  $('empty-title').textContent=isFree&& !dataset.fixtures.length?'Aucune affiche réelle disponible':'Aucun match pour cette sélection';
  $('empty-detail').textContent=isFree?(dataset.fixtures.length?'Essayez une autre date dans les 14 prochains jours ou un championnat couvert. Consultez Sources de données pour la couverture.':dataset.message||'La collecte n’a pas fourni de données. Aucune simulation n’est utilisée à sa place.'):'Choisissez une autre date ou une autre compétition.';
+ if(isLocal){$('empty-title').textContent='Aucune affiche locale pour cette date';$('empty-detail').textContent=dataset.message||'Choisissez une date de résultats dans vos fichiers, ou saisissez une affiche à venir dans le formulaire ci-dessus.';}
  $('show-demo').hidden=!isFree;
  $('match-content').hidden=!selected;
 }
@@ -127,10 +131,12 @@ async function loadData(){
    incoming=await getJSON(`/api/fixtures?date=${encodeURIComponent($('date').value)}&league=${encodeURIComponent($('league').value)}`);
   }else if(requested==='free'){
    incoming=validateFreeSnapshot(await getJSON('./data/free.json',20000));
-  }else incoming=await getJSON('./data/demo.json',15000);
+  }else if(requested==='local')incoming=localData||{mode:'local',source:'CSV personnel',fixtures:[],message:'Choisissez vos fichiers CSV ci-dessus. Rien ne sera publié.'};
+  else incoming=await getJSON('./data/demo.json',15000);
   if(token!==generation)return;
   if(!Array.isArray(incoming.fixtures))throw new Error('Le fichier de données est invalide.');
   dataset=incoming;
+  if(requested==='local'&&autoDate&&incoming.games?.length)$('date').value=incoming.games[0].day;
   if(requested==='free'&&autoDate){
    $('date').value=initialFreeDate(fixturesForFilter({ignoreDate:true}),$('date').value);
   }
@@ -184,14 +190,14 @@ function renderMatch(){
  $('home-name').textContent=f.home;$('away-name').textContent=f.away;
  $('home-crest').textContent=f.home[0];$('away-crest').textContent=f.away[0];
  $('hero-league').textContent=f.league.toUpperCase();
- $('hero-time').textContent=f.id==='capture'?'CAPTURES FOURNIES · DATE INCONNUE':f.simulated?'SIMULATION AVANT-MATCH':new Date(f.date).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC';
+ $('hero-time').textContent=f.id==='capture'?'CAPTURES FOURNIES · DATE INCONNUE':f.simulated?'SIMULATION AVANT-MATCH':f.datePrecision==='day'?f.date.slice(0,10)+' · HEURE NON VÉRIFIÉE':new Date(f.date).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'})+' UTC';
  $('hero-status').textContent=['FT','AET','PEN'].includes(f.status)?'MATCH TERMINÉ':f.simulated?'SIMULATION':f.status==='NS'?'AVANT-MATCH':f.status;
  $('score-label').textContent=['FT','AET','PEN'].includes(f.status)&&f.score?f.score.join(' – '):'VS';
  $('score-sub').textContent=['FT','AET','PEN'].includes(f.status)?'Score final connu':'Projection pré-match';
  $('sample-label').textContent=f.id==='capture'?'Statistiques retranscrites des captures':`Historique : ${result.counts[0]} + ${result.counts[1]} matchs antérieurs`;
  if(dataset.mode==='free')$('sample-label').textContent+=` · collecte ${new Date(f.collectedAt).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short',timeZone:'UTC'})+' UTC'}`;
- $('result-history').hidden=dataset.mode!=='free';
- if(dataset.mode==='free')$('result-history').innerHTML='<h2>Forme récente · résultats connus</h2><div class="history-columns">'+['home','away'].map(side=>{
+ $('result-history').hidden=dataset.mode!=='free'&&!f.localImport;
+ if(dataset.mode==='free'||f.localImport)$('result-history').innerHTML='<h2>Forme récente · résultats connus</h2><div class="history-columns">'+['home','away'].map(side=>{
   const rows=f.history[side];
   const mean=key=>rows.length?fmt(rows.reduce((total,r)=>total+r[key],0)/rows.length):'N/D';
   return `<div><h3>${esc(f[side])}</h3><p>${rows.length} matchs · ${mean('gf')} buts marqués / ${mean('ga')} encaissés en moyenne</p><ol>${rows.slice(0,6).map(r=>`<li><time>${esc(r.date.slice(0,10))}</time><strong>${r.gf} – ${r.ga}</strong><span>${r.gf>r.ga?'Victoire':r.gf===r.ga?'Nul':'Défaite'}</span></li>`).join('')}</ol></div>`;
@@ -255,12 +261,12 @@ function persistJournal(){try{localStorage.setItem('matchlab-journal-v1',JSON.st
 function savePick(){
  const row=result?.rows.find(r=>r.id===$('market-select').value),odds=Number($('odds').value);
  if(!row||expectedValue(row,odds)===null)return;
- const entry={id:crypto.randomUUID(),createdAt:new Date().toISOString(),home:selected.home,away:selected.away,fixtureId:selected.id,fixtureDate:selected.date,market:row.label,odds,probability:row.win,push:row.push,ev:expectedValue(row,odds),simulated:!!selected.simulated,source:selected.source||dataset.source,updatedAt:selected.collectedAt||dataset.updatedAt,modelVersion:'poisson-gfga-v1',lambda:[result.home,result.away],counts:result.counts};
+ const entry={id:crypto.randomUUID(),createdAt:new Date().toISOString(),home:selected.home,away:selected.away,fixtureId:selected.id,fixtureDate:selected.date,market:row.label,odds,probability:row.win,push:row.push,ev:expectedValue(row,odds),simulated:!!selected.simulated,localImport:dataset.mode==='local',source:selected.source||dataset.source,updatedAt:selected.collectedAt||dataset.updatedAt,modelVersion:'poisson-gfga-v1',lambda:[result.home,result.away],counts:result.counts};
  journal.unshift(entry);journal=journal.slice(0,500);const ok=persistJournal();if(ok)notify(selected.simulated?'Simulation enregistrée au journal (pas un pari réel).':'Analyse ajoutée au journal local. Aucun pari n’a été placé.');
 }
 function renderJournal(){
  if(!journal.length){$('journal-content').innerHTML=`<div class="journal-empty">${icon('book')}<h2>La première page reste à écrire.</h2><p>Comparez un marché à une cote, puis ajoutez votre analyse ici.</p><button class="button green" id="back-analysis">Analyser un match ↗</button></div>`;$('back-analysis').onclick=()=>showView('analysis');return;}
- $('journal-content').innerHTML=journal.map(j=>`<article class="journal-item"><div><strong>${esc(j.home)} – ${esc(j.away)}</strong><p>${esc(j.market)} · cote ${esc(fmt(j.odds))} · probabilité ${esc(pct(j.probability))}</p><small>${esc(new Date(j.createdAt).toLocaleString('fr-FR'))} · ${j.simulated?'SIMULATION · historique fictif':'Analyse pré-match'} · EV théorique ${esc(fmt(j.ev*100,1))} %</small></div><button data-delete="${esc(j.id)}" aria-label="Supprimer l’analyse ${esc(j.home)} – ${esc(j.away)}">Supprimer</button></article>`).join('');
+ $('journal-content').innerHTML=journal.map(j=>`<article class="journal-item"><div><strong>${esc(j.home)} – ${esc(j.away)}</strong><p>${esc(j.market)} · cote ${esc(fmt(j.odds))} · probabilité ${esc(pct(j.probability))}</p><small>${esc(new Date(j.createdAt).toLocaleString('fr-FR'))} · ${j.simulated?'SIMULATION · historique fictif':j.localImport?'CSV privé · affiche déclarée':'Analyse pré-match'} · EV théorique ${esc(fmt(j.ev*100,1))} %</small></div><button data-delete="${esc(j.id)}" aria-label="Supprimer l’analyse ${esc(j.home)} – ${esc(j.away)}">Supprimer</button></article>`).join('');
  $('journal-content').querySelectorAll('[data-delete]').forEach(e=>e.onclick=()=>{journal=journal.filter(j=>j.id!==e.dataset.delete);persistJournal();renderJournal();});
 }
 async function checkProvider(){
@@ -269,6 +275,51 @@ async function checkProvider(){
 }
 document.querySelectorAll('[data-view]').forEach(e=>e.onclick=()=>showView(e.dataset.view));
 document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>setTab(e.dataset.tab));
+function populateLocalTeams(){
+ if(!localData)return;
+ const teams=localTeams(localData,$('local-league').value);
+ for(const side of ['home','away'])$('local-'+side).innerHTML=teams.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+ $('local-away').selectedIndex=Math.min(1,teams.length-1);
+ $('local-complete').checked=false;
+}
+$('import-shortcut').onclick=()=>{if(busy)return;$('mode').value='local';loadData().then(()=>$('local-files').focus());};
+$('local-files').onchange=async()=>{
+ if(busy)return;
+ const files=[...$('local-files').files];
+ if(!files.length)return;
+ setBusy(true);
+ try{
+  if(files.length>2||files.some(f=>f.size>2*1024*1024))throw new Error('Choisissez au plus deux CSV de moins de 2 Mo chacun.');
+  const imported=importLocalFiles(await Promise.all(files.map(async file=>({name:file.name,text:await file.text()}))));
+  localData=imported;
+  const ids=[...new Set(imported.games.map(g=>g.leagueId))];
+  $('local-league').innerHTML=ids.map(id=>`<option value="${id}">${esc(leagueNames[id])}</option>`).join('');
+  populateLocalTeams();
+  $('local-fixture-form').hidden=false;
+  $('local-kickoff').value=new Date(Date.now()+86400000).toISOString().slice(0,16);
+  $('local-status').textContent=imported.reports.map(r=>`${r.name} : ${r.rows} lignes, ${r.missingMetrics} valeurs statistiques absentes ou invalides (N/D).`).join(' ')+` ${imported.games.length} matchs distincts, ${imported.duplicates} doublons identiques ignorés. Dates : ${imported.games.at(-1).day} à ${imported.games[0].day}. Fichiers non authentifiés ; fraîcheur non garantie. Les cotes CSV ne sont pas importées.`;
+  dataset=imported;$('mode').value='local';$('league').value='all';$('date').value=imported.games[0].day;
+  selected=null;result=null;renderSourceState();renderFixtureList();
+  setBusy(false);if(fixturesForFilter().length)await selectFixture(fixturesForFilter()[0].id);
+ }catch(e){notify(e.message);$('local-status').textContent='Import refusé : '+e.message+(localData?' Les données précédentes sont conservées.':'');}
+ finally{$('local-files').value='';setBusy(false);}
+};
+$('local-league').onchange=populateLocalTeams;
+for(const id of ['local-home','local-away','local-kickoff'])$(id).onchange=()=>{$('local-complete').checked=false;};
+$('local-fixture-form').onsubmit=e=>{
+ e.preventDefault();if(busy||!localData)return;
+ try{
+  const fixture=buildLocalFixture(localData,{leagueId:$('local-league').value,home:$('local-home').value,away:$('local-away').value,date:$('local-kickoff').value,confirmed:$('local-complete').checked});
+  localData.fixtures=[fixture,...localData.fixtures.filter(f=>f.id!=='local-preview')];
+  dataset=localData;$('mode').value='local';$('league').value=fixture.leagueId;$('date').value=fixture.date.slice(0,10);
+  renderSourceState();showView('analysis');selectFixture(fixture.id);
+ }catch(error){notify(error.message);}
+};
+$('clear-local').onclick=()=>{
+ if(busy)return;
+ localData=undefined;$('local-fixture-form').hidden=true;$('local-status').textContent='Fichiers retirés de la mémoire de cet onglet. Le journal et vos exports personnels ne sont pas effacés.';
+ if(dataset?.mode==='local'){dataset=undefined;selected=null;result=null;$('save-pick').disabled=true;loadData();}
+};
 $('source-shortcut').onclick=$('connect-button').onclick=()=>showView('sources');
 $('footer-method').onclick=()=>showView('method');
 $('free-help').onclick=()=>showView('sources');
@@ -279,7 +330,7 @@ $('use-live').onclick=()=>{$('mode').value='live';showView('analysis');loadData(
 $('capture-button').onclick=()=>openCapture().catch(e=>notify(e.message));
 $('refresh').onclick=loadData;
 $('mode').onchange=loadData;
-$('date').onchange=()=>{if($('mode').value==='free')applyLocalFilters();else if($('mode').value==='live')loadData();else notify('Le calendrier ne modifie pas les affiches fictives. Choisissez les données gratuites pour une date réelle.');};
+$('date').onchange=()=>{if(['free','local'].includes($('mode').value))applyLocalFilters();else if($('mode').value==='live')loadData();else notify('Le calendrier ne modifie pas les affiches fictives. Choisissez les données gratuites pour une date réelle.');};
 $('league').onchange=()=>{if($('mode').value==='live')loadData();else applyLocalFilters();};
 $('market-select').onchange=$('odds').oninput=updateOdds;
 $('save-pick').onclick=savePick;
