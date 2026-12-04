@@ -65,7 +65,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Compétition | Collecteur | Workflow | Fréquence | Source |
 |---|---|---|---|---|
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
-| Top 10 Europe (5 championnats) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | football-data.co.uk (CSV saison : résultats + affiches) |
+| Top 10 Europe (5 championnats) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
