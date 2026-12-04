@@ -7,7 +7,7 @@ Parieur sportif
 League Phase (36 clubs, 8 journées) : tiers 50/30/20 = 18/11/7, zones de qualification C1,
 score global −4 à +4, projection de buts (ligne adaptative 2,5 / 3,5 / 4,5 / auto) **+ module 🥅 Cages
 inviolées avec filtre ⭐ Top 10 UEFA (coefficients)** : moyenne League Phase (37 ÷ 90 = **0,411** CS/match
-à J5) vs somme des CS/m des deux équipes → Under 3.5 / Over 1.5, contrôle croisé avec les tiers,
+à J5) vs somme des CS/m des deux équipes → somme > moyenne : Under 3.5 · somme < : Over 1.5 (sens corrigé le 04/12), contrôle croisé avec les tiers,
 `Journal_Paris` (badge 📊/🥅).
 Installable sur Android, fonctionne hors-ligne. Doc : [`docs/ucl-over-under.md`](docs/ucl-over-under.md)
 
@@ -15,16 +15,16 @@ Installable sur Android, fonctionne hors-ligne. Doc : [`docs/ucl-over-under.md`]
 Deux stratégies dans une seule app, avec **contrôle croisé** dans l'analyseur :
 - 📐 **Paliers** (Over/Under **à seuils absolus**) : attaque `≥ 1,40` but/match → `+1` OVER · `1,00–1,39` → `0` ·
 `< 1,00` → `−1` ; défense en miroir (`≤ 1,00` → `−1`, `≥ 1,40` → `+1`). Score global −4 à +4 → Over/Under 2.5.
-- 🥅 **Cages** (stratégie **cages inviolées**) : moyenne du championnat (CS/match = 72 ÷ 129 = **0,558** au 03/12) vs
-somme des CS/m des deux équipes d'une confrontation → somme **<** moyenne → **Under 3.5** ·
-somme **>** moyenne → **Over 1.5**.
+- 🥅 **Cages** (stratégie **cages inviolées**) : moyenne du championnat (CS/match = 72 ÷ 130 = **0,554** au 04/12) vs
+somme des CS/m des deux équipes d'une confrontation → somme **>** moyenne → **Under 3.5** ·
+somme **<** moyenne → **Over 1.5** (sens corrigé le 04/12, audit empirique).
 Projection Poisson vs ligne/cote, EV, Kelly ¼ et `Journal_Paris` (badge 📐/🥅 par pari).
 Doc : [`docs/pl-paliers.md`](docs/pl-paliers.md)
 
 **https://bilama54-a11y.github.io/Bilama54/top10/** — **Top 10 Europe — Cages 2026-27** 🌍🥅 *(nouveau)*
 La stratégie cages appliquée aux **10 meilleurs clubs européens (coefficients UEFA)** sur leurs matchs de
-**championnat** (PL, LaLiga, Serie A, Bundesliga, L1) : CS/match vs **moyenne de leur championnat** →
-Under 3.5 / Over 1.5, verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
+**championnat** (PL, LaLiga, Serie A, Bundesliga, L1) : somme CS/m vs **moyenne de leur championnat** →
+somme > moyenne : Under 3.5 · somme < : Over 1.5 (sens corrigé le 04/12, audit empirique), verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
 et `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md)
 
 **https://bilama54-a11y.github.io/Bilama54/h2h/** — **H2H Scanner 2026-27** 🎯
@@ -45,15 +45,15 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
 - **[`top10/index.html`](top10/index.html)** — **Top 10 Europe — Cages 2026-27** (déployé sur `/top10/`) :
   les 10 meilleurs clubs européens (coefficients UEFA) en championnat, CS/m vs **moyenne de leur
-  championnat** (5 ligues via football-data.co.uk) → Under 3.5 / Over 1.5, verdicts automatiques des
+  championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5, verdicts automatiques des
   affiches à venir, analyseur Poisson/EV/Kelly, `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
-  (1,40 / 1,00) + module cages inviolées (0,558 CS/match vs somme CS/m → Under 3.5 / Over 1.5),
+  (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
 - **[`ucl/index.html`](ucl/index.html)** — **UCL Over/Under & Cages 2026-27** (déployé sur `/ucl/`) :
   36 clubs de la League Phase, tiers 18/11/7, analyseur Dom vs Ext, verdict couleur + projection
-  vs ligne/cote, module 🥅 cages inviolées (0,411 CS/match League Phase vs somme CS/m → Under 3.5 /
-  Over 1.5) avec filtre ⭐ Top 10 UEFA, `Journal_Paris` (ROI, winrate, export CSV/JSON),
+  vs ligne/cote, module 🥅 cages inviolées (somme CS/m vs 0,411 CS/match League Phase → somme > moyenne :
+  U3.5 · somme < : O1.5) avec filtre ⭐ Top 10 UEFA, `Journal_Paris` (ROI, winrate, export CSV/JSON),
   matchs à venir par journée (J6→J8).
 - **[`pl/index.html`](pl/index.html)** — **PL Over/Under 2026-27** (déployé à la racine du site) :
   classements & tiers (50/30/20), analyseur Dom vs Ext, verdict couleur, `Journal_Paris`.

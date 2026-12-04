@@ -45,9 +45,12 @@ position **vs la moyenne de leur propre championnat** (▲ au-dessus, ▼ en des
    l'app affiche les 5 moyennes dans la carte « 📏 Moyennes par championnat ».
 2. **Somme des CS/m** des deux équipes d'une confrontation :
    CS/m **domicile** du recevant + CS/m **extérieur** du visiteur.
-3. **Verdict** :
-   - somme `<` moyenne du championnat → **Under 3.5 buts** ;
-   - somme `>` moyenne du championnat → **Over 1.5 buts** ;
+3. **Verdict** (sens corrigé le 04/12/2026 après audit empirique — 362 matchs réels,
+   3 ligues, évaluation sans lookahead : la règle corrigée gagne +10 pts de réussite) :
+   - somme `>` moyenne du championnat → **Under 3.5 buts** (défenses qui gardent leur cage
+     plus souvent que la norme de la ligue → match fermé attendu) ;
+   - somme `<` moyenne du championnat → **Over 1.5 buts** (défenses qui ne gardent jamais
+     ou peu → match ouvert attendu) ;
    - égalité → **No bet**.
 
 Un match entre deux clubs de **ligues différentes** n'est pas évaluable : l'analyseur affiche

@@ -85,7 +85,7 @@ Même stratégie que la PL Paliers & Cages, transposée à la C1 :
    (37 ÷ 90 = **0,411 CS/match** à J5).
 2. **Somme des CS/m** des deux équipes d'une confrontation : CS/m **domicile** du recevant +
    CS/m **extérieur** du visiteur.
-3. **Verdict** : somme `<` moyenne → **Under 3.5 buts** · somme `>` moyenne → **Over 1.5 buts** ·
+3. **Verdict** (sens corrigé le 04/12/2026, audit empirique) : somme `>` moyenne → **Under 3.5 buts** · somme `<` moyenne → **Over 1.5 buts** ·
    égalité → **No Bet**. L'analyseur applique la règle dans les deux sens
    (sélecteur 📊 Tiers O/U / 🥅 Cages) avec contrôle croisé du verdict de l'autre stratégie,
    Poisson vs la ligne du verdict (3,5 ou 1,5), edge et Kelly ¼.

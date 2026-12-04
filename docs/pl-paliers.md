@@ -124,7 +124,7 @@ La fusion avec l'ancienne app « PL Cages » (supprimée) ajoute la **stratégie
    (72 ÷ 129 = **0,558** CS/match au 3 décembre 2026).
 2. **Confrontation** = somme des CS/m des deux équipes, chaque équipe étant mesurée là où elle joue
    (domicile pour le recevant, extérieur pour le visiteur).
-3. **Verdict** : somme `<` moyenne → **Under 3.5 buts** · somme `>` moyenne → **Over 1.5 buts** ·
+3. **Verdict** (sens corrigé le 04/12/2026, audit empirique) : somme `>` moyenne → **Under 3.5 buts** · somme `<` moyenne → **Over 1.5 buts** ·
    égalité → no bet.
 
 Dans l'app :

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Top 10 Europe — Cages inviolées en championnat 2026-27</title>
-<meta name="description" content="Stratégie cages inviolées appliquée aux 10 meilleurs clubs européens (coefficients UEFA) en championnat : CS/match vs moyenne de leur championnat → Under 3.5 / Over 1.5. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1." />
+<meta name="description" content="Stratégie cages inviolées appliquée aux 10 meilleurs clubs européens (coefficients UEFA) en championnat : somme CS/m vs moyenne du championnat → somme > moyenne : Under 3.5 · somme < : Over 1.5. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1." />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -175,7 +175,7 @@
     <details class="note">
       <summary>La stratégie cages en 2 étapes</summary>
       <p><b>① Moyenne du championnat du match</b> : cages inviolées de toute la ligue ÷ matchs joués. Chaque championnat a sa propre référence (calendriers, styles et niveaux différents).</p>
-      <p><b>② Confrontation</b> : somme des CS/m des deux équipes — CS/m <b>domicile</b> du recevant + CS/m <b>extérieur</b> du visiteur. Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
+      <p><b>② Confrontation</b> : somme des CS/m des deux équipes — CS/m <b>domicile</b> du recevant + CS/m <b>extérieur</b> du visiteur. Somme <code>&gt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&lt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
       <p>Un match entre deux clubs de <b>ligues différentes</b> n'est pas évaluable (une seule référence ne s'applique pas) : l'analyseur le signale.</p>
     </details>
   </section>
@@ -370,10 +370,10 @@ function verdictOf(sum, avg) {
     return { key: 'neutral', cls: 'v-yellow', label: 'DONNÉES INDISPONIBLES',
       advice: "Instantané incomplet — touchez « Sync »" };
   }
-  if (sum < avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
-    advice: 'Somme < moyenne du championnat : cages fermées plus souvent → match fermé attendu' };
-  if (sum > avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
-    advice: 'Somme > moyenne du championnat : cages ouvertes plus souvent → buts attendus' };
+  if (sum > avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
+    advice: 'Somme > moyenne du championnat : défenses qui gardent leur cage plus souvent que la norme → match fermé attendu' };
+  if (sum < avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
+    advice: 'Somme < moyenne du championnat : défenses qui ne gardent jamais (ou peu) → match ouvert attendu' };
   return { key: 'neutral', cls: 'v-yellow', label: 'NO BET', advice: 'Somme = moyenne du championnat : aucun signal' };
 }
 

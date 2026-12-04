@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>UCL Over/Under & Cages 2026-27 — Tiers, Top 10 UEFA, cages inviolées</title>
-<meta name="description" content="UCL 2026-27 (League Phase, 36 clubs) : Over/Under par tiers offensifs/défensifs + stratégie cages inviolées avec filtre Top 10 UEFA (moyenne League Phase vs somme CS/m → Under 3.5 / Over 1.5). Projection, EV et journal de paris. Données synchronisées automatiquement." />
+<meta name="description" content="UCL 2026-27 (League Phase, 36 clubs) : Over/Under par tiers offensifs/défensifs + stratégie cages inviolées avec filtre Top 10 UEFA (somme CS/m vs moyenne League Phase → somme > moyenne : Under 3.5 · somme < : Over 1.5). Projection, EV et journal de paris. Données synchronisées automatiquement." />
 <meta name="theme-color" content="#0b0f14" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -391,7 +391,7 @@
     <details class="note">
       <summary>La stratégie cages en 2 étapes</summary>
       <p><b>① Moyenne de la League Phase</b> : cages inviolées de toute la C1 ÷ matchs joués (37 ÷ 90 = <code>0,411</code> CS/match au 30/11/2026).</p>
-      <p><b>② Confrontation</b> : somme des CS/m des deux équipes (domicile pour le recevant, extérieur pour le visiteur). Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
+      <p><b>② Confrontation</b> : somme des CS/m des deux équipes (domicile pour le recevant, extérieur pour le visiteur). Somme <code>&gt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&lt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
       <p><b>Top 10 UEFA</b> = coefficients des clubs (Bayern, Real Madrid, PSG, Liverpool, Inter, Man City, Arsenal, Barça, Leverkusen, Atlético — 26/11/2026). Bayer Leverkusen, hors League Phase cette saison, apparaît gris.</p>
     </details>
 
@@ -493,7 +493,7 @@
   <details class="note">
     <summary>ℹ️ Source des données &amp; synchronisation</summary>
     <p>Données : <b>League Phase de la Ligue des Champions</b> (36 clubs, 8 journées), reconstruites match par match depuis l'API publique <b>ESPN</b> (splits Domicile/Extérieur exacts) et rafraîchies toutes les 6 h par GitHub Actions.</p>
-    <p><b>Module 🥅 Cages</b> : moyenne de la League Phase = cages inviolées de la C1 ÷ matchs joués (37 ÷ 90 = 0,411 CS/match à J5). Pour une confrontation : somme des CS/m des deux équipes (dom + ext) ; somme <code>&lt;</code> moyenne → <b>Under 3.5</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5</b>. Filtre ⭐ <b>Top 10 UEFA</b> (coefficients des clubs, 26/11/2026) ; le verdict de l'autre stratégie est affiché en contrôle croisé.</p>
+    <p><b>Module 🥅 Cages</b> : moyenne de la League Phase = cages inviolées de la C1 ÷ matchs joués (37 ÷ 90 = 0,411 CS/match à J5). Pour une confrontation : somme des CS/m des deux équipes (dom + ext) ; somme <code>&gt;</code> moyenne → <b>Under 3.5</b> · somme <code>&lt;</code> moyenne → <b>Over 1.5</b>. Filtre ⭐ <b>Top 10 UEFA</b> (coefficients des clubs, 26/11/2026) ; le verdict de l'autre stratégie est affiché en contrôle croisé.</p>
     <p>L'app se resynchronise <b>automatiquement</b> à l'ouverture, au retour au premier plan et dès que l'Android retrouve Internet. Hors-ligne, le dernier instantané est conservé.</p>
     <p>Version <span id="buildTag">2026-27</span> · <a href="../">📊 PL par rangs</a> · <a href="../paliers/">📐 PL Paliers</a> · <a href="../h2h/">🎯 H2H Scanner</a></p>
   </details>
@@ -788,10 +788,10 @@ function cagesVerdict(sum, avg) {
     return { key: 'neutral', cls: 'v-yellow', label: 'DONNÉES INDISPONIBLES',
       advice: "Cages inviolées absentes de l'instantané — synchronisez" };
   }
-  if (sum < avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
-    advice: 'Somme < moyenne C1 : cages fermées plus souvent que la norme → match fermé attendu' };
-  if (sum > avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
-    advice: 'Somme > moyenne C1 : cages ouvertes plus souvent que la norme → buts attendus' };
+  if (sum > avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
+    advice: 'Somme > moyenne C1 : défenses plus hermétiques que la norme → match fermé attendu' };
+  if (sum < avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
+    advice: 'Somme < moyenne C1 : défenses qui ne gardent jamais (ou peu) → match ouvert attendu' };
   return { key: 'neutral', cls: 'v-yellow', label: 'NO BET', advice: 'Somme = moyenne C1 : aucun signal' };
 }
 

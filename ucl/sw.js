@@ -4,7 +4,7 @@
    - navigation   -> network-first + fallback cache (app shell hors-ligne)
    - assets       -> cache-first + mise à jour en tâche de fond
 */
-const CACHE = 'uclou-v2';
+const CACHE = 'uclou-v3';
 const SHELL = [
   './',
   './index.html',
