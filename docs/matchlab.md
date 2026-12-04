@@ -74,6 +74,17 @@ La même licence s’applique à leurs adaptations publiques ; elle ne concède 
 logos, qui ne sont pas repris. Les autres sources conservent leurs conditions propres. Le code
 applicatif n’est pas présenté comme une base de données sous ODbL.
 
+### Résultat du test réel de référence
+
+Le [run GitHub Actions 47423375578](https://github.com/bilama54-a11y/Bilama54/actions/runs/47423375578)
+a réussi le **4 décembre 2026 à 20:55 UTC**, sans aucune clé : **40 affiches réelles**, dont
+**38 non bloquées** par les contrôles du modèle. Détail : PL 21 affiches / 20 analysables,
+Bundesliga 19 / 18. Derniers résultats connus : PL 3 décembre, Bundesliga 29 novembre.
+Ces nombres décrivent cet instantané, pas une promesse de couverture future ni un taux de réussite.
+Football-Data.org n’a pas été testé avec authentification. Les 14 tests Node, 26 tests Python et
+le navigateur (5 largeurs, axe sans violation) ont également réussi ; le site composé a été testé
+sous le préfixe `/matchlab/` en préservant l’archive réelle des applications déjà publiées.
+
 ### Automatisation, sécurité et pannes
 
 `deploy-matchlab-pages.yml` tente une collecte toutes les 6 heures (`43 */6 * * *`), à chaque
