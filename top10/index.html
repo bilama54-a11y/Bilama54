@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Top 10 Europe — Cages inviolées en championnat 2026-27</title>
+<meta name="description" content="Stratégie cages inviolées appliquée aux 10 meilleurs clubs européens (coefficients UEFA) en championnat : CS/match vs moyenne de leur championnat → Under 3.5 / Over 1.5. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1." />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="theme-color" content="#0a1626" />
+<style>
+  :root{
+    --bg:#0a1626; --card:#101f33; --card2:#0e2233; --line:#25415e;
+    --txt:#e8f0f8; --mut:#8d9bad; --acc:#38bdf8; --ok:#7fe0a2; --bad:#ffb4b4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:76px}
+  .wrap{max-width:640px;margin:0 auto;padding:12px}
+  header.top{display:flex;align-items:center;gap:8px;padding:10px 4px 2px;flex-wrap:wrap}
+  .pill{background:#12314d;color:#7dd3fc;border:1px solid #1d4f78;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.4px}
+  header.top h1{font-size:17px;font-weight:900;flex:1;min-width:180px}
+  header.top h1 small{color:var(--mut);font-weight:700}
+  .net{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mut)}
+  .net i{width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block}
+  .net.ok i{background:var(--ok)} .net.err i{background:var(--bad)} .net.load i{background:#fbbf24}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .btn{background:#16304d;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
+  .btn.primary{background:#0c4a6e;border-color:#0ea5e9;color:#e0f2fe}
+  .btn:active{transform:translateY(1px)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+  .card h2{font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+  .card h2 .step{font-size:17px}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .fine{color:var(--mut);font-size:11.5px}
+  .seg{display:flex;background:#0b1a2c;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;margin-top:10px}
+  .seg button{flex:1;padding:7px 4px;border-radius:8px;font-weight:700;font-size:12.5px;color:var(--mut)}
+  .seg button.on{background:#173e63;color:#e0f2fe}
+  .hidden{display:none!important}
+  .tblwrap{overflow-x:auto;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+  th:nth-child(2){text-align:left}
+  td{padding:7px 6px;border-bottom:1px solid #1b2d44;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td:nth-child(2){text-align:left;white-space:normal}
+  tr:last-child td{border-bottom:none}
+  .pos{display:inline-block;min-width:20px;color:var(--mut);font-weight:800}
+  .club{display:flex;align-items:center;gap:6px;font-weight:700}
+  .lgchip{display:inline-block;background:#12314d;color:#93c5fd;border-radius:6px;padding:0 6px;font-size:10px;font-weight:800;letter-spacing:.3px}
+  .star{font-size:12px;margin-right:2px}
+  .tbadge{display:inline-block;min-width:22px;padding:1px 6px;border-radius:7px;font-size:11px;font-weight:900;text-align:center}
+  .t-pos{background:#0e3a26;color:var(--ok)} .t-neg{background:#3a1220;color:var(--bad)}
+  .t-def1{background:#12294a;color:#93c5fd} .t-def3{background:#3a1220;color:var(--bad)}
+  .t-zero{background:#1c2a3a;color:#9fb2c8}
+  .empty{color:var(--mut);text-align:center;padding:14px 6px;font-size:13px}
+  .avgrow{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #1b2d44;gap:8px}
+  .avgrow:last-child{border-bottom:none}
+  .avgrow .nm{font-weight:700;font-size:13.5px;display:flex;gap:6px;align-items:center}
+  .avgrow .dt{color:var(--mut);font-size:11.5px}
+  .avgrow .val{font-weight:900;font-size:15px;color:#bfe4f5;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fx{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #1b2d44}
+  .fx:last-child{border-bottom:none}
+  .fx .when{min-width:44px;color:var(--mut);font-size:11px;text-align:center;line-height:1.3}
+  .fx .who{flex:1;font-weight:700;font-size:13.5px;line-height:1.35}
+  .fx .who span{color:var(--mut);font-weight:600;font-size:12px}
+  .fx .when .lg{display:block;color:#93c5fd;font-weight:800;font-size:9.5px}
+  .chip{background:#16304d;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-weight:800;font-size:12px;white-space:nowrap}
+  .chip.alt{background:#12294a;border-color:#2563eb;color:#bfdbfe}
+  .chip.mut{color:var(--mut)}
+  .datehdr{color:#93c5fd;font-weight:900;font-size:12px;letter-spacing:.5px;margin:12px 0 2px}
+  .field{flex:1}
+  .field label{display:block;color:var(--mut);font-size:11px;font-weight:800;margin-bottom:3px}
+  .field input,.field select{width:100%;background:#0b1a2c;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 10px;font:inherit;font-size:14px}
+  select{appearance:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .cboxgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .cbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+  .cbox .lbl{color:var(--mut);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .cbox .val{font-size:20px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .cbox .meta{color:var(--mut);font-size:11px;margin-top:2px}
+  .gauge{margin-top:14px}
+  .gauge-bar{position:relative;height:12px;background:#0b1a2c;border:1px solid var(--line);border-radius:999px}
+  .gauge-bar i{position:absolute;top:-5px;width:4px;height:22px;background:#fbbf24;border-radius:2px;left:50%;transition:left .3s}
+  .gauge-scale{display:flex;justify-content:space-between;color:var(--mut);font-size:10.5px;margin-top:4px}
+  .verdict{margin-top:12px;border-radius:13px;padding:12px 14px;border:1px solid}
+  .verdict .vlabel{font-size:16px;font-weight:900;letter-spacing:.3px}
+  .verdict .vadvice{font-size:12.5px;margin-top:3px;opacity:.92}
+  .verdict .vscore{position:absolute;right:14px;top:12px;font-size:13px;font-weight:900}
+  .verdict{position:relative}
+  .v-red{background:#3a1220;border-color:#7f1d1d;color:#fecaca}
+  .v-blue{background:#12294a;border-color:#1d4ed8;color:#bfdbfe}
+  .v-yellow{background:#3a2c10;border-color:#92700c;color:#fde68a}
+  .kv{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #1b2d44;font-size:13px}
+  .kv:last-child{border-bottom:none}
+  .kv span:first-child{color:var(--mut)}
+  .kv b{font-variant-numeric:tabular-nums}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .metric{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .metric .k{color:var(--mut);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .metric .v{font-size:17px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions .btn{flex:1;text-align:center}
+  .legend{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:11.5px;margin-top:12px}
+  .legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .note{background:#0e2233;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;color:#b8c6d6;font-size:12.5px}
+  .note summary{cursor:pointer;font-weight:800;color:#9fc6e0}
+  .note p{margin:7px 0}
+  .note code{background:#0b1a2c;border-radius:5px;padding:0 5px}
+  .jb{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #1b2d44}
+  .jb .l1{flex:1;font-weight:700;font-size:13.5px}
+  .jb .l2{display:flex;gap:10px;color:var(--mut);font-size:11.5px;margin-top:2px;flex-wrap:wrap}
+  .jb .st{min-width:96px;text-align:right}
+  .jbadge{display:inline-block;border-radius:7px;padding:1px 7px;font-size:10.5px;font-weight:900;background:#12294a;color:#bfdbfe}
+  .result-g{color:var(--ok);font-weight:900} .result-p{color:var(--bad);font-weight:900}
+  .result-x{color:#9fb2c8;font-weight:900}
+  .jstat{display:flex;gap:8px;margin-top:10px}
+  .jstat .metric{flex:1}
+  nav.tabbar{position:fixed;bottom:0;left:0;right:0;background:#0b1626f2;border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar-in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 6px}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;color:var(--mut);font-size:10.5px;font-weight:700;border-radius:9px}
+  .tabbar button .ico{font-size:17px}
+  .tabbar button.on{color:#7dd3fc;background:#0f2740}
+  footer{color:var(--mut);font-size:11.5px;padding:18px 8px 8px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0c4a6e;color:#e0f2fe;border:1px solid #0ea5e9;padding:9px 16px;border-radius:11px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;max-width:88vw;text-align:center}
+  .toast.show{opacity:1}
+  .toast.err{background:#7f1d1d;border-color:#b91c1c;color:#fee2e2}
+  .warnbox{background:#3a2c10;border:1px solid #92700c;color:#fde68a;border-radius:11px;padding:9px 12px;font-size:12.5px;margin-top:10px;display:none}
+  .warnbox.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="pill">🌍 TOP 10</span>
+    <h1>Cages inviolées <small>2026-27 · championnats</small></h1>
+    <button class="btn" id="syncBtn" style="padding:6px 10px">Sync</button>
+    <span class="net" id="netUi"><i></i><b id="netTxt">—</b></span>
+  </header>
+
+  <p class="sub" style="padding:2px 4px">Les 10 meilleurs clubs européens (coefficients UEFA 26/11/2026) en championnat ·
+  moyenne CS/match de <b>leur</b> championnat comme référence · somme CS/m → Under 3.5 / Over 1.5</p>
+
+  <!-- ================= CLUBS ================= -->
+  <section id="tab-clubs">
+    <div class="card">
+      <h2><span class="step">⭐</span>Top 10 UEFA — cages inviolées</h2>
+      <p class="sub">CS/match vs moyenne du championnat du club</p>
+      <div class="seg neutral" id="cagesMode">
+        <button data-m="total" class="on">Global</button>
+        <button data-m="home">Domicile</button>
+        <button data-m="away">Extérieur</button>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Club</th><th>J</th><th>CS</th><th>CS/m</th><th>vs moy.</th><th>BE/m</th></tr>
+          </thead>
+          <tbody id="clubsBody"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:#7fe0a2"></i>CS/m &gt; moyenne du championnat → cage fermée plus souvent</span>
+        <span><i class="sw" style="background:#9cc4ff"></i>CS/m &lt; moyenne du championnat → cage ouverte plus souvent</span>
+        <span>Le rang = classement des coefficients UEFA (26/11/2026)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">📏</span>Moyennes par championnat</h2>
+      <p class="sub">Référence de la stratégie : Σ cages inviolées ÷ matchs joués, par ligue</p>
+      <div id="leaguesBox"></div>
+    </div>
+
+    <details class="note">
+      <summary>La stratégie cages en 2 étapes</summary>
+      <p><b>① Moyenne du championnat du match</b> : cages inviolées de toute la ligue ÷ matchs joués. Chaque championnat a sa propre référence (calendriers, styles et niveaux différents).</p>
+      <p><b>② Confrontation</b> : somme des CS/m des deux équipes — CS/m <b>domicile</b> du recevant + CS/m <b>extérieur</b> du visiteur. Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> · égalité → no bet.</p>
+      <p>Un match entre deux clubs de <b>ligues différentes</b> n'est pas évaluable (une seule référence ne s'applique pas) : l'analyseur le signale.</p>
+    </details>
+  </section>
+
+  <!-- ================= MATCHS ================= -->
+  <section id="tab-fixtures" class="hidden">
+    <div class="card">
+      <h2><span class="step">📅</span>Prochains matchs — verdict cages</h2>
+      <p class="sub">Somme CS/m (dom + ext) vs moyenne du championnat · 1 tap = analyse</p>
+      <div id="fixturesList"></div>
+    </div>
+  </section>
+
+  <!-- ================= ANALYSE ================= -->
+  <section id="tab-analyse" class="hidden">
+    <div class="card">
+      <h2><span class="step">⚖️</span>Analyseur — cages inviolées</h2>
+      <p class="sub">Recevant (CS/m domicile) + visiteur (CS/m extérieur) vs moyenne du championnat</p>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field"><label>Domicile (recevant)</label><select id="selDom"></select></div>
+        <div class="field"><label>Extérieur (visiteur)</label><select id="selExt"></select></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" id="swapBtn" style="flex:0 0 auto">⇄ Inverser</button>
+        <button class="btn" id="resetBet" style="flex:0 0 auto">Réinitialiser</button>
+      </div>
+      <div class="warnbox" id="mixWarn">⚠️ Les deux équipes sont de <b>ligues différentes</b> : la règle compare à la moyenne d'<b>un seul</b> championnat — choisissez deux équipes du même championnat.</div>
+      <div class="cboxgrid" id="compBox"></div>
+      <div class="gauge">
+        <div class="gauge-bar"><i id="needle"></i></div>
+        <div class="gauge-scale" id="gaugeScale"><span>0</span><span>moy.</span><span>max</span></div>
+      </div>
+      <div class="verdict v-yellow" id="verdictBox">
+        <div class="vlabel" id="verdictLabel">—</div>
+        <div class="vadvice" id="verdictAdvice">—</div>
+        <div class="vscore" id="verdictScore">—</div>
+      </div>
+      <div style="margin-top:12px" id="projBox"></div>
+      <div class="grid2">
+        <div class="field"><label>Cote du pari</label><input id="inOdds" type="number" step="0.05" value="1.90" /></div>
+        <div class="field"><label>Mise (€)</label><input id="inStake" type="number" step="1" value="10" /></div>
+      </div>
+      <div class="metrics" id="betMetrics"></div>
+      <div class="actions">
+        <button class="btn primary" id="saveBet">＋ Enregistrer le pari</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section id="tab-journal" class="hidden">
+    <div class="card">
+      <h2><span class="step">📒</span>Journal des paris</h2>
+      <p class="sub" id="journalCount">—</p>
+      <div id="journalStats" class="jstat"></div>
+      <div id="journalList"></div>
+      <div class="actions">
+        <button class="btn" id="expCsv">⬇ CSV</button>
+        <button class="btn" id="expJson">⬇ JSON</button>
+        <button class="btn" id="clearJournal">Vider</button>
+      </div>
+      <p class="fine">Les paris sont stockés uniquement sur cet appareil (localStorage) — exportez régulièrement.</p>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section id="tab-install" class="hidden">
+    <div class="card">
+      <h2><span class="step">⬇️</span>Installer l'application</h2>
+      <p class="sub" id="installTxt">Android/Chrome : menu ⋮ → « Installer l'application ».</p>
+      <p class="fine">Fonctionne hors-ligne : instantané local + cache service worker. Données mises à jour toutes les 6 h.</p>
+    </div>
+  </section>
+
+  <footer id="buildTag">Top 10 Europe · Cages · 2026-27</footer>
+</div>
+
+<nav class="tabbar">
+  <div class="tabbar-in">
+    <button data-tab="clubs" class="on"><span class="ico">⭐</span>Clubs</button>
+    <button data-tab="fixtures"><span class="ico">📅</span>Matchs</button>
+    <button data-tab="analyse"><span class="ico">⚖️</span>Analyse</button>
+    <button data-tab="journal"><span class="ico">📒</span>Journal</button>
+    <button data-tab="install" class="hidden"><span class="ico">⬇️</span>Installer</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const LS = { data: 't10_data_v1', journal: 't10_journal_v1', prefs: 't10_prefs_v1' };
+const DATA_URLS = [
+  './data/top10-europe.json',
+  '../data/top10-europe.json',
+  'https://raw.githubusercontent.com/Bilama54/Bilama54/main/data/top10-europe.json'
+];
+
+const state = {
+  data: null,
+  cagesMode: 'total',   // mode du tableau clubs : total | home | away
+  tab: 'clubs',
+  dom: '',
+  ext: '',
+  odds: 1.9,
+  stake: 10,
+  journal: []
+};
+
+/* ----------------------- utilitaires ----------------------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmt2(v) { return (v == null || !isFinite(v)) ? '—' : nf2.format(v); }
+function fmtPct(v) { return (v == null || !isFinite(v)) ? '—' : nf1.format(v * 100) + ' %'; }
+let toastTimer = 0;
+function toast(msg, isErr) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast' + (isErr ? ' err' : ''); }, 2600);
+}
+function showTab(tab) {
+  state.tab = tab;
+  ['clubs', 'fixtures', 'analyse', 'journal', 'install'].forEach(t => {
+    const el = $('#tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== tab);
+  });
+  $$('.tabbar button[data-tab]').forEach(b => {
+    b.classList.toggle('on', b.dataset.tab === tab);
+    if (b.dataset.tab === 'install') b.classList.toggle('hidden', !state.canInstall);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  savePrefs();
+}
+function updateNetUi() {
+  const el = $('#netUi'), txt = $('#netTxt');
+  const on = navigator.onLine;
+  el.className = 'net' + (on ? ' ok' : '');
+  txt.textContent = on ? 'En ligne' : 'Hors-ligne';
+}
+function setSync(mode, label) {
+  const el = $('#netUi'), txt = $('#netTxt');
+  el.className = 'net ' + mode;
+  txt.textContent = label;
+}
+
+/* ----------------------- données ----------------------- */
+function hasData() {
+  return !!(state.data && Array.isArray(state.data.teams) && state.data.teams.length);
+}
+function teamById(id) {
+  if (!hasData()) return null;
+  return state.data.teams.find(t => t.id === id) || null;
+}
+function leagueOf(t) { return (state.data.leagues || {})[t.league] || null; }
+function leagueAvg(t) {
+  const lg = leagueOf(t);
+  return lg && lg.csPerMatch ? lg.csPerMatch : null;
+}
+function lineOf(t, mode) {
+  if (!t) return null;
+  const s = mode === 'home' ? t.home : mode === 'away' ? t.away : t;
+  return (s && s.mp) ? s : null;
+}
+/* CS/m d'une équipe selon le mode : total | home | away */
+function csRate(t, mode) {
+  const s = lineOf(t, mode);
+  return s ? s.cs / s.mp : null;
+}
+function beRate(t, mode) {
+  const s = lineOf(t, mode);
+  return s ? s.ga / s.mp : null;
+}
+
+/* Verdict cages : somme des CS/m vs moyenne du championnat. */
+function verdictOf(sum, avg) {
+  if (sum == null || avg == null || !isFinite(sum) || !isFinite(avg)) {
+    return { key: 'neutral', cls: 'v-yellow', label: 'DONNÉES INDISPONIBLES',
+      advice: "Instantané incomplet — touchez « Sync »" };
+  }
+  if (sum < avg) return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS',
+    advice: 'Somme < moyenne du championnat : cages fermées plus souvent → match fermé attendu' };
+  if (sum > avg) return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS',
+    advice: 'Somme > moyenne du championnat : cages ouvertes plus souvent → buts attendus' };
+  return { key: 'neutral', cls: 'v-yellow', label: 'NO BET', advice: 'Somme = moyenne du championnat : aucun signal' };
+}
+
+/* Appariement recevant + visiteur (même championnat exigé). */
+function pairInfo(domId, extId) {
+  if (!hasData()) return null;
+  const H = teamById(domId), A = teamById(extId);
+  if (!H || !A || H.id === A.id) return null;
+  if (H.league !== A.league) {
+    return { H, A, sameLeague: false };
+  }
+  const rH = csRate(H, 'home');
+  const rA = csRate(A, 'away');
+  const sum = (rH == null || rA == null) ? null : rH + rA;
+  const avg = leagueAvg(H);
+  const proj = goalsProjection(H, A);
+  return { H, A, sameLeague: true, rH, rA, sum, avg, verdict: verdictOf(sum, avg),
+    gap: (sum != null && avg != null) ? sum - avg : null, proj };
+}
+
+/* Projection de buts : (att dom + déf ext) et (att ext + déf dom), moyennées. */
+function goalsProjection(H, A) {
+  const gh = lineOf(H, 'home'), ga = lineOf(A, 'away');
+  if (!gh || !ga) return null;
+  const attH = gh.gf / gh.mp, defA = ga.ga / ga.mp;
+  const attA = ga.gf / ga.mp, defH = gh.ga / gh.mp;
+  return ((attH + defA) + (attA + defH)) / 2;
+}
+
+/* probabilité Poisson P(total > ligne) */
+function poissonOver(lambda, line) {
+  if (lambda == null || !isFinite(lambda) || lambda <= 0 || !(line > 0)) return null;
+  let p = Math.exp(-lambda), s = p;
+  for (let k = 1; k <= Math.floor(line); k++) {
+    p *= lambda / k;
+    s += p;
+  }
+  return 1 - s;
+}
+function kelly(p, odds, cap) {
+  if (p == null || !(odds > 1) || p <= 0) return null;
+  const b = odds - 1;
+  const f = (p * (b + 1) - 1) / b;
+  if (!isFinite(f) || f <= 0) return null;
+  return Math.min(f * (cap || 1), cap || 1);
+}
+
+/* ----------------------- rendu : moyennes championnats ----------------------- */
+function renderLeaguesCard() {
+  const box = $('#leaguesBox');
+  if (!hasData()) { box.innerHTML = '<div class="empty">Chargement…</div>'; return; }
+  const lgs = Object.values(state.data.leagues || {});
+  if (!lgs.length) { box.innerHTML = '<div class="empty">Aucun championnat dans l\'instantané.</div>'; return; }
+  box.innerHTML = lgs.map(lg =>
+    '<div class="avgrow">' +
+    '<div class="nm">' + esc(lg.name) + '</div>' +
+    '<div class="dt">' + lg.matchesPlayed + ' matchs · ' + lg.totalCleanSheets + ' cages</div>' +
+    '<div class="val">' + fmt2(lg.csPerMatch) + '</div>' +
+    '</div>').join('');
+}
+
+/* ----------------------- rendu : clubs ----------------------- */
+function renderClubsTable() {
+  const body = $('#clubsBody');
+  if (!hasData()) { body.innerHTML = '<tr><td colspan="7" class="empty">Chargement… — touchez « Sync »</td></tr>'; return; }
+  const mode = state.cagesMode;
+  const clubs = state.data.teams.filter(t => t.rank != null).sort((a, b) => a.rank - b.rank);
+  if (!clubs.length) {
+    body.innerHTML = '<tr><td colspan="7" class="empty">Aucun club du top 10 dans cet instantané — synchronisez.</td></tr>';
+    return;
+  }
+  body.innerHTML = clubs.map(t => {
+    const avg = leagueAvg(t);
+    const r = csRate(t, mode);
+    const be = beRate(t, mode);
+    const csV = (lineOf(t, mode) || {}).cs;
+    const lg = leagueOf(t);
+    const above = r != null && avg != null && r > avg;
+    const below = r != null && avg != null && r < avg;
+    const flag = (r == null || avg == null) ? '<span class="tbadge t-zero">—</span>'
+      : above ? '<span class="tbadge t-pos">▲</span>'
+      : below ? '<span class="tbadge t-def1">▼</span>'
+      : '<span class="tbadge t-zero">=</span>';
+    return '<tr>' +
+      '<td><span class="pos">' + t.rank + '</span></td>' +
+      '<td><div class="club"><span class="star">⭐</span>' + esc(t.name) +
+      ' <span class="lgchip">' + esc((lg && lg.name) || t.league) + '</span></div></td>' +
+      '<td>' + t.mp + '</td>' +
+      '<td><b>' + (csV == null ? '—' : csV) + '</b></td>' +
+      '<td><b>' + fmt2(r) + '</b></td>' +
+      '<td>' + flag + '</td>' +
+      '<td>' + fmt2(be) + '</td>' +
+      '</tr>';
+  }).join('');
+}
+
+/* ----------------------- verdict d'une affiche ----------------------- */
+function fixtureVerdict(f) {
+  return pairInfo(f.homeId, f.awayId);
+}
+
+function renderFixtures() {
+  const box = $('#fixturesList');
+  if (!hasData()) { box.innerHTML = '<div class="empty">Chargement… — touchez « Sync »</div>'; return; }
+  const fx = state.data.fixtures || [];
+  if (!fx.length) { box.innerHTML = '<div class="empty">Aucune affiche à venir dans l\'instantané.</div>'; return; }
+
+  const byDate = new Map();
+  fx.forEach(f => {
+    const d = f.date || '?';
+    if (!byDate.has(d)) byDate.set(d, []);
+    byDate.get(d).push(f);
+  });
+
+  let html = '';
+  byDate.forEach((list, date) => {
+    const dd = date.length >= 10 ? date.slice(8, 10) + '/' + date.slice(5, 7) : date;
+    html += '<div class="datehdr">' + esc(dd) + '</div>';
+    html += list.map(f => {
+      const p = fixtureVerdict(f);
+      const H = teamById(f.homeId), A = teamById(f.awayId);
+      const badge = !p ? '<span class="chip mut">—</span>'
+        : !p.sameLeague ? '<span class="chip mut">ligues diff.</span>'
+        : !p.verdict || p.verdict.key === 'neutral' ? '<span class="chip mut">= ' + fmt2(p.sum) + '</span>'
+        : '<button class="chip ' + (p.verdict.key === 'over' ? '' : 'alt') +
+          '" data-h="' + esc(f.homeId) + '" data-a="' + esc(f.awayId) + '">' +
+          (p.verdict.key === 'under' ? 'U3.5' : 'O1.5') + ' ' + fmt2(p.sum) + '</button>';
+      return '<div class="fx">' +
+        '<div class="when"><span class="lg">' + esc(f.leagueName || '') + '</span>' + esc(f.time || '') + '</div>' +
+        '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) + '</div>' +
+        badge + '</div>';
+    }).join('');
+  });
+  box.innerHTML = html;
+
+  $$('#fixturesList .chip[data-h]').forEach(b => b.addEventListener('click', () => {
+    loadMatch(b.dataset.h, b.dataset.a);
+  }));
+}
+
+/* ----------------------- rendu : analyse ----------------------- */
+function fillSelects() {
+  if (!hasData()) return;
+  const lgs = state.data.leagues || {};
+  const groups = {};
+  state.data.teams.forEach(t => {
+    (groups[t.league] = groups[t.league] || []).push(t);
+  });
+  const opts = Object.keys(groups).sort((a, b) => (lgs[a] && lgs[b]) ?
+    (lgs[a].name || a).localeCompare(lgs[b].name || b) : 0).map(lg => {
+    const label = (lgs[lg] && lgs[lg].name) || lg;
+    const rows = groups[lg].slice().sort((a, b) =>
+      (a.rank != null ? a.rank : 99) - (b.rank != null ? b.rank : 99) || a.name.localeCompare(b.name, 'fr'));
+    return '<optgroup label="' + esc(label) + '">' + rows.map(t =>
+      '<option value="' + esc(t.id) + '">' + (t.rank ? '⭐ ' : '') + esc(t.name) + '</option>').join('') +
+      '</optgroup>';
+  }).join('');
+  $('#selDom').innerHTML = '<option value="">— Choisir —</option>' + opts;
+  $('#selExt').innerHTML = '<option value="">— Choisir —</option>' + opts;
+  $('#selDom').value = state.dom;
+  $('#selExt').value = state.ext;
+}
+
+function cboxHtml(lbl, val, meta) {
+  return '<div class="cbox">' +
+    '<div class="lbl">' + lbl + '</div>' +
+    '<div class="val">' + val + '</div>' +
+    '<div class="meta">' + meta + '</div>' +
+    '</div>';
+}
+
+function renderAnalysis() {
+  const box = $('#compBox');
+  const p = pairInfo(state.dom, state.ext);
+  $('#mixWarn').classList.toggle('show', !!(p && !p.sameLeague));
+
+  if (!p) {
+    box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">En attente</div>' +
+      '<div class="meta">Choisissez un recevant et un visiteur (différents, même championnat).</div></div>';
+    $('#needle').style.left = '50%';
+    $('#gaugeScale').innerHTML = '<span>0</span><span>moy.</span><span>max</span>';
+    $('#verdictBox').className = 'verdict v-yellow';
+    $('#verdictLabel').textContent = 'NEUTRE';
+    $('#verdictAdvice').textContent = 'Sélection incomplète';
+    $('#verdictScore').textContent = '0';
+    $('#projBox').innerHTML = '';
+    $('#betMetrics').innerHTML = '';
+    return;
+  }
+
+  if (!p.sameLeague) {
+    box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">Ligues différentes</div>' +
+      '<div class="meta">' + esc(p.H.name) + ' (' + esc(p.H.league) + ') vs ' + esc(p.A.name) +
+      ' (' + esc(p.A.league) + ') — la règle cages compare à la moyenne d\'un seul championnat.</div></div>';
+    $('#needle').style.left = '50%';
+    $('#verdictBox').className = 'verdict v-yellow';
+    $('#verdictLabel').textContent = 'NON ÉVALUABLE';
+    $('#verdictAdvice').textContent = 'Deux championnats = deux références différentes : aucune comparaison valide.';
+    $('#verdictScore').textContent = '—';
+    $('#projBox').innerHTML = '';
+    $('#betMetrics').innerHTML = '';
+    return;
+  }
+
+  const H = p.H, A = p.A, avg = p.avg;
+  const lg = leagueOf(H);
+  const maxRate = (state.data.teams || []).filter(t => t.league === H.league).reduce((m, t) => {
+    const h = t.home && t.home.mp ? t.home.cs / t.home.mp : 0;
+    const w = t.away && t.away.mp ? t.away.cs / t.away.mp : 0;
+    return Math.max(m, h, w);
+  }, 0);
+  const pct = p.sum != null ? Math.min(100, Math.max(0, (p.sum / Math.max(0.1, maxRate * 2)) * 100)) : 50;
+  $('#gaugeScale').innerHTML = '<span>0</span><span>moy. ' + fmt2(avg) + '</span><span>max</span>';
+  $('#needle').style.left = pct.toFixed(1) + '%';
+
+  const csH = (H.home && H.home.mp) ? H.home : null;
+  const csA = (A.away && A.away.mp) ? A.away : null;
+  box.innerHTML =
+    cboxHtml('CS/m Domicile', fmt2(p.rH), csH ? (csH.cs + ' CS / ' + csH.mp + ' matchs') : 'échantillon insuffisant') +
+    cboxHtml('CS/m Extérieur', fmt2(p.rA), csA ? (csA.cs + ' CS / ' + csA.mp + ' matchs') : 'échantillon insuffisant') +
+    cboxHtml('Somme des CS/m', fmt2(p.sum), 'dom + ext') +
+    cboxHtml('Moyenne ' + esc((lg && lg.name) || 'champ.'), fmt2(avg), 'CS par match');
+
+  $('#verdictBox').className = 'verdict ' + p.verdict.cls;
+  $('#verdictLabel').textContent = p.verdict.label;
+  $('#verdictAdvice').textContent = p.verdict.advice;
+  $('#verdictScore').textContent = fmt2(p.sum);
+
+  $('#projBox').innerHTML =
+    '<div class="kv"><span>Somme CS/m (dom + ext)</span><b>' + fmt2(p.sum) + '</b></div>' +
+    '<div class="kv"><span>Moyenne du championnat</span><b>' + fmt2(avg) + '</b></div>' +
+    '<div class="kv"><span>Écart vs moyenne</span><b style="color:' + (p.gap > 0 ? '#7fe0a2' : '#9cc4ff') + '">' +
+      (p.gap >= 0 ? '+' : '') + fmt2(p.gap) + '</b></div>' +
+    '<div class="kv"><span>Projection de buts</span><b>' + fmt2(p.proj) + '</b></div>';
+
+  renderBetMetrics(p);
+}
+
+function renderBetMetrics(p) {
+  const box = $('#betMetrics');
+  if (!p || !p.sameLeague || p.sum == null) { box.innerHTML = ''; return; }
+  const line = p.verdict.key === 'over' ? 1.5 : 3.5;
+  const over = p.verdict.key === 'over';
+  const pOver = poissonOver(p.proj, line);
+  const pSide = over ? pOver : (pOver != null ? 1 - pOver : null);
+  const implied = state.odds > 0 ? 1 / state.odds : null;
+  const edge = (pSide != null && state.odds > 1) ? (pSide * state.odds - 1) : null;
+  const k = kelly(pSide, state.odds, 0.25);
+  const diff = p.proj != null ? p.proj - line : null;
+
+  box.innerHTML =
+    '<div class="metric"><div class="k">Écart vs ligne ' + fmt2(line) + '</div><div class="v" style="color:' +
+      (diff != null && diff >= 0 ? '#7fe0a2' : '#9cc4ff') + '">' + (diff != null ? (diff >= 0 ? '+' : '') + fmt2(diff) : '—') + '</div></div>' +
+    '<div class="metric"><div class="k">P(' + (over ? 'OVER' : 'UNDER') + ' ' + fmt2(line) + ') modèle</div><div class="v">' +
+      (pSide != null ? nf1.format(pSide * 100) + ' %' : '—') + '</div></div>' +
+    '<div class="metric"><div class="k">P implicite (' + fmt2(state.odds) + ')</div><div class="v">' +
+      (implied != null ? nf1.format(implied * 100) + ' %' : '—') + '</div></div>' +
+    '<div class="metric"><div class="k">Valeur (edge)</div><div class="v" style="color:' +
+      (edge != null && edge > 0 ? '#7fe0a2' : '#ffb4b4') + '">' + fmtPct(edge) + '</div></div>' +
+    '<div class="metric" style="grid-column:1/-1"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
+      (k != null ? nf2.format(k * state.stake) + ' € sur ' + fmt2(state.stake) + ' €' : '—') + '</div></div>' +
+    '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div style="font-size:12px;color:#b8c6d6;margin-top:2px">' +
+      betReading(p, line) + '</div></div>';
+}
+
+function betReading(p, line) {
+  if (p.verdict.key === 'neutral') {
+    return 'Somme des CS/m (' + fmt2(p.sum) + ') = moyenne du championnat (' + fmt2(p.avg) + ') : aucun signal cages (No Bet).';
+  }
+  const pOver = poissonOver(p.proj, line);
+  const probs = pOver == null ? '' :
+    ' Modèle Poisson : ' + nf1.format(pOver * 100) + ' % OVER / ' + nf1.format((1 - pOver) * 100) + ' % UNDER.';
+  if (p.verdict.key === 'over') {
+    return 'OVER ' + fmt2(line) + ' : somme ' + fmt2(p.sum) + ' > moyenne ' + esc(p.H.league) + ' ' + fmt2(p.avg) +
+      ' (écart +' + fmt2(p.gap) + ').' + probs;
+  }
+  return 'UNDER ' + fmt2(line) + ' : somme ' + fmt2(p.sum) + ' < moyenne ' + esc(p.H.league) + ' ' + fmt2(p.avg) +
+    ' (écart −' + fmt2(Math.abs(p.gap)) + ').' + probs;
+}
+
+/* ----------------------- journal ----------------------- */
+function loadJournal() {
+  try { state.journal = JSON.parse(localStorage.getItem(LS.journal) || '[]') || []; }
+  catch (e) { state.journal = []; }
+}
+function saveJournal() {
+  try { localStorage.setItem(LS.journal, JSON.stringify(state.journal)); } catch (e) {}
+}
+function betProfit(b) {
+  if (b.result === 'g') return b.stake * (b.odds - 1);
+  if (b.result === 'p') return -b.stake;
+  if (b.result === 'x') return 0;
+  return 0;
+}
+function renderJournal() {
+  const list = $('#journalList');
+  $('#journalCount').textContent = state.journal.length
+    ? state.journal.length + ' pari' + (state.journal.length > 1 ? 's' : '') + ' enregistré' + (state.journal.length > 1 ? 's' : '')
+    : 'Aucun pari enregistré';
+  const settled = state.journal.filter(b => b.result === 'g' || b.result === 'p');
+  const wins = state.journal.filter(b => b.result === 'g').length;
+  const profit = settled.reduce((s, b) => s + betProfit(b), 0);
+  const staked = settled.reduce((s, b) => s + b.stake, 0);
+  const roi = staked ? profit / staked : null;
+  $('#journalStats').innerHTML =
+    '<div class="metric"><div class="k">Winrate</div><div class="v">' +
+      (settled.length ? nf1.format(wins / settled.length * 100) + ' %' : '—') + '</div></div>' +
+    '<div class="metric"><div class="k">ROI</div><div class="v" style="color:' +
+      (profit > 0 ? '#7fe0a2' : profit < 0 ? '#ffb4b4' : 'inherit') + '">' + fmtPct(roi) + '</div></div>';
+
+  if (!state.journal.length) {
+    list.innerHTML = '<div class="empty">Aucun pari — analysez un match puis « Enregistrer le pari ».</div>';
+    return;
+  }
+  list.innerHTML = state.journal.slice().reverse().map(b => {
+    const res = b.result === 'g' ? '<span class="result-g">GAGNÉ</span>'
+      : b.result === 'p' ? '<span class="result-p">PERDU</span>'
+      : b.result === 'x' ? '<span class="result-x">NUL</span>'
+      : '<span class="result-x">en cours</span>';
+    const profit = b.result === 'g' || b.result === 'p' || b.result === 'x'
+      ? (betProfit(b) >= 0 ? '+' : '') + nf2.format(betProfit(b)) + ' €' : '—';
+    return '<div class="jb">' +
+      '<div class="l1">' + esc(b.dom) + ' <span style="color:var(--mut)">vs</span> ' + esc(b.ext) +
+      ' <span class="jbadge">🥅 Cages</span>' +
+      '<div class="l2"><span>' + esc(b.leagueName || '') + '</span>' +
+      '<span>Somme <b>' + fmt2(b.sum) + '</b> vs moy. <b>' + fmt2(b.avg) + '</b></span>' +
+      '<span>Proj. <b>' + (b.projection != null ? fmt2(b.projection) : '—') + '</b></span>' +
+      '<span>Cote <b>' + fmt2(b.odds) + '</b></span></div></div>' +
+      '<div class="st">' + res + '<br><b>' + profit + '</b>' +
+      (b.result === 'pending'
+        ? '<div style="margin-top:4px;display:flex;gap:4px">' +
+          '<button class="btn" data-jb="' + b.id + '" data-r="g" style="padding:3px 8px;font-size:11px">G</button>' +
+          '<button class="btn" data-jb="' + b.id + '" data-r="p" style="padding:3px 8px;font-size:11px">P</button>' +
+          '<button class="btn" data-jb="' + b.id + '" data-r="x" style="padding:3px 8px;font-size:11px">N</button></div>'
+        : '') +
+      '</div></div>';
+  }).join('');
+
+  $$('#journalList [data-jb]').forEach(b => b.addEventListener('click', () => {
+    const bet = state.journal.find(x => x.id === b.dataset.jb);
+    if (!bet) return;
+    bet.result = b.dataset.r;
+    saveJournal();
+    renderJournal();
+  }));
+}
+
+function saveBet() {
+  const p = pairInfo(state.dom, state.ext);
+  if (!p) { toast('Sélectionnez deux équipes différentes', true); return; }
+  if (!p.sameLeague) { toast('Ligues différentes : pari non évaluable', true); return; }
+  if (p.verdict.key === 'neutral') { toast('No bet — rien à enregistrer', true); return; }
+  const under = p.verdict.key === 'under';
+  state.journal.push({
+    id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
+    date: new Date().toISOString(),
+    dom: p.H.name, ext: p.A.name,
+    league: p.H.league, leagueName: (leagueOf(p.H) || {}).name || '',
+    pick: under ? 'UNDER 3.5' : 'OVER 1.5',
+    line: under ? 3.5 : 1.5,
+    verdict: p.verdict.label,
+    sum: p.sum, avg: p.avg,
+    projection: p.proj,
+    odds: Number(state.odds), stake: Number(state.stake),
+    result: 'pending'
+  });
+  saveJournal();
+  renderJournal();
+  toast('Pari enregistré dans le Journal ✓');
+}
+
+/* ----------------------- export ----------------------- */
+function download(name, text, type) {
+  const blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function exportCsv() {
+  if (!state.journal.length) { toast('Journal vide', true); return; }
+  const head = ['Date', 'Domicile', 'Exterieur', 'Championnat', 'Pari', 'Ligne', 'Somme', 'Moyenne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
+  const resTxt = { g: 'Gagne', p: 'Perdu', x: 'Nul', pending: 'En cours' };
+  const rows = state.journal.map(b => [
+    (b.date || '').slice(0, 19).replace('T', ' '), b.dom, b.ext, b.leagueName,
+    b.pick, String(b.line).replace('.', ','),
+    String(b.sum).replace('.', ','), String(b.avg).replace('.', ','),
+    String(b.projection == null ? '' : b.projection).replace('.', ','),
+    String(b.odds).replace('.', ','), String(b.stake).replace('.', ','),
+    resTxt[b.result] || '', String(b.result === 'pending' ? '' : betProfit(b)).replace('.', ',')
+  ]);
+  const csv = [head, ...rows]
+    .map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(';'))
+    .join('\r\n');
+  download('journal_paris_top10_2026-27.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
+  toast('CSV exporté');
+}
+function exportJson() {
+  if (!state.journal.length) { toast('Journal vide', true); return; }
+  download('journal_paris_top10_2026-27.json', JSON.stringify(state.journal, null, 2), 'application/json');
+  toast('JSON exporté');
+}
+
+/* ----------------------- préférences ----------------------- */
+function savePrefs() {
+  try {
+    localStorage.setItem(LS.prefs, JSON.stringify({
+      cagesMode: state.cagesMode, tab: state.tab,
+      dom: state.dom, ext: state.ext,
+      odds: state.odds, stake: state.stake
+    }));
+  } catch (e) {}
+}
+function loadPrefs() {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem(LS.prefs) || '{}') || {}; } catch (e) {}
+  if (p.cagesMode === 'total' || p.cagesMode === 'home' || p.cagesMode === 'away') state.cagesMode = p.cagesMode;
+  if (p.tab) state.tab = p.tab;
+  if (p.dom) state.dom = p.dom;
+  if (p.ext) state.ext = p.ext;
+  if (Number(p.odds) > 0) state.odds = Number(p.odds);
+  if (Number(p.stake) >= 0) state.stake = Number(p.stake);
+}
+
+/* ----------------------- fusion / refresh ----------------------- */
+function refreshMeta(origin) {
+  const d = state.data;
+  const day = new Date((d.updatedAt || '')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  $('#buildTag').textContent = 'Top 10 Europe · Cages · ' + (d.season || '2026-27') +
+    ' · maj ' + day + (origin ? ' · ' + origin : '');
+}
+
+function setData(data, origin) {
+  if (!data || !Array.isArray(data.teams) || !data.teams.length) return false;
+  if (!data.leagues || !Object.keys(data.leagues).length) return false;
+  state.data = data;
+  fillSelects();
+  renderLeaguesCard();
+  renderClubsTable();
+  renderFixtures();
+  renderAnalysis();
+  refreshMeta(origin);
+  return true;
+}
+
+async function fetchJson(url, timeout) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout || 9000);
+  try {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {
+      cache: 'no-store', signal: ctrl.signal, headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function syncAll(opts) {
+  opts = opts || {};
+  updateNetUi();
+  if (!navigator.onLine) {
+    setSync('offline', 'Hors-ligne');
+    if (!opts.silent) toast('Hors-ligne : données locales', true);
+    return;
+  }
+  setSync('loading', 'Sync…');
+  let got = false;
+  for (const url of DATA_URLS) {
+    try {
+      const data = await fetchJson(url, 9000);
+      if (setData(data, 'GitHub')) {
+        got = true;
+        try { localStorage.setItem(LS.data, JSON.stringify(data)); } catch (e) {}
+        break;
+      }
+    } catch (e) { /* URL suivante */ }
+  }
+  if (got) {
+    setSync('ok', 'À jour');
+    if (!opts.silent) toast('Données synchronisées ✓');
+  } else if (state.data) {
+    setSync('ok', 'Local');
+    if (!opts.silent) toast('Réseau indisponible : instantané local conservé', true);
+  } else {
+    setSync('error', 'Erreur');
+    if (!opts.silent) toast('Synchronisation impossible — réessayez plus tard', true);
+  }
+}
+
+/* ----------------------- installation PWA ----------------------- */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  state.canInstall = true;
+  const b = $('.tabbar button[data-tab="install"]');
+  if (b) b.classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+  state.canInstall = false;
+  deferredPrompt = null;
+  const b = $('.tabbar button[data-tab="install"]');
+  if (b) b.classList.add('hidden');
+});
+
+/* ----------------------- démarrage ----------------------- */
+function boot() {
+  loadPrefs();
+  loadJournal();
+
+  // 1) instantané embarqué (null au premier déploiement : l'app demande une synchro)
+  if (typeof FALLBACK_DATA !== 'undefined' && FALLBACK_DATA) setData(FALLBACK_DATA, 'embarqué');
+
+  // 2) dernier instantané réseau
+  try {
+    const cached = JSON.parse(localStorage.getItem(LS.data) || 'null');
+    if (cached && cached.updatedAt) {
+      const a = new Date(cached.updatedAt).getTime();
+      const b = new Date((state.data && state.data.updatedAt) || 0).getTime();
+      if (a > b) setData(cached, 'cache');
+    }
+  } catch (e) {}
+
+  // 3) UI
+  $$('#cagesMode button').forEach(b => b.classList.toggle('on', b.dataset.m === state.cagesMode));
+  $('#inOdds').value = state.odds;
+  $('#inStake').value = state.stake;
+  updateNetUi();
+  showTab(state.tab || 'clubs');
+  renderLeaguesCard();
+  renderClubsTable();
+  renderFixtures();
+  fillSelects();
+  renderAnalysis();
+  renderJournal();
+
+  // 4) réseau
+  syncAll({ silent: true });
+
+  // 5) événements
+  $('#syncBtn').addEventListener('click', () => syncAll({}));
+  window.addEventListener('online', () => { updateNetUi(); syncAll({ silent: true }); });
+  window.addEventListener('offline', () => { updateNetUi(); setSync('offline', 'Hors-ligne'); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      updateNetUi();
+      if (navigator.onLine) syncAll({ silent: true });
+    }
+  });
+  setInterval(() => {
+    if (navigator.onLine && document.visibilityState === 'visible') syncAll({ silent: true });
+  }, 10 * 60 * 1000);
+
+  $$('.tabbar button[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  $$('#cagesMode button').forEach(b => b.addEventListener('click', () => {
+    state.cagesMode = b.dataset.m;
+    $$('#cagesMode button').forEach(x => x.classList.toggle('on', x === b));
+    renderClubsTable();
+    savePrefs();
+  }));
+
+  $('#selDom').addEventListener('change', e => { state.dom = e.target.value; renderAnalysis(); savePrefs(); });
+  $('#selExt').addEventListener('change', e => { state.ext = e.target.value; renderAnalysis(); savePrefs(); });
+  $('#swapBtn').addEventListener('click', () => {
+    const d = state.dom, x = state.ext;
+    state.dom = x; state.ext = d;
+    $('#selDom').value = state.dom; $('#selExt').value = state.ext;
+    renderAnalysis(); savePrefs();
+  });
+
+  $('#inOdds').addEventListener('input', e => { state.odds = Number(e.target.value) || 1.9; renderAnalysis(); savePrefs(); });
+  $('#inStake').addEventListener('input', e => { state.stake = Number(e.target.value) || 0; renderAnalysis(); savePrefs(); });
+
+  $('#saveBet').addEventListener('click', saveBet);
+  $('#resetBet').addEventListener('click', () => {
+    state.dom = ''; state.ext = '';
+    fillSelects(); renderAnalysis(); savePrefs();
+    toast('Sélection réinitialisée');
+  });
+  $('#expCsv').addEventListener('click', exportCsv);
+  $('#expJson').addEventListener('click', exportJson);
+  $('#clearJournal').addEventListener('click', () => {
+    if (!state.journal.length) { toast('Journal déjà vide'); return; }
+    if (confirm('Supprimer définitivement les ' + state.journal.length + ' paris du journal ?')) {
+      state.journal = []; saveJournal(); renderJournal(); toast('Journal vidé');
+    }
+  });
+
+  $('.tabbar button[data-tab="install"]').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    }
+  });
+
+  // service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  $('#buildTag').textContent = 'Top 10 Europe · Cages · 2026-27';
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

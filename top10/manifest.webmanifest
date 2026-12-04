@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/top10/",
+  "name": "Top 10 Europe — Cages 2026-27",
+  "short_name": "Top 10 Cages",
+  "description": "Stratégie cages inviolées appliquée aux 10 meilleurs clubs européens (coefficients UEFA) en championnat : CS/match vs moyenne de leur championnat → Under 3.5 / Over 1.5. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a1626",
+  "theme_color": "#0a1626",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

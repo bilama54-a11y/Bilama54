@@ -1,0 +1,117 @@
+# Top 10 Europe — Cages inviolées en championnat 2026-27
+
+La stratégie **cages inviolées** (née avec la PL Paliers & Cages) appliquée aux **10 meilleurs clubs
+européens** — classement des **coefficients UEFA au 26/11/2026** — mais sur leurs matchs de
+**championnat** (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1). La référence de chaque
+confrontation est la **moyenne CS/match du championnat du match**, pas une moyenne européenne.
+
+- **URL** : https://bilama54-a11y.github.io/Bilama54/top10/
+- **App** : `top10/index.html` · `top10/manifest.webmanifest` · `top10/sw.js`
+- **Données** : `data/top10-europe.json` (10 clubs du top 10 + **toutes** les équipes des 5
+  championnats pour les verdicts d'affiches) · **collecteur** : `scripts/update_top10_data.py`
+- **Automatisation** : `.github/workflows/update-top10-data.yml` (toutes les 6 h + à la demande)
+- Apps sœurs : PL Paliers & Cages (`/paliers/`) · UCL Over/Under & Cages (`/ucl/`)
+
+---
+
+## 1. Le Top 10 UEFA (coefficients des clubs, 26/11/2026)
+
+| # | Club | Championnat | Coefficient |
+|---|---|---|---|
+| 1 | Bayern München | Bundesliga | 147,5 |
+| 2 | Real Madrid | LaLiga | 144,5 |
+| 3 | Paris Saint-Germain | Ligue 1 | 132 |
+| 4 | Liverpool | Premier League | 130 |
+| 5 | Inter | Serie A | 127 |
+| 6 | Manchester City | Premier League | 125,5 |
+| 7 | Arsenal | Premier League | 119 |
+| 8 | Barcelona | LaLiga | 113,25 |
+| 9 | Bayer Leverkusen | Bundesliga | 105 |
+| 10 | Atlético | LaLiga | 104,75 |
+
+Le tableau de l'app liste ces 10 clubs avec leurs cages inviolées **en championnat** et leur
+position **vs la moyenne de leur propre championnat** (▲ au-dessus, ▼ en dessous, `=` pile dessus).
+
+---
+
+## 2. La stratégie (règle cages, référence par championnat)
+
+1. **Moyenne du championnat** : cages inviolées de **toute la ligue** ÷ matchs joués
+   (`ΣCS ÷ matchs`). Chaque championnat a sa référence (styles, calendriers et niveaux diffèrent) :
+   l'app affiche les 5 moyennes dans la carte « 📏 Moyennes par championnat ».
+2. **Somme des CS/m** des deux équipes d'une confrontation :
+   CS/m **domicile** du recevant + CS/m **extérieur** du visiteur.
+3. **Verdict** :
+   - somme `<` moyenne du championnat → **Under 3.5 buts** ;
+   - somme `>` moyenne du championnat → **Over 1.5 buts** ;
+   - égalité → **No bet**.
+
+Un match entre deux clubs de **ligues différentes** n'est pas évaluable : l'analyseur affiche
+« NON ÉVALUABLE » (une seule moyenne ne peut pas servir de référence aux deux équipes).
+
+---
+
+## 3. Les 4 onglets de l'app
+
+1. **⭐ Clubs** — tableau du top 10 (rang coefficient, club + ligue, J, CS, CS/m, ▲/▼ vs moyenne,
+   BE/m), bascule Global / Domicile / Extérieur ; carte des **5 moyennes de championnat**.
+2. **📅 Matchs** — affiches à venir des clubs du top 10, groupées par date, avec **badge verdict**
+   (`U3.5 0,60` / `O1.5 0,40` / `=`) : la somme inclut l'**adversaire** (hors top 10 compris) grâce
+   à l'export de toutes les équipes. Un tap charge le match dans l'analyseur.
+3. **⚖️ Analyse** — sélection recevant/visiteur (top 10 en premier, ⭐), 4 briques
+   (CS/m dom, CS/m ext, somme, moyenne du championnat), jauge avec repère « moy. », verdict couleur,
+   projection de buts, **Poisson vs la ligne du verdict** (3,5 ou 1,5), edge, Kelly ¼, cote/mise.
+4. **📒 Journal** — paris persistants (badge 🥅 Cages, championnat mémorisé), règlement
+   Gagné/Perdu/Nul, **winrate, ROI**, export **CSV/JSON**.
+
+Installable Android/PWA (icône « Top 10 Cages »), fonctionne hors-ligne : instantané local +
+cache service worker (`t10-v1`), réseau d'abord sur les données.
+
+---
+
+## 4. Données et mise à jour automatique
+
+`scripts/update_top10_data.py` lit les **CSV saison** de `football-data.co.uk`
+(`mmz4281/2627/{E0,SP1,I1,D1,F1}.csv`) : un fichier par championnat contenant **tous les matchs
+joués et les affiches à venir**. Le collecteur :
+
+1. agrège **toutes les équipes** de chaque ligue (matchs, buts, **cages inviolées** totales et par
+   côté domicile/extérieur, forme) → moyenne CS/match du championnat ;
+2. isole les 10 clubs du top 10 (correspondance par libellés CSV : `Man City`, `Ath Madrid`,
+   `Paris SG`, `Inter`, `Leverkusen`…) ;
+3. conserve les affiches à venir qui impliquent un club du top 10 (les **deux** identifiants sont
+   portés, adversaire inclus).
+
+Contrôles bloquants avant publication : 10 clubs rangés 1→10, `mp = dom + ext`,
+`cs = cs_dom + cs_ext`, ≥ 90 équipes exportées, moyenne de chaque championnat plausible
+(0,05–1,3 CS/match), ≥ 5 affiches à venir avec identifiants connus.
+
+Le JSON est commité sur `main` puis publié sur `gh-pages` dans `/top10/` (groupe de concurrence
+`deploy-top10`, aucune collision avec les workflows PL/UCL/H2H).
+
+---
+
+## 5. Maintenance
+
+```bash
+python3 scripts/update_top10_data.py    # régénère data/top10-europe.json
+python3 -m http.server 8000             # puis http://localhost:8000/top10/
+```
+
+- **Forcer une mise à jour** : Actions → « Top 10 Europe — cages championnats + publication PWA »
+  → *Run workflow*.
+- **Saison suivante** : changer `SEASON` (`2627`) et la fenêtre de dates dans
+  `scripts/update_top10_data.py` ; vérifier les libellés CSV des 10 clubs si les noms changent.
+
+---
+
+## 6. Limites connues
+
+- Le CSV de football-data.co.uk ne numérote pas les journées : les affiches sont groupées **par
+  date** (le libellé de journée n'apparaît pas).
+- Un report/annulation d'un match reste présent dans le CSV jusqu'à correction de la source ;
+  les cages d'un match annulé ne sont pas comptées (score absent).
+- Début de saison : les moyennes par championnat sont volatiles (l'échantillon J est affiché) ;
+  la règle reste la même mais la référence bouge d'une journée à l'autre.
+- Les matchs de coupes nationales ou d'Europe ne sont **pas** inclus : seuls les matchs de
+  championnat alimentent les moyennes et les verdicts.
