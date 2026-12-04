@@ -2,6 +2,21 @@
 
 Application ajoutée dans `matchlab/`, indépendante des applications PL, UCL, H2H et Top10. Elle ne modifie ni leurs données, ni leurs journaux, ni leurs publications.
 
+## Accès permanent
+
+**https://bilama54-a11y.github.io/Bilama54/matchlab/** — version publique de démonstration,
+publiée par `deploy-matchlab-pages.yml` après fusion sur `main`.
+
+La publication utilise un artifact GitHub Pages, pas le serveur temporaire d’Arena. La construction
+lit une archive de `gh-pages`, conserve la page d’accueil et toutes les applications existantes,
+puis ajoute seulement les fichiers publics de `matchlab/`. Elle ne pousse sur aucune autre branche.
+Les collecteurs existants continuent à mettre à jour leurs fichiers sur `gh-pages` ; leur réussite
+déclenche une nouvelle publication complète pour conserver leurs dernières données.
+
+Le dépôt doit utiliser la source Pages **GitHub Actions** et autoriser `main` à déployer dans
+l’environnement `github-pages`. Le workflow n’exécute pas les fichiers de l’archive téléchargée.
+Les publications Pages sont sérialisées pour éviter les déploiements concurrents.
+
 ## Démarrer
 
 Python 3.10+ suffit ; aucune dépendance Python externe :
@@ -48,7 +63,7 @@ Ce n’est **pas** un flux temps réel et aucun démon ne collecte si le serveur
 
 Le serveur Python fourni est un serveur de développement/personnel, pas un serveur de production exposé sans contrôle. Avant une publication publique : utiliser HTTPS, un reverse proxy, une authentification et une limitation de débit pour protéger le quota API. Chaque visiteur d’un serveur non protégé pourrait déclencher des appels facturés au propriétaire de la clé. Les origines étrangères ne reçoivent pas d’autorisation CORS.
 
-Sur GitHub Pages ou un simple hébergement statique, `matchlab/` fonctionne **en démonstration uniquement**. Il faut un backend de même origine pour les données réelles ; ne jamais contourner cela en embarquant une clé dans JavaScript. Aucune publication GitHub Pages ou modification des workflows de déploiement existants n’est effectuée par cet ajout.
+Sur GitHub Pages ou un simple hébergement statique, `matchlab/` fonctionne **en démonstration uniquement**. Il faut un backend de même origine pour les données réelles ; ne jamais contourner cela en embarquant une clé dans JavaScript. La publication permanente de démonstration est prise en charge par le nouveau workflow Pages, sans modifier les collecteurs existants.
 
 ## Indicateurs des captures
 
@@ -125,7 +140,7 @@ python3 -m unittest discover -s tests -p 'test_matchlab*.py' -v
 
 Tests du modèle : normalisation de Poisson, formules analytiques Over/Under, compléments, handicaps, remboursement, cotes d’équilibre et EV, absence de fuite temporelle, nulls, échantillon minimal, fraîcheur et refus des matchs terminés.
 
-Tests Python sans réseau : normalisation des statistiques, couverture partielle, filtrage des résultats, statistiques finales, validation des routes et absence de clé dans la réponse de santé.
+Tests Python sans réseau (y compris préservation du site publié et rejet des traversées de chemins) : normalisation des statistiques, couverture partielle, filtrage des résultats, statistiques finales, validation des routes et absence de clé dans la réponse de santé.
 
 Tests navigateur facultatifs (Node.js et téléchargement Chromium nécessaires) :
 
@@ -133,6 +148,8 @@ Tests navigateur facultatifs (Node.js et téléchargement Chromium nécessaires)
 npm ci --prefix tests/browser
 (cd tests/browser && npx playwright install chromium)
 npm test --prefix tests/browser
+# En CI Linux x64 : Chromium et bibliothèques viennent des paquets npm verrouillés.
+MATCHLAB_PORTABLE_CHROMIUM=1 npm test --prefix tests/browser
 ```
 
 Ce test démarre et arrête son propre serveur sur le port 8001. Pour réutiliser un serveur existant,

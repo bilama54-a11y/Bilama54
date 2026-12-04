@@ -1,6 +1,12 @@
 {
   "name": "matchlab-browser-checks",
   "private": true,
-  "scripts": {"test": "node check.cjs"},
-  "devDependencies": {"playwright": "1.58.2", "@axe-core/playwright": "4.11.1"}
+  "scripts": {
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "@axe-core/playwright": "4.11.1",
+    "@sparticuz/chromium": "158.0.0"
+  }
 }

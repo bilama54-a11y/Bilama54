@@ -51,8 +51,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --prefix tests/browser
-      - name: Installer Chromium
-        working-directory: tests/browser
-        run: npx playwright install --with-deps chromium
       - name: Interface, mobile, accessibilité et API simulée
+        env:
+          MATCHLAB_PORTABLE_CHROMIUM: '1'
         run: npm test --prefix tests/browser

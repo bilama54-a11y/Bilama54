@@ -22,7 +22,8 @@ async function main() {
         server.once('exit', code => {clearTimeout(timer);reject(new Error(`Serveur arrêté : ${code}`));});
       });
     }
-    browser = await chromium.launch({headless:true,
+    const portable = process.env.MATCHLAB_PORTABLE_CHROMIUM === '1' ? await require('./portable.cjs')() : {};
+    browser = await chromium.launch({headless:true, ...portable,
       ...(process.env.CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
         args:JSON.parse(process.env.CHROMIUM_ARGS || '["--no-sandbox"]')} : {})});
     const context = await browser.newContext({viewport:{width:1440,height:1100}});
