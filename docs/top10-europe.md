@@ -128,6 +128,21 @@ Le JSON est commité sur `main` puis publié sur `gh-pages` dans `/top10/` (grou
 (`FALLBACK_DATA` dans le HTML) sert au premier lancement hors-ligne ; il est régénéré après
 chaque mise à jour des sources.
 
+## 4 bis. Version comparative — « modèle ancien » (`/top10-classic/`)
+
+Après l'audit du 04/12/2026 (règle inversée), l'**ancienne règle** est conservée dans une app
+jumelle pour comparaison A/B : [`/top10-classic/`](https://bilama54-a11y.github.io/Bilama54/top10-classic/).
+
+- **Mêmes données** (le même `top10-europe.json` est publié dans `/top10-classic/data/`) ;
+  seuls les **verdicts diffèrent** (somme `<` moyenne → Under 3.5 · somme `>` moyenne → Over 1.5).
+- **Design distinct** : palette bordeaux/or, bandeau permanent « ⚠️ MODÈLE ANCIEN », icône rétro.
+- **Stockage isolé** (`t10c_*`) : journal et préférences ne se mélangent jamais avec l'app corrigée.
+- PWA séparée (manifest `top10-classic`, cache SW `t10c-v1`) + **APK séparé**
+  (`com.bilama54.top10classic`, installable à côté de l'app corrigée, branche `apk-dist-top10-classic`).
+
+Objectif : suivre les deux modèles en parallèle (journal gagné/perdu) pour comparer leurs
+performances réelles sur la saison.
+
 ---
 
 ## 5. Maintenance
