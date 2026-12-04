@@ -87,6 +87,7 @@ jobs:
           const data=validateFreeSnapshot(JSON.parse(readFileSync('.cache/matchlab-free/free.json')));
           const usable=data.fixtures.filter(f=>!analyze(f,f.collectedAt).blocked);
           console.log(`${data.fixtures.length} affiches réelles ; ${usable.length} avec projection non bloquée.`);
+          console.log('::notice title=MatchLab — collecte réelle::'+JSON.stringify({collectedAt:data.updatedAt,fixtures:data.fixtures.length,usable:usable.length,leagues:data.leagues.filter(l=>l.sourceId).map(l=>({name:l.name,status:l.status,collectedAt:l.collectedAt,latestResultAt:l.latestResultAt,fixtures:data.fixtures.filter(f=>f.leagueId===l.id).length,usable:usable.filter(f=>f.leagueId===l.id).length}))}));
           for(const f of data.fixtures) console.log(`${f.league} | ${f.home} — ${f.away} | ${f.date} | ${analyze(f,f.collectedAt).blocked?'bloqué : '+analyze(f,f.collectedAt).reasons.join('; '):'historique exploitable'}`);
           JSCODE
       - uses: actions/upload-artifact@v4

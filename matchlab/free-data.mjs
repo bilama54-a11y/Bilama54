@@ -12,10 +12,17 @@ export function validateFreeSnapshot(data) {
  for(const f of data.fixtures){
   if(!f || typeof f.id!=='string' || !/^(fdo|oldb)-\d+$/.test(f.id) || seen.has(f.id) ||
      f.simulated!==false || !Object.hasOwn(freeSources,f.sourceId) || !knownLeagues.has(f.leagueId) ||
+     (f.sourceId==='openligadb'?!f.id.startsWith('oldb-'):!f.id.startsWith('fdo-')) ||
      !Number.isFinite(Date.parse(f.date)) || !Number.isFinite(Date.parse(f.collectedAt)) ||
      !['home','away','league','status'].every(k=>typeof f[k]==='string' && f[k].length>0) ||
      !Array.isArray(f.history?.home) || !Array.isArray(f.history?.away)) {
    throw new Error('Un match réel est mal identifié ou non daté. Instantané refusé.');
+  }
+  for(const rows of [f.history.home,f.history.away]){
+   if(rows.some(r=>!r || typeof r!=='object' || !Number.isFinite(Date.parse(r.date)) ||
+     r.status!=='FT' || ![r.gf,r.ga].every(v=>Number.isInteger(v)&&v>=0&&v<=20))) {
+    throw new Error('Historique réel mal formé : instantané refusé.');
+   }
   }
   seen.add(f.id);
  }

@@ -98,7 +98,7 @@ bloquent les projections. Un coup d’envoi incertain reste TBD. Les matchs term
 consultables sans recommandations. Les 12 marchés utilisent les buts historiques uniquement.
 **xG, tirs, possession, passes, duels et cotes ne sont pas collectés gratuitement ici** et restent N/D.
 
-Pour tester réellement les sources sans clé : lancer manuellement le workflow **MatchLab — tests**.
+Les pushs sur une branche de travail testent aussi réellement les sources sans clé. Pour relancer : lancer manuellement le workflow **MatchLab — tests**.
 Le job `free-source-check` échoue si aucune ligue ne peut être actualisée et conserve son JSON
 public 3 jours comme artifact. Le nombre de projections non bloquées est rapporté distinctement
 du nombre d’affiches ; une réponse réseau 200 ne garantit pas un historique exploitable.
