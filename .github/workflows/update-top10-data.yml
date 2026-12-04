@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Collecter les cages inviolées des 5 championnats (football-data.co.uk)
+      - name: Collecter les cages inviolées des 5 championnats (cascade open-matchday → football-data)
         run: python3 scripts/update_top10_data.py
 
       - name: Vérifier le JSON produit

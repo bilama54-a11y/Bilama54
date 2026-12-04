@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Collecteur « Top 10 Europe — Cages inviolées en championnat ».
 
-Sources : CSV saison de football-data.co.uk (un fichier par championnat, tous
-les matchs joués + les affiches à venir). Pour chacun des 10 meilleurs clubs
-européens (coefficients UEFA 26/11/2026) :
+Cascade de sources par championnat (saison 2026/27) :
+  1. open-matchday (dépôt GitHub mis à jour quotidiennement) : résultats +
+     affiches à venir + numéro de journée (gw) — libellés homogènes par ligue ;
+  2. football-data.co.uk (CSV saison) : résultats + affiches éventuelles ;
+  3. miroir GitHub des CSV football-data : résultats seulement.
+
+Pour chacun des 10 meilleurs clubs européens (coefficients UEFA 26/11/2026) :
   - cages inviolées (CS) totaux et par côté (domicile/extérieur), buts, forme ;
   - pour chaque championnat : moyenne CS/match = ΣCS ÷ matchs joués (les 10
     clubs sont comparés à la moyenne de LEUR championnat).
 Le JSON produit alimente top10/index.html (publié sur gh-pages /top10/).
 """
 import csv
+import gzip
 import io
 import json
 import sys
@@ -22,40 +27,43 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_FILE = ROOT / "data" / "top10-europe.json"
 
 SEASON = "2627"  # 2026/27
-BASE = "https://www.football-data.co.uk/mmz4281"
+OMD_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data"
+FD_BASE = "https://www.football-data.co.uk/mmz4281"
+MIRROR_BASE = "https://raw.githubusercontent.com/Char2mant/futbol-veri-aynasi/main/data/fd"
 UA = "Mozilla/5.0 (compatible; Bilama54-Top10/1.0; +https://github.com/bilama54-a11y/Bilama54)"
 
 LEAGUES = {
-    "eng.1": {"div": "E0", "name": "Premier League", "country": "Angleterre"},
-    "esp.1": {"div": "SP1", "name": "LaLiga", "country": "Espagne"},
-    "ita.1": {"div": "I1", "name": "Serie A", "country": "Italie"},
-    "ger.1": {"div": "D1", "name": "Bundesliga", "country": "Allemagne"},
-    "fra.1": {"div": "F1", "name": "Ligue 1", "country": "France"},
+    "eng.1": {"div": "E0", "omd": "ENG_1_premier-league", "name": "Premier League", "country": "Angleterre"},
+    "esp.1": {"div": "SP1", "omd": "ESP_1_la-liga", "name": "LaLiga", "country": "Espagne"},
+    "ita.1": {"div": "I1", "omd": "ITA_1_serie-a", "name": "Serie A", "country": "Italie"},
+    "ger.1": {"div": "D1", "omd": "GER_1_bundesliga", "name": "Bundesliga", "country": "Allemagne"},
+    "fra.1": {"div": "F1", "omd": "FRA_1_ligue-1", "name": "Ligue 1", "country": "France"},
 }
 
 # Top 10 UEFA — coefficients des clubs (eurocoeff/UEFA, 26/11/2026), ordre du classement.
-# Pour chaque club : identifiant stable, nom affiché, championnat, libellés CSV possibles.
+# Pour chaque club : identifiant stable, nom affiché, championnat, libellés possibles
+# dans les sources (conventions open-matchday ET football-data.co.uk).
 CLUBS = [
     {"id": "bayern-munich", "name": "Bayern Munich", "league": "ger.1", "rank": 1,
-     "aliases": ["Bayern Munich", "Bayern"]},
+     "aliases": ["Bayern Munich", "FC Bayern München", "Bayern"]},
     {"id": "real-madrid", "name": "Real Madrid", "league": "esp.1", "rank": 2,
      "aliases": ["Real Madrid"]},
     {"id": "paris-saint-germain", "name": "Paris Saint-Germain", "league": "fra.1", "rank": 3,
-     "aliases": ["Paris SG", "Paris Saint Germain", "Paris Saint-Germain", "Paris-SG", "PSG"]},
+     "aliases": ["Paris Saint-Germain", "Paris SG", "Paris Saint Germain", "Paris-SG", "PSG"]},
     {"id": "liverpool", "name": "Liverpool", "league": "eng.1", "rank": 4,
      "aliases": ["Liverpool"]},
     {"id": "inter-milan", "name": "Inter Milan", "league": "ita.1", "rank": 5,
-     "aliases": ["Inter", "Internazionale", "Inter Milan"]},
+     "aliases": ["Internazionale", "Inter", "Inter Milan"]},
     {"id": "manchester-city", "name": "Manchester City", "league": "eng.1", "rank": 6,
      "aliases": ["Man City"]},
     {"id": "arsenal", "name": "Arsenal", "league": "eng.1", "rank": 7,
      "aliases": ["Arsenal"]},
     {"id": "barcelona", "name": "Barcelona", "league": "esp.1", "rank": 8,
-     "aliases": ["Barcelona"]},
+     "aliases": ["FC Barcelona", "Barcelona"]},
     {"id": "bayer-leverkusen", "name": "Bayer Leverkusen", "league": "ger.1", "rank": 9,
-     "aliases": ["Leverkusen", "Bayer Leverkusen"]},
+     "aliases": ["Bayer 04 Leverkusen", "Bayer Leverkusen", "Leverkusen"]},
     {"id": "atletico-madrid", "name": "Atlético Madrid", "league": "esp.1", "rank": 10,
-     "aliases": ["Ath Madrid", "Atletico Madrid", "Atletico"]},
+     "aliases": ["Atlético de Madrid", "Ath Madrid", "Atletico Madrid", "Atletico"]},
 ]
 
 WINDOW_START = date(2026, 7, 1)   # pré-saison tolérée
@@ -69,9 +77,16 @@ def norm(name: str) -> str:
 
 
 def fetch_text(url: str, timeout: int = 40) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/csv,text/plain,*/*"})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/csv,text/plain,*/*",
+        "Accept-Encoding": "gzip",
+    })
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        raw = resp.read()
+        if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return raw.decode("utf-8", errors="replace").lstrip("\ufeff")
 
 
 def parse_date(s: str):
@@ -87,17 +102,38 @@ def parse_date(s: str):
     return None
 
 
-def read_csv_rows(url: str) -> list[dict]:
-    text = fetch_text(url)
-    reader = csv.DictReader(io.StringIO(text))
-    rows = []
-    for r in reader:
-        if not r.get("HomeTeam") or not r.get("AwayTeam"):
+def rows_from_omd(text: str, with_scores: bool) -> list[dict]:
+    """Lignes du CSV open-matchday (gw,date,time,home,away[,ft_home,ft_away])."""
+    out = []
+    for r in csv.DictReader(io.StringIO(text)):
+        if not (r.get("home") or "").strip() or not (r.get("away") or "").strip():
+            continue
+        d = parse_date(r.get("date"))
+        if d is None:
+            continue
+        out.append({
+            "gw": (r.get("gw") or "").strip(),
+            "date": d,
+            "time": (r.get("time") or "").strip(),
+            "home": r["home"].strip(),
+            "away": r["away"].strip(),
+            "hg": (r.get("ft_home") or "").strip() if with_scores else "",
+            "ag": (r.get("ft_away") or "").strip() if with_scores else "",
+        })
+    return out
+
+
+def rows_from_fd(text: str) -> list[dict]:
+    """Lignes du CSV football-data.co.uk (Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG)."""
+    out = []
+    for r in csv.DictReader(io.StringIO(text)):
+        if not (r.get("HomeTeam") or "").strip() or not (r.get("AwayTeam") or "").strip():
             continue
         d = parse_date(r.get("Date"))
         if d is None:
             continue
-        rows.append({
+        out.append({
+            "gw": "",
             "date": d,
             "time": (r.get("Time") or "").strip(),
             "home": r["HomeTeam"].strip(),
@@ -105,7 +141,59 @@ def read_csv_rows(url: str) -> list[dict]:
             "hg": (r.get("FTHG") or "").strip(),
             "ag": (r.get("FTAG") or "").strip(),
         })
-    return rows
+    return out
+
+
+def dedup(rows: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for r in rows:
+        key = (r["date"], r["home"], r["away"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(r)
+    return out
+
+
+def collect_league(lg_id: str, cfg: dict) -> tuple[list[dict], list[dict], str]:
+    """Résultats + affiches d'un championnat via la cascade de sources.
+
+    Les affiches proviennent TOUJOURS de la même source que les résultats
+    (les libellés d'équipes diffèrent d'une source à l'autre).
+    """
+    errors = []
+    # 1) open-matchday : résultats + affiches + journées
+    try:
+        res = rows_from_omd(fetch_text(f"{OMD_BASE}/{cfg['omd']}/results_{SEASON}.csv"), True)
+        fx = rows_from_omd(fetch_text(f"{OMD_BASE}/{cfg['omd']}/fixtures_{SEASON}.csv"), False)
+        played = dedup([r for r in res if r["hg"] != "" and r["ag"] != ""])
+        if played and fx:
+            return sorted(played, key=lambda r: (r["date"], r["time"])), \
+                dedup(sorted(fx, key=lambda r: (r["date"], r["time"]))), "open-matchday"
+        if not fx:
+            errors.append("open-matchday: CSV des affiches vide")
+        else:
+            errors.append("open-matchday: aucun résultat")
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"open-matchday: {exc}")
+
+    # 2) football-data.co.uk puis 3) miroir GitHub des CSV (résultats [+ affiches])
+    for url, label in (
+        (f"{FD_BASE}/{SEASON}/{cfg['div']}.csv", "football-data.co.uk"),
+        (f"{MIRROR_BASE}/{SEASON}/{cfg['div']}.csv", "miroir GitHub (CSV football-data)"),
+    ):
+        try:
+            rows = dedup(rows_from_fd(fetch_text(url)))
+            played = [r for r in rows if r["hg"] != "" and r["ag"] != ""]
+            fixtures = [r for r in rows if r["hg"] == "" or r["ag"] == ""]
+            if played:
+                return sorted(played, key=lambda r: (r["date"], r["time"])), \
+                    sorted(fixtures, key=lambda r: (r["date"], r["time"])), label
+            errors.append(f"{label}: aucun résultat joué")
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{label}: {exc}")
+
+    raise RuntimeError(f"{cfg['name']} : toutes les sources ont échoué — " + " | ".join(errors))
 
 
 def empty_line() -> dict:
@@ -117,14 +205,9 @@ def slugify(name: str) -> str:
 
 
 def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
-    url = f"{BASE}/{SEASON}/{cfg['div']}.csv"
-    rows = read_csv_rows(url)
-    if not rows:
-        raise RuntimeError(f"{cfg['name']} : CSV vide ou illisible ({url})")
-
-    played = sorted([r for r in rows if r["hg"] != "" and r["ag"] != ""],
-                    key=lambda r: (r["date"], r["time"]))
-    fixtures = [r for r in rows if r["hg"] == "" or r["ag"] == ""]
+    played, fixtures, source = collect_league(lg_id, cfg)
+    if not played:
+        raise RuntimeError(f"{cfg['name']} : CSV vide ou illisible (source {source})")
 
     # --- agrégation de TOUS les clubs du championnat (moyenne = ΣCS ÷ matchs) ---
     teams: dict[str, dict] = {}   # clé normalisée → statistiques
@@ -159,9 +242,9 @@ def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
     matches_played = sum(t["total"]["mp"] for t in teams.values()) // 2
     total_cs = sum(t["total"]["cs"] for t in teams.values())
     if matches_played < 20:
-        raise RuntimeError(f"{cfg['name']} : seulement {matches_played} matchs détectés")
+        raise RuntimeError(f"{cfg['name']} : seulement {matches_played} matchs détectés (source {source})")
     if teams_count < 16:
-        raise RuntimeError(f"{cfg['name']} : seulement {teams_count} équipes détectées")
+        raise RuntimeError(f"{cfg['name']} : seulement {teams_count} équipes détectées (source {source})")
     cs_per_match = total_cs / matches_played
     if not (0.05 < cs_per_match < 1.3):
         raise RuntimeError(f"{cfg['name']} : moyenne CS/match aberrante ({cs_per_match:.4f})")
@@ -169,7 +252,7 @@ def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
     # --- nos 10 clubs (rang coefficient) ---
     rank_by_key: dict[str, dict] = {}
     for club in clubs_by_lg:
-        keys = [norm(a) for a in club["aliases"]]
+        keys = list(dict.fromkeys(norm(a) for a in club["aliases"]))
         matches = [k for k in keys if k in teams]
         if not matches:
             # tolérance : sous-chaîne unique (ex. « paris » dans « paris sg »)
@@ -178,7 +261,7 @@ def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
         if len(matches) != 1:
             raise RuntimeError(
                 f"{cfg['name']} : {club['name']} introuvable ou ambigu ({sorted(matches)} parmi "
-                f"{sorted(teams)})")
+                f"{sorted(teams)}) [source {source}]")
         rank_by_key[matches[0]] = {"id": club["id"], "name": club["name"], "rank": club["rank"]}
 
     # --- export de TOUTES les équipes du championnat (les verdicts des affiches
@@ -212,6 +295,7 @@ def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
             out_fixtures.append({
                 "date": r["date"].isoformat(),
                 "time": r["time"] or "",
+                "round": ("J" + r["gw"]) if r.get("gw") else "",
                 "league": lg_id,
                 "leagueName": cfg["name"],
                 "home": r["home"],
@@ -230,6 +314,7 @@ def build_league(lg_id: str, cfg: dict, clubs_by_lg: list[dict]) -> dict:
         "matchesPlayed": matches_played,
         "totalCleanSheets": total_cs,
         "csPerMatch": round(cs_per_match, 4),
+        "source": source,
     }
     return league, entries, out_fixtures
 
@@ -253,7 +338,7 @@ def build() -> dict:
         fixtures.extend(fx)
         print(f"  {cfg['name']:16s} {lg['teamsCount']} clubs · {lg['matchesPlayed']} matchs · "
               f"{lg['totalCleanSheets']} CS · moyenne {lg['csPerMatch']:.4f} · "
-              f"{len(fx)} affiches à venir (top 10)")
+              f"{len(fx)} affiches à venir (top 10) · source : {lg['source']}")
 
     ranked = [t for t in teams if t["rank"] is not None]
     if len(ranked) != 10:
@@ -265,11 +350,11 @@ def build() -> dict:
     return {
         "season": "2026-27",
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "football-data.co.uk — CSV E0/SP1/I1/D1/F1 (saison 2026/27)",
+        "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
         "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
         "leagues": leagues,
         "teams": teams,
-        "fixtures": fixtures[:60],
+        "fixtures": fixtures[:80],
     }
 
 
@@ -298,9 +383,13 @@ def sanity_check(data: dict) -> None:
         if t["rank"] is not None and t["mp"] < 8:
             raise RuntimeError(f"échantillon trop petit : {t['name']} ({t['mp']} matchs)")
     known = set(ids)
+    n_valid = 0
     for f in data["fixtures"]:
         if f["homeId"] not in known or f["awayId"] not in known:
             raise RuntimeError(f"affiche avec équipe inconnue : {f['home']} - {f['away']}")
+        n_valid += 1
+    if n_valid < 5:
+        raise RuntimeError(f"seulement {n_valid} affiches exploitables")
 
 
 def read_previous() -> dict:
@@ -311,7 +400,7 @@ def read_previous() -> dict:
 
 
 def main() -> int:
-    print("Collecte Top 10 Europe (football-data.co.uk, saison 2026/27)…")
+    print("Collecte Top 10 Europe — cages inviolées en championnat (saison 2026/27)…")
     try:
         data = build()
         sanity_check(data)

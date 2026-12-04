@@ -71,23 +71,41 @@ cache service worker (`t10-v1`), réseau d'abord sur les données.
 
 ## 4. Données et mise à jour automatique
 
-`scripts/update_top10_data.py` lit les **CSV saison** de `football-data.co.uk`
-(`mmz4281/2627/{E0,SP1,I1,D1,F1}.csv`) : un fichier par championnat contenant **tous les matchs
-joués et les affiches à venir**. Le collecteur :
+`scripts/update_top10_data.py` utilise une **cascade de sources par championnat** :
+
+1. **open-matchday** (dépôt GitHub mis à jour quotidiennement, `oladeeayo/open-matchday`) :
+   résultats + affiches à venir + **numéro de journée** (gw → `J14`), libellés d'équipes
+   homogènes par ligue (`FC Bayern München`, `Atlético de Madrid`, `Paris Saint-Germain`…) —
+   source primaire ;
+2. **football-data.co.uk** (CSV saison `mmz4281/2627/{E0,SP1,I1,D1,F1}.csv`) : résultats
+   (+ affiches si présentes) — secours ;
+3. **miroir GitHub** des CSV football-data (`Char2mant/futbol-veri-aynasi`, sync quotidien) :
+   résultats uniquement — dernier recours.
+
+Les affiches proviennent **toujours de la même source que les résultats** (les libellés
+d'équipes diffèrent d'une source à l'autre). Le collecteur :
 
 1. agrège **toutes les équipes** de chaque ligue (matchs, buts, **cages inviolées** totales et par
    côté domicile/extérieur, forme) → moyenne CS/match du championnat ;
-2. isole les 10 clubs du top 10 (correspondance par libellés CSV : `Man City`, `Ath Madrid`,
-   `Paris SG`, `Inter`, `Leverkusen`…) ;
+2. isole les 10 clubs du top 10 (correspondance par libellés, les deux conventions de noms sont
+   couvertes) ;
 3. conserve les affiches à venir qui impliquent un club du top 10 (les **deux** identifiants sont
-   portés, adversaire inclus).
+   portés, adversaire inclus) ;
+4. déduplique les matchs, valide chaque source et marque la source utilisée par ligue
+   (`leagues[*].source`).
+
+**Validation croisée** (04/12/2026) : les CS, splits et matchs joués des 10 clubs calculés depuis
+open-matchday sont **identiques** au recalcul indépendant depuis les CSV football-data ; la
+moyenne Premier League (0,5538 CS/match, 72 CS en 130 matchs) concorde avec l'app PL.
 
 Contrôles bloquants avant publication : 10 clubs rangés 1→10, `mp = dom + ext`,
 `cs = cs_dom + cs_ext`, ≥ 90 équipes exportées, moyenne de chaque championnat plausible
-(0,05–1,3 CS/match), ≥ 5 affiches à venir avec identifiants connus.
+(0,05–1,3 CS/match), ≥ 5 affiches à venir exploitables avec identifiants connus.
 
 Le JSON est commité sur `main` puis publié sur `gh-pages` dans `/top10/` (groupe de concurrence
-`deploy-top10`, aucune collision avec les workflows PL/UCL/H2H).
+`deploy-top10`, aucune collision avec les workflows PL/UCL/H2H). Un **instantané embarqué**
+(`FALLBACK_DATA` dans le HTML) sert au premier lancement hors-ligne ; il est régénéré après
+chaque mise à jour des sources.
 
 ---
 
@@ -107,11 +125,12 @@ python3 -m http.server 8000             # puis http://localhost:8000/top10/
 
 ## 6. Limites connues
 
-- Le CSV de football-data.co.uk ne numérote pas les journées : les affiches sont groupées **par
-  date** (le libellé de journée n'apparaît pas).
-- Un report/annulation d'un match reste présent dans le CSV jusqu'à correction de la source ;
-  les cages d'un match annulé ne sont pas comptées (score absent).
+- Les affiches proviennent du calendrier de la source : un report/annulation reste présent
+  jusqu'à correction de la source ; les cages d'un match annulé ne sont pas comptées
+  (score absent).
 - Début de saison : les moyennes par championnat sont volatiles (l'échantillon J est affiché) ;
   la règle reste la même mais la référence bouge d'une journée à l'autre.
 - Les matchs de coupes nationales ou d'Europe ne sont **pas** inclus : seuls les matchs de
   championnat alimentent les moyennes et les verdicts.
+- Si open-matchday est indisponible, le secours football-data.co.uk ne fournit pas toujours les
+  numéros de journée (les affiches restent groupées par date).
