@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - 'top10/**'
+      - 'top10-classic/**'
       - 'scripts/update_top10_data.py'
       - '.github/workflows/update-top10-data.yml'
 
@@ -89,11 +90,16 @@ jobs:
         run: |
           set -e
           cd .deploy
-          mkdir -p top10/data
+          mkdir -p top10/data top10-classic/data
           cp ../top10/index.html ../top10/manifest.webmanifest ../top10/sw.js \
              ../top10/icon-192.png ../top10/icon-512.png \
              ../top10/apple-touch-icon.png top10/
           cp ../data/top10-europe.json top10/data/top10-europe.json
+          # version comparative (modèle ancien) : mêmes données, verdicts opposés
+          cp ../top10-classic/index.html ../top10-classic/manifest.webmanifest ../top10-classic/sw.js \
+             ../top10-classic/icon-192.png ../top10-classic/icon-512.png \
+             ../top10-classic/apple-touch-icon.png top10-classic/
+          cp ../data/top10-europe.json top10-classic/data/top10-europe.json
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

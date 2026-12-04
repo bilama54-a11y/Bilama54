@@ -89,6 +89,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   les 10 meilleurs clubs européens (coefficients UEFA) en championnat, CS/m vs **moyenne de leur
   championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5, verdicts automatiques des
   affiches à venir, analyseur Poisson/EV/Kelly, `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
+- **[`top10-classic/index.html`](top10-classic/index.html)** — **Top 10 Cages — MODÈLE ANCIEN** (déployé sur `/top10-classic/`) :
+  version comparative conservant la règle d'avant audit (somme < moyenne → Under 3.5 · somme > → Over 1.5) :
+  mêmes données que `/top10/`, verdicts opposés, design bordeaux/or + bandeau « MODÈLE ANCIEN », stockage `t10c_*` isolé,
+  APK séparé `com.bilama54.top10classic` installable à côté de l'app corrigée.
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
