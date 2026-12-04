@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Conserver le site gh-pages existant et y ajouter MatchLab, sans changer de branche."""
 import argparse
+import json
 import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
@@ -8,7 +9,26 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab'):
+def public_free(data):
+    """Liste blanche : exclure le cache interne et tout champ privé inattendu."""
+    if data.get('schemaVersion') != 1 or data.get('mode') != 'free' or not isinstance(data.get('fixtures'), list):
+        raise ValueError('Instantané gratuit invalide : publication annulée.')
+    allowed = ('schemaVersion', 'mode', 'status', 'updatedAt', 'source', 'sources', 'message',
+               'warnings', 'configuredFootballData')
+    output = {k: data[k] for k in allowed if k in data}
+    metadata = ('id', 'name', 'season', 'sourceId', 'collectedAt', 'status', 'matchesInSeason', 'invalidRows', 'latestResultAt')
+    output['leagues'] = [{k: row[k] for k in metadata if k in row} for row in data.get('leagues', [])]
+    fixture_keys = ('id', 'date', 'homeId', 'awayId', 'home', 'away', 'score', 'status', 'leagueId',
+                    'league', 'simulated', 'collectedAt', 'sourceId', 'source', 'stats', 'statsBasis', 'history', 'dataIssues')
+    output['fixtures'] = []
+    for row in data['fixtures']:
+        if row.get('simulated') is not False or row.get('sourceId') not in ('openligadb', 'football-data.org'):
+            raise ValueError('Une simulation ne peut pas être publiée comme un match réel.')
+        output['fixtures'].append({k: row[k] for k in fixture_keys if k in row})
+    return output
+
+
+def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab', free_data=None):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError('Le dossier de sortie doit être vide pour éviter de conserver des fichiers périmés.')
     destination.mkdir(parents=True, exist_ok=True)
@@ -37,10 +57,12 @@ def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab'):
     if output_app.exists():
         shutil.rmtree(output_app)
     output_app.mkdir()
-    for name in ('index.html', 'app.mjs', 'model.mjs', 'stats.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest'):
+    for name in ('index.html', 'app.mjs', 'model.mjs', 'stats.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest', 'free-data.mjs'):
         shutil.copyfile(app / name, output_app / name)
     (output_app / 'data').mkdir()
     shutil.copyfile(app / 'data' / 'demo.json', output_app / 'data' / 'demo.json')
+    payload = public_free(json.loads(Path(free_data or app / 'data' / 'free.json').read_text(encoding='utf-8')))
+    (output_app / 'data' / 'free.json').write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     (destination / '.nojekyll').touch()
     return output_app
 
@@ -49,6 +71,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('destination', type=Path)
+    parser.add_argument('--free-data', type=Path, help='Instantané collecté, sans clé API')
     options = parser.parse_args()
-    path = build(options.archive, options.destination)
+    path = build(options.archive, options.destination, free_data=options.free_data)
     print(f'Site existant préservé ; MatchLab ajouté dans {path}')

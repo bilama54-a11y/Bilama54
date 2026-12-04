@@ -30,7 +30,17 @@ async function main() {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    const unavailable={schemaVersion:1,mode:'free',status:'unavailable',fixtures:[],leagues:[],message:'Collecte indisponible (test navigateur).'};
+    await page.route('**/data/free.json',r=>r.fulfill({json:unavailable}));
     await page.goto(base);
+    await page.locator('#empty-state').waitFor();
+    await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
+    assert.equal(await page.locator('#mode').inputValue(),'free');
+    assert.equal(await page.locator('#match-content').isVisible(),false);
+    assert.equal(await page.locator('#demo-notice').isVisible(),false);
+    const freeAxe = await new AxeBuilder({page}).analyze();
+    assert.deepEqual(freeAxe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})), []);
+    await page.locator('#mode').selectOption('demo');
     await page.locator('.prob-row').first().waitFor();
     const axe = await new AxeBuilder({page}).analyze();
     assert.deepEqual(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})), []);
@@ -51,6 +61,9 @@ async function main() {
     await page.locator('[data-view="journal"]').click();
     assert.equal(await page.locator('.journal-item').count(),1);
     await page.reload();
+    await page.locator('#empty-state').waitFor();
+    await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
+    await page.locator('#mode').selectOption('demo');
     await page.locator('.prob-row').first().waitFor();
     assert.equal(await page.locator('#journal-count').innerText(),'1');
     await page.locator('#capture-button').click();
@@ -81,8 +94,59 @@ async function main() {
     await page.locator('#mode').selectOption('live');
     await page.waitForFunction(()=>document.querySelector('#mode').value==='demo');
     assert.match(await page.locator('#source-pill').innerText(),/démonstration/);
+    // Le mode gratuit lit un seul fichier statique, pas les routes API-Football.
+    let apiCalls=0;
+    page.on('request',r=>{if(r.url().includes('/api/'))apiCalls++;});
+    const tomorrow=new Date(Date.now()+86400000).toISOString();
+    const nextDay=new Date(Date.now()+2*86400000).toISOString();
+    const freeFixture={...fixture,id:'oldb-9876',status:'NS',score:[null,null],leagueId:'78',league:'Bundesliga',
+      sourceId:'openligadb',source:'OpenLigaDB',date:tomorrow,collectedAt:new Date().toISOString(),stats:{},dataIssues:[]};
+    const free={schemaVersion:1,mode:'free',status:'ready',fixtures:[freeFixture,{...freeFixture,id:'oldb-9877',date:nextDay}],
+      leagues:[{id:'78',name:'Bundesliga',sourceId:'openligadb',collectedAt:freeFixture.collectedAt,status:'ready'}]};
+    await page.route('**/data/free.json',r=>r.fulfill({json:free}));
+    await page.locator('#league').selectOption('all');
+    await page.locator('#mode').selectOption('free');
+    await page.waitForFunction(()=>document.querySelector('#source-pill').innerText.includes('réelles gratuites')&&!document.querySelector('#refresh').disabled);
+    await page.locator('.prob-row').first().waitFor();
+    assert.equal(await page.locator('#date').inputValue(),tomorrow.slice(0,10));
+    assert.equal(await page.locator('.fixture-card').count(),1);
+    assert.equal(await page.locator('#demo-notice').isVisible(),false);
+    assert.match(await page.locator('#hero-quality').innerText(),/OpenLigaDB/);
+    await page.locator('[data-tab="stats"]').click();
+    assert.match(await page.locator('#stats-rows').innerText(),/N\/D/);
+    await page.locator('[data-tab="overview"]').click();
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900});
+      for(const view of ['analysis','sources']){
+        await page.locator(`[data-view="${view}"]`).click();
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Gratuit : débordement ${width}px : ${view}`);
+      }
+    }
+    await page.locator('[data-view="analysis"]').click();
+    const realAxe=await new AxeBuilder({page}).analyze();
+    assert.deepEqual(realAxe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
+    await page.locator('#date').fill(nextDay.slice(0,10));
+    await page.locator('.fixture-card[data-fixture="oldb-9877"]').waitFor();
+    await page.locator('#league').selectOption('61');
+    await page.locator('#empty-state').waitFor();
+    await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
+    assert.equal(await page.locator('#match-content').isVisible(),false);
+    await page.locator('#league').selectOption('all');
+    await page.locator('.prob-row').first().waitFor();
+    free.fixtures.forEach(f=>f.collectedAt=new Date(Date.now()-49*3600000).toISOString());
+    free.leagues[0].collectedAt=free.fixtures[0].collectedAt;
+    await page.locator('#refresh').click();
+    await page.locator('#recommendation h2').filter({hasText:'Pas de pari.'}).waitFor();
+    assert.match(await page.locator('#free-status-title').innerText(),/périmées/);
+    assert.equal(await page.locator('#save-pick').isDisabled(),true);
+    await page.route('**/data/free.json',r=>r.fulfill({status:503,json:{error:'Panne test'}}));
+    await page.locator('#refresh').click();
+    await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
+    assert.equal(await page.locator('#mode').inputValue(),'free');
+    assert.equal(await page.locator('#demo-notice').isVisible(),false);
+    assert.equal(apiCalls,0);
     assert.deepEqual(errors,[]);
-    console.log('OK : accessibilité initiale, 5 formats, navigation, 12 marchés, journal persistant, captures, API simulée et abstention.');
+    console.log('OK : accessibilité initiale, 5 formats, navigation, 12 marchés, journal persistant, captures, API simulée, données gratuites statiques, filtres, N/D, panne et abstention.');
   } finally {
     if (browser) await browser.close();
     if (server) server.kill();

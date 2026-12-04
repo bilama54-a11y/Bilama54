@@ -67,3 +67,17 @@ test('captures : match terminé ne peut pas générer de pronostic',()=>{
  assert.deepEqual(capture.stats.xg,[2.38,1.83]);
  assert.equal(analyze(capture,updated,now).blocked,true);
 });
+
+test('source incomplète : aucune projection même avec assez de résultats',()=>{
+ const incomplete={...f,dataIssues:['Résultats antérieurs manquants.']};
+ const analysis=analyze(incomplete,updated,now);
+ assert.equal(analysis.blocked,true);
+ assert.ok(analysis.reasons.includes('Résultats antérieurs manquants.'));
+});
+test('résultats futurs antérieurs au match mais postérieurs à maintenant ignorés',()=>{
+ const future=structuredClone(f);
+ future.date='2026-12-10T12:00:00Z';
+ future.history.home=future.history.home.slice(0,5);
+ future.history.home.push({date:'2026-12-05T12:00:00Z',status:'FT',gf:2,ga:0});
+ assert.equal(analyze(future,updated,now).blocked,true);
+});

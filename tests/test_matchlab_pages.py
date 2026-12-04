@@ -33,6 +33,8 @@ class PagesTests(unittest.TestCase):
             self.assertEqual((output / 'h2h/index.html').read_text(), 'H2H')
             self.assertTrue((output / 'data/pl.json').exists())
             self.assertTrue((output / 'matchlab/data/demo.json').exists())
+            self.assertTrue((output / 'matchlab/data/free.json').exists())
+            self.assertTrue((output / 'matchlab/free-data.mjs').exists())
             self.assertTrue((output / 'matchlab/app.mjs').exists())
             self.assertFalse((output / '.github').exists())
             self.assertFalse((output / 'scripts').exists())
