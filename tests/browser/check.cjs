@@ -157,10 +157,11 @@ async function main() {
       const date=new Date(Date.now()-(i+1)*86400000).toISOString().slice(0,10).split('-').reverse().join('/');
       return `${div},${date},Test A,Test B,2,1,H,1.8,0.9,12,8,5,3,6,2,10,11,1,2,0,0`;
     }).join('\n');
-    await page.locator('#local-files').setInputFiles([{name:'F1.csv',mimeType:'text/csv',buffer:Buffer.from(localCSV('F1'))},{name:'E0.csv',mimeType:'text/csv',buffer:Buffer.from(localCSV('E0'))}]);
-    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('16 matchs distincts'));
+    const localDivisions={F1:'61',E0:'39',SP1:'140',I1:'135',D1:'78',P1:'94',N1:'88'};
+    await page.locator('#local-files').setInputFiles(Object.keys(localDivisions).map(div=>({name:div+'.csv',mimeType:'text/csv',buffer:Buffer.from(localCSV(div))})));
+    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('56 matchs distincts'));
     await page.locator('#local-fixture-form').waitFor();
-    assert.equal(await page.locator('#local-league option').count(),2);
+    assert.equal(await page.locator('#local-league option').count(),7);
     assert.equal(await page.locator('#hero-status').innerText(),'MATCH TERMINÉ');
     assert.equal(await page.locator('#save-pick').isDisabled(),true);
     await page.locator('#local-fixture-form button[type="submit"]').click();
@@ -180,6 +181,22 @@ async function main() {
     }
     const localAxe=await new AxeBuilder({page}).analyze();
     assert.deepEqual(localAxe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
+    for(const leagueId of Object.values(localDivisions)){
+      await page.locator('#local-league').selectOption(leagueId);
+      assert.equal(await page.locator('#local-complete').isChecked(),false);
+      assert.equal(await page.locator('#local-home option').count(),2);
+      await page.locator('#local-complete').check();
+      await page.locator('#local-fixture-form button[type="submit"]').click();
+      await page.locator('.prob-row').first().waitFor();
+      assert.equal(await page.locator('#league').inputValue(),leagueId);
+      assert.equal(await page.locator('.fixture-card').count(),1);
+      await page.locator('[data-tab="markets"]').click();
+      assert.equal(await page.locator('#markets-body tr').count(),12);
+    }
+    // Le huitième fichier est refusé sans supprimer les sept imports valides.
+    await page.locator('#local-files').setInputFiles(Array.from({length:8},(_,i)=>({name:`extra-${i}.csv`,mimeType:'text/csv',buffer:Buffer.from(localCSV('F1'))})));
+    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('Import refusé'));
+    assert.equal(await page.locator('#local-league option').count(),7);
     // Un échec d’import est atomique et conserve l’ancien jeu de données.
     await page.locator('#local-files').setInputFiles({name:'invalid.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
     await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('Import refusé'));
@@ -190,6 +207,15 @@ async function main() {
     assert.equal(await page.locator('#local-fixture-form').isVisible(),false);
     page.off('request',record);
     assert.deepEqual(localRequests,[]);
+    // Les ligues CSV seules ne sont pas proposées comme sources automatiques.
+    await page.locator('#mode').selectOption('local');
+    await page.locator('#league').selectOption('94');
+    await page.route('**/data/free.json',r=>r.fulfill({json:unavailable}));
+    await page.locator('#mode').selectOption('free');
+    await page.waitForFunction(()=>document.querySelector('#source-pill').innerText.includes('réelles gratuites')&&!document.querySelector('#refresh').disabled);
+    assert.equal(await page.locator('#league').inputValue(),'all');
+    assert.equal(await page.locator('#league option[value="94"]').isDisabled(),true);
+    assert.equal(await page.locator('#league option[value="88"]').isDisabled(),true);
     await page.reload();
     await page.locator('#empty-state').waitFor();
     assert.equal(await page.locator('#mode').inputValue(),'free');

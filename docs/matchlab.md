@@ -36,8 +36,10 @@ la publication. La démonstration est disponible séparément dans le sélecteur
 
 ## Import personnel CSV, sans abonnement
 
-Depuis la page Analyse, cliquer sur **Importer mes CSV gratuitement**, puis choisir F1.csv
-(Ligue 1) et/ou E0.csv (Premier League), de la même saison. Le mode **Mes fichiers CSV · privé**
+Depuis la page Analyse, cliquer sur **Importer mes CSV gratuitement**, puis choisir de 1 à 7 CSV
+de la même saison : F1 (Ligue 1), E0 (Premier League), SP1 (LaLiga), I1 (Serie A),
+D1 (Bundesliga), P1 (Primeira Liga) et N1 (Eredivisie). Une nouvelle sélection remplace
+le lot précédent : sélectionner ensemble tous les fichiers à utiliser. Le mode **Mes fichiers CSV · privé**
 est également accessible dans le sélecteur Source. Pas de compte, clé ou service de conversion.
 
 - Lecture locale avec `File.text()`, sans envoi réseau, backend, stockage persistant ou publication.
@@ -55,12 +57,15 @@ est également accessible dans le sélecteur Source. Pas de compte, clé ou serv
 ### Contenu et contrôles
 
 Le parseur prend en charge UTF-8/BOM, virgule ou point-virgule, CRLF et guillemets CSV, avec une
-limite de deux fichiers de 2 Mo chacun et 20 000 lignes chacun. En-têtes uniques, dates réelles
-JJ/MM/AAAA, division F1/E0, équipes distinctes, scores finaux entiers de 0 à 20, cohérence FTR si
+limite de sept fichiers de 2 Mo chacun et 20 000 lignes chacun. En-têtes uniques, dates réelles
+JJ/MM/AAAA, division F1/E0/SP1/I1/D1/P1/N1, équipes distinctes, scores finaux entiers de 0 à 20, cohérence FTR si
 présent. Les scores absents ne deviennent pas zéro ; un conflit de doublons ou un mélange de
 saisons annule l’import entier. Les doublons identiques sont ignorés. Aucun HTML ou code issu
 ultérieurement des cellules n’est exécuté ; les noms sont échappés à l’affichage. Un CSV mal formé
-ne remplace pas le dernier import valide.
+ne remplace pas le dernier import valide. Les noms de championnats viennent du même registre
+que le parseur. Les historiques et moyennes sont strictement séparés par championnat, même
+si deux équipes ont le même nom dans différents CSV. Les options Portugal/Pays-Bas du filtre
+général sont réservées au mode CSV : elles n’activent aucun nouveau collecteur automatique.
 
 Les colonnes HxG/AxG, HS/AS, HST/AST, HF/AF, HC/AC, HY/AY et HR/AR alimentent respectivement
 xG, tirs, tirs cadrés, fautes, corners, jaunes et rouges. Une valeur statistique absente ou invalide
@@ -91,6 +96,15 @@ Test local, fichiers non incorporés au dépôt : F1.csv contient 108 matchs / 1
 3 décembre 2026. Les sept paires d’indicateurs ci-dessus sont toutes renseignées et valides
 sur les 238 lignes. Aucun doublon détecté. Il s’agit d’une validation de structure et de présence,
 pas d’une certification des chiffres ou de l’exhaustivité des résultats.
+
+### Extension aux sept championnats
+
+Les sept fichiers transmis ont été lus ensemble localement le 4 décembre 2026 : **841 matchs**,
+zéro doublon et zéro valeur absente/invalide parmi les sept paires d’indicateurs prises en charge.
+Répartition : F1 108, E0 130, SP1 141, I1 130, D1 99, P1 107 et N1 126. Les derniers résultats
+sont datés respectivement des 29 novembre, 3 décembre, 2 décembre, 30 novembre, 29 novembre,
+30 novembre et 29 novembre. Les données brutes ne font pas partie du dépôt. Les tests techniques
+de calcul par championnat ne certifient pas les chiffres source, l’exhaustivité du lot ou les pronostics.
 
 ## Collecte gratuite sans serveur permanent
 

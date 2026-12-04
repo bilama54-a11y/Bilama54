@@ -1,5 +1,5 @@
 import { analyze, markets, expectedValue } from './model.mjs';
-import { importLocalFiles, localTeams, buildLocalFixture } from './local-data.mjs';
+import { importLocalFiles, localTeams, buildLocalFixture, localLeagues, maxLocalFiles } from './local-data.mjs';
 import { groups } from './stats.mjs';
 import { validateFreeSnapshot, unavailableSnapshot, snapshotHealth, initialFreeDate, freeSources } from './free-data.mjs';
 
@@ -30,7 +30,7 @@ const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 let dataset, selected, result, category=0, tab='overview', activeView='analysis', busy=false, generation=0;
 let toastTimer, localData;
-const leagueNames = {'61':'Ligue 1','39':'Premier League','140':'LaLiga','135':'Serie A','78':'Bundesliga','2':'Champions League'};
+const leagueNames = {...Object.fromEntries(Object.values(localLeagues).map(l=>[l.id,l.name])),'2':'Champions League'};
 let journal=[];
 try { const saved=JSON.parse(localStorage.getItem('matchlab-journal-v1')||'[]'); if(Array.isArray(saved)) journal=saved.filter(x=>x&&typeof x.id==='string'&&typeof x.home==='string'&&typeof x.away==='string'&&typeof x.market==='string').slice(0,500); } catch { /* Le stockage privé peut être indisponible. */ }
 $('journal-count').textContent=journal.length;
@@ -86,6 +86,7 @@ function renderFreeStatus(){
 }
 function renderSourceState(){
  const mode=dataset?.mode||$('mode').value;
+ $('league').querySelectorAll('[data-local-only]').forEach(option=>{option.hidden=option.disabled=mode!=='local';});
  $('demo-notice').hidden=mode!=='demo';
  $('local-import-panel').hidden=mode!=='local';
  $('free-notice').hidden=mode!=='free';
@@ -121,6 +122,7 @@ async function loadData(){
  if(busy) return;
  const token=++generation;
  const requested=$('mode').value;
+ if(requested!=='local'&&$('league').selectedOptions[0]?.hasAttribute('data-local-only'))$('league').value='all';
  const previousId=selected?.id;
  const autoDate=!dataset||dataset.mode!==requested;
  setBusy(true);
@@ -289,7 +291,7 @@ $('local-files').onchange=async()=>{
  if(!files.length)return;
  setBusy(true);
  try{
-  if(files.length>2||files.some(f=>f.size>2*1024*1024))throw new Error('Choisissez au plus deux CSV de moins de 2 Mo chacun.');
+  if(files.length>maxLocalFiles||files.some(f=>f.size>2*1024*1024))throw new Error('Choisissez au plus sept CSV de moins de 2 Mo chacun.');
   const imported=importLocalFiles(await Promise.all(files.map(async file=>({name:file.name,text:await file.text()}))));
   localData=imported;
   const ids=[...new Set(imported.games.map(g=>g.leagueId))];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseCSV,importLocalFiles,buildLocalFixture,localTeams} from '../matchlab/local-data.mjs';
+import {parseCSV,importLocalFiles,buildLocalFixture,localTeams,localLeagues} from '../matchlab/local-data.mjs';
 import {analyze} from '../matchlab/model.mjs';
 const now=Date.parse('2026-12-04T21:00:00Z');
 const headers='Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HxG,AxG,HS,AS,HST,AST,HC,AC,HF,AF,HY,AY,HR,AR';
@@ -61,8 +61,29 @@ test('aucune fuite temporelle depuis un résultat daté d’aujourd’hui',()=>{
  assert.equal(analyze(f,f.collectedAt,now).blocked,true);
 });
 test('limites de taille et nombre, aucune dépendance réseau ou stockage',()=>{
- assert.throws(()=>importLocalFiles([],now));assert.throws(()=>importLocalFiles(Array(3).fill({text:csv()}),now));
+ assert.throws(()=>importLocalFiles([],now));assert.throws(()=>importLocalFiles(Array(8).fill({text:csv()}),now));
  assert.throws(()=>parseCSV('x'.repeat(2*1024*1024+1)));
  const source=readFileSync(new URL('../matchlab/local-data.mjs',import.meta.url),'utf8');
  assert.doesNotMatch(source,/\bfetch\s*\(|XMLHttpRequest|localStorage|indexedDB/);
+});
+
+test('sept championnats : identifiants distincts, noms et calculs isolés malgré les mêmes équipes',()=>{
+ const files=Object.keys(localLeagues).map((div,i)=>({name:div+'.csv',text:csv(div).replaceAll(',2,1,H,',`,${i+2},1,H,`)}));
+ const data=importLocalFiles(files,now);
+ assert.equal(data.games.length,56);assert.equal(data.reports.length,7);assert.equal(data.duplicates,0);
+ assert.equal(new Set(data.games.map(g=>g.leagueId)).size,7);
+ for(const [i,league] of Object.values(localLeagues).entries()){
+  const f=buildLocalFixture(data,{...options,leagueId:league.id},now);
+  assert.equal(f.league,league.name);assert.equal(f.history.home.length,8);
+  assert.ok(f.history.home.every(r=>r.gf===i+2));
+  assert.equal(analyze(f,f.collectedAt,now).blocked,false);
+ }
+});
+test('nouveaux championnats seuls et N/D quand les xG ne sont pas fournis',()=>{
+ for(const div of ['SP1','I1','D1','P1','N1']){
+  const data=importLocalFiles([{text:csv(div).replaceAll(',1.8,0.9,',',,,')}],now);
+  const f=buildLocalFixture(data,{...options,leagueId:localLeagues[div].id},now);
+  assert.deepEqual(f.stats.xg,[null,null]);assert.equal(f.coverage[0].xg,0);
+  assert.equal(analyze(f,f.collectedAt,now).blocked,false);
+ }
 });
