@@ -265,8 +265,8 @@ def build(previous: dict) -> dict:
     played_pairs: set[tuple[str, str]] = set()  # (id domicile, id extérieur)
     total_played = 0
     for ev in sorted(events, key=lambda e: (e["date"], e["time"])):
-        if ev["seasonType"] not in (14534, 1, None):
-            continue  # on ne garde que la League Phase
+        # endpoint limité à uefa.champions + fenêtre sept->janv. : uniquement la phase de ligue.
+        # (pas de filtre sur season.type : l'identifiant ESPN change selon la saison)
         h = resolve(ev["home"], by_norm)
         a = resolve(ev["away"], by_norm)
         if h not in teams or a not in teams:
@@ -294,10 +294,30 @@ def build(previous: dict) -> dict:
     )
 
     if not splits_ok:
-        print("[WARN] splits incomplets : estimation à partir des totaux", file=sys.stderr)
+        print("[WARN] splits incomplets : report des splits publiés ou estimation", file=sys.stderr)
     for t in teams.values():
         prev_t = meta.get(t["id"], {})
         if not splits_ok:
+            ph = prev_t.get("home") or {}
+            pa = prev_t.get("away") or {}
+            carry_ok = (
+                prev_t.get("mp") == t["mp"]
+                and ph.get("mp", 0) + pa.get("mp", 0) == t["mp"]
+                and ph.get("gf", 0) + pa.get("gf", 0) == t["gf"]
+                and ph.get("ga", 0) + pa.get("ga", 0) == t["ga"]
+                and ph.get("pts", 0) + pa.get("pts", 0) == t["pts"]
+            )
+            if carry_ok:
+                # nombre de matchs inchangé et totaux cohérents : on reporte les splits
+                # publiés tels quels (exactitude préservée, y compris les cages)
+                for side, pl in (("home", ph), ("away", pa)):
+                    t[side] = {k: pl.get(k, 0) for k in ("mp", "w", "d", "l", "gf", "ga", "pts", "cs")}
+                t["cs"] = t["home"]["cs"] + t["away"]["cs"]
+                t["form"] = prev_t.get("form", "")
+                if prev_t.get("splitsEstimated"):
+                    t["splitsEstimated"] = True  # on reporte, on ne guérit pas
+                t.pop("results", None)
+                continue
             mp = t["mp"] or 1
             hp = round(mp / 2)
             ap = mp - hp
@@ -307,20 +327,22 @@ def build(previous: dict) -> dict:
             t["away"] = {"mp": ap, "w": 0, "d": 0, "l": 0,
                          "gf": t["gf"] - t["home"]["gf"], "ga": t["ga"] - t["home"]["ga"],
                          "pts": 0, "cs": 0}
-            t["splitsEstimated"] = True
-            # cages inviolées : report de l'instantané précédent (proportionnel aux matchs)
+            # cages inviolées : extrapolation proportionnelle aux matchs joués
             pcs = int(prev_t.get("cs", 0) or 0)
             pmp = int(prev_t.get("mp", 0) or 0)
             if pmp and t["mp"] and t["mp"] != pmp:
                 pcs = int(round(pcs * t["mp"] / pmp))
-            hcs = int(round(pcs * hp / max(1, hp + ap))) if (hp + ap) else 0
+            hcs = min(pcs, int(round(pcs * hp / max(1, hp + ap))))
             t["cs"] = pcs
             t["home"]["cs"] = hcs
             t["away"]["cs"] = pcs - hcs
+            t["splitsEstimated"] = True
+            t["form"] = prev_t.get("form", "")
+            t.pop("results", None)
         else:
             # couverture complète : le comptage match par match fait foi
             t["cs"] = t["home"]["cs"] + t["away"]["cs"]
-        t["form"] = "".join(t.pop("results")[-5:])
+            t["form"] = "".join(t.pop("results")[-5:])
 
     ordered = sorted(
         teams.values(),
@@ -374,7 +396,7 @@ def build(previous: dict) -> dict:
         "matchesPlayed": matches_played,
         "totalCleanSheets": sum(t["cs"] for t in teams.values()),
         "source": f"ESPN — League Phase J{matchday}",
-        "splitsEstimated": not splits_ok,
+        "splitsEstimated": any(t.get("splitsEstimated") for t in teams.values()),
         "teams": ordered,
         "fixtures": fixtures[:120],
     }

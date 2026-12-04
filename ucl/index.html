@@ -1122,7 +1122,7 @@ function renderAnalysis() {
     $('#verdictScore').textContent = fmt2(c.sum);
     $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name + ' · cages inviolées (dom + ext)';
 
-    const staleSplits = state.data.teams.some(t => t.home && t.away && (t.home.mp + t.away.mp) !== t.mp);
+    const staleSplits = !!state.data.splitsEstimated || state.data.teams.some(t => t.splitsStale);
     $('#projBox').innerHTML =
       (staleSplits ? '<div class="kv" style="color:#ffd08a"><span>⚠️ Splits Dom/Ext estimés</span><span>CS partiellement estimés</span></div>' : '') +
       '<div class="kv"><span>Projection de buts</span><span>' + fmt2(a.proj) + '</span></div>' +
@@ -1163,7 +1163,7 @@ function renderAnalysis() {
   $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name + ' · ' +
     (a.mode === 'global' ? 'moyennes globales' : 'splits Domicile/Extérieur');
 
-  const staleSplits = state.data.teams.some(t => t.home && t.away && (t.home.mp + t.away.mp) !== t.mp);
+  const staleSplits = !!state.data.splitsEstimated || state.data.teams.some(t => t.splitsStale);
   const staleWarn = (a.mode === 'split' && staleSplits)
     ? '<div class="kv" style="color:#ffd08a"><span>⚠️ Splits Dom/Ext estimés</span><span>mode Global conseillé</span></div>'
     : '';
