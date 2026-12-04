@@ -7,7 +7,7 @@
   "matchday": 5,
   "matchesPlayed": 90,
   "source": "ESPN — League Phase J5",
-  "splitsEstimated": true,
+  "splitsEstimated": false,
   "teams": [
     {
       "id": "real-madrid",
@@ -25,25 +25,27 @@
       "ga": 8,
       "pts": 15,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 7,
-        "ga": 3,
-        "pts": 0
-      },
-      "away": {
         "mp": 3,
-        "w": 0,
+        "w": 3,
         "d": 0,
         "l": 0,
         "gf": 11,
-        "ga": 5,
-        "pts": 0
+        "ga": 3,
+        "pts": 9,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "away": {
+        "mp": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0,
+        "gf": 7,
+        "ga": 5,
+        "pts": 6,
+        "cs": 0
+      },
+      "form": "WWWWW",
+      "cs": 0
     },
     {
       "id": "paris-saint-germain",
@@ -61,25 +63,27 @@
       "ga": 7,
       "pts": 13,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
+        "mp": 3,
+        "w": 2,
+        "d": 1,
         "l": 0,
-        "gf": 9,
-        "ga": 3,
-        "pts": 0
+        "gf": 12,
+        "ga": 5,
+        "pts": 7,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 13,
-        "ga": 4,
-        "pts": 0
+        "gf": 10,
+        "ga": 2,
+        "pts": 6,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWWWD",
+      "cs": 1
     },
     {
       "id": "como",
@@ -97,25 +101,27 @@
       "ga": 6,
       "pts": 12,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 3,
         "d": 0,
         "l": 0,
-        "gf": 8,
+        "gf": 9,
         "ga": 2,
-        "pts": 0
+        "pts": 9,
+        "cs": 1
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 12,
+        "l": 1,
+        "gf": 11,
         "ga": 4,
-        "pts": 0
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WLWWW",
+      "cs": 1
     },
     {
       "id": "barcelona",
@@ -134,24 +140,26 @@
       "pts": 12,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 7,
-        "ga": 3,
-        "pts": 0
+        "gf": 8,
+        "ga": 1,
+        "pts": 6,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 2,
         "d": 0,
-        "l": 0,
-        "gf": 11,
-        "ga": 4,
-        "pts": 0
+        "l": 1,
+        "gf": 10,
+        "ga": 6,
+        "pts": 6,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWLWW",
+      "cs": 1
     },
     {
       "id": "liverpool",
@@ -170,24 +178,26 @@
       "pts": 12,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 7,
+        "gf": 6,
         "ga": 4,
-        "pts": 0
+        "pts": 6,
+        "cs": 0
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 2,
         "d": 0,
-        "l": 0,
-        "gf": 10,
+        "l": 1,
+        "gf": 11,
         "ga": 6,
-        "pts": 0
+        "pts": 6,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWWLW",
+      "cs": 1
     },
     {
       "id": "real-betis",
@@ -206,24 +216,26 @@
       "pts": 12,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
         "gf": 4,
         "ga": 2,
-        "pts": 0
+        "pts": 6,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 2,
         "d": 0,
-        "l": 0,
+        "l": 1,
         "gf": 6,
         "ga": 4,
-        "pts": 0
+        "pts": 6,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWWLW",
+      "cs": 2
     },
     {
       "id": "arsenal",
@@ -242,24 +254,26 @@
       "pts": 11,
       "home": {
         "mp": 2,
-        "w": 0,
-        "d": 0,
+        "w": 1,
+        "d": 1,
         "l": 0,
         "gf": 4,
-        "ga": 2,
-        "pts": 0
+        "ga": 1,
+        "pts": 4,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
-        "d": 0,
+        "w": 2,
+        "d": 1,
         "l": 0,
         "gf": 5,
-        "ga": 2,
-        "pts": 0
+        "ga": 3,
+        "pts": 7,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWDWD",
+      "cs": 2
     },
     {
       "id": "manchester-city",
@@ -277,25 +291,27 @@
       "ga": 9,
       "pts": 10,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 6,
-        "ga": 4,
-        "pts": 0
+        "mp": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "gf": 9,
+        "ga": 7,
+        "pts": 4,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 8,
-        "ga": 5,
-        "pts": 0
+        "gf": 5,
+        "ga": 2,
+        "pts": 6,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WLWWD",
+      "cs": 1
     },
     {
       "id": "sporting-cp",
@@ -313,25 +329,27 @@
       "ga": 6,
       "pts": 10,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 2,
-        "pts": 0
+        "mp": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "gf": 7,
+        "ga": 6,
+        "pts": 4,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 6,
-        "ga": 4,
-        "pts": 0
+        "gf": 3,
+        "ga": 0,
+        "pts": 6,
+        "cs": 2
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWLWD",
+      "cs": 2
     },
     {
       "id": "borussia-dortmund",
@@ -350,24 +368,26 @@
       "pts": 10,
       "home": {
         "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 2,
-        "pts": 0
-      },
-      "away": {
-        "mp": 3,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
         "gf": 5,
-        "ga": 4,
-        "pts": 0
+        "ga": 3,
+        "pts": 6,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "away": {
+        "mp": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "gf": 3,
+        "ga": 3,
+        "pts": 4,
+        "cs": 0
+      },
+      "form": "WLWWD",
+      "cs": 0
     },
     {
       "id": "aston-villa",
@@ -386,24 +406,26 @@
       "pts": 9,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 5,
-        "ga": 3,
-        "pts": 0
+        "gf": 9,
+        "ga": 1,
+        "pts": 6,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 7,
-        "ga": 4,
-        "pts": 0
+        "l": 2,
+        "gf": 3,
+        "ga": 6,
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWWLL",
+      "cs": 1
     },
     {
       "id": "inter-milan",
@@ -421,25 +443,27 @@
       "ga": 6,
       "pts": 9,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 2,
-        "pts": 0
-      },
-      "away": {
         "mp": 3,
-        "w": 0,
+        "w": 2,
         "d": 0,
-        "l": 0,
+        "l": 1,
         "gf": 6,
         "ga": 4,
-        "pts": 0
+        "pts": 6,
+        "cs": 2
       },
-      "form": "",
-      "splitsEstimated": true
+      "away": {
+        "mp": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1,
+        "gf": 4,
+        "ga": 2,
+        "pts": 3,
+        "cs": 1
+      },
+      "form": "LLWWW",
+      "cs": 3
     },
     {
       "id": "club-brugge",
@@ -457,25 +481,27 @@
       "ga": 10,
       "pts": 9,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 4,
-        "pts": 0
+        "l": 2,
+        "gf": 5,
+        "ga": 6,
+        "pts": 3,
+        "cs": 1
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 7,
-        "ga": 6,
-        "pts": 0
+        "gf": 6,
+        "ga": 4,
+        "pts": 6,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWWWL",
+      "cs": 1
     },
     {
       "id": "galatasaray",
@@ -493,25 +519,27 @@
       "ga": 9,
       "pts": 9,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 2,
         "d": 0,
-        "l": 0,
+        "l": 1,
         "gf": 4,
         "ga": 4,
-        "pts": 0
+        "pts": 6,
+        "cs": 2
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 1,
         "d": 0,
-        "l": 0,
+        "l": 1,
         "gf": 5,
         "ga": 5,
-        "pts": 0
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LLWWW",
+      "cs": 2
     },
     {
       "id": "bayern-munich",
@@ -530,24 +558,26 @@
       "pts": 8,
       "home": {
         "mp": 2,
-        "w": 0,
-        "d": 0,
+        "w": 1,
+        "d": 1,
         "l": 0,
-        "gf": 5,
-        "ga": 3,
-        "pts": 0
+        "gf": 7,
+        "ga": 2,
+        "pts": 4,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 8,
-        "ga": 4,
-        "pts": 0
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "gf": 6,
+        "ga": 5,
+        "pts": 4,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WDDWL",
+      "cs": 2
     },
     {
       "id": "fenerbahce",
@@ -565,25 +595,27 @@
       "ga": 11,
       "pts": 8,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
+        "mp": 3,
+        "w": 1,
+        "d": 2,
         "l": 0,
-        "gf": 3,
-        "ga": 4,
-        "pts": 0
+        "gf": 6,
+        "ga": 5,
+        "pts": 5,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
-        "w": 0,
+        "mp": 2,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 7,
-        "pts": 0
+        "l": 1,
+        "gf": 1,
+        "ga": 6,
+        "pts": 3,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "DLDWW",
+      "cs": 1
     },
     {
       "id": "stuttgart",
@@ -602,24 +634,26 @@
       "pts": 7,
       "home": {
         "mp": 2,
-        "w": 0,
-        "d": 0,
+        "w": 1,
+        "d": 1,
         "l": 0,
-        "gf": 3,
+        "gf": 4,
         "ga": 2,
-        "pts": 0
+        "pts": 4,
+        "cs": 0
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 4,
+        "l": 2,
+        "gf": 3,
         "ga": 4,
-        "pts": 0
+        "pts": 3,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WWDLL",
+      "cs": 1
     },
     {
       "id": "atletico-madrid",
@@ -637,25 +671,27 @@
       "ga": 5,
       "pts": 7,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 2,
         "d": 0,
-        "l": 0,
-        "gf": 2,
+        "l": 1,
+        "gf": 4,
         "ga": 2,
-        "pts": 0
+        "pts": 6,
+        "cs": 2
       },
       "away": {
-        "mp": 3,
+        "mp": 2,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 4,
+        "d": 1,
+        "l": 1,
+        "gf": 2,
         "ga": 3,
-        "pts": 0
+        "pts": 1,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWDLW",
+      "cs": 2
     },
     {
       "id": "manchester-united",
@@ -674,24 +710,26 @@
       "pts": 7,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 2,
         "d": 0,
         "l": 0,
-        "gf": 4,
-        "ga": 4,
-        "pts": 0
+        "gf": 7,
+        "ga": 2,
+        "pts": 6,
+        "cs": 1
       },
       "away": {
         "mp": 3,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 6,
-        "ga": 6,
-        "pts": 0
+        "d": 1,
+        "l": 2,
+        "gf": 3,
+        "ga": 8,
+        "pts": 1,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WLLWD",
+      "cs": 1
     },
     {
       "id": "bodo-glimt",
@@ -709,25 +747,27 @@
       "ga": 9,
       "pts": 7,
       "home": {
+        "mp": 3,
+        "w": 2,
+        "d": 1,
+        "l": 0,
+        "gf": 2,
+        "ga": 0,
+        "pts": 7,
+        "cs": 3
+      },
+      "away": {
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 4,
-        "pts": 0
-      },
-      "away": {
-        "mp": 3,
-        "w": 0,
-        "d": 0,
-        "l": 0,
+        "l": 2,
         "gf": 3,
-        "ga": 5,
-        "pts": 0
+        "ga": 9,
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWLDW",
+      "cs": 3
     },
     {
       "id": "lask",
@@ -746,24 +786,26 @@
       "pts": 6,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 4,
-        "pts": 0
+        "l": 1,
+        "gf": 7,
+        "ga": 6,
+        "pts": 3,
+        "cs": 1
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 6,
-        "ga": 6,
-        "pts": 0
+        "l": 2,
+        "gf": 3,
+        "ga": 4,
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LLWWL",
+      "cs": 1
     },
     {
       "id": "porto",
@@ -781,25 +823,27 @@
       "ga": 7,
       "pts": 6,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 3,
-        "pts": 0
-      },
-      "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
+        "l": 2,
         "gf": 4,
         "ga": 4,
-        "pts": 0
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "away": {
+        "mp": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1,
+        "gf": 3,
+        "ga": 3,
+        "pts": 3,
+        "cs": 1
+      },
+      "form": "LLLWW",
+      "cs": 1
     },
     {
       "id": "rb-leipzig",
@@ -817,25 +861,27 @@
       "ga": 12,
       "pts": 6,
       "home": {
+        "mp": 3,
+        "w": 2,
+        "d": 0,
+        "l": 1,
+        "gf": 6,
+        "ga": 4,
+        "pts": 6,
+        "cs": 1
+      },
+      "away": {
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 5,
-        "pts": 0
+        "l": 2,
+        "gf": 2,
+        "ga": 8,
+        "pts": 0,
+        "cs": 0
       },
-      "away": {
-        "mp": 3,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 5,
-        "ga": 7,
-        "pts": 0
-      },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWLLW",
+      "cs": 1
     },
     {
       "id": "villarreal",
@@ -854,24 +900,26 @@
       "pts": 6,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 6,
-        "pts": 0
+        "l": 1,
+        "gf": 3,
+        "ga": 7,
+        "pts": 3,
+        "cs": 0
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 5,
-        "ga": 8,
-        "pts": 0
+        "l": 2,
+        "gf": 6,
+        "ga": 7,
+        "pts": 3,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWLLW",
+      "cs": 1
     },
     {
       "id": "roma",
@@ -890,24 +938,26 @@
       "pts": 5,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 5,
+        "l": 1,
+        "gf": 7,
         "ga": 4,
-        "pts": 0
+        "pts": 3,
+        "cs": 1
       },
       "away": {
         "mp": 3,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 7,
+        "d": 2,
+        "l": 1,
+        "gf": 5,
         "ga": 6,
-        "pts": 0
+        "pts": 2,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "DLWLD",
+      "cs": 1
     },
     {
       "id": "shakhtar-donetsk",
@@ -925,25 +975,27 @@
       "ga": 5,
       "pts": 4,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 2,
-        "pts": 0
+        "l": 2,
+        "gf": 3,
+        "ga": 3,
+        "pts": 3,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
+        "mp": 2,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 3,
-        "pts": 0
+        "d": 1,
+        "l": 1,
+        "gf": 1,
+        "ga": 2,
+        "pts": 1,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "DWLLL",
+      "cs": 0
     },
     {
       "id": "viking",
@@ -962,24 +1014,26 @@
       "pts": 4,
       "home": {
         "mp": 2,
-        "w": 0,
-        "d": 0,
+        "w": 1,
+        "d": 1,
         "l": 0,
-        "gf": 4,
-        "ga": 5,
-        "pts": 0
+        "gf": 7,
+        "ga": 4,
+        "pts": 4,
+        "cs": 0
       },
       "away": {
         "mp": 3,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 5,
-        "ga": 7,
-        "pts": 0
+        "l": 3,
+        "gf": 2,
+        "ga": 8,
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LDLWL",
+      "cs": 0
     },
     {
       "id": "napoli",
@@ -998,24 +1052,26 @@
       "pts": 4,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 5,
-        "pts": 0
+        "l": 1,
+        "gf": 4,
+        "ga": 4,
+        "pts": 3,
+        "cs": 0
       },
       "away": {
         "mp": 3,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 5,
-        "ga": 8,
-        "pts": 0
+        "d": 1,
+        "l": 2,
+        "gf": 4,
+        "ga": 9,
+        "pts": 1,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LLWLD",
+      "cs": 0
     },
     {
       "id": "lille",
@@ -1033,25 +1089,27 @@
       "ga": 11,
       "pts": 4,
       "home": {
-        "mp": 2,
-        "w": 0,
+        "mp": 3,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 4,
-        "pts": 0
+        "l": 2,
+        "gf": 6,
+        "ga": 8,
+        "pts": 3,
+        "cs": 0
       },
       "away": {
-        "mp": 3,
+        "mp": 2,
         "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 4,
-        "ga": 7,
-        "pts": 0
+        "d": 1,
+        "l": 1,
+        "gf": 0,
+        "ga": 3,
+        "pts": 1,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LLLDW",
+      "cs": 1
     },
     {
       "id": "psv-eindhoven",
@@ -1071,23 +1129,25 @@
       "home": {
         "mp": 2,
         "w": 0,
-        "d": 0,
-        "l": 0,
+        "d": 1,
+        "l": 1,
         "gf": 2,
-        "ga": 4,
-        "pts": 0
+        "ga": 3,
+        "pts": 1,
+        "cs": 0
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
+        "l": 2,
         "gf": 2,
-        "ga": 5,
-        "pts": 0
+        "ga": 6,
+        "pts": 3,
+        "cs": 1
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "DLWLL",
+      "cs": 1
     },
     {
       "id": "aek-athens",
@@ -1106,24 +1166,26 @@
       "pts": 3,
       "home": {
         "mp": 2,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 5,
-        "pts": 0
+        "l": 1,
+        "gf": 3,
+        "ga": 3,
+        "pts": 3,
+        "cs": 1
       },
       "away": {
         "mp": 3,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 7,
-        "pts": 0
+        "l": 3,
+        "gf": 2,
+        "ga": 9,
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WLLLL",
+      "cs": 1
     },
     {
       "id": "feyenoord",
@@ -1141,25 +1203,27 @@
       "ga": 12,
       "pts": 3,
       "home": {
+        "mp": 3,
+        "w": 1,
+        "d": 0,
+        "l": 2,
+        "gf": 3,
+        "ga": 6,
+        "pts": 3,
+        "cs": 0
+      },
+      "away": {
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 5,
-        "pts": 0
+        "l": 2,
+        "gf": 1,
+        "ga": 6,
+        "pts": 0,
+        "cs": 0
       },
-      "away": {
-        "mp": 3,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 7,
-        "pts": 0
-      },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWLLL",
+      "cs": 0
     },
     {
       "id": "sabah",
@@ -1177,25 +1241,27 @@
       "ga": 14,
       "pts": 3,
       "home": {
+        "mp": 3,
+        "w": 1,
+        "d": 0,
+        "l": 2,
+        "gf": 4,
+        "ga": 6,
+        "pts": 3,
+        "cs": 1
+      },
+      "away": {
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 6,
-        "pts": 0
-      },
-      "away": {
-        "mp": 3,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 3,
+        "l": 2,
+        "gf": 1,
         "ga": 8,
-        "pts": 0
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LWLLL",
+      "cs": 1
     },
     {
       "id": "lens",
@@ -1216,22 +1282,24 @@
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 8,
-        "pts": 0
+        "l": 2,
+        "gf": 1,
+        "ga": 11,
+        "pts": 0,
+        "cs": 0
       },
       "away": {
         "mp": 3,
-        "w": 0,
+        "w": 1,
         "d": 0,
-        "l": 0,
-        "gf": 3,
-        "ga": 11,
-        "pts": 0
+        "l": 2,
+        "gf": 4,
+        "ga": 8,
+        "pts": 3,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "WLLLL",
+      "cs": 0
     },
     {
       "id": "slavia-prague",
@@ -1249,25 +1317,27 @@
       "ga": 10,
       "pts": 1,
       "home": {
-        "mp": 2,
-        "w": 0,
-        "d": 0,
-        "l": 0,
-        "gf": 2,
-        "ga": 4,
-        "pts": 0
-      },
-      "away": {
         "mp": 3,
         "w": 0,
         "d": 0,
-        "l": 0,
+        "l": 3,
         "gf": 3,
         "ga": 6,
-        "pts": 0
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "away": {
+        "mp": 2,
+        "w": 0,
+        "d": 1,
+        "l": 1,
+        "gf": 2,
+        "ga": 4,
+        "pts": 1,
+        "cs": 0
+      },
+      "form": "LLDLL",
+      "cs": 0
     },
     {
       "id": "slovan-bratislava",
@@ -1288,187 +1358,27 @@
         "mp": 2,
         "w": 0,
         "d": 0,
-        "l": 0,
+        "l": 2,
         "gf": 0,
-        "ga": 8,
-        "pts": 0
+        "ga": 5,
+        "pts": 0,
+        "cs": 0
       },
       "away": {
         "mp": 3,
         "w": 0,
         "d": 0,
-        "l": 0,
+        "l": 3,
         "gf": 1,
-        "ga": 11,
-        "pts": 0
+        "ga": 14,
+        "pts": 0,
+        "cs": 0
       },
-      "form": "",
-      "splitsEstimated": true
+      "form": "LLLLL",
+      "cs": 0
     }
   ],
   "fixtures": [
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Bodø/Glimt",
-      "away": "LASK",
-      "homeId": "bodo-glimt",
-      "awayId": "lask"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Galatasaray",
-      "away": "Aston Villa",
-      "homeId": "galatasaray",
-      "awayId": "aston-villa"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Arsenal",
-      "away": "Borussia Dortmund",
-      "homeId": "arsenal",
-      "awayId": "borussia-dortmund"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Como",
-      "away": "AEK Athens",
-      "homeId": "como",
-      "awayId": "aek-athens"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Feyenoord",
-      "away": "Porto",
-      "homeId": "feyenoord",
-      "awayId": "porto"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Manchester City",
-      "away": "Napoli",
-      "homeId": "manchester-city",
-      "awayId": "napoli"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "RB Leipzig",
-      "away": "Lens",
-      "homeId": "rb-leipzig",
-      "awayId": "lens"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Real Madrid",
-      "away": "PSV Eindhoven",
-      "homeId": "real-madrid",
-      "awayId": "psv-eindhoven"
-    },
-    {
-      "date": "2026-11-24",
-      "time": "",
-      "round": "J5",
-      "home": "Slovan Bratislava",
-      "away": "Real Betis",
-      "homeId": "slovan-bratislava",
-      "awayId": "real-betis"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Sabah",
-      "away": "Barcelona",
-      "homeId": "sabah",
-      "awayId": "barcelona"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Slavia Prague",
-      "away": "Villarreal",
-      "homeId": "slavia-prague",
-      "awayId": "villarreal"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Atlético Madrid",
-      "away": "Viking",
-      "homeId": "atletico-madrid",
-      "awayId": "viking"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Club Brugge",
-      "away": "Liverpool",
-      "homeId": "club-brugge",
-      "awayId": "liverpool"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Inter Milan",
-      "away": "VfB Stuttgart",
-      "homeId": "inter-milan",
-      "awayId": "stuttgart"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Shakhtar Donetsk",
-      "away": "Fenerbahçe",
-      "homeId": "shakhtar-donetsk",
-      "awayId": "fenerbahce"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Lille",
-      "away": "Bayern Munich",
-      "homeId": "lille",
-      "awayId": "bayern-munich"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Paris Saint-Germain",
-      "away": "Roma",
-      "homeId": "paris-saint-germain",
-      "awayId": "roma"
-    },
-    {
-      "date": "2026-11-25",
-      "time": "",
-      "round": "J5",
-      "home": "Sporting CP",
-      "away": "Manchester United",
-      "homeId": "sporting-cp",
-      "awayId": "manchester-united"
-    },
     {
       "date": "2026-12-08",
       "time": "",
@@ -1955,5 +1865,6 @@
       "homeId": "slovan-bratislava",
       "awayId": "inter-milan"
     }
-  ]
+  ],
+  "totalCleanSheets": 37
 }
