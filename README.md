@@ -43,6 +43,15 @@ aucune garantie de gain, réservé aux adultes.
 
 Installation, couverture réelle, fonctionnement et tests : **[`docs/matchlab.md`](docs/matchlab.md)**.
 
+### Référence Toulouse–Rennes 3–2 : similarité ≥ 85 %
+
+La nouvelle page **`matchlab/similarity.html`**, accessible depuis MatchLab, conserve les
+statistiques de comparaison de la capture du 4 décembre 2026. Saisie d’une affiche ou
+import local JSON de relevés pré-match sur dix championnats, score détaillé et seuil inclusif
+à 85 %. Aucune collecte intégrale des dix ligues n’est encore raccordée ; données manquantes
+= affiche non classable. Le score de ressemblance n’est pas une probabilité de buts.
+Méthode, transcription et limites : **[`docs/matchlab-similarity.md`](docs/matchlab-similarity.md)**.
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅
