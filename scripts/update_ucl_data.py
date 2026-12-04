@@ -115,7 +115,7 @@ def fetch_json(url: str, timeout: int = 30):
 
 
 def empty_line() -> dict:
-    return {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0}
+    return {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0, "cs": 0}
 
 
 def read_previous() -> dict:
@@ -246,6 +246,7 @@ def build(previous: dict) -> dict:
             "pos": 0,
             "mp": row["mp"], "w": row["w"], "d": row["d"], "l": row["l"],
             "gf": row["gf"], "ga": row["ga"], "pts": row["pts"],
+            "cs": 0,
             "home": empty_line(),
             "away": empty_line(),
             "form": "",
@@ -278,6 +279,8 @@ def build(previous: dict) -> dict:
                 t = teams[tid]
                 d = t[side]
                 d["mp"] += 1; d["gf"] += gf; d["ga"] += ga
+                if ga == 0:
+                    t["cs"] += 1; d["cs"] += 1  # cage inviolée
                 if gf > ga: d["w"] += 1; d["pts"] += 3; t["results"].append("W")
                 elif gf == ga: d["d"] += 1; d["pts"] += 1; t["results"].append("D")
                 else: d["l"] += 1; t["results"].append("L")
@@ -293,15 +296,30 @@ def build(previous: dict) -> dict:
     if not splits_ok:
         print("[WARN] splits incomplets : estimation à partir des totaux", file=sys.stderr)
     for t in teams.values():
+        prev_t = meta.get(t["id"], {})
         if not splits_ok:
             mp = t["mp"] or 1
             hp = round(mp / 2)
             ap = mp - hp
             t["home"] = {"mp": hp, "w": 0, "d": 0, "l": 0,
-                         "gf": round(t["gf"] * hp / mp), "ga": round(t["ga"] * hp / mp), "pts": 0}
+                         "gf": round(t["gf"] * hp / mp), "ga": round(t["ga"] * hp / mp),
+                         "pts": 0, "cs": 0}
             t["away"] = {"mp": ap, "w": 0, "d": 0, "l": 0,
-                         "gf": t["gf"] - t["home"]["gf"], "ga": t["ga"] - t["home"]["ga"], "pts": 0}
+                         "gf": t["gf"] - t["home"]["gf"], "ga": t["ga"] - t["home"]["ga"],
+                         "pts": 0, "cs": 0}
             t["splitsEstimated"] = True
+            # cages inviolées : report de l'instantané précédent (proportionnel aux matchs)
+            pcs = int(prev_t.get("cs", 0) or 0)
+            pmp = int(prev_t.get("mp", 0) or 0)
+            if pmp and t["mp"] and t["mp"] != pmp:
+                pcs = int(round(pcs * t["mp"] / pmp))
+            hcs = int(round(pcs * hp / max(1, hp + ap))) if (hp + ap) else 0
+            t["cs"] = pcs
+            t["home"]["cs"] = hcs
+            t["away"]["cs"] = pcs - hcs
+        else:
+            # couverture complète : le comptage match par match fait foi
+            t["cs"] = t["home"]["cs"] + t["away"]["cs"]
         t["form"] = "".join(t.pop("results")[-5:])
 
     ordered = sorted(
@@ -354,6 +372,7 @@ def build(previous: dict) -> dict:
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "matchday": matchday,
         "matchesPlayed": matches_played,
+        "totalCleanSheets": sum(t["cs"] for t in teams.values()),
         "source": f"ESPN — League Phase J{matchday}",
         "splitsEstimated": not splits_ok,
         "teams": ordered,
@@ -375,6 +394,14 @@ def sanity_check(data: dict) -> None:
     goals = sum(1 for t in teams if t["mp"])
     if goals and not (1.2 < total_gf / (sum(t["mp"] for t in teams) / 2) < 6.0):
         raise RuntimeError("moyenne de buts aberrante")
+    for t in teams:
+        if "cs" not in t or t["home"].get("cs") is None:
+            raise RuntimeError(f"cages inviolées manquantes : {t['name']}")
+        if not t.get("splitsEstimated") and t["cs"] != t["home"]["cs"] + t["away"]["cs"]:
+            raise RuntimeError(f"cages inviolées incohérentes : {t['name']}")
+    total_cs = sum(t["cs"] for t in teams)
+    if total_cs > 2 * (sum(t["mp"] for t in teams) // 2):
+        raise RuntimeError(f"total cages inviolées aberrant : {total_cs}")
 
 
 def main() -> int:

@@ -3,9 +3,12 @@ Parieur sportif
 
 ## Apps en ligne (Android / PWA)
 
-**https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under 2026-27** 🏆
+**https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅
 League Phase (36 clubs, 8 journées) : tiers 50/30/20 = 18/11/7, zones de qualification C1,
-score global −4 à +4, projection de buts (ligne adaptative 2,5 / 3,5 / 4,5 / auto) et `Journal_Paris`.
+score global −4 à +4, projection de buts (ligne adaptative 2,5 / 3,5 / 4,5 / auto) **+ module 🥅 Cages
+inviolées avec filtre ⭐ Top 10 UEFA (coefficients)** : moyenne League Phase (37 ÷ 90 = **0,411** CS/match
+à J5) vs somme des CS/m des deux équipes → Under 3.5 / Over 1.5, contrôle croisé avec les tiers,
+`Journal_Paris` (badge 📊/🥅).
 Installable sur Android, fonctionne hors-ligne. Doc : [`docs/ucl-over-under.md`](docs/ucl-over-under.md)
 
 **https://bilama54-a11y.github.io/Bilama54/paliers/** — **PL Paliers & Cages 2026-27** 📐🥅 *(fusionné)*
@@ -37,9 +40,11 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (0,558 CS/match vs somme CS/m → Under 3.5 / Over 1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
-- **[`ucl/index.html`](ucl/index.html)** — **UCL Over/Under 2026-27** (déployé sur `/ucl/`) :
+- **[`ucl/index.html`](ucl/index.html)** — **UCL Over/Under & Cages 2026-27** (déployé sur `/ucl/`) :
   36 clubs de la League Phase, tiers 18/11/7, analyseur Dom vs Ext, verdict couleur + projection
-  vs ligne/cote, `Journal_Paris` (ROI, winrate, export CSV/JSON), matchs à venir par journée (J5→J8).
+  vs ligne/cote, module 🥅 cages inviolées (0,411 CS/match League Phase vs somme CS/m → Under 3.5 /
+  Over 1.5) avec filtre ⭐ Top 10 UEFA, `Journal_Paris` (ROI, winrate, export CSV/JSON),
+  matchs à venir par journée (J6→J8).
 - **[`pl/index.html`](pl/index.html)** — **PL Over/Under 2026-27** (déployé à la racine du site) :
   classements & tiers (50/30/20), analyseur Dom vs Ext, verdict couleur, `Journal_Paris`.
 - **[`index.html`](index.html)** — PPG Lab (NBA) : calculateur de PPG (global / domicile / extérieur / last 5-6-10), heatmap 5 couleurs et filtre « PPG + cote ». Doc : [`docs/ppg-lab.md`](docs/ppg-lab.md)

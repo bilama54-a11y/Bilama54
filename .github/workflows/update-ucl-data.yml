@@ -47,8 +47,19 @@ jobs:
           gf = sum(t['gf'] for t in d['teams'])
           ga = sum(t['ga'] for t in d['teams'])
           assert gf == ga, f"ΣGF={gf} != ΣGA={ga}"
+          # cages inviolées : présence, cohérence et plausibilité
+          assert 'totalCleanSheets' in d, "totalCleanSheets absent"
+          tot_cs = sum(t['cs'] for t in d['teams'])
+          assert tot_cs == d['totalCleanSheets'], f"ΣCS={tot_cs} != totalCleanSheets={d['totalCleanSheets']}"
+          for t in d['teams']:
+              assert t['cs'] == t['home']['cs'] + t['away']['cs'], f"cages incohérentes : {t['name']}"
+          mps = sum(t['mp'] for t in d['teams'])
+          assert tot_cs <= mps, f"ΣCS={tot_cs} > ΣMP={mps} : cages inviolées aberrantes"
+          moy = d['totalCleanSheets'] / d['matchesPlayed']
+          assert 0.0 < moy < 1.5, f"moyenne CS/match aberrante : {moy:.4f}"
           print(f"OK — J{d['matchday']} · 36 clubs · {d['matchesPlayed']} matchs · "
-                f"{len(d['fixtures'])} à venir · {gf} buts")
+                f"{len(d['fixtures'])} à venir · {gf} buts · "
+                f"{d['totalCleanSheets']} cages inviolées (moyenne {moy:.4f} CS/match)")
           PY
 
       - name: Commit de l'instantané sur main
