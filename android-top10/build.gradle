@@ -1,1 +1,3 @@
-// fichier racine vide : la configuration vit dans settings.gradle
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
