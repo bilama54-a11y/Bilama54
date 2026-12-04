@@ -16,6 +16,9 @@ déclenche une nouvelle publication complète pour conserver leurs dernières do
 Le dépôt doit utiliser la source Pages **GitHub Actions** et autoriser `main` à déployer dans
 l’environnement `github-pages`. Le workflow n’exécute pas les fichiers de l’archive téléchargée.
 Les publications Pages sont sérialisées pour éviter les déploiements concurrents.
+Si la source est encore configurée sur `gh-pages` (publication historique), le workflow prépare
+l’artifact mais suspend le déploiement sans toucher au site existant. Son résumé indique les
+réglages à effectuer. La connexion Arena ne dispose pas nécessairement du droit de les modifier.
 
 ## Démarrer
 

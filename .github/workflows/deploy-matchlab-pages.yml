@@ -30,6 +30,11 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages-ready: ${{ steps.settings.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,12 +53,31 @@ jobs:
         run: gh api "repos/${GITHUB_REPOSITORY}/tarball/gh-pages" > "$RUNNER_TEMP/published-site.tar.gz"
       - name: Préserver les applications existantes et ajouter MatchLab
         run: python3 scripts/build_matchlab_pages.py "$RUNNER_TEMP/published-site.tar.gz" "$RUNNER_TEMP/public-site"
+      - name: Vérifier la source Pages sans modifier les réglages du dépôt
+        id: settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')
+          if [ "$source" = "workflow" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            {
+              echo '## Configuration Pages nécessaire'
+              echo 'Le site existant reste inchangé. Le déploiement MatchLab est suspendu.'
+              echo "1. https://github.com/${GITHUB_REPOSITORY}/settings/pages : choisir GitHub Actions comme source."
+              echo "2. https://github.com/${GITHUB_REPOSITORY}/settings/environments : autoriser main dans github-pages."
+              echo '3. Relancer ce workflow avec Run workflow sur main.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/public-site
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages-ready == 'true'
     permissions:
       pages: write
       id-token: write
