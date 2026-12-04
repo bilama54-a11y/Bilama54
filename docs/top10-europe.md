@@ -4,11 +4,15 @@ La stratégie **cages inviolées** (née avec la PL Paliers & Cages) appliquée 
 européens** — classement des **coefficients UEFA au 26/11/2026** — mais sur leurs matchs de
 **championnat** (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1). La référence de chaque
 confrontation est la **moyenne CS/match du championnat du match**, pas une moyenne européenne.
+Les références et les affiches couvrent **16 championnats européens** : les 5 ci-dessus +
+Süper Lig (Turquie), Pro League (Belgique), Primeira Liga (Portugal), Eredivisie (Pays-Bas),
+Super League (Grèce), Allsvenskan (Suède), Bundesliga (Autriche), Ekstraklasa (Pologne),
+Premier Liga (Russie), Super League (Suisse), Chance Liga (Tchéquie).
 
 - **URL** : https://bilama54-a11y.github.io/Bilama54/top10/
 - **App** : `top10/index.html` · `top10/manifest.webmanifest` · `top10/sw.js`
-- **Données** : `data/top10-europe.json` (10 clubs du top 10 + **toutes** les équipes des 5
-  championnats pour les verdicts d'affiches) · **collecteur** : `scripts/update_top10_data.py`
+- **Données** : `data/top10-europe.json` (10 clubs du top 10 + **toutes** les équipes des 16
+  championnats, ~270 équipes, pour les verdicts d'affiches) · **collecteur** : `scripts/update_top10_data.py`
 - **Automatisation** : `.github/workflows/update-top10-data.yml` (toutes les 6 h + à la demande)
 - Apps sœurs : PL Paliers & Cages (`/paliers/`) · UCL Over/Under & Cages (`/ucl/`)
 
@@ -54,10 +58,13 @@ Un match entre deux clubs de **ligues différentes** n'est pas évaluable : l'an
 ## 3. Les 4 onglets de l'app
 
 1. **⭐ Clubs** — tableau du top 10 (rang coefficient, club + ligue, J, CS, CS/m, ▲/▼ vs moyenne,
-   BE/m), bascule Global / Domicile / Extérieur ; carte des **5 moyennes de championnat**.
-2. **📅 Matchs** — affiches à venir des clubs du top 10, groupées par date, avec **badge verdict**
-   (`U3.5 0,60` / `O1.5 0,40` / `=`) : la somme inclut l'**adversaire** (hors top 10 compris) grâce
-   à l'export de toutes les équipes. Un tap charge le match dans l'analyseur.
+   BE/m), bascule Global / Domicile / Extérieur, **filtre par championnat** (les ~270 équipes du
+   championnat choisi apparaissent alors, triées par CS/m, avec les ⭐ du top 10) ; carte des
+   **16 moyennes de championnat**.
+2. **📅 Matchs** — affiches à venir des **16 championnats sur 14 jours**, groupées par date,
+   avec **filtre championnat** et **badge verdict** (`U3.5 0,60` / `O1.5 0,40` / `=`) : la somme
+   inclut l'**adversaire** (hors top 10 compris) grâce à l'export de toutes les équipes. Un tap
+   charge le match dans l'analyseur.
 3. **⚖️ Analyse** — sélection recevant/visiteur (top 10 en premier, ⭐), 4 briques
    (CS/m dom, CS/m ext, somme, moyenne du championnat), jauge avec repère « moy. », verdict couleur,
    projection de buts, **Poisson vs la ligne du verdict** (3,5 ou 1,5), edge, Kelly ¼, cote/mise.
@@ -65,7 +72,7 @@ Un match entre deux clubs de **ligues différentes** n'est pas évaluable : l'an
    Gagné/Perdu/Nul, **winrate, ROI**, export **CSV/JSON**.
 
 Installable Android/PWA (icône « Top 10 Cages »), fonctionne hors-ligne : instantané local +
-cache service worker (`t10-v1`), réseau d'abord sur les données.
+cache service worker (`t10-v3`), réseau d'abord sur les données.
 
 ---
 
@@ -83,24 +90,35 @@ cache service worker (`t10-v1`), réseau d'abord sur les données.
    résultats uniquement — dernier recours.
 
 Les affiches proviennent **toujours de la même source que les résultats** (les libellés
-d'équipes diffèrent d'une source à l'autre). Le collecteur :
+d'équipes diffèrent d'une source à l'autre). Couverture : **16 championnats**. Les 5 « cœur » (PL, LaLiga, Serie A, Bundesliga, Ligue 1)
+accueillent les 10 clubs du top 10 et sont **obligatoires** (échec si toutes leurs sources
+échouent) ; les 11 autres sont **optionnels** : si toutes leurs sources échouent, ils sont
+omis avec un `[WARN]` et l'app reste publiée avec les championnats disponibles.
+
+Les affiches publiées = celles des 16 championnats dans la **fenêtre glissante de 14 jours**
+(~250 affiches), groupées par date, avec les numéros de journée quand la source les fournit.
+
+Le collecteur :
 
 1. agrège **toutes les équipes** de chaque ligue (matchs, buts, **cages inviolées** totales et par
    côté domicile/extérieur, forme) → moyenne CS/match du championnat ;
 2. isole les 10 clubs du top 10 (correspondance par libellés, les deux conventions de noms sont
    couvertes) ;
-3. conserve les affiches à venir qui impliquent un club du top 10 (les **deux** identifiants sont
-   portés, adversaire inclus) ;
+3. conserve les affiches à venir dont les deux équipes sont résolubles (les **deux**
+   identifiants sont portés, adversaire inclus) ;
 4. déduplique les matchs, valide chaque source et marque la source utilisée par ligue
    (`leagues[*].source`).
 
 **Validation croisée** (04/12/2026) : les CS, splits et matchs joués des 10 clubs calculés depuis
 open-matchday sont **identiques** au recalcul indépendant depuis les CSV football-data ; la
-moyenne Premier League (0,5538 CS/match, 72 CS en 130 matchs) concorde avec l'app PL.
+moyenne Premier League (0,5538 CS/match, 72 CS en 130 matchs) concorde avec l'app PL ; les ΣCS
+des 5 nouvelles ligues à secours fd (Turquie 66, Belgique 64, Portugal 62, Pays-Bas 38,
+Grèce 50) concordent aussi avec le miroir.
 
 Contrôles bloquants avant publication : 10 clubs rangés 1→10, `mp = dom + ext`,
-`cs = cs_dom + cs_ext`, ≥ 90 équipes exportées, moyenne de chaque championnat plausible
-(0,05–1,3 CS/match), ≥ 5 affiches à venir exploitables avec identifiants connus.
+`cs = cs_dom + cs_ext`, ≥ 240 équipes exportées, moyenne de chaque championnat plausible
+(0,05–1,3 CS/match), ≥ 10 affiches à venir exploitables avec identifiants connus,
+≥ 14 championnats collectés (5 cœur obligatoires).
 
 Le JSON est commité sur `main` puis publié sur `gh-pages` dans `/top10/` (groupe de concurrence
 `deploy-top10`, aucune collision avec les workflows PL/UCL/H2H). Un **instantané embarqué**
