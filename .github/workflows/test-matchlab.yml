@@ -8,6 +8,7 @@ on:
       - 'tests/*matchlab*'
       - 'tests/browser/**'
       - '.github/workflows/test-matchlab.yml'
+      - '.github/workflows/deploy-matchlab-pages.yml'
   pull_request:
     paths:
       - 'matchlab/**'
@@ -15,6 +16,7 @@ on:
       - 'tests/*matchlab*'
       - 'tests/browser/**'
       - '.github/workflows/test-matchlab.yml'
+      - '.github/workflows/deploy-matchlab-pages.yml'
   workflow_dispatch:
 
 permissions:
