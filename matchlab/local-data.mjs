@@ -1,5 +1,10 @@
 // Import privé en mémoire uniquement. Aucun appel réseau ni stockage persistant.
-const leagues={F1:{id:'61',name:'Ligue 1'},E0:{id:'39',name:'Premier League'}};
+export const localLeagues=Object.freeze({
+ F1:{id:'61',name:'Ligue 1'}, E0:{id:'39',name:'Premier League'},
+ SP1:{id:'140',name:'LaLiga'}, I1:{id:'135',name:'Serie A'}, D1:{id:'78',name:'Bundesliga'},
+ P1:{id:'94',name:'Primeira Liga'}, N1:{id:'88',name:'Eredivisie'}
+});
+export const maxLocalFiles=7;
 export const localMetrics={xg:['HxG','AxG'],shots:['HS','AS'],onTarget:['HST','AST'],fouls:['HF','AF'],corners:['HC','AC'],yellowCards:['HY','AY'],redCards:['HR','AR']};
 const dayMs=86400000;
 const seasonOf=date=>Number(date.slice(0,4))-(Number(date.slice(5,7))<7?1:0);
@@ -49,12 +54,12 @@ function team(value){
  return value;
 }
 export function importLocalFiles(files,now=Date.now()){
- if(!Array.isArray(files)||!files.length||files.length>2)throw new Error('Choisissez un ou deux CSV (F1 et/ou E0).');
+ if(!Array.isArray(files)||!files.length||files.length>maxLocalFiles)throw new Error('Choisissez entre 1 et 7 CSV (F1, E0, SP1, I1, D1, P1, N1).');
  const games=new Map(),reports=[];let duplicates=0;
  for(const file of files){
   const parsed=parseCSV(file.text);let missingMetrics=0;
   for(const row of parsed){
-   if(!Object.hasOwn(leagues,row.Div))throw new Error('Seuls les codes F1 (Ligue 1) et E0 (Premier League) sont pris en charge.');
+   if(!Object.hasOwn(localLeagues,row.Div))throw new Error('Codes pris en charge : F1, E0, SP1, I1, D1, P1 et N1. Les autres divisions sont refusées.');
    const day=parseDay(row.Date),home=team(row.HomeTeam),away=team(row.AwayTeam);
    if(home===away)throw new Error('Une équipe ne peut pas jouer contre elle-même.');
    if(day>new Date(now).toISOString().slice(0,10))throw new Error('Le CSV contient un résultat daté dans le futur.');
@@ -64,7 +69,7 @@ export function importLocalFiles(files,now=Date.now()){
    if(row.FTR&&row.FTR!==result)throw new Error('Résultat final incompatible avec le score.');
    const stats=Object.fromEntries(Object.entries(localMetrics).map(([metric,cols])=>[metric,cols.map(col=>numeric(row[col],metric==='xg'?20:1000,metric!=='xg'))]));
    missingMetrics+=Object.values(stats).flat().filter(v=>v===null).length;
-   const game={div:row.Div,leagueId:leagues[row.Div].id,league:leagues[row.Div].name,season:seasonOf(day),day,date:day+'T00:00:00Z',home,away,score,status:'FT',stats};
+   const game={div:row.Div,leagueId:localLeagues[row.Div].id,league:localLeagues[row.Div].name,season:seasonOf(day),day,date:day+'T00:00:00Z',home,away,score,status:'FT',stats};
    const id=key(game);
    if(games.has(id)){if(JSON.stringify(games.get(id))!==JSON.stringify(game))throw new Error('Deux lignes du même match se contredisent. Import annulé.');duplicates++;}
    else games.set(id,game);
