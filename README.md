@@ -13,10 +13,20 @@ V1/V2, handicaps 0 et −1,5 pour chaque équipe), comparaison à une cote et jo
 python3 scripts/serve_matchlab.py --port 8000
 ```
 
-Ouvrir **http://localhost:8000**. Le mode démonstration est disponible sans clé. La collecte automatique
-réelle nécessite une variable serveur `API_FOOTBALL_KEY`, un forfait compatible et un hébergement
-autorisant API-Football. Aucun secret n’est enregistré dans le navigateur. La version publique GitHub Pages fonctionne en démonstration ; un hébergement purement statique
-ne peut pas exécuter son collecteur.
+Ouvrir **http://localhost:8000**. Le nouveau mode par défaut lit des **données réelles gratuites** :
+OpenLigaDB sans clé pour Bundesliga / Premier League, avec une couverture communautaire à vérifier.
+La publication GitHub Actions collecte un instantané toutes les 6 heures ; GitHub Pages le sert sans
+serveur payant. Football-Data.org peut élargir la couverture avec le secret optionnel
+`FOOTBALL_DATA_TOKEN`. La démonstration reste distincte et explicitement fictive.
+Les statistiques avancées absentes restent N/D ; les projections sont suspendues si les données
+sont périmées ou insuffisantes. Aucune garantie de gain.
+
+Pour effectuer une collecte locale réelle (connexion au fournisseur nécessaire) :
+
+```sh
+python3 scripts/update_matchlab_free.py --require-data
+python3 scripts/serve_matchlab.py --port 8000
+```
 
 **Transparence :** les historiques de démonstration sont fictifs. Le match 3–2 des captures est une
 référence terminée, jamais un pronostic. Le modèle initial utilise les buts historiques ; les statistiques

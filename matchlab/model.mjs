@@ -36,7 +36,7 @@ export function expectedValue(m, odds) {
 export function analyze(fixture, updatedAt, now=Date.now()) {
   const cutoff=Date.parse(fixture.date);
   // Filtrage strict : jamais de rencontre postérieure au coup d'envoi étudié.
-  const valid = rows => (rows||[]).filter(r=>Date.parse(r.date)<cutoff && r.status==='FT' &&
+  const valid = rows => (rows||[]).filter(r=>Date.parse(r.date)<Math.min(cutoff,now) && r.status==='FT' &&
     [r.gf,r.ga].every(v=>Number.isInteger(v)&&v>=0&&v<=20)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,10);
   const h=valid(fixture.history?.home), a=valid(fixture.history?.away);
   const reasons=[];
@@ -44,6 +44,7 @@ export function analyze(fixture, updatedAt, now=Date.now()) {
   if(!Number.isFinite(cutoff)) reasons.push('Date du match invalide.');
   if(!Number.isFinite(Date.parse(updatedAt)) || now-Date.parse(updatedAt)>48*3600000 || Date.parse(updatedAt)>now+300000) reasons.push('Collecte absente ou vieille de plus de 48 h.');
   if(!fixture.simulated && cutoff<=now) reasons.push('Le coup d’envoi est passé.');
+  if(Array.isArray(fixture.dataIssues)) reasons.push(...fixture.dataIssues.filter(r=>typeof r==='string'));
   if(h.length<6 || a.length<6) reasons.push('Il faut au moins 6 matchs antérieurs valides par équipe.');
   if(reasons.length) return {blocked:true,reasons,counts:[h.length,a.length],rows:[]};
   // Moyennes GF/GA, 10 derniers matchs du même championnat ; pas de faux coefficient xG.

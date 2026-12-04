@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "mode": "free",
+  "status": "unavailable",
+  "updatedAt": null,
+  "source": "Données gratuites : collecte non exécutée",
+  "sources": {},
+  "leagues": [],
+  "fixtures": [],
+  "warnings": [],
+  "message": "Aucune donnée réelle n’est embarquée dans le code. La publication programmée doit effectuer la première collecte. Le mode Démonstration reste disponible séparément."
+}

@@ -4,7 +4,7 @@ Application ajoutée dans `matchlab/`, indépendante des applications PL, UCL, H
 
 ## Accès permanent
 
-**https://bilama54-a11y.github.io/Bilama54/matchlab/** — version publique de démonstration,
+**https://bilama54-a11y.github.io/Bilama54/matchlab/** — adresse publique conservée,
 publiée par `deploy-matchlab-pages.yml` après fusion sur `main`.
 
 La publication utilise un artifact GitHub Pages, pas le serveur temporaire d’Arena. La construction
@@ -30,9 +30,80 @@ python3 scripts/serve_matchlab.py --port 8000
 
 Ouvrir `http://localhost:8000`. Le serveur écoute sur `0.0.0.0`, accepte le domaine de prévisualisation et sert seulement le dossier `matchlab/`. Aucun appel navigateur à `localhost` n’est codé en dur : les requêtes API sont relatives à l’origine du site (`/api/…`).
 
-Sans clé API, le mode démonstration est immédiatement utilisable. Une tentative de collecte réelle affiche une erreur explicite, sans présenter les simulations comme des données réelles.
+Le mode par défaut est **Données gratuites réelles**. Le fichier versionné `matchlab/data/free.json`
+est volontairement vide : aucune simulation n’y est déguisée. La collecte réelle l’alimente lors de
+la publication. La démonstration est disponible séparément dans le sélecteur Source.
 
-### Activer la collecte réelle
+## Collecte gratuite sans serveur permanent
+
+```sh
+python3 scripts/update_matchlab_free.py --require-data
+python3 scripts/serve_matchlab.py --port 8000
+```
+
+Le serveur local lit `.cache/matchlab-free/free.json`, après suppression des champs internes.
+Le constructeur Pages publie ce même sous-ensemble via `--free-data`. La collecte est centralisée,
+pas répétée pour chaque visiteur. Deux appels par collecte sans clé. Aucun appel fournisseur
+n’est exécuté par le navigateur. **Actualiser** relit le dernier fichier déjà publié, sans forcer
+une nouvelle collecte distante. Filtres de date et de championnat locaux, dates en UTC.
+
+### Sources et qualité vérifiées le 4 décembre 2026
+
+- **OpenLigaDB**, sans clé : adaptateur Bundesliga (`bl1`) et Premier League (`pl`). Calendrier,
+  scores à 90 minutes, historiques par équipe. Source communautaire sans garantie éditoriale,
+  de disponibilité ou d’exhaustivité. Les réponses réelles de saison ont été consultées ; le test
+  réseau du workflow permet de vérifier l’exécution complète depuis GitHub Actions.
+  [API](https://api.openligadb.de/index.html), [licence](https://www.openligadb.de/lizenz),
+  [conditions](https://www.openligadb.de/nutzungsbedingungen).
+- **Football-Data.org**, optionnel : compte gratuit et secret Actions `FOOTBALL_DATA_TOKEN`.
+  Offre annoncée : 12 compétitions, 10 appels/minute, scores différés. L’adaptateur couvre
+  Ligue 1, PL, LaLiga, Serie A, Bundesliga et Champions League selon l’accès effectif de la clé.
+  Pas de test authentifié sans clé. [Offre](https://www.football-data.org/pricing),
+  [couverture](https://www.football-data.org/coverage), [conditions](https://www.football-data.org/about).
+  Attribution : « Football data provided by the Football-Data.org API ». Les conditions du fournisseur
+  s’appliquent, notamment à la conservation après résiliation : retirer cette source du cache et
+  republier sans clé si le compte est résilié.
+- Les autres pistes ne servent **pas** à alimenter automatiquement cette version : StatsBomb
+  propose des compétitions historiques sélectionnées, pas un calendrier actuel complet ;
+  Football-Data.co.uk impose des restrictions d’usage automatisé ; TheSportsDB a des limites de
+  résultats ; la fraîcheur des dépôts communautaires Openfootball n’est pas garantie.
+
+Les sous-ensembles OpenLigaDB publiés dans `free.json` (y compris les historiques transformés)
+sont mis à disposition sous **ODbL 1.0**, avec attribution et lien dans `sources.openligadb`.
+La même licence s’applique à leurs adaptations publiques ; elle ne concède pas de droits sur les
+logos, qui ne sont pas repris. Les autres sources conservent leurs conditions propres. Le code
+applicatif n’est pas présenté comme une base de données sous ODbL.
+
+### Automatisation, sécurité et pannes
+
+`deploy-matchlab-pages.yml` tente une collecte toutes les 6 heures (`43 */6 * * *`), à chaque
+déploiement et après les collecteurs existants. Les schedules Actions peuvent être retardés ou
+désactivés après inactivité du dépôt. Le JSON interne est conservé dans le cache Actions pour
+restaurer les ligues si le fournisseur est en panne. L’horodatage **par ligue et par match** n’est
+jamais remis à neuf lors d’une restauration ; `updatedAt` du fichier ne signifie pas que toutes
+les sources ont réussi. L’interface et le modèle utilisent `collectedAt` du match. Le cache Actions
+est un secours, pas un stockage garanti : sans cache exploitable, un état indisponible explicite
+est publié, jamais une démo à la place. La liste publique exclut les bundles internes de matchs.
+
+La clé facultative est lue uniquement dans l’environnement de l’étape de collecte, jamais incluse
+dans les logs, le cache, le code client ou le JSON. Définir le secret depuis les réglages Actions
+du dépôt, sans communiquer sa valeur à l’agent. Les appels Football-Data.org sont espacés d’au
+moins 6,5 secondes. Les erreurs publiques sont fixes et ne contiennent pas de réponse brute.
+
+Les historiques comprennent jusqu’à 10 résultats FT, avant le match **et** la collecte, de la même
+saison et de la même compétition. Pas de mélange de fournisseurs dans une ligue. Moins de 6
+résultats par équipe, ligne source invalide, score non vérifié, match passé sans résultat depuis
+plus de 3 heures, dernier résultat vieux de plus de 30 jours ou collecte vieille de plus de 48 heures
+bloquent les projections. Un coup d’envoi incertain reste TBD. Les matchs terminés restent
+consultables sans recommandations. Les 12 marchés utilisent les buts historiques uniquement.
+**xG, tirs, possession, passes, duels et cotes ne sont pas collectés gratuitement ici** et restent N/D.
+
+Pour tester réellement les sources sans clé : lancer manuellement le workflow **MatchLab — tests**.
+Le job `free-source-check` échoue si aucune ligue ne peut être actualisée et conserve son JSON
+public 3 jours comme artifact. Le nombre de projections non bloquées est rapporté distinctement
+du nombre d’affiches ; une réponse réseau 200 ne garantit pas un historique exploitable.
+
+### Option avancée : collecte API-Football avec serveur personnel
 
 Sur un hébergement ayant accès à `https://v3.football.api-sports.io`, définir **côté serveur** la variable `API_FOOTBALL_KEY`, puis redémarrer le serveur. Ne pas saisir cette clé dans une conversation, un fichier versionné ou le navigateur. Utiliser le gestionnaire de secrets de l’hébergeur, ou une saisie locale masquée :
 
@@ -137,7 +208,7 @@ Pas de synchronisation, pas d’authentification utilisateur ni de placement de 
 ## Tests
 
 ```sh
-node --test tests/matchlab-model.test.mjs
+node --test tests/matchlab-*.test.mjs
 python3 -m unittest discover -s tests -p 'test_matchlab*.py' -v
 ```
 

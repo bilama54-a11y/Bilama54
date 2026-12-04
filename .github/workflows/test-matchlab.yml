@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Tests du modèle de probabilités
-        run: node --test tests/matchlab-model.test.mjs
+        run: node --test tests/matchlab-*.test.mjs
       - name: Tests du collecteur et des routes (sans réseau)
         run: python3 -m unittest discover -s tests -p 'test_matchlab*.py' -v
       - name: Vérification syntaxique
@@ -57,3 +57,41 @@ jobs:
         env:
           MATCHLAB_PORTABLE_CHROMIUM: '1'
         run: npm test --prefix tests/browser
+
+  free-source-check:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier la collecte réelle sans clé (pas de données de test)
+        run: |
+          python3 scripts/update_matchlab_free.py --require-data
+          python3 - <<'PYCODE'
+          import json
+          from pathlib import Path
+          from scripts.build_matchlab_pages import public_free
+          path = Path('.cache/matchlab-free/free.json')
+          path.write_text(json.dumps(public_free(json.loads(path.read_text())), ensure_ascii=False))
+          PYCODE
+          node --input-type=module - <<'JSCODE'
+          import {readFileSync} from 'node:fs';
+          import {validateFreeSnapshot} from './matchlab/free-data.mjs';
+          import {analyze} from './matchlab/model.mjs';
+          const data=validateFreeSnapshot(JSON.parse(readFileSync('.cache/matchlab-free/free.json')));
+          const usable=data.fixtures.filter(f=>!analyze(f,f.collectedAt).blocked);
+          console.log(`${data.fixtures.length} affiches réelles ; ${usable.length} avec projection non bloquée.`);
+          for(const f of data.fixtures) console.log(`${f.league} | ${f.home} — ${f.away} | ${f.date} | ${analyze(f,f.collectedAt).blocked?'bloqué : '+analyze(f,f.collectedAt).reasons.join('; '):'historique exploitable'}`);
+          JSCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matchlab-real-free-check
+          path: .cache/matchlab-free/free.json
+          retention-days: 3

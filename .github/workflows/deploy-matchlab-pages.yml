@@ -6,7 +6,10 @@ on:
     paths:
       - 'matchlab/**'
       - 'scripts/build_matchlab_pages.py'
+      - 'scripts/update_matchlab_free.py'
       - '.github/workflows/deploy-matchlab-pages.yml'
+  schedule:
+    - cron: '43 */6 * * *'
   workflow_dispatch:
   # Les collecteurs existants continuent à alimenter gh-pages. Après leur
   # publication, reconstruire l'artifact complet en y conservant MatchLab.
@@ -45,14 +48,24 @@ jobs:
           node-version: '22'
       - name: Vérifier le modèle et la construction du site
         run: |
-          node --test tests/matchlab-model.test.mjs
+          node --test tests/matchlab-*.test.mjs
           python3 -m unittest discover -s tests -p 'test_matchlab*.py'
+      - name: Restaurer le dernier instantané réel (jamais de clé dans le cache)
+        uses: actions/cache@v4
+        with:
+          path: .cache/matchlab-free
+          key: matchlab-free-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: matchlab-free-v1-
+      - name: Collecter les sources gratuites (OpenLigaDB sans clé, Football-Data.org en option)
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 scripts/update_matchlab_free.py
       - name: Lire le site déjà publié (aucun push ni changement de branche)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api "repos/${GITHUB_REPOSITORY}/tarball/gh-pages" > "$RUNNER_TEMP/published-site.tar.gz"
       - name: Préserver les applications existantes et ajouter MatchLab
-        run: python3 scripts/build_matchlab_pages.py "$RUNNER_TEMP/published-site.tar.gz" "$RUNNER_TEMP/public-site"
+        run: python3 scripts/build_matchlab_pages.py "$RUNNER_TEMP/published-site.tar.gz" "$RUNNER_TEMP/public-site" --free-data .cache/matchlab-free/free.json
       - name: Vérifier la source Pages sans modifier les réglages du dépôt
         id: settings
         env:
@@ -92,4 +105,4 @@ jobs:
       - name: Afficher le lien MatchLab
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: echo "MatchLab (démonstration) — ${PAGE_URL%/}/matchlab/" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "MatchLab — données gratuites et démonstration — ${PAGE_URL%/}/matchlab/" >> "$GITHUB_STEP_SUMMARY"
