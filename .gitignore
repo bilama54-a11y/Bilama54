@@ -9,3 +9,9 @@ android/build/
 android/app/build/
 android/local.properties
 android/app/src/main/assets/www/
+
+# Configuration privée et cache du collecteur MatchLab
+.env
+.env.*
+.cache/
+node_modules/
