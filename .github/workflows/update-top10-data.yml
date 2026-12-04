@@ -1,0 +1,122 @@
+name: Top 10 Europe — cages championnats + publication PWA
+
+on:
+  # Toutes les 6 h, décalé des autres workflows pour ne pas publier en même temps
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'top10/**'
+      - 'scripts/update_top10_data.py'
+      - '.github/workflows/update-top10-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Groupe dédié : les workflows publient en parallèle sans s'annuler
+  group: deploy-top10
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collecter les cages inviolées des 5 championnats (football-data.co.uk)
+        run: python3 scripts/update_top10_data.py
+
+      - name: Vérifier le JSON produit
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/top10-europe.json').read_text(encoding='utf-8'))
+          ranked = [t for t in d['teams'] if t['rank'] is not None]
+          assert len(ranked) == 10, f"{len(ranked)} clubs du top 10 au lieu de 10"
+          assert sorted(t['rank'] for t in ranked) == list(range(1, 11)), "rangs invalides"
+          ids = [t['id'] for t in d['teams']]
+          assert len(set(ids)) == len(ids), "identifiants d'équipes dupliqués"
+          assert len(d['leagues']) == 5, f"{len(d['leagues'])} championnats au lieu de 5"
+          for t in ranked:
+              assert t['mp'] == t['home']['mp'] + t['away']['mp'], f"splits incohérents : {t['name']}"
+              assert t['cs'] == t['home']['cs'] + t['away']['cs'], f"cages incohérentes : {t['name']}"
+              assert t['mp'] >= 8, f"échantillon trop petit : {t['name']}"
+          for lg in d['leagues'].values():
+              assert lg['matchesPlayed'] > 0 and lg['totalCleanSheets'] > 0, f"championnat vide : {lg['name']}"
+              assert 0.05 < lg['csPerMatch'] < 1.3, f"moyenne aberrante : {lg['name']} ({lg['csPerMatch']})"
+          assert len(d['fixtures']) >= 5, f"{len(d['fixtures'])} affiches à venir seulement"
+          known = set(ids)
+          for f in d['fixtures']:
+              assert f['homeId'] in known and f['awayId'] in known, f"affiche inconnue : {f['home']} - {f['away']}"
+          print(f"OK — 10 clubs · 5 championnats · {len(d['fixtures'])} affiches à venir")
+          for lg in d['leagues'].values():
+              print(f"  {lg['name']:16s} {lg['matchesPlayed']:3d} matchs · {lg['totalCleanSheets']:3d} CS · "
+                    f"moyenne {lg['csPerMatch']:.4f}")
+          PY
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/top10-europe.json; then
+            git add data/top10-europe.json
+            git commit -m "chore(data): MAJ auto cages Top 10 Europe 2026-27 [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Statistiques déjà à jour — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier l'app sur /top10/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p top10/data
+          cp ../top10/index.html ../top10/manifest.webmanifest ../top10/sw.js \
+             ../top10/icon-192.png ../top10/icon-512.png \
+             ../top10/apple-touch-icon.png top10/
+          cp ../data/top10-europe.json top10/data/top10-europe.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(top10): PWA Cages Top 10 Europe $(date -u +%Y-%m-%dT%H:%MZ)"
+            # un autre workflow peut publier en même temps : rebase + nouvelle tentative
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/top10-europe.json').read_text(encoding='utf-8'))
+          print(f"### Top 10 Europe — cages championnats {d['season']}")
+          print(f"Source : {d['source']}")
+          for lg in d['leagues'].values():
+              print(f"- {lg['name']} : {lg['csPerMatch']:.4f} CS/match ({lg['totalCleanSheets']} CS / {lg['matchesPlayed']} matchs)")
+          print("Publié sur https://bilama54-a11y.github.io/Bilama54/top10/")
+          PY

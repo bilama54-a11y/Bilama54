@@ -21,7 +21,13 @@ somme **>** moyenne → **Over 1.5**.
 Projection Poisson vs ligne/cote, EV, Kelly ¼ et `Journal_Paris` (badge 📐/🥅 par pari).
 Doc : [`docs/pl-paliers.md`](docs/pl-paliers.md)
 
-**https://bilama54-a11y.github.io/Bilama54/h2h/** — **H2H Scanner 2026-27** 🎯 *(nouveau)*
+**https://bilama54-a11y.github.io/Bilama54/top10/** — **Top 10 Europe — Cages 2026-27** 🌍🥅 *(nouveau)*
+La stratégie cages appliquée aux **10 meilleurs clubs européens (coefficients UEFA)** sur leurs matchs de
+**championnat** (PL, LaLiga, Serie A, Bundesliga, L1) : CS/match vs **moyenne de leur championnat** →
+Under 3.5 / Over 1.5, verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
+et `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md)
+
+**https://bilama54-a11y.github.io/Bilama54/h2h/** — **H2H Scanner 2026-27** 🎯
 Registre face-à-face : taux H2H ≥ 50 % + cotes 1X2 FootyStats → **victoire sèche** si la value dépasse
 10 points ; **favori à l'extérieur entre 50 % et 60 %** → **Over 1.5**. Signaux automatiques, calculateur
 manuel, journal (winrate/ROI). Doc : [`docs/h2h-scanner.md`](docs/h2h-scanner.md)
@@ -37,6 +43,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
+- **[`top10/index.html`](top10/index.html)** — **Top 10 Europe — Cages 2026-27** (déployé sur `/top10/`) :
+  les 10 meilleurs clubs européens (coefficients UEFA) en championnat, CS/m vs **moyenne de leur
+  championnat** (5 ligues via football-data.co.uk) → Under 3.5 / Over 1.5, verdicts automatiques des
+  affiches à venir, analyseur Poisson/EV/Kelly, `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (0,558 CS/match vs somme CS/m → Under 3.5 / Over 1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
@@ -55,6 +65,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Compétition | Collecteur | Workflow | Fréquence | Source |
 |---|---|---|---|---|
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
+| Top 10 Europe (5 championnats) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | football-data.co.uk (CSV saison : résultats + affiches) |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
