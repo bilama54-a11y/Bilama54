@@ -18,6 +18,13 @@ OpenLigaDB sans clé pour Bundesliga / Premier League, avec une couverture commu
 La publication GitHub Actions collecte un instantané toutes les 6 heures ; GitHub Pages le sert sans
 serveur payant. Football-Data.org peut élargir la couverture avec le secret optionnel
 `FOOTBALL_DATA_TOKEN`. La démonstration reste distincte et explicitement fictive.
+Un mode **Mes fichiers CSV · privé** permet aussi de charger localement F1.csv / E0.csv
+sans publier les fichiers : résultats, xG, tirs, corners, fautes et cartons selon les colonnes.
+Pour une affiche future saisie manuellement, les moyennes sont descriptives ; les projections
+restent basées sur les buts. Respecter les droits du fournisseur, sans redistribuer ses données.
+Les fichiers ne persistent pas après rechargement ; seuls les exports/journaux explicitement
+créés peuvent être conservés sur l’appareil.
+
 Les statistiques avancées absentes restent N/D ; les projections sont suspendues si les données
 sont périmées ou insuffisantes. Aucune garantie de gain.
 

@@ -35,6 +35,8 @@ class PagesTests(unittest.TestCase):
             self.assertTrue((output / 'matchlab/data/demo.json').exists())
             self.assertTrue((output / 'matchlab/data/free.json').exists())
             self.assertTrue((output / 'matchlab/free-data.mjs').exists())
+            self.assertTrue((output / 'matchlab/local-data.mjs').exists())
+            self.assertFalse(list((output / 'matchlab').rglob('*.csv')))
             self.assertTrue((output / 'matchlab/app.mjs').exists())
             self.assertFalse((output / '.github').exists())
             self.assertFalse((output / 'scripts').exists())

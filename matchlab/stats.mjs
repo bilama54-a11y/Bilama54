@@ -5,5 +5,6 @@ export const groups = [
  ['Buts attendus', [['xg','Buts attendus (xG)'],['xgOpen','xG action de jeu'],['xgSet','xG coup de pied arrêté'],['xgPenalty','xG pénalty'],['xgot','xG cadrés (xGOT)']]],
  ['Passes', [['passes','Total de passes'],['passesAccurate','Passes réussies'],['ownHalf','Propre moitié'],['oppHalf','Moitié adverse'],['longBalls','Passes longues réussies'],['crosses','Centres réussis'],['throwIns','Rentrées de touche'],['boxTouches','Ballons touchés dans la surface adverse']]],
  ['Défense', [['tackles','Tacles'],['interceptions','Interceptions'],['blocks','Blocages'],['clearances','Dégagements'],['saves','Arrêts du gardien']]],
- ['Duels', [['duels','Duels remportés'],['groundDuels','Duels au sol remportés'],['aerialDuels','Duels aériens remportés'],['dribbles','Dribbles réussis']]]
+ ['Duels', [['duels','Duels remportés'],['groundDuels','Duels au sol remportés'],['aerialDuels','Duels aériens remportés'],['dribbles','Dribbles réussis']]],
+ ['Discipline', [['yellowCards','Cartons jaunes'],['redCards','Cartons rouges']]]
 ];

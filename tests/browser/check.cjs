@@ -145,8 +145,57 @@ async function main() {
     assert.equal(await page.locator('#mode').inputValue(),'free');
     assert.equal(await page.locator('#demo-notice').isVisible(),false);
     assert.equal(apiCalls,0);
+    // Import personnel : fichiers synthétiques, aucune publication ni requête réseau.
+    await page.locator('#import-shortcut').click();
+    await page.locator('#local-import-panel').waitFor();
+    await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
+    const localRequests=[];
+    const record=r=>localRequests.push(r.url());
+    page.on('request',record);
+    const csvHeader='Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HxG,AxG,HS,AS,HST,AST,HC,AC,HF,AF,HY,AY,HR,AR';
+    const localCSV=div=>csvHeader+'\n'+Array.from({length:8},(_,i)=>{
+      const date=new Date(Date.now()-(i+1)*86400000).toISOString().slice(0,10).split('-').reverse().join('/');
+      return `${div},${date},Test A,Test B,2,1,H,1.8,0.9,12,8,5,3,6,2,10,11,1,2,0,0`;
+    }).join('\n');
+    await page.locator('#local-files').setInputFiles([{name:'F1.csv',mimeType:'text/csv',buffer:Buffer.from(localCSV('F1'))},{name:'E0.csv',mimeType:'text/csv',buffer:Buffer.from(localCSV('E0'))}]);
+    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('16 matchs distincts'));
+    await page.locator('#local-fixture-form').waitFor();
+    assert.equal(await page.locator('#local-league option').count(),2);
+    assert.equal(await page.locator('#hero-status').innerText(),'MATCH TERMINÉ');
+    assert.equal(await page.locator('#save-pick').isDisabled(),true);
+    await page.locator('#local-fixture-form button[type="submit"]').click();
+    await page.locator('#recommendation h2').filter({hasText:'Pas de pari.'}).waitFor();
+    assert.match(await page.locator('#recommendation').innerText(),/Confirmez/);
+    await page.locator('#local-complete').check();
+    await page.locator('#local-fixture-form button[type="submit"]').click();
+    await page.locator('.prob-row').first().waitFor();
+    assert.match(await page.locator('#hero-quality').innerText(),/CSV personnel/);
+    await page.locator('[data-tab="stats"]').click();
+    await page.locator('[data-category="2"]').click();
+    assert.match(await page.locator('#stats-rows').innerText(),/1,8/);
+    assert.match(await page.locator('#stats-rows').innerText(),/n = 8/);
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`CSV : débordement ${width}px`);
+    }
+    const localAxe=await new AxeBuilder({page}).analyze();
+    assert.deepEqual(localAxe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
+    // Un échec d’import est atomique et conserve l’ancien jeu de données.
+    await page.locator('#local-files').setInputFiles({name:'invalid.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
+    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('Import refusé'));
+    assert.equal(await page.locator('#mode').inputValue(),'local');
+    await page.locator('#clear-local').click();
+    await page.waitForFunction(()=>document.querySelector('#local-status').innerText.includes('retirés'));
+    assert.equal(await page.locator('#match-content').isVisible(),false);
+    assert.equal(await page.locator('#local-fixture-form').isVisible(),false);
+    page.off('request',record);
+    assert.deepEqual(localRequests,[]);
+    await page.reload();
+    await page.locator('#empty-state').waitFor();
+    assert.equal(await page.locator('#mode').inputValue(),'free');
+    assert.match(await page.locator('#local-status').innerText(),/Aucun fichier/);
     assert.deepEqual(errors,[]);
-    console.log('OK : accessibilité initiale, 5 formats, navigation, 12 marchés, journal persistant, captures, API simulée, données gratuites statiques, filtres, N/D, panne et abstention.');
+    console.log('OK : accessibilité initiale, 5 formats, navigation, 12 marchés, journal persistant, captures, API simulée, données gratuites statiques, filtres, N/D, panne, abstention et import CSV privé sans réseau.');
   } finally {
     if (browser) await browser.close();
     if (server) server.kill();

@@ -57,7 +57,7 @@ def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab', free_
     if output_app.exists():
         shutil.rmtree(output_app)
     output_app.mkdir()
-    for name in ('index.html', 'app.mjs', 'model.mjs', 'stats.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest', 'free-data.mjs'):
+    for name in ('index.html', 'app.mjs', 'model.mjs', 'stats.mjs', 'style.css', 'icon.svg', 'manifest.webmanifest', 'free-data.mjs', 'local-data.mjs'):
         shutil.copyfile(app / name, output_app / name)
     (output_app / 'data').mkdir()
     shutil.copyfile(app / 'data' / 'demo.json', output_app / 'data' / 'demo.json')
