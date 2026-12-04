@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Collecter les cages inviolées des 5 championnats (cascade open-matchday → football-data)
+      - name: Collecter les cages inviolées des 16 championnats (cascade open-matchday → football-data)
         run: python3 scripts/update_top10_data.py
 
       - name: Vérifier le JSON produit
@@ -45,7 +45,10 @@ jobs:
           assert sorted(t['rank'] for t in ranked) == list(range(1, 11)), "rangs invalides"
           ids = [t['id'] for t in d['teams']]
           assert len(set(ids)) == len(ids), "identifiants d'équipes dupliqués"
-          assert len(d['leagues']) == 5, f"{len(d['leagues'])} championnats au lieu de 5"
+          assert len(d['leagues']) >= 14, f"{len(d['leagues'])} championnats au lieu de ≥ 14"
+          for k in ('eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1'):
+              assert k in d['leagues'], f"championnat du top 10 manquant : {k}"
+          assert len(d['teams']) >= 240, f"{len(d['teams'])} équipes (attendu ≥ 240 pour 16 championnats)"
           for t in ranked:
               assert t['mp'] == t['home']['mp'] + t['away']['mp'], f"splits incohérents : {t['name']}"
               assert t['cs'] == t['home']['cs'] + t['away']['cs'], f"cages incohérentes : {t['name']}"
@@ -57,7 +60,8 @@ jobs:
           known = set(ids)
           for f in d['fixtures']:
               assert f['homeId'] in known and f['awayId'] in known, f"affiche inconnue : {f['home']} - {f['away']}"
-          print(f"OK — 10 clubs · 5 championnats · {len(d['fixtures'])} affiches à venir")
+          print(f"OK — 10 clubs · {len(d['leagues'])} championnats · {len(d['teams'])} équipes · "
+                f"{len(d['fixtures'])} affiches à venir (14 jours)")
           for lg in d['leagues'].values():
               print(f"  {lg['name']:16s} {lg['matchesPlayed']:3d} matchs · {lg['totalCleanSheets']:3d} CS · "
                     f"moyenne {lg['csPerMatch']:.4f}")
