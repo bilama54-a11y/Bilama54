@@ -1,0 +1,59 @@
+name: MatchLab — tests
+
+on:
+  push:
+    paths:
+      - 'matchlab/**'
+      - 'scripts/*matchlab*.py'
+      - 'tests/*matchlab*'
+      - 'tests/browser/**'
+      - '.github/workflows/test-matchlab.yml'
+      - '.github/workflows/deploy-matchlab-pages.yml'
+  pull_request:
+    paths:
+      - 'matchlab/**'
+      - 'scripts/*matchlab*.py'
+      - 'tests/*matchlab*'
+      - 'tests/browser/**'
+      - '.github/workflows/test-matchlab.yml'
+      - '.github/workflows/deploy-matchlab-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests du modèle de probabilités
+        run: node --test tests/matchlab-model.test.mjs
+      - name: Tests du collecteur et des routes (sans réseau)
+        run: python3 -m unittest discover -s tests -p 'test_matchlab*.py' -v
+      - name: Vérification syntaxique
+        run: |
+          node --check matchlab/app.mjs
+          python3 -m py_compile scripts/matchlab_provider.py scripts/serve_matchlab.py
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix tests/browser
+      - name: Interface, mobile, accessibilité et API simulée
+        env:
+          MATCHLAB_PORTABLE_CHROMIUM: '1'
+        run: npm test --prefix tests/browser

@@ -1,6 +1,30 @@
 # Bilama54
 Parieur sportif
 
+## MatchLab — nouvelle application d’analyse football
+
+**Adresse permanente (après déploiement) : https://bilama54-a11y.github.io/Bilama54/matchlab/**
+
+Application indépendante dans **[`matchlab/`](matchlab/)**, avec interface française mobile/ordinateur,
+statistiques des captures Toulouse–Rennes, comparaison de **12 marchés** (Over/Under, X1/X2,
+V1/V2, handicaps 0 et −1,5 pour chaque équipe), comparaison à une cote et journal local exportable.
+
+```sh
+python3 scripts/serve_matchlab.py --port 8000
+```
+
+Ouvrir **http://localhost:8000**. Le mode démonstration est disponible sans clé. La collecte automatique
+réelle nécessite une variable serveur `API_FOOTBALL_KEY`, un forfait compatible et un hébergement
+autorisant API-Football. Aucun secret n’est enregistré dans le navigateur. La version publique GitHub Pages fonctionne en démonstration ; un hébergement purement statique
+ne peut pas exécuter son collecteur.
+
+**Transparence :** les historiques de démonstration sont fictifs. Le match 3–2 des captures est une
+référence terminée, jamais un pronostic. Le modèle initial utilise les buts historiques ; les statistiques
+avancées restent descriptives et les valeurs non couvertes sont indiquées N/D. Modèle non calibré,
+aucune garantie de gain, réservé aux adultes.
+
+Installation, couverture réelle, fonctionnement et tests : **[`docs/matchlab.md`](docs/matchlab.md)**.
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅

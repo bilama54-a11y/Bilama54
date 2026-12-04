@@ -1,0 +1,166 @@
+# MatchLab — Analyse football pré-match
+
+Application ajoutée dans `matchlab/`, indépendante des applications PL, UCL, H2H et Top10. Elle ne modifie ni leurs données, ni leurs journaux, ni leurs publications.
+
+## Accès permanent
+
+**https://bilama54-a11y.github.io/Bilama54/matchlab/** — version publique de démonstration,
+publiée par `deploy-matchlab-pages.yml` après fusion sur `main`.
+
+La publication utilise un artifact GitHub Pages, pas le serveur temporaire d’Arena. La construction
+lit une archive de `gh-pages`, conserve la page d’accueil et toutes les applications existantes,
+puis ajoute seulement les fichiers publics de `matchlab/`. Elle ne pousse sur aucune autre branche.
+Les collecteurs existants continuent à mettre à jour leurs fichiers sur `gh-pages` ; leur réussite
+déclenche une nouvelle publication complète pour conserver leurs dernières données.
+
+Le dépôt doit utiliser la source Pages **GitHub Actions** et autoriser `main` à déployer dans
+l’environnement `github-pages`. Le workflow n’exécute pas les fichiers de l’archive téléchargée.
+Les publications Pages sont sérialisées pour éviter les déploiements concurrents.
+Si la source est encore configurée sur `gh-pages` (publication historique), le workflow prépare
+l’artifact mais suspend le déploiement sans toucher au site existant. Son résumé indique les
+réglages à effectuer. La connexion Arena ne dispose pas nécessairement du droit de les modifier.
+
+## Démarrer
+
+Python 3.10+ suffit ; aucune dépendance Python externe :
+
+```sh
+python3 scripts/serve_matchlab.py --port 8000
+```
+
+Ouvrir `http://localhost:8000`. Le serveur écoute sur `0.0.0.0`, accepte le domaine de prévisualisation et sert seulement le dossier `matchlab/`. Aucun appel navigateur à `localhost` n’est codé en dur : les requêtes API sont relatives à l’origine du site (`/api/…`).
+
+Sans clé API, le mode démonstration est immédiatement utilisable. Une tentative de collecte réelle affiche une erreur explicite, sans présenter les simulations comme des données réelles.
+
+### Activer la collecte réelle
+
+Sur un hébergement ayant accès à `https://v3.football.api-sports.io`, définir **côté serveur** la variable `API_FOOTBALL_KEY`, puis redémarrer le serveur. Ne pas saisir cette clé dans une conversation, un fichier versionné ou le navigateur. Utiliser le gestionnaire de secrets de l’hébergeur, ou une saisie locale masquée :
+
+```sh
+read -r -s -p 'Clé API-Football : ' API_FOOTBALL_KEY; echo
+export API_FOOTBALL_KEY
+python3 scripts/serve_matchlab.py --port 8000
+```
+
+Dans l’interface, choisir **API-Football**, un championnat et une date UTC. Championnats pris en charge : Ligue 1, Premier League, LaLiga, Serie A, Bundesliga et Champions League.
+
+Le forfait API-Football doit autoriser la saison et les endpoints demandés. Les données avancées dépendent de la couverture effective. Une clé détectée ne signifie pas que son quota ou sa validité ont été vérifiés.
+
+**L’environnement Arena de cette session n’autorise pas les connexions sortantes vers API-Sports.** Le collecteur est testé avec des réponses simulées ; aucune collecte de production n’a été effectuée ici. L’aperçu tourne donc en démonstration.
+
+## Fonctionnement de la collecte
+
+- `GET /api/health` : présence de la configuration, jamais la clé.
+- `GET /api/fixtures?date=2026-12-05&league=61` : affiches de la journée, filtrées par compétition. La date est validée, sans déduire arbitrairement une saison pour les ligues à calendrier différent.
+- `GET /api/analysis?id=<identifiant>` : fiche du match, puis résultats précédents des deux équipes et statistiques avancées.
+- Historique : jusqu’à **10 matchs terminés**, même saison et championnat, dans les 240 jours antérieurs. Seules les rencontres **strictement antérieures au coup d’envoi** sont retenues.
+- Statistiques descriptives : jusqu’aux **6 derniers matchs** par équipe. Chaque valeur est une moyenne des seules observations disponibles, avec son effectif `n`. Les moyennes ne représentent pas les statistiques du futur match.
+- Pour un match déjà terminé, seules ses statistiques finales sont affichées, sans projection.
+- Liste actualisée toutes les **15 minutes**, seulement si l’onglet est visible et la vue d’analyse ouverte. Les détails de l’affiche sélectionnée sont alors rechargés. Un rafraîchissement manuel reste disponible.
+- Cache serveur de **15 minutes**, dans `.cache/matchlab/`, exclu des instantanés et de Git. Ni clé ni en-tête d’authentification dans le cache.
+- Budget maximum avant cache : 1 appel pour une liste, jusqu’à 15 pour l’analyse d’un match (1 fiche, 2 historiques, 12 statistiques). Une panne de statistiques avancées ne fabrique pas de valeurs ; les éventuelles données partielles sont signalées.
+
+Ce n’est **pas** un flux temps réel et aucun démon ne collecte si le serveur est arrêté ou si personne n’utilise l’interface. Le mode d’analyse est exclusivement pré-match.
+
+### Sécurité d’hébergement
+
+Le serveur Python fourni est un serveur de développement/personnel, pas un serveur de production exposé sans contrôle. Avant une publication publique : utiliser HTTPS, un reverse proxy, une authentification et une limitation de débit pour protéger le quota API. Chaque visiteur d’un serveur non protégé pourrait déclencher des appels facturés au propriétaire de la clé. Les origines étrangères ne reçoivent pas d’autorisation CORS.
+
+Sur GitHub Pages ou un simple hébergement statique, `matchlab/` fonctionne **en démonstration uniquement**. Il faut un backend de même origine pour les données réelles ; ne jamais contourner cela en embarquant une clé dans JavaScript. La publication permanente de démonstration est prise en charge par le nouveau workflow Pages, sans modifier les collecteurs existants.
+
+## Indicateurs des captures
+
+L’interface reprend les rubriques suivantes :
+
+- **Essentiel** : possession, xG, tirs, tirs cadrés, touches dans la surface, grosses occasions, occasions manquées, passes réussies, fautes, hors-jeu, corners.
+- **Tirs** : hors cadre, cadrés, bloqués, montants, dans/hors surface.
+- **xG** : total, action de jeu, coups de pied arrêtés, pénalty, xGOT.
+- **Passes** : total, réussies, propres/moitié adverse, longues, centres, touches.
+- **Défense** : tacles, interceptions, blocages, dégagements, arrêts.
+- **Duels** : total, sol, aériens, dribbles.
+- **Zones d’attaque** : trois couloirs si réellement disponibles.
+
+L’adaptateur API-Football standard remplit possession, total de tirs, tirs cadrés/hors cadre/bloqués/dans/hors surface, passes totales/réussies, fautes, hors-jeu, corners, arrêts et xG quand ils existent. **Tous les autres indicateurs restent `N/D`**, pas zéro. Ils nécessitent un fournisseur/adaptateur plus détaillé pour être collectés automatiquement. Les positions exactes de tirs ne sont pas inventées et ne sont pas dessinées.
+
+### Référence Toulouse–Rennes
+
+Les valeurs du match **3–2** fournies par l’utilisateur sont retranscrites dans `matchlab/data/demo.json`, entrée `capture`. Date non fournie, aucune date réelle déduite. Les zones **34/24/42 %** et **28/29/43 %** sont celles des captures.
+
+L’entrée est marquée terminée et ne peut jamais produire un pronostic. Les trois autres affiches sont des **simulations**, avec historiques entièrement fictifs, même si les noms des clubs sont réels. Leur calendrier ne représente pas un calendrier officiel. Les mentions « simulation » figurent sur les affiches, probabilités, recommandations et exports du journal.
+
+## Modèle et marchés
+
+Version `poisson-gfga-v1`, pédagogique, **non calibrée et sans backtest**.
+
+```text
+λ1 = (moyenne GF équipe 1 + moyenne GA équipe 2) / 2
+λ2 = (moyenne GF équipe 2 + moyenne GA équipe 1) / 2
+```
+
+Les moyennes utilisent les derniers résultats de championnat, tous lieux confondus. Pas de correction domicile implicite. Chaque λ est borné à `[0,2 ; 5]` ; les Poisson indépendantes sont évaluées jusqu’à 60 buts (masse résiduelle négligeable dans cette plage).
+
+**Seuls les buts historiques alimentent les probabilités dans cette version.** Les statistiques avancées des captures servent à la lecture descriptive ; elles ne sont pas artificiellement combinées dans un « score IA ». Un modèle exploitant xG, tirs, duels et autres variables demanderait une base historique riche et une validation hors échantillon avant de prétendre améliorer les prédictions.
+
+Douze marchés sont calculés :
+
+| Marché | Condition de gain |
+|---|---|
+| Over 1.5 | total ≥ 2 |
+| Over 2.5 | total ≥ 3 |
+| Under 2.5 | total ≤ 2 |
+| Under 3.5 | total ≤ 3 |
+| X1 | domicile ou nul |
+| X2 | extérieur ou nul |
+| V1 / V2 | victoire de l’équipe choisie |
+| Handicap (0), équipe 1 ou 2 | victoire ; nul remboursé |
+| Handicap (−1.5), équipe 1 ou 2 | victoire par au moins 2 buts |
+
+Le scénario mis en avant est le plus probable parmi les marchés sans remboursement. Ce **n’est pas** le marché le plus rentable : sans cotes, on ne peut pas établir de valeur. Les probabilités, même élevées, ne constituent pas une « confiance » validée.
+
+Une cote décimale saisie manuellement permet de calculer :
+
+```text
+EV = P(gain) × (cote − 1) − P(perte)
+cote d’équilibre = (1 − P(remboursement)) / P(gain)
+```
+
+Une EV négative ou nulle invite à s’abstenir selon le modèle. Une EV positive reste théorique et peut être trompeuse si le modèle est mal calibré. Les cotes ne sont pas collectées automatiquement. L’application ne place aucun pari et ne conseille pas de montant.
+
+Blocage automatique pour un statut différent de `NS`, un coup d’envoi passé, moins de 6 résultats valides par équipe, une date invalide ou une collecte vieille de plus de 48 h. Vérification toutes les minutes dans une page ouverte. La simulation a une exception explicite à l’heure de coup d’envoi pour rester utilisable comme illustration, mais pas aux règles d’historique et de statut.
+
+## Journal et confidentialité
+
+Journal `localStorage` sous la clé `matchlab-journal-v1`, limité à 500 entrées. Il conserve la cote saisie, la probabilité, l’EV, la projection, la taille de l’échantillon, la source, l’horodatage et le caractère simulé. Suppression individuelle et export JSON disponibles. Export JSON de l’analyse complète également disponible.
+
+Pas de synchronisation, pas d’authentification utilisateur ni de placement de pari. Le stockage peut être bloqué en navigation privée ; un message l’indique alors. Le journal ne règle pas automatiquement les résultats et ne prétend pas mesurer une performance réalisée.
+
+## Tests
+
+```sh
+node --test tests/matchlab-model.test.mjs
+python3 -m unittest discover -s tests -p 'test_matchlab*.py' -v
+```
+
+Tests du modèle : normalisation de Poisson, formules analytiques Over/Under, compléments, handicaps, remboursement, cotes d’équilibre et EV, absence de fuite temporelle, nulls, échantillon minimal, fraîcheur et refus des matchs terminés.
+
+Tests Python sans réseau (y compris préservation du site publié et rejet des traversées de chemins) : normalisation des statistiques, couverture partielle, filtrage des résultats, statistiques finales, validation des routes et absence de clé dans la réponse de santé.
+
+Tests navigateur facultatifs (Node.js et téléchargement Chromium nécessaires) :
+
+```sh
+npm ci --prefix tests/browser
+(cd tests/browser && npx playwright install chromium)
+npm test --prefix tests/browser
+# En CI Linux x64 : Chromium et bibliothèques viennent des paquets npm verrouillés.
+MATCHLAB_PORTABLE_CHROMIUM=1 npm test --prefix tests/browser
+```
+
+Ce test démarre et arrête son propre serveur sur le port 8001. Pour réutiliser un serveur existant,
+définir `MATCHLAB_URL`. Les appels fournisseur de ce test sont simulés. Il vérifie également les
+contrôles axe sur la vue d’ensemble et les débordements à 320, 390, 768, 1024 et 1440 px.
+
+Le workflow `test-matchlab.yml` exécute ces tests sans secret. Les interactions ont également été vérifiées dans Chromium sur grand écran et à 390 px : navigation, affiches, cotes, persistance du journal, captures, absence de clé et absence de débordement horizontal.
+
+## Avertissement
+
+Réservé aux adultes. Aucun gain garanti. Ne jamais financer une mise par une dette ou chercher à récupérer des pertes. Une analyse statistique ne supprime pas le risque financier.
