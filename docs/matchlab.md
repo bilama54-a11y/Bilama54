@@ -20,6 +20,14 @@ Si la source est encore configurée sur `gh-pages` (publication historique), le 
 l’artifact mais suspend le déploiement sans toucher au site existant. Son résumé indique les
 réglages à effectuer. La connexion Arena ne dispose pas nécessairement du droit de les modifier.
 
+## Référence 3–2 et scanner de similarité
+
+La page **`similarity.html`**, liée dans MatchLab, mémorise la comparaison d’équipes
+Toulouse–Rennes et permet de comparer des relevés pré-match sur dix championnats avec
+un seuil de ressemblance ≥ 85 %. Module indépendant du modèle probabiliste ; pas de
+collecte automatique complète ni de sélection annoncée sans données. Les valeurs absentes
+bloquent le classement. Voir [la transcription, le format d’import et les limites](matchlab-similarity.md).
+
 ## Démarrer
 
 Python 3.10+ suffit ; aucune dépendance Python externe :
