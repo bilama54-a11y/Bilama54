@@ -5,7 +5,10 @@ import json
 import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
-from update_matchlab_goals import public_snapshot
+if __package__:
+    from .update_matchlab_goals import public_snapshot
+else:
+    from update_matchlab_goals import public_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 

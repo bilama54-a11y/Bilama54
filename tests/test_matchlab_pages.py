@@ -11,6 +11,11 @@ from build_matchlab_pages import build
 
 
 class PagesTests(unittest.TestCase):
+    def test_import_as_package_in_actions(self):
+        import subprocess
+        subprocess.run([sys.executable, '-c', 'from scripts.build_matchlab_pages import public_free, build'],
+                       cwd=Path(__file__).resolve().parents[1], check=True, capture_output=True)
+
     def archive(self, folder, files):
         archive = folder / 'site.tar.gz'
         with tarfile.open(archive, 'w:gz') as tar:
