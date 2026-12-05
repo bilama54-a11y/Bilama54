@@ -40,6 +40,8 @@ jobs:
       - name: Vérification syntaxique
         run: |
           node --check matchlab/app.mjs
+          node --check matchlab/similarity.mjs
+          node --check matchlab/similarity-ui.mjs
           python3 -m py_compile scripts/matchlab_provider.py scripts/serve_matchlab.py
 
   browser:
@@ -56,7 +58,9 @@ jobs:
       - name: Interface, mobile, accessibilité et API simulée
         env:
           MATCHLAB_PORTABLE_CHROMIUM: '1'
-        run: npm test --prefix tests/browser
+        run: |
+          npm test --prefix tests/browser
+          node tests/browser/similarity.cjs
 
   free-source-check:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
@@ -90,9 +94,21 @@ jobs:
           console.log('::notice title=MatchLab — collecte réelle::'+JSON.stringify({collectedAt:data.updatedAt,fixtures:data.fixtures.length,usable:usable.length,leagues:data.leagues.filter(l=>l.sourceId).map(l=>({name:l.name,status:l.status,collectedAt:l.collectedAt,latestResultAt:l.latestResultAt,fixtures:data.fixtures.filter(f=>f.leagueId===l.id).length,usable:usable.filter(f=>f.leagueId===l.id).length}))}));
           for(const f of data.fixtures) console.log(`${f.league} | ${f.home} — ${f.away} | ${f.date} | ${analyze(f,f.collectedAt).blocked?'bloqué : '+analyze(f,f.collectedAt).reasons.join('; '):'historique exploitable'}`);
           JSCODE
+      - name: Vérifier les vrais classements attaque–défense sans clé
+        run: |
+          python3 scripts/update_matchlab_goals.py --require-data
+          node --input-type=module - <<'JSCODE'
+          import {readFileSync} from 'node:fs';
+          import {scan,validateSnapshot} from './matchlab/similarity.mjs';
+          const data=validateSnapshot(JSON.parse(readFileSync('.cache/matchlab-goals/goals.json')));
+          const rows=scan(data);
+          console.log('::notice title=Classements attaque–défense::'+JSON.stringify({leagues:data.leagues.map(l=>({id:l.id,status:l.status,teams:l.standings.length,fixtures:l.fixtures.length,issues:l.issues})),conform:rows.filter(r=>r.result.verdict==='conform').length,insufficient:rows.filter(r=>r.result.verdict==='insufficient').length}));
+          JSCODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: matchlab-real-free-check
-          path: .cache/matchlab-free/free.json
+          path: |
+            .cache/matchlab-free/free.json
+            .cache/matchlab-goals/goals.json
           retention-days: 3

@@ -20,13 +20,14 @@ Si la source est encore configurée sur `gh-pages` (publication historique), le 
 l’artifact mais suspend le déploiement sans toucher au site existant. Son résumé indique les
 réglages à effectuer. La connexion Arena ne dispose pas nécessairement du droit de les modifier.
 
-## Référence 3–2 et scanner de similarité
+## Scanner attaque–défense (v2)
 
-La page **`similarity.html`**, liée dans MatchLab, mémorise la comparaison d’équipes
-Toulouse–Rennes et permet de comparer des relevés pré-match sur dix championnats avec
-un seuil de ressemblance ≥ 85 %. Module indépendant du modèle probabiliste ; pas de
-collecte automatique complète ni de sélection annoncée sans données. Les valeurs absentes
-bloquent le classement. Voir [la transcription, le format d’import et les limites](matchlab-similarity.md).
+La page **`similarity.html`**, liée dans MatchLab, applique maintenant uniquement les trois
+relations attaque–défense définies par l’utilisateur, calculées sur les classements complets.
+**L’ancien score de similarité ≥ 85 % a été supprimé de ce scanner.** Collecte centralisée des
+classements/calendriers (couverture dépendante des sources et clés), calculateur personnel et
+import privé JSON v2. Aucune modification du modèle probabiliste, des journaux ou des imports
+CSV de l’application principale. Voir [le modèle, les sources et les limites](matchlab-similarity.md).
 
 ## Démarrer
 

@@ -43,14 +43,28 @@ aucune garantie de gain, réservé aux adultes.
 
 Installation, couverture réelle, fonctionnement et tests : **[`docs/matchlab.md`](docs/matchlab.md)**.
 
-### Référence Toulouse–Rennes 3–2 : similarité ≥ 85 %
+### Scanner attaque–défense : trois conditions, sans score de similarité
 
-La nouvelle page **`matchlab/similarity.html`**, accessible depuis MatchLab, conserve les
-statistiques de comparaison de la capture du 4 décembre 2026. Saisie d’une affiche ou
-import local JSON de relevés pré-match sur dix championnats, score détaillé et seuil inclusif
-à 85 %. Aucune collecte intégrale des dix ligues n’est encore raccordée ; données manquantes
-= affiche non classable. Le score de ressemblance n’est pas une probabilité de buts.
-Méthode, transcription et limites : **[`docs/matchlab-similarity.md`](docs/matchlab-similarity.md)**.
+La page **`matchlab/similarity.html`** conserve son adresse mais remplace le filtre ≥ 85 %.
+Les classements de saison donnent attaque = BM/MJ, défense = BE/MJ et **μ = ΣBM/ΣMJ**.
+Pour A, l’équipe qui encaisse le moins, et B, son adversaire : **défense A > μ**,
+**attaque B ≥ défense A**, **μ < attaque A < attaque B**. Aucun autre critère sportif.
+Verdicts Conforme / Non conforme / Données insuffisantes ; détail des calculs et filtres UTC.
+
+Collecte automatique centralisée : OpenLigaDB sans clé pour PL/Bundesliga ; Football-Data.org
+et API-Football en option selon les clés, saisons, forfaits et droits de publication. Dix
+championnats configurés, mais pas de promesse de dix ligues gratuites sans clé. Classements
+non disponibles ou périmés signalés ; aucune simulation publiée comme un relevé réel.
+
+```sh
+python3 scripts/update_matchlab_goals.py --require-data
+```
+
+Calculateur manuel de capture et import privé JSON v2 disponibles. Les notes FotMob, possession,
+forme, confrontations, cages inviolées et ancien score de similarité sont abandonnés dans ce
+scanner. La référence Toulouse–Rennes n’est complètement vérifiable que si μ < 1,5 ; le résultat
+3–2 ne prouve pas une capacité prédictive. Méthode et installation :
+**[`docs/matchlab-similarity.md`](docs/matchlab-similarity.md)**.
 
 ## Apps en ligne (Android / PWA)
 

@@ -1,114 +1,178 @@
-# Référence Toulouse–Rennes : recherche de configurations ≥ 85 %
+# MatchLab — scanner attaque–défense v2
 
-Accès depuis MatchLab : **Référence 3–2 · similarité ≥ 85 %**, ou `matchlab/similarity.html`.
-Le constructeur Pages inclut cette page après fusion et déploiement ; les modifications locales
-ne signifient pas que le site public est déjà actualisé.
+Page : `matchlab/similarity.html`, accessible depuis **Scanner attaque–défense** dans MatchLab.
+L’URL historique est conservée, mais **le modèle de similarité ≥ 85 % a été remplacé**.
+Aucune note, possession, forme, cote, cage inviolée ou confrontation n’entre dans le filtre.
 
-## Mémoire durable
+## Les trois conditions de l’utilisateur
 
-`matchlab/similarity.mjs` conserve la référence `toulouse-rennes-3-2-v1`, transcrite le
-4 décembre 2026 depuis `Screenshot_20261204-230115.png` :
+A est l’équipe qui encaisse le moins ; B est son adversaire. Sur le classement global de la
+même saison et du même championnat (domicile + extérieur) :
 
-| Indicateur | Toulouse (colonne gauche) | Rennes (colonne droite) |
+- attaque = buts marqués / matchs joués ;
+- défense = buts encaissés / matchs joués ;
+- **μ = Σ buts marqués de toutes les équipes / Σ matchs joués de toutes les équipes**.
+
+Il s’agit de la moyenne **par équipe et par match**, pas du total par rencontre. La somme des
+MJ compte deux participations par rencontre. Ne pas faire une moyenne non pondérée des
+moyennes d’équipes qui ont joué des nombres de matchs différents.
+
+Une affiche est **Conforme** si et seulement si :
+
+1. **Défense A > μ** ;
+2. **Attaque B ≥ défense A** ;
+3. **μ < attaque A < attaque B**.
+
+Les égalités échouent pour `>`/`<`, mais sont admises pour `≥`. Aucune marge, note de
+ressemblance ou probabilité n’est ajoutée. Les comparaisons des classements utilisent les
+produits croisés des compteurs entiers, sans arrondir les moyennes. Affichage à trois décimales.
+En cas de défenses égales, les deux équipes sont des minima : les deux affectations sont testées.
+Cela n’ajoute pas une condition de défense strictement différente. Aucune taille minimale
+d’échantillon sportif n’est imposée ; MJ = 0 rend cependant la moyenne indéfinie.
+
+## Référence historique
+
+Capture Toulouse–Rennes, Ligue 1, saison affichée 2026/2027 :
+
+| Équipe | Attaque | Défense |
 |---|---:|---:|
-| Note FotMob | 6,89 | 6,88 |
-| Buts marqués / match | 1,5 | 2,0 |
-| Buts encaissés / match | 1,5 | 2,1 |
-| Possession moyenne | 49,2 % | 52,2 % |
-| Cages inviolées (nombre) | 2 | 2 |
-| Forme de gauche à droite (W victoire / D nul / L défaite) | L W D W L | D L D L L |
+| Toulouse | 1,5 | 1,5 |
+| Rennes | 2,0 | 2,1 |
 
-H2H : **12 / 6 / 13**, total **31**. Compétition affichée : Ligue 1 2026/2027.
-Résultat **3–2 déclaré par l’utilisateur**, pas vérifié indépendamment et absent des critères.
-Date du match, orientation domicile/extérieur, nombre de rencontres et fenêtre des moyennes
-ne sont pas établis par la capture. Ne pas mélanger cette référence avec les statistiques
-après-match 3–2 déjà présentes dans la démonstration de MatchLab.
+A = Toulouse, B = Rennes. La configuration n’est complètement vérifiable que si **μ < 1,5**.
+La capture ne donne ni μ ni la période exacte des moyennes. Ne pas affirmer une validation
+complète par rapport au championnat. Le résultat 3–2 est déclaré par l’utilisateur, pas
+vérifié indépendamment et exclu du calcul. Un seul exemple ne valide pas une prédiction.
+Les anciens classements de similarité des captures ne sont pas les verdicts de ce modèle.
 
-## Périmètre de travail
+## Collecte automatique
 
-Dix premières divisions : Angleterre, Espagne, Italie, Allemagne, France, Portugal, Pays-Bas,
-Belgique, Turquie et Grèce. C’est une convention explicite, pas un classement UEFA certifié.
-Le registre `leagues` peut être modifié après confirmation du périmètre souhaité.
-Aucun fournisseur offrant tous les indicateurs sur les dix ligues n’est actuellement branché
-sur ce scanner. Il n’annonce donc pas de sélections réelles sans relevés fournis.
+```sh
+python3 scripts/update_matchlab_goals.py --require-data
+python3 scripts/serve_matchlab.py --port 8000
+```
 
-## Utilisation
+Ouvrir `/similarity.html` sur le serveur local. Le collecteur Python standard écrit
+`.cache/matchlab-goals/goals.json`, ignoré par Git. Le serveur le sert sur `/data/goals.json`
+après liste blanche des champs. Le fichier versionné `matchlab/data/goals.json` est
+volontairement vide de données sportives, avec les dix ligues marquées indisponibles :
+aucun jeu de test ou jeu de démonstration n’est publié comme un relevé réel.
 
-1. Saisir une affiche future et ses indicateurs pré-match dans le formulaire, ou importer un
-   tableau JSON de relevés autorisés (2 Mo / 2 000 affiches maximum).
-2. Dates/heures en UTC, statut `NS`, source non vide et relevé datant de moins de 48 h.
-3. Déclarer la comparabilité des bases : même type de moyennes, compétition, période,
-   note FotMob, nombre de cages inviolées et ordre de forme. Comme la fenêtre de la référence
-   reste inconnue, cette déclaration ne peut pas être une certification objective.
-4. Lire les critères et leur disponibilité. Un seul critère manquant empêche toute sélection,
-   même si les autres sont très ressemblants. Une donnée absente n’est jamais zéro.
+### Sources et périmètre
 
-L’import JSON est lu dans le navigateur, sans réseau ni stockage persistant. Le modèle vide
-se télécharge dans la page. Format d’un élément :
+| Source | Accès | Adaptateurs |
+|---|---|---|
+| OpenLigaDB | Sans clé, communautaire | Premier League et Bundesliga |
+| Football-Data.org | `FOOTBALL_DATA_TOKEN`, accès saison/compétition selon offre | Angleterre, Espagne, Italie, Allemagne, France, Portugal, Pays-Bas |
+| API-Football / API-Sports | `API_FOOTBALL_KEY`, forfait/quota/saison à vérifier | Les sept précédents + Belgique, Turquie, Grèce |
+
+Ordre par championnat : API-Football si configuré, Football-Data.org si configuré et pris en
+charge, puis OpenLigaDB si disponible. Aucun mélange des classements et calendriers entre
+fournisseurs au sein d’une ligue. Aucun scraping HTML, CSV Football-Data.co.uk, miroir non
+licencié ou reprise du fichier Top10 existant. Les collecteurs/journaux des autres apps ne
+changent pas. La couverture des **dix ligues gratuites sans clé n’est pas promise**.
+
+Le collecteur utilise les endpoints standings + fixtures (API-Football), standings + matches
+(Football-Data.org) ou getbltable + getmatchdata (OpenLigaDB). Les classements sont la base
+du calcul ; les scores du calendrier servent uniquement à vérifier leur concordance. Les
+réponses paginées incomplètes, les groupes/phases non globaux, les saisons différentes,
+les doublons et les compteurs impossibles sont rejetés. Tous les MJ/BM/BE sont contrôlés
+contre les résultats terminés du même calendrier. Une réponse partielle n’est pas zéro.
+
+Les requêtes Football-Data.org sont espacées d’au moins 6,5 secondes. Sans clé, seulement
+quatre appels OpenLigaDB par collecte. Avec API-Football, normalement vingt appels pour dix
+ligues avant éventuels replis. Ces nombres ne garantissent pas le quota ni le droit d’accès.
+Les endpoints à clé sont testés par réponses simulées ; un test authentifié réel nécessite
+un secret configuré, jamais un envoi de clé dans la conversation.
+
+### Droits et attribution
+
+- OpenLigaDB : [source](https://www.openligadb.de/), [ODbL 1.0](https://www.openligadb.de/lizenz).
+  L’attribution est affichée par ligue et conservée dans le fichier ; les données dérivées
+  OpenLigaDB restent soumises à ODbL 1.0 et à ses obligations applicables.
+- Football-Data.org : « Football data provided by the Football-Data.org API » ;
+  [conditions](https://www.football-data.org/terms).
+- API-Football / API-Sports : [conditions](https://www.api-football.com/terms).
+  Vérifier le droit de publication/redistribution et l’offre avant d’activer une clé sur un site public.
+
+Aucune permission de republication n’est déduite de la simple présence d’une clé. En cas de
+résiliation d’une source ou de retrait des droits, supprimer son cache de collecte et republier
+sans sa clé, conformément à ses conditions. Les secrets restent dans les variables du serveur
+ou les secrets GitHub Actions, jamais dans le navigateur, les URLs de requête, les journaux
+publics, les commits ou le JSON publié.
+
+## Publication et fraîcheur
+
+Le workflow `deploy-matchlab-pages.yml` collecte ce fichier en plus du fichier gratuit existant.
+Il passe `--goals-data .cache/matchlab-goals/goals.json` au constructeur Pages. Le site déjà
+publié et ses autres applications sont préservés. Planification toutes les six heures environ,
+pas une promesse temps réel. Les secrets optionnels se configurent dans les secrets Actions du
+dépôt, pas dans le code ou la conversation. La publication passe uniquement par `main`.
+
+**Actualiser**, le retour en ligne et la relecture périodique (15 minutes) chargent le dernier
+fichier publié ; ils ne déclenchent pas un appel distant par visiteur. Les dates des relevés
+par ligue sont conservées. Une collecte qui échoue conserve éventuellement un ancien relevé
+avec sa date originale et son statut `cached`, mais ne le valide pas pour de nouvelles sélections.
+
+Les verdicts sont suspendus si les données sont incohérentes, incomplètes, futures ou vieilles
+de plus de 48 h, si un résultat est en cours/manquant, ou si le calendrier indique qu’un match
+intermédiaire a commencé depuis le relevé. Cette dernière vérification porte sur la ligue entière :
+une rencontre d’autres équipes peut modifier μ. Le navigateur réévalue le temps chaque minute.
+Il faut alors attendre une nouvelle collecte centrale. Le classement actuel n’autorise aucun
+backtest d’une affiche passée. Les filtres et les heures des affiches sont en UTC.
+
+Ces contrôles sont des contrôles de **qualité de données**, pas de nouvelles conditions
+sportives. La cohérence interne ne certifie ni l’exhaustivité externe ni la fraîcheur éditoriale
+d’un fournisseur. Les rencontres à plus de 14 jours ne sont pas publiées par ce collecteur.
+
+## Calcul personnel et import local
+
+Le calculateur manuel accepte quatre moyennes et μ. Il est clairement descriptif et ne
+prétend pas authentifier un match futur ou la fraîcheur d’une capture.
+
+L’import JSON v2 attend une structure :
 
 ```json
 {
-  "leagueId": "fra.1",
-  "home": "",
-  "away": "",
-  "kickoff": "",
-  "collectedAt": "",
-  "source": "",
-  "status": "NS",
-  "comparableBasisConfirmed": false,
-  "stats": {
-    "rating": [null, null],
-    "goalsFor": [null, null],
-    "goalsAgainst": [null, null],
-    "possession": [null, null],
-    "cleanSheets": [null, null]
-  },
-  "form": [[], []],
-  "h2h": [null, null, null]
+  "schemaVersion": 2,
+  "model": "attack-defense",
+  "updatedAt": null,
+  "leagues": [{
+    "id": "fra.1",
+    "season": "2026-2027",
+    "sourceId": "personal",
+    "collectedAt": null,
+    "status": "ready",
+    "complete": false,
+    "basis": "season-total",
+    "issues": [],
+    "standings": [{"id": "equipe-1", "name": "", "played": null, "gf": null, "ga": null}],
+    "fixtures": [{"id": "match-1", "homeId": "equipe-1", "awayId": "equipe-2", "kickoff": null, "status": "NS"}]
+  }]
 }
 ```
 
-Les paires sont domicile/extérieur. H2H = victoires domicile / nuls / victoires extérieur.
-Chaque série de forme contient cinq chaînes `W`, `D` ou `L` dans l’ordre comparable à la
-capture. Dates ISO UTC, par exemple au format `AAAA-MM-JJTHH:mm:ssZ`. Le fichier contient
-un **tableau** de ces objets. Le modèle vide est volontairement non classable.
-
-## Score exploratoire v1
-
-| Critère | Poids | Tolérance d’écart pour une similarité nulle |
-|---|---:|---:|
-| Buts marqués | 25 % | 2 buts / match |
-| Buts encaissés | 25 % | 2 buts / match |
-| Note FotMob | 10 % | 1 point |
-| Possession | 10 % | 20 points de pourcentage |
-| Cages inviolées | 10 % | 5 cages |
-| Forme | 10 % | Résultats identiques position par position |
-| H2H | 10 % | Distance entre proportions V/N/V |
-
-Pour les nombres : `max(0, 1 − |candidat − référence| / tolérance)`, moyenné sur les deux
-équipes, multiplié par le poids. Forme : part d’égalités sur dix positions. H2H :
-`1 − somme(|part_candidat − part_référence|) / 2`. Les deux orientations sont comparées,
-la meilleure est indiquée ; formes et H2H sont réorientés ensemble. Aucune recherche de
-ressemblance sur le résultat final. Pas de renormalisation sur les indicateurs disponibles.
-Seuil **≥ 85 sans arrondi préalable**. Tous les critères et contrôles sont nécessaires.
-
-Les pondérations/tolérances sont des choix initiaux non calibrés. Le relevé et sa date sont
-déclaratifs, non authentifiés. Modifier sa date ne rend pas les statistiques fraîches. Aucune
-probabilité de 3–2, de BTTS ou d’Over n’est déduite du score. Un cas sélectionné après son
-résultat n’établit pas une relation prédictive ; il faudra un échantillon pré-match indépendant.
-Aucun changement aux projections Poisson, aux collecteurs et aux journaux existants.
+Ce modèle vide est **non classable**, pas une simulation. Ajouter **toutes** les équipes du
+classement et les affiches, remplir la date ISO UTC du relevé et celles des rencontres, puis
+déclarer `complete: true` uniquement pour un classement réellement complet. Les identifiants
+relient calendrier et classement sans correspondance approximative des noms. Une importation
+ne certifie pas cette complétude et est toujours réétiquetée « personnel non authentifié ».
+2 Mo, dix ligues et mille rencontres par ligue maximum ; lecture locale, sans stockage
+persistant ni envoi des fichiers. L’ancien format de similarité v1 est refusé explicitement.
 
 ## Tests
 
 ```sh
 node --test tests/matchlab-*.test.mjs
-python3 -m unittest discover -s tests -p 'test_matchlab_*.py'
-# Serveur déjà démarré sur le port 8000 :
+python3 -m unittest discover -s tests -p 'test_matchlab*.py'
 npm ci --ignore-scripts --prefix tests/browser
 node tests/browser/similarity.cjs
+MATCHLAB_PORTABLE_CHROMIUM=1 npm test --prefix tests/browser
 ```
 
-Tests du seuil exact, orientation, référence, poids, absences/invalides, fraîcheur, matchs
-commencés, périmètre, tri et limites. Navigateur : formulaire et import, protection HTML,
-mobile/ordinateur, axe et erreurs JavaScript. Le constructeur Pages teste la présence des
-nouveaux fichiers publics. Ces tests techniques ne valident pas la méthode prédictive.
+Tests de μ pondérée, des trois relations et des frontières exactes, des orientations/égalités,
+des sources et saisons, de la fraîcheur et des résultats intermédiaires, des normalisations,
+du repli et de l’absence de secrets. Tests navigateur avec réponses de test séparées : formulaire,
+filtres, état vide, import, pannes, injection HTML, mobile/ordinateur, axe et erreurs JavaScript.
+Le job réseau `free-source-check` exige en plus une collecte réelle sans clé et publie une notice
+avec la couverture effective. Aucun test technique n’est une validation de performance prédictive.

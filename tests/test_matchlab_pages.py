@@ -34,6 +34,7 @@ class PagesTests(unittest.TestCase):
             self.assertTrue((output / 'data/pl.json').exists())
             self.assertTrue((output / 'matchlab/data/demo.json').exists())
             self.assertTrue((output / 'matchlab/data/free.json').exists())
+            self.assertTrue((output / 'matchlab/data/goals.json').exists())
             self.assertTrue((output / 'matchlab/free-data.mjs').exists())
             self.assertTrue((output / 'matchlab/local-data.mjs').exists())
             for name in ('similarity.html', 'similarity.mjs', 'similarity-ui.mjs', 'similarity.css'):

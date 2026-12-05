@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from build_matchlab_pages import public_free
+from update_matchlab_goals import public_snapshot
 from matchlab_provider import LEAGUES, ProviderError, analysis, fixtures
 
 ROOT = Path(__file__).resolve().parents[1] / 'matchlab'
@@ -30,6 +31,13 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path == '/data/goals.json':
+            cached = ROOT.parent / '.cache/matchlab-goals/goals.json'
+            if cached.is_file():
+                try:
+                    return self.send_json(200, public_snapshot(json.loads(cached.read_text(encoding='utf-8'))))
+                except (OSError, ValueError, TypeError, KeyError):
+                    return self.send_json(503, {'error': 'Instantané attaque–défense invalide.'})
         if parsed.path == '/data/free.json':
             cached = ROOT.parent / '.cache' / 'matchlab-free' / 'free.json'
             if cached.is_file():
