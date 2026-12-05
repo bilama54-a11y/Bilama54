@@ -240,7 +240,7 @@ def collect(now=None, api_key=None, fdo_key=None, previous=None, fetch=fetch_jso
     now = now or datetime.now(UTC)
     season = now.year if now.month >= 7 else now.year - 1
     old = {r.get('id'): r for r in (previous or {}).get('leagues', []) if isinstance(r, dict)}
-    rows, last_fdo = [], None
+    rows, last_fdo, last_api = [], None, None
     for league_id, (title, api_code, fdo_code, shortcut) in LEAGUES.items():
         bundle, errors = None, []
         for source in ('api-football', 'football-data.org', 'openligadb'):
@@ -251,7 +251,13 @@ def collect(now=None, api_key=None, fdo_key=None, previous=None, fetch=fetch_jso
                     base = 'https://v3.football.api-sports.io/'
                     headers = {'x-apisports-key': api_key}
                     query = urllib.parse.urlencode({'league': api_code, 'season': season})
-                    standings, games = normalize_api(fetch(base+'standings?'+query, headers), fetch(base+'fixtures?'+query, headers), api_code, season)
+                    def api_get(endpoint):
+                        nonlocal last_api
+                        if last_api is not None:
+                            pause(max(0, 6.5 - (time.monotonic()-last_api)))
+                        last_api = time.monotonic()
+                        return fetch(base+endpoint+'?'+query, headers)
+                    standings, games = normalize_api(api_get('standings'), api_get('fixtures'), api_code, season)
                 elif source == 'football-data.org':
                     def get(endpoint):
                         nonlocal last_fdo

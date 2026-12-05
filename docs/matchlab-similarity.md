@@ -79,7 +79,7 @@ réponses paginées incomplètes, les groupes/phases non globaux, les saisons di
 les doublons et les compteurs impossibles sont rejetés. Tous les MJ/BM/BE sont contrôlés
 contre les résultats terminés du même calendrier. Une réponse partielle n’est pas zéro.
 
-Les requêtes Football-Data.org sont espacées d’au moins 6,5 secondes. Sans clé, seulement
+Les requêtes à clé de chaque fournisseur sont espacées d’au moins 6,5 secondes. Sans clé, seulement
 quatre appels OpenLigaDB par collecte. Avec API-Football, normalement vingt appels pour dix
 ligues avant éventuels replis. Ces nombres ne garantissent pas le quota ni le droit d’accès.
 Les endpoints à clé sont testés par réponses simulées ; un test authentifié réel nécessite

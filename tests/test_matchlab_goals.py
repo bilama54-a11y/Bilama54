@@ -120,6 +120,25 @@ class GoalTests(unittest.TestCase):
         with self.assertRaises(DataError): public_snapshot({'schemaVersion': 1})
         self.assertEqual(len(LEAGUES), 10)
 
+    def test_key_adapter_covers_ten_leagues_without_public_key(self):
+        import urllib.parse
+        calls, pauses = [], []
+        def fetch(url, headers=None):
+            calls.append(url)
+            self.assertEqual(headers, {'x-apisports-key': 'test-key-not-real'})
+            code = int(urllib.parse.parse_qs(urllib.parse.urlparse(url).query)['league'][0])
+            teams, games = samples()
+            if '/standings?' in url:
+                rows = [{'team': {'id': int(t['id']), 'name': t['name']}, 'all': {'played': t['played'], 'goals': {'for': t['gf'], 'against': t['ga']}}} for t in teams]
+                return {'response': [{'league': {'id': code, 'season': 2026, 'standings': [rows]}}]}
+            return {'response': [{'league': {'id': code, 'season': 2026}, 'fixture': {'id': int(g['id']), 'date': g['kickoff'], 'status': {'short': g['status']}},
+                'teams': {'home': {'id': int(g['homeId'])}, 'away': {'id': int(g['awayId'])}}, 'goals': {'home': g['score'][0] if g['score'] else None, 'away': g['score'][1] if g['score'] else None}} for g in games]}
+        result = collect(now=NOW, api_key='test-key-not-real', fetch=fetch, pause=pauses.append)
+        self.assertEqual(len(calls), 20)
+        self.assertEqual(len(pauses), 19)
+        self.assertTrue(all(r['status'] == 'ready' for r in result['leagues']))
+        self.assertNotIn('test-key-not-real', str(result))
+
     def test_missing_values_never_zero(self):
         for value in (None, '10', -1, True, 1.5):
             with self.assertRaises(DataError): team(1, 'A', value, 2, 1)
