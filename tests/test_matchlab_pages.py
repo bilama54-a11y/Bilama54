@@ -11,6 +11,11 @@ from build_matchlab_pages import build
 
 
 class PagesTests(unittest.TestCase):
+    def test_import_as_package_in_actions(self):
+        import subprocess
+        subprocess.run([sys.executable, '-c', 'from scripts.build_matchlab_pages import public_free, build'],
+                       cwd=Path(__file__).resolve().parents[1], check=True, capture_output=True)
+
     def archive(self, folder, files):
         archive = folder / 'site.tar.gz'
         with tarfile.open(archive, 'w:gz') as tar:
@@ -34,6 +39,7 @@ class PagesTests(unittest.TestCase):
             self.assertTrue((output / 'data/pl.json').exists())
             self.assertTrue((output / 'matchlab/data/demo.json').exists())
             self.assertTrue((output / 'matchlab/data/free.json').exists())
+            self.assertTrue((output / 'matchlab/data/goals.json').exists())
             self.assertTrue((output / 'matchlab/free-data.mjs').exists())
             self.assertTrue((output / 'matchlab/local-data.mjs').exists())
             for name in ('similarity.html', 'similarity.mjs', 'similarity-ui.mjs', 'similarity.css'):

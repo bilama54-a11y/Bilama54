@@ -5,6 +5,10 @@ import json
 import shutil
 import tarfile
 from pathlib import Path, PurePosixPath
+if __package__:
+    from .update_matchlab_goals import public_snapshot
+else:
+    from update_matchlab_goals import public_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,7 +32,7 @@ def public_free(data):
     return output
 
 
-def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab', free_data=None):
+def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab', free_data=None, goals_data=None):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError('Le dossier de sortie doit être vide pour éviter de conserver des fichiers périmés.')
     destination.mkdir(parents=True, exist_ok=True)
@@ -63,6 +67,8 @@ def build(archive: Path, destination: Path, app: Path = ROOT / 'matchlab', free_
     shutil.copyfile(app / 'data' / 'demo.json', output_app / 'data' / 'demo.json')
     payload = public_free(json.loads(Path(free_data or app / 'data' / 'free.json').read_text(encoding='utf-8')))
     (output_app / 'data' / 'free.json').write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    goals = public_snapshot(json.loads(Path(goals_data or app / 'data' / 'goals.json').read_text(encoding='utf-8')))
+    (output_app / 'data' / 'goals.json').write_text(json.dumps(goals, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     (destination / '.nojekyll').touch()
     return output_app
 
@@ -72,6 +78,7 @@ if __name__ == '__main__':
     parser.add_argument('archive', type=Path)
     parser.add_argument('destination', type=Path)
     parser.add_argument('--free-data', type=Path, help='Instantané collecté, sans clé API')
+    parser.add_argument('--goals-data', type=Path, help='Classements et calendrier attaque–défense')
     options = parser.parse_args()
-    path = build(options.archive, options.destination, free_data=options.free_data)
+    path = build(options.archive, options.destination, free_data=options.free_data, goals_data=options.goals_data)
     print(f'Site existant préservé ; MatchLab ajouté dans {path}')
