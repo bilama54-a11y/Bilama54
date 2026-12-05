@@ -95,6 +95,7 @@ jobs:
           for(const f of data.fixtures) console.log(`${f.league} | ${f.home} — ${f.away} | ${f.date} | ${analyze(f,f.collectedAt).blocked?'bloqué : '+analyze(f,f.collectedAt).reasons.join('; '):'historique exploitable'}`);
           JSCODE
       - name: Vérifier les vrais classements attaque–défense sans clé
+        if: always()
         run: |
           python3 scripts/update_matchlab_goals.py --require-data
           node --input-type=module - <<'JSCODE'
@@ -104,6 +105,17 @@ jobs:
           const rows=scan(data);
           console.log('::notice title=Classements attaque–défense::'+JSON.stringify({leagues:data.leagues.map(l=>({id:l.id,status:l.status,teams:l.standings.length,fixtures:l.fixtures.length,issues:l.issues})),conform:rows.filter(r=>r.result.verdict==='conform').length,insufficient:rows.filter(r=>r.result.verdict==='insufficient').length}));
           JSCODE
+      - name: Diagnostic de la collecte gratuite existante
+        if: always()
+        run: |
+          python3 - <<'PYCODE'
+          import json
+          from pathlib import Path
+          p = Path('.cache/matchlab-free/free.json')
+          if p.exists():
+              data = json.loads(p.read_text())
+              print('::notice title=Sources gratuites existantes::'+json.dumps({'warnings':data.get('warnings'), 'leagues':[{k:l.get(k) for k in ('id','status','sourceId','invalidRows')} for l in data.get('leagues',[])]},ensure_ascii=False))
+          PYCODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:

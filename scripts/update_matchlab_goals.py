@@ -272,8 +272,9 @@ def collect(now=None, api_key=None, fdo_key=None, previous=None, fetch=fetch_jso
                           'collectedAt': iso(now), 'status': 'ready', 'complete': True, 'basis': 'season-total',
                           'standings': standings, 'fixtures': future, 'issues': issues}
                 break
-            except (DataError, KeyError, TypeError, ValueError, AttributeError, IndexError):
-                errors.append(f'{SOURCES[source]["name"]} : données indisponibles, incomplètes ou non concordantes.')
+            except (DataError, KeyError, TypeError, ValueError, AttributeError, IndexError) as error:
+                detail = str(error) if isinstance(error, DataError) else 'Format de réponse non pris en charge.'
+                errors.append(f'{SOURCES[source]["name"]} : {detail}')
         if bundle is None:
             prior = old.get(league_id, {})
             # Pas de changement de date ni de saison artificiel en cas d’échec.
@@ -301,6 +302,9 @@ def main():
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8'); tmp.replace(args.output)
     for row in data['leagues']:
         print(f"{row['name']} : {row['status']} · {len(row['standings'])} équipes · {len(row['fixtures'])} affiches · relevé {row['collectedAt'] or 'absent'}")
+    summary = [{'id': r['id'], 'status': r['status'], 'teams': len(r['standings']), 'fixtures': len(r['fixtures']), 'issues': r['issues']} for r in data['leagues']]
+    # Diagnostics limités à nos messages fixes, pas aux réponses/en-têtes du fournisseur.
+    print('::notice title=Couverture des classements::' + json.dumps(summary, ensure_ascii=False))
     if args.require_data and not any(r['status'] == 'ready' for r in data['leagues']):
         raise SystemExit('Aucun classement réel collecté : ne pas annoncer une couverture opérationnelle.')
 
