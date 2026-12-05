@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-05T00:56:32Z",
+  "updatedAt": "2026-12-05T15:35:19Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -19,9 +19,9 @@
       "name": "LaLiga",
       "country": "Espagne",
       "teamsCount": 20,
-      "matchesPlayed": 141,
+      "matchesPlayed": 142,
       "totalCleanSheets": 73,
-      "csPerMatch": 0.5177,
+      "csPerMatch": 0.5141,
       "source": "open-matchday"
     },
     "ita.1": {
@@ -29,9 +29,9 @@
       "name": "Serie A",
       "country": "Italie",
       "teamsCount": 20,
-      "matchesPlayed": 130,
-      "totalCleanSheets": 64,
-      "csPerMatch": 0.4923,
+      "matchesPlayed": 131,
+      "totalCleanSheets": 65,
+      "csPerMatch": 0.4962,
       "source": "open-matchday"
     },
     "ger.1": {
@@ -39,9 +39,9 @@
       "name": "Bundesliga",
       "country": "Allemagne",
       "teamsCount": 18,
-      "matchesPlayed": 99,
-      "totalCleanSheets": 49,
-      "csPerMatch": 0.4949,
+      "matchesPlayed": 100,
+      "totalCleanSheets": 50,
+      "csPerMatch": 0.5,
       "source": "open-matchday"
     },
     "fra.1": {
@@ -49,9 +49,9 @@
       "name": "Ligue 1",
       "country": "France",
       "teamsCount": 18,
-      "matchesPlayed": 108,
-      "totalCleanSheets": 49,
-      "csPerMatch": 0.4537,
+      "matchesPlayed": 109,
+      "totalCleanSheets": 50,
+      "csPerMatch": 0.4587,
       "source": "open-matchday"
     },
     "tur.1": {
@@ -59,9 +59,9 @@
       "name": "Süper Lig",
       "country": "Turquie",
       "teamsCount": 18,
-      "matchesPlayed": 117,
+      "matchesPlayed": 118,
       "totalCleanSheets": 66,
-      "csPerMatch": 0.5641,
+      "csPerMatch": 0.5593,
       "source": "open-matchday"
     },
     "bel.1": {
@@ -79,9 +79,9 @@
       "name": "Primeira Liga",
       "country": "Portugal",
       "teamsCount": 18,
-      "matchesPlayed": 107,
+      "matchesPlayed": 108,
       "totalCleanSheets": 62,
-      "csPerMatch": 0.5794,
+      "csPerMatch": 0.5741,
       "source": "open-matchday"
     },
     "ned.1": {
@@ -89,9 +89,9 @@
       "name": "Eredivisie",
       "country": "Pays-Bas",
       "teamsCount": 18,
-      "matchesPlayed": 126,
+      "matchesPlayed": 127,
       "totalCleanSheets": 38,
-      "csPerMatch": 0.3016,
+      "csPerMatch": 0.2992,
       "source": "open-matchday"
     },
     "gre.1": {
@@ -119,9 +119,9 @@
       "name": "Bundesliga (Autriche)",
       "country": "Autriche",
       "teamsCount": 12,
-      "matchesPlayed": 84,
+      "matchesPlayed": 85,
       "totalCleanSheets": 39,
-      "csPerMatch": 0.4643,
+      "csPerMatch": 0.4588,
       "source": "open-matchday"
     },
     "pol.1": {
@@ -129,9 +129,9 @@
       "name": "Ekstraklasa",
       "country": "Pologne",
       "teamsCount": 18,
-      "matchesPlayed": 104,
-      "totalCleanSheets": 47,
-      "csPerMatch": 0.4519,
+      "matchesPlayed": 106,
+      "totalCleanSheets": 48,
+      "csPerMatch": 0.4528,
       "source": "open-matchday"
     },
     "rus.1": {
@@ -139,9 +139,9 @@
       "name": "Premier Liga",
       "country": "Russie",
       "teamsCount": 16,
-      "matchesPlayed": 104,
+      "matchesPlayed": 105,
       "totalCleanSheets": 60,
-      "csPerMatch": 0.5769,
+      "csPerMatch": 0.5714,
       "source": "open-matchday"
     },
     "sui.1": {
@@ -159,9 +159,9 @@
       "name": "Chance Liga",
       "country": "Tchéquie",
       "teamsCount": 16,
-      "matchesPlayed": 108,
+      "matchesPlayed": 105,
       "totalCleanSheets": 60,
-      "csPerMatch": 0.5556,
+      "csPerMatch": 0.5714,
       "source": "open-matchday"
     }
   },
@@ -208,13 +208,13 @@
       "name": "Salzburg",
       "csvName": "Salzburg",
       "rank": null,
-      "mp": 14,
-      "w": 9,
+      "mp": 15,
+      "w": 10,
       "d": 4,
       "l": 1,
-      "gf": 34,
-      "ga": 11,
-      "pts": 31,
+      "gf": 40,
+      "ga": 12,
+      "pts": 34,
       "cs": 5,
       "home": {
         "mp": 7,
@@ -227,16 +227,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 7,
-        "w": 3,
+        "mp": 8,
+        "w": 4,
         "d": 3,
         "l": 1,
-        "gf": 12,
-        "ga": 7,
+        "gf": 18,
+        "ga": 8,
         "pts": 0,
         "cs": 2
       },
-      "form": "WWWLD"
+      "form": "WWLDW"
     },
     {
       "id": "hartberg",
@@ -419,42 +419,6 @@
       "form": "LLWWL"
     },
     {
-      "id": "altach",
-      "league": "aut.1",
-      "name": "Altach",
-      "csvName": "Altach",
-      "rank": null,
-      "mp": 14,
-      "w": 5,
-      "d": 1,
-      "l": 8,
-      "gf": 15,
-      "ga": 22,
-      "pts": 16,
-      "cs": 2,
-      "home": {
-        "mp": 7,
-        "w": 4,
-        "d": 1,
-        "l": 2,
-        "gf": 12,
-        "ga": 7,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 7,
-        "w": 1,
-        "d": 0,
-        "l": 6,
-        "gf": 3,
-        "ga": 15,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "WDLWW"
-    },
-    {
       "id": "austria-vienna",
       "league": "aut.1",
       "name": "Austria Vienna",
@@ -597,6 +561,42 @@
         "cs": 1
       },
       "form": "LDLLL"
+    },
+    {
+      "id": "altach",
+      "league": "aut.1",
+      "name": "Altach",
+      "csvName": "Altach",
+      "rank": null,
+      "mp": 15,
+      "w": 5,
+      "d": 1,
+      "l": 9,
+      "gf": 16,
+      "ga": 28,
+      "pts": 16,
+      "cs": 2,
+      "home": {
+        "mp": 8,
+        "w": 4,
+        "d": 1,
+        "l": 3,
+        "gf": 13,
+        "ga": 13,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 7,
+        "w": 1,
+        "d": 0,
+        "l": 6,
+        "gf": 3,
+        "ga": 15,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "DLWWL"
     },
     {
       "id": "union-st-gilloise",
@@ -1247,6 +1247,42 @@
       "form": "LLWDD"
     },
     {
+      "id": "slavia-prague",
+      "league": "cze.1",
+      "name": "Slavia Prague",
+      "csvName": "Slavia Prague",
+      "rank": null,
+      "mp": 14,
+      "w": 10,
+      "d": 4,
+      "l": 0,
+      "gf": 31,
+      "ga": 8,
+      "pts": 34,
+      "cs": 8,
+      "home": {
+        "mp": 7,
+        "w": 4,
+        "d": 3,
+        "l": 0,
+        "gf": 16,
+        "ga": 7,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 7,
+        "w": 6,
+        "d": 1,
+        "l": 0,
+        "gf": 15,
+        "ga": 1,
+        "pts": 0,
+        "cs": 6
+      },
+      "form": "WWWWW"
+    },
+    {
       "id": "sparta-prague",
       "league": "cze.1",
       "name": "Sparta Prague",
@@ -1281,42 +1317,6 @@
         "cs": 5
       },
       "form": "WDDLW"
-    },
-    {
-      "id": "slavia-prague",
-      "league": "cze.1",
-      "name": "Slavia Prague",
-      "csvName": "Slavia Prague",
-      "rank": null,
-      "mp": 14,
-      "w": 10,
-      "d": 4,
-      "l": 0,
-      "gf": 32,
-      "ga": 9,
-      "pts": 34,
-      "cs": 7,
-      "home": {
-        "mp": 8,
-        "w": 5,
-        "d": 3,
-        "l": 0,
-        "gf": 18,
-        "ga": 8,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 6,
-        "w": 5,
-        "d": 1,
-        "l": 0,
-        "gf": 14,
-        "ga": 1,
-        "pts": 0,
-        "cs": 5
-      },
-      "form": "DWWWW"
     },
     {
       "id": "liberec",
@@ -1427,42 +1427,6 @@
       "form": "LWDWD"
     },
     {
-      "id": "jablonec",
-      "league": "cze.1",
-      "name": "Jablonec",
-      "csvName": "Jablonec",
-      "rank": null,
-      "mp": 14,
-      "w": 5,
-      "d": 3,
-      "l": 6,
-      "gf": 14,
-      "ga": 20,
-      "pts": 18,
-      "cs": 5,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 2,
-        "l": 3,
-        "gf": 9,
-        "ga": 11,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 6,
-        "w": 2,
-        "d": 1,
-        "l": 3,
-        "gf": 5,
-        "ga": 9,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "WLDLW"
-    },
-    {
       "id": "bohemians",
       "league": "cze.1",
       "name": "Bohemians",
@@ -1497,6 +1461,42 @@
         "cs": 0
       },
       "form": "DWLLW"
+    },
+    {
+      "id": "jablonec",
+      "league": "cze.1",
+      "name": "Jablonec",
+      "csvName": "Jablonec",
+      "rank": null,
+      "mp": 13,
+      "w": 4,
+      "d": 3,
+      "l": 6,
+      "gf": 13,
+      "ga": 20,
+      "pts": 15,
+      "cs": 4,
+      "home": {
+        "mp": 7,
+        "w": 2,
+        "d": 2,
+        "l": 3,
+        "gf": 8,
+        "ga": 11,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 6,
+        "w": 2,
+        "d": 1,
+        "l": 3,
+        "gf": 5,
+        "ga": 9,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "WLDLW"
     },
     {
       "id": "brno",
@@ -1535,6 +1535,150 @@
       "form": "DLLDD"
     },
     {
+      "id": "hradec-kralove",
+      "league": "cze.1",
+      "name": "Hradec Kralove",
+      "csvName": "Hradec Kralove",
+      "rank": null,
+      "mp": 13,
+      "w": 3,
+      "d": 2,
+      "l": 8,
+      "gf": 16,
+      "ga": 22,
+      "pts": 11,
+      "cs": 3,
+      "home": {
+        "mp": 7,
+        "w": 2,
+        "d": 1,
+        "l": 4,
+        "gf": 11,
+        "ga": 11,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 6,
+        "w": 1,
+        "d": 1,
+        "l": 4,
+        "gf": 5,
+        "ga": 11,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "LLWLL"
+    },
+    {
+      "id": "ostrava",
+      "league": "cze.1",
+      "name": "Ostrava",
+      "csvName": "Ostrava",
+      "rank": null,
+      "mp": 13,
+      "w": 3,
+      "d": 2,
+      "l": 8,
+      "gf": 12,
+      "ga": 25,
+      "pts": 11,
+      "cs": 3,
+      "home": {
+        "mp": 6,
+        "w": 2,
+        "d": 1,
+        "l": 3,
+        "gf": 4,
+        "ga": 8,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 7,
+        "w": 1,
+        "d": 1,
+        "l": 5,
+        "gf": 8,
+        "ga": 17,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "LWLLL"
+    },
+    {
+      "id": "sigma-olomouc",
+      "league": "cze.1",
+      "name": "Sigma Olomouc",
+      "csvName": "Sigma Olomouc",
+      "rank": null,
+      "mp": 13,
+      "w": 6,
+      "d": 2,
+      "l": 5,
+      "gf": 19,
+      "ga": 20,
+      "pts": 20,
+      "cs": 3,
+      "home": {
+        "mp": 6,
+        "w": 4,
+        "d": 0,
+        "l": 2,
+        "gf": 10,
+        "ga": 6,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 7,
+        "w": 2,
+        "d": 2,
+        "l": 3,
+        "gf": 9,
+        "ga": 14,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "DWLLL"
+    },
+    {
+      "id": "slovacko",
+      "league": "cze.1",
+      "name": "Slovacko",
+      "csvName": "Slovacko",
+      "rank": null,
+      "mp": 13,
+      "w": 3,
+      "d": 3,
+      "l": 7,
+      "gf": 16,
+      "ga": 25,
+      "pts": 12,
+      "cs": 3,
+      "home": {
+        "mp": 6,
+        "w": 1,
+        "d": 2,
+        "l": 3,
+        "gf": 9,
+        "ga": 11,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 7,
+        "w": 2,
+        "d": 1,
+        "l": 4,
+        "gf": 7,
+        "ga": 14,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LLWWL"
+    },
+    {
       "id": "teplice",
       "league": "cze.1",
       "name": "Teplice",
@@ -1571,170 +1715,26 @@
       "form": "DWLWD"
     },
     {
-      "id": "hradec-kralove",
-      "league": "cze.1",
-      "name": "Hradec Kralove",
-      "csvName": "Hradec Kralove",
-      "rank": null,
-      "mp": 14,
-      "w": 4,
-      "d": 2,
-      "l": 8,
-      "gf": 18,
-      "ga": 23,
-      "pts": 14,
-      "cs": 3,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 1,
-        "l": 4,
-        "gf": 13,
-        "ga": 12,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 6,
-        "w": 1,
-        "d": 1,
-        "l": 4,
-        "gf": 5,
-        "ga": 11,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "LLWLL"
-    },
-    {
-      "id": "ostrava",
-      "league": "cze.1",
-      "name": "Ostrava",
-      "csvName": "Ostrava",
-      "rank": null,
-      "mp": 14,
-      "w": 3,
-      "d": 2,
-      "l": 9,
-      "gf": 13,
-      "ga": 27,
-      "pts": 11,
-      "cs": 3,
-      "home": {
-        "mp": 6,
-        "w": 2,
-        "d": 1,
-        "l": 3,
-        "gf": 4,
-        "ga": 8,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 1,
-        "d": 1,
-        "l": 6,
-        "gf": 9,
-        "ga": 19,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "LWLLL"
-    },
-    {
-      "id": "sigma-olomouc",
-      "league": "cze.1",
-      "name": "Sigma Olomouc",
-      "csvName": "Sigma Olomouc",
-      "rank": null,
-      "mp": 14,
-      "w": 7,
-      "d": 2,
-      "l": 5,
-      "gf": 21,
-      "ga": 21,
-      "pts": 23,
-      "cs": 3,
-      "home": {
-        "mp": 6,
-        "w": 4,
-        "d": 0,
-        "l": 2,
-        "gf": 10,
-        "ga": 6,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 3,
-        "d": 2,
-        "l": 3,
-        "gf": 11,
-        "ga": 15,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "DWLLL"
-    },
-    {
-      "id": "slovacko",
-      "league": "cze.1",
-      "name": "Slovacko",
-      "csvName": "Slovacko",
-      "rank": null,
-      "mp": 14,
-      "w": 3,
-      "d": 3,
-      "l": 8,
-      "gf": 16,
-      "ga": 26,
-      "pts": 12,
-      "cs": 3,
-      "home": {
-        "mp": 6,
-        "w": 1,
-        "d": 2,
-        "l": 3,
-        "gf": 9,
-        "ga": 11,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 8,
-        "w": 2,
-        "d": 1,
-        "l": 5,
-        "gf": 7,
-        "ga": 15,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LLWWL"
-    },
-    {
       "id": "artis-brno",
       "league": "cze.1",
       "name": "Artis Brno",
       "csvName": "Artis Brno",
       "rank": null,
-      "mp": 14,
+      "mp": 13,
       "w": 4,
       "d": 3,
-      "l": 7,
-      "gf": 19,
-      "ga": 25,
+      "l": 6,
+      "gf": 18,
+      "ga": 23,
       "pts": 15,
       "cs": 2,
       "home": {
-        "mp": 8,
+        "mp": 7,
         "w": 2,
         "d": 2,
-        "l": 4,
-        "gf": 11,
-        "ga": 15,
+        "l": 3,
+        "gf": 10,
+        "ga": 13,
         "pts": 0,
         "cs": 1
       },
@@ -1760,31 +1760,31 @@
       "w": 5,
       "d": 3,
       "l": 6,
-      "gf": 19,
-      "ga": 18,
+      "gf": 18,
+      "ga": 17,
       "pts": 18,
       "cs": 2,
       "home": {
-        "mp": 6,
+        "mp": 7,
         "w": 2,
         "d": 2,
-        "l": 2,
+        "l": 3,
         "gf": 9,
-        "ga": 7,
+        "ga": 8,
         "pts": 0,
         "cs": 1
       },
       "away": {
-        "mp": 8,
+        "mp": 7,
         "w": 3,
         "d": 1,
-        "l": 4,
-        "gf": 10,
-        "ga": 11,
+        "l": 3,
+        "gf": 9,
+        "ga": 9,
         "pts": 0,
         "cs": 1
       },
-      "form": "WLWDL"
+      "form": "LWDLL"
     },
     {
       "id": "zlin",
@@ -2615,42 +2615,6 @@
       "form": "DLDLL"
     },
     {
-      "id": "rcd-espanyol-de-barcelona",
-      "league": "esp.1",
-      "name": "RCD Espanyol de Barcelona",
-      "csvName": "RCD Espanyol de Barcelona",
-      "rank": null,
-      "mp": 14,
-      "w": 4,
-      "d": 4,
-      "l": 6,
-      "gf": 14,
-      "ga": 14,
-      "pts": 16,
-      "cs": 6,
-      "home": {
-        "mp": 7,
-        "w": 1,
-        "d": 3,
-        "l": 3,
-        "gf": 6,
-        "ga": 7,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 7,
-        "w": 3,
-        "d": 1,
-        "l": 3,
-        "gf": 8,
-        "ga": 7,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "LWDWD"
-    },
-    {
       "id": "real-betis",
       "league": "esp.1",
       "name": "Real Betis",
@@ -2685,6 +2649,42 @@
         "cs": 3
       },
       "form": "DWWDL"
+    },
+    {
+      "id": "rcd-espanyol-de-barcelona",
+      "league": "esp.1",
+      "name": "RCD Espanyol de Barcelona",
+      "csvName": "RCD Espanyol de Barcelona",
+      "rank": null,
+      "mp": 15,
+      "w": 4,
+      "d": 5,
+      "l": 6,
+      "gf": 16,
+      "ga": 16,
+      "pts": 17,
+      "cs": 6,
+      "home": {
+        "mp": 7,
+        "w": 1,
+        "d": 3,
+        "l": 3,
+        "gf": 6,
+        "ga": 7,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 8,
+        "w": 3,
+        "d": 2,
+        "l": 3,
+        "gf": 10,
+        "ga": 9,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "WDWDD"
     },
     {
       "id": "athletic-club",
@@ -2831,42 +2831,6 @@
       "form": "LLDWD"
     },
     {
-      "id": "deportivo-alaves",
-      "league": "esp.1",
-      "name": "Deportivo Alavés",
-      "csvName": "Deportivo Alavés",
-      "rank": null,
-      "mp": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 20,
-      "ga": 19,
-      "pts": 19,
-      "cs": 4,
-      "home": {
-        "mp": 7,
-        "w": 4,
-        "d": 1,
-        "l": 2,
-        "gf": 14,
-        "ga": 7,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 7,
-        "w": 1,
-        "d": 3,
-        "l": 3,
-        "gf": 6,
-        "ga": 12,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "DLDWW"
-    },
-    {
       "id": "sevilla-fc",
       "league": "esp.1",
       "name": "Sevilla FC",
@@ -2937,6 +2901,42 @@
         "cs": 2
       },
       "form": "WWWWW"
+    },
+    {
+      "id": "deportivo-alaves",
+      "league": "esp.1",
+      "name": "Deportivo Alavés",
+      "csvName": "Deportivo Alavés",
+      "rank": null,
+      "mp": 15,
+      "w": 5,
+      "d": 5,
+      "l": 5,
+      "gf": 22,
+      "ga": 21,
+      "pts": 20,
+      "cs": 4,
+      "home": {
+        "mp": 8,
+        "w": 4,
+        "d": 2,
+        "l": 2,
+        "gf": 16,
+        "ga": 9,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 7,
+        "w": 1,
+        "d": 3,
+        "l": 3,
+        "gf": 6,
+        "ga": 12,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LDWWD"
     },
     {
       "id": "elche-cf",
@@ -3407,6 +3407,42 @@
       "form": "LWWWL"
     },
     {
+      "id": "paris-saint-germain",
+      "league": "fra.1",
+      "name": "Paris Saint-Germain",
+      "csvName": "Paris Saint-Germain",
+      "rank": 3,
+      "mp": 13,
+      "w": 10,
+      "d": 2,
+      "l": 1,
+      "gf": 29,
+      "ga": 12,
+      "pts": 32,
+      "cs": 5,
+      "home": {
+        "mp": 5,
+        "w": 4,
+        "d": 0,
+        "l": 1,
+        "gf": 9,
+        "ga": 3,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 8,
+        "w": 6,
+        "d": 2,
+        "l": 0,
+        "gf": 20,
+        "ga": 9,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "WWWWW"
+    },
+    {
       "id": "olympique-de-marseille",
       "league": "fra.1",
       "name": "Olympique de Marseille",
@@ -3441,42 +3477,6 @@
         "cs": 2
       },
       "form": "WWWLW"
-    },
-    {
-      "id": "paris-saint-germain",
-      "league": "fra.1",
-      "name": "Paris Saint-Germain",
-      "csvName": "Paris Saint-Germain",
-      "rank": 3,
-      "mp": 12,
-      "w": 9,
-      "d": 2,
-      "l": 1,
-      "gf": 27,
-      "ga": 12,
-      "pts": 29,
-      "cs": 4,
-      "home": {
-        "mp": 5,
-        "w": 4,
-        "d": 0,
-        "l": 1,
-        "gf": 9,
-        "ga": 3,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 7,
-        "w": 5,
-        "d": 2,
-        "l": 0,
-        "gf": 18,
-        "ga": 9,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "WWWWW"
     },
     {
       "id": "stade-brestois-29",
@@ -3700,21 +3700,21 @@
       "name": "Toulouse FC",
       "csvName": "Toulouse FC",
       "rank": null,
-      "mp": 12,
+      "mp": 13,
       "w": 4,
       "d": 5,
-      "l": 3,
+      "l": 4,
       "gf": 19,
-      "ga": 17,
+      "ga": 19,
       "pts": 17,
       "cs": 2,
       "home": {
-        "mp": 6,
+        "mp": 7,
         "w": 3,
         "d": 1,
-        "l": 2,
+        "l": 3,
         "gf": 9,
-        "ga": 8,
+        "ga": 10,
         "pts": 0,
         "cs": 1
       },
@@ -3728,7 +3728,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "DLWDW"
+      "form": "LWDWL"
     },
     {
       "id": "aj-auxerre",
@@ -4055,6 +4055,42 @@
       "form": "LWWWD"
     },
     {
+      "id": "bayern-munich",
+      "league": "ger.1",
+      "name": "Bayern Munich",
+      "csvName": "FC Bayern München",
+      "rank": 1,
+      "mp": 12,
+      "w": 7,
+      "d": 5,
+      "l": 0,
+      "gf": 31,
+      "ga": 10,
+      "pts": 26,
+      "cs": 4,
+      "home": {
+        "mp": 6,
+        "w": 4,
+        "d": 2,
+        "l": 0,
+        "gf": 22,
+        "ga": 5,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 6,
+        "w": 3,
+        "d": 3,
+        "l": 0,
+        "gf": 9,
+        "ga": 5,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "DWDDW"
+    },
+    {
       "id": "1-fsv-mainz-05",
       "league": "ger.1",
       "name": "1. FSV Mainz 05",
@@ -4127,78 +4163,6 @@
       "form": "LLWWW"
     },
     {
-      "id": "bayern-munich",
-      "league": "ger.1",
-      "name": "Bayern Munich",
-      "csvName": "FC Bayern München",
-      "rank": 1,
-      "mp": 11,
-      "w": 6,
-      "d": 5,
-      "l": 0,
-      "gf": 30,
-      "ga": 10,
-      "pts": 23,
-      "cs": 3,
-      "home": {
-        "mp": 5,
-        "w": 3,
-        "d": 2,
-        "l": 0,
-        "gf": 21,
-        "ga": 5,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 6,
-        "w": 3,
-        "d": 3,
-        "l": 0,
-        "gf": 9,
-        "ga": 5,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WDWDD"
-    },
-    {
-      "id": "sc-paderborn-07",
-      "league": "ger.1",
-      "name": "SC Paderborn 07",
-      "csvName": "SC Paderborn 07",
-      "rank": null,
-      "mp": 11,
-      "w": 3,
-      "d": 4,
-      "l": 4,
-      "gf": 16,
-      "ga": 16,
-      "pts": 13,
-      "cs": 3,
-      "home": {
-        "mp": 6,
-        "w": 3,
-        "d": 1,
-        "l": 2,
-        "gf": 14,
-        "ga": 7,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 5,
-        "w": 0,
-        "d": 3,
-        "l": 2,
-        "gf": 2,
-        "ga": 9,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WDDLW"
-    },
-    {
       "id": "vfb-stuttgart",
       "league": "ger.1",
       "name": "VfB Stuttgart",
@@ -4233,6 +4197,42 @@
         "cs": 2
       },
       "form": "LWWDD"
+    },
+    {
+      "id": "sc-paderborn-07",
+      "league": "ger.1",
+      "name": "SC Paderborn 07",
+      "csvName": "SC Paderborn 07",
+      "rank": null,
+      "mp": 12,
+      "w": 3,
+      "d": 4,
+      "l": 5,
+      "gf": 16,
+      "ga": 17,
+      "pts": 13,
+      "cs": 3,
+      "home": {
+        "mp": 6,
+        "w": 3,
+        "d": 1,
+        "l": 2,
+        "gf": 14,
+        "ga": 7,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 6,
+        "w": 0,
+        "d": 3,
+        "l": 3,
+        "gf": 2,
+        "ga": 10,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "DDLWL"
     },
     {
       "id": "1-fc-koln",
@@ -5068,12 +5068,12 @@
       "name": "Roma",
       "csvName": "Roma",
       "rank": null,
-      "mp": 13,
+      "mp": 14,
       "w": 10,
       "d": 3,
-      "l": 0,
+      "l": 1,
       "gf": 40,
-      "ga": 11,
+      "ga": 12,
       "pts": 33,
       "cs": 7,
       "home": {
@@ -5087,16 +5087,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 6,
+        "mp": 7,
         "w": 4,
         "d": 2,
-        "l": 0,
+        "l": 1,
         "gf": 19,
-        "ga": 6,
+        "ga": 7,
         "pts": 0,
         "cs": 3
       },
-      "form": "WWWWW"
+      "form": "WWWWL"
     },
     {
       "id": "juventus",
@@ -5423,6 +5423,42 @@
       "form": "WWLWL"
     },
     {
+      "id": "bologna",
+      "league": "ita.1",
+      "name": "Bologna",
+      "csvName": "Bologna",
+      "rank": null,
+      "mp": 14,
+      "w": 6,
+      "d": 4,
+      "l": 4,
+      "gf": 18,
+      "ga": 15,
+      "pts": 22,
+      "cs": 3,
+      "home": {
+        "mp": 7,
+        "w": 2,
+        "d": 3,
+        "l": 2,
+        "gf": 8,
+        "ga": 9,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 7,
+        "w": 4,
+        "d": 1,
+        "l": 2,
+        "gf": 10,
+        "ga": 6,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "WWDDW"
+    },
+    {
       "id": "atalanta",
       "league": "ita.1",
       "name": "Atalanta",
@@ -5457,42 +5493,6 @@
         "cs": 1
       },
       "form": "DLWDW"
-    },
-    {
-      "id": "bologna",
-      "league": "ita.1",
-      "name": "Bologna",
-      "csvName": "Bologna",
-      "rank": null,
-      "mp": 13,
-      "w": 5,
-      "d": 4,
-      "l": 4,
-      "gf": 17,
-      "ga": 15,
-      "pts": 19,
-      "cs": 2,
-      "home": {
-        "mp": 6,
-        "w": 1,
-        "d": 3,
-        "l": 2,
-        "gf": 7,
-        "ga": 9,
-        "pts": 0,
-        "cs": 0
-      },
-      "away": {
-        "mp": 7,
-        "w": 4,
-        "d": 1,
-        "l": 2,
-        "gf": 10,
-        "ga": 6,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WWWDD"
     },
     {
       "id": "lecce",
@@ -6143,42 +6143,6 @@
       "form": "DWDWD"
     },
     {
-      "id": "fc-groningen",
-      "league": "ned.1",
-      "name": "FC Groningen",
-      "csvName": "FC Groningen",
-      "rank": null,
-      "mp": 14,
-      "w": 4,
-      "d": 4,
-      "l": 6,
-      "gf": 31,
-      "ga": 32,
-      "pts": 16,
-      "cs": 1,
-      "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 2,
-        "l": 4,
-        "gf": 15,
-        "ga": 18,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 6,
-        "w": 2,
-        "d": 2,
-        "l": 2,
-        "gf": 16,
-        "ga": 14,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "DLLLD"
-    },
-    {
       "id": "go-ahead-eagles",
       "league": "ned.1",
       "name": "Go Ahead Eagles",
@@ -6215,26 +6179,62 @@
       "form": "WLWLL"
     },
     {
+      "id": "fc-groningen",
+      "league": "ned.1",
+      "name": "FC Groningen",
+      "csvName": "FC Groningen",
+      "rank": null,
+      "mp": 15,
+      "w": 4,
+      "d": 5,
+      "l": 6,
+      "gf": 32,
+      "ga": 33,
+      "pts": 17,
+      "cs": 1,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 2,
+        "l": 4,
+        "gf": 15,
+        "ga": 18,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 7,
+        "w": 2,
+        "d": 3,
+        "l": 2,
+        "gf": 17,
+        "ga": 15,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "LLLDD"
+    },
+    {
       "id": "telstar",
       "league": "ned.1",
       "name": "Telstar",
       "csvName": "Telstar",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 2,
-      "d": 4,
+      "d": 5,
       "l": 8,
-      "gf": 19,
-      "ga": 29,
-      "pts": 10,
+      "gf": 20,
+      "ga": 30,
+      "pts": 11,
       "cs": 1,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 1,
-        "d": 2,
+        "d": 3,
         "l": 4,
-        "gf": 13,
-        "ga": 20,
+        "gf": 14,
+        "ga": 21,
         "pts": 0,
         "cs": 0
       },
@@ -6248,7 +6248,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LWDLL"
+      "form": "WDLLD"
     },
     {
       "id": "ado-den-haag",
@@ -6503,6 +6503,42 @@
       "form": "WLLLW"
     },
     {
+      "id": "zaglebie",
+      "league": "pol.1",
+      "name": "Zaglebie",
+      "csvName": "Zaglebie",
+      "rank": null,
+      "mp": 13,
+      "w": 6,
+      "d": 4,
+      "l": 3,
+      "gf": 16,
+      "ga": 15,
+      "pts": 22,
+      "cs": 5,
+      "home": {
+        "mp": 7,
+        "w": 5,
+        "d": 1,
+        "l": 1,
+        "gf": 7,
+        "ga": 3,
+        "pts": 0,
+        "cs": 5
+      },
+      "away": {
+        "mp": 6,
+        "w": 1,
+        "d": 3,
+        "l": 2,
+        "gf": 9,
+        "ga": 12,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "WDWLW"
+    },
+    {
       "id": "legia",
       "league": "pol.1",
       "name": "Legia",
@@ -6580,12 +6616,12 @@
       "name": "Wisla",
       "csvName": "Wisla",
       "rank": null,
-      "mp": 11,
+      "mp": 12,
       "w": 5,
       "d": 4,
-      "l": 2,
+      "l": 3,
       "gf": 13,
-      "ga": 10,
+      "ga": 11,
       "pts": 19,
       "cs": 4,
       "home": {
@@ -6599,52 +6635,16 @@
         "cs": 2
       },
       "away": {
-        "mp": 5,
+        "mp": 6,
         "w": 0,
         "d": 3,
-        "l": 2,
+        "l": 3,
         "gf": 2,
-        "ga": 6,
+        "ga": 7,
         "pts": 0,
         "cs": 2
       },
-      "form": "WLWDD"
-    },
-    {
-      "id": "zaglebie",
-      "league": "pol.1",
-      "name": "Zaglebie",
-      "csvName": "Zaglebie",
-      "rank": null,
-      "mp": 12,
-      "w": 5,
-      "d": 4,
-      "l": 3,
-      "gf": 15,
-      "ga": 15,
-      "pts": 19,
-      "cs": 4,
-      "home": {
-        "mp": 6,
-        "w": 4,
-        "d": 1,
-        "l": 1,
-        "gf": 6,
-        "ga": 3,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 6,
-        "w": 1,
-        "d": 3,
-        "l": 2,
-        "gf": 9,
-        "ga": 12,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "DWDWL"
+      "form": "LWDDL"
     },
     {
       "id": "gornik-zabrze",
@@ -6827,42 +6827,6 @@
       "form": "WWWLW"
     },
     {
-      "id": "korona-kielce",
-      "league": "pol.1",
-      "name": "Korona Kielce",
-      "csvName": "Korona Kielce",
-      "rank": null,
-      "mp": 12,
-      "w": 4,
-      "d": 1,
-      "l": 7,
-      "gf": 10,
-      "ga": 20,
-      "pts": 13,
-      "cs": 2,
-      "home": {
-        "mp": 6,
-        "w": 2,
-        "d": 1,
-        "l": 3,
-        "gf": 5,
-        "ga": 8,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 6,
-        "w": 2,
-        "d": 0,
-        "l": 4,
-        "gf": 5,
-        "ga": 12,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "WLLLL"
-    },
-    {
       "id": "lech-poznan",
       "league": "pol.1",
       "name": "Lech Poznan",
@@ -6897,6 +6861,42 @@
         "cs": 1
       },
       "form": "WWDWL"
+    },
+    {
+      "id": "korona-kielce",
+      "league": "pol.1",
+      "name": "Korona Kielce",
+      "csvName": "Korona Kielce",
+      "rank": null,
+      "mp": 13,
+      "w": 5,
+      "d": 1,
+      "l": 7,
+      "gf": 13,
+      "ga": 22,
+      "pts": 16,
+      "cs": 2,
+      "home": {
+        "mp": 6,
+        "w": 2,
+        "d": 1,
+        "l": 3,
+        "gf": 5,
+        "ga": 8,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 7,
+        "w": 3,
+        "d": 0,
+        "l": 4,
+        "gf": 8,
+        "ga": 14,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "LLLLW"
     },
     {
       "id": "cracovia",
@@ -7012,21 +7012,21 @@
       "name": "Wieczysta Krakow",
       "csvName": "Wieczysta Krakow",
       "rank": null,
-      "mp": 12,
+      "mp": 13,
       "w": 2,
       "d": 2,
-      "l": 8,
-      "gf": 12,
-      "ga": 21,
+      "l": 9,
+      "gf": 14,
+      "ga": 24,
       "pts": 8,
       "cs": 1,
       "home": {
-        "mp": 5,
+        "mp": 6,
         "w": 2,
         "d": 1,
-        "l": 2,
-        "gf": 8,
-        "ga": 7,
+        "l": 3,
+        "gf": 10,
+        "ga": 10,
         "pts": 0,
         "cs": 1
       },
@@ -7040,7 +7040,7 @@
         "pts": 0,
         "cs": 0
       },
-      "form": "LLLWL"
+      "form": "LLWLL"
     },
     {
       "id": "rakow",
@@ -7331,42 +7331,6 @@
       "form": "LWLWL"
     },
     {
-      "id": "sporting-cp",
-      "league": "por.1",
-      "name": "Sporting CP",
-      "csvName": "Sporting CP",
-      "rank": null,
-      "mp": 12,
-      "w": 7,
-      "d": 3,
-      "l": 2,
-      "gf": 24,
-      "ga": 13,
-      "pts": 24,
-      "cs": 4,
-      "home": {
-        "mp": 6,
-        "w": 4,
-        "d": 1,
-        "l": 1,
-        "gf": 12,
-        "ga": 7,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 6,
-        "w": 3,
-        "d": 2,
-        "l": 1,
-        "gf": 12,
-        "ga": 6,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WLWWL"
-    },
-    {
       "id": "vitoria-sc",
       "league": "por.1",
       "name": "Vitória SC",
@@ -7401,6 +7365,42 @@
         "cs": 1
       },
       "form": "LWDLD"
+    },
+    {
+      "id": "sporting-cp",
+      "league": "por.1",
+      "name": "Sporting CP",
+      "csvName": "Sporting CP",
+      "rank": null,
+      "mp": 13,
+      "w": 8,
+      "d": 3,
+      "l": 2,
+      "gf": 27,
+      "ga": 15,
+      "pts": 27,
+      "cs": 4,
+      "home": {
+        "mp": 7,
+        "w": 5,
+        "d": 1,
+        "l": 1,
+        "gf": 15,
+        "ga": 9,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 6,
+        "w": 3,
+        "d": 2,
+        "l": 1,
+        "gf": 12,
+        "ga": 6,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LWWLW"
     },
     {
       "id": "cd-nacional",
@@ -7583,42 +7583,6 @@
       "form": "LLLLL"
     },
     {
-      "id": "maritimo-m",
-      "league": "por.1",
-      "name": "Marítimo M.",
-      "csvName": "Marítimo M.",
-      "rank": null,
-      "mp": 11,
-      "w": 2,
-      "d": 2,
-      "l": 7,
-      "gf": 10,
-      "ga": 23,
-      "pts": 8,
-      "cs": 1,
-      "home": {
-        "mp": 6,
-        "w": 1,
-        "d": 1,
-        "l": 4,
-        "gf": 5,
-        "ga": 11,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 5,
-        "w": 1,
-        "d": 1,
-        "l": 3,
-        "gf": 5,
-        "ga": 12,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "DLLLL"
-    },
-    {
       "id": "fc-alverca",
       "league": "por.1",
       "name": "FC Alverca",
@@ -7653,6 +7617,42 @@
         "cs": 0
       },
       "form": "WLLDW"
+    },
+    {
+      "id": "maritimo-m",
+      "league": "por.1",
+      "name": "Marítimo M.",
+      "csvName": "Marítimo M.",
+      "rank": null,
+      "mp": 12,
+      "w": 2,
+      "d": 2,
+      "l": 8,
+      "gf": 12,
+      "ga": 26,
+      "pts": 8,
+      "cs": 1,
+      "home": {
+        "mp": 6,
+        "w": 1,
+        "d": 1,
+        "l": 4,
+        "gf": 5,
+        "ga": 11,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 6,
+        "w": 1,
+        "d": 1,
+        "l": 4,
+        "gf": 7,
+        "ga": 15,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "LLLLL"
     },
     {
       "id": "moreirense-fc",
@@ -7979,42 +7979,6 @@
       "form": "DLWDD"
     },
     {
-      "id": "krylya-sovetov",
-      "league": "rus.1",
-      "name": "Krylya Sovetov",
-      "csvName": "Krylya Sovetov",
-      "rank": null,
-      "mp": 13,
-      "w": 4,
-      "d": 5,
-      "l": 4,
-      "gf": 18,
-      "ga": 20,
-      "pts": 17,
-      "cs": 4,
-      "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 9,
-        "ga": 13,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 5,
-        "w": 2,
-        "d": 2,
-        "l": 1,
-        "gf": 9,
-        "ga": 7,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WLWLD"
-    },
-    {
       "id": "zenit",
       "league": "rus.1",
       "name": "Zenit",
@@ -8085,6 +8049,42 @@
         "cs": 1
       },
       "form": "LLLWD"
+    },
+    {
+      "id": "krylya-sovetov",
+      "league": "rus.1",
+      "name": "Krylya Sovetov",
+      "csvName": "Krylya Sovetov",
+      "rank": null,
+      "mp": 14,
+      "w": 5,
+      "d": 5,
+      "l": 4,
+      "gf": 20,
+      "ga": 21,
+      "pts": 20,
+      "cs": 4,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 9,
+        "ga": 13,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 6,
+        "w": 3,
+        "d": 2,
+        "l": 1,
+        "gf": 11,
+        "ga": 8,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LWLDW"
     },
     {
       "id": "lokomotiv-moscow",
@@ -8200,21 +8200,21 @@
       "name": "Dynamo Makhachkala",
       "csvName": "Dynamo Makhachkala",
       "rank": null,
-      "mp": 13,
+      "mp": 14,
       "w": 3,
       "d": 2,
-      "l": 8,
-      "gf": 14,
-      "ga": 24,
+      "l": 9,
+      "gf": 15,
+      "ga": 26,
       "pts": 11,
       "cs": 2,
       "home": {
-        "mp": 6,
+        "mp": 7,
         "w": 1,
         "d": 2,
-        "l": 3,
-        "gf": 5,
-        "ga": 9,
+        "l": 4,
+        "gf": 6,
+        "ga": 11,
         "pts": 0,
         "cs": 1
       },
@@ -8228,7 +8228,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LLWDL"
+      "form": "LWDLL"
     },
     {
       "id": "akron-togliatti",
@@ -9563,42 +9563,6 @@
       "form": "WLLLL"
     },
     {
-      "id": "galatasaray",
-      "league": "tur.1",
-      "name": "Galatasaray",
-      "csvName": "Galatasaray",
-      "rank": null,
-      "mp": 13,
-      "w": 10,
-      "d": 2,
-      "l": 1,
-      "gf": 30,
-      "ga": 17,
-      "pts": 32,
-      "cs": 4,
-      "home": {
-        "mp": 7,
-        "w": 6,
-        "d": 1,
-        "l": 0,
-        "gf": 17,
-        "ga": 10,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 6,
-        "w": 4,
-        "d": 1,
-        "l": 1,
-        "gf": 13,
-        "ga": 7,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "WWWWD"
-    },
-    {
       "id": "kasimpasa",
       "league": "tur.1",
       "name": "Kasimpasa",
@@ -9671,17 +9635,53 @@
       "form": "WLLLW"
     },
     {
+      "id": "galatasaray",
+      "league": "tur.1",
+      "name": "Galatasaray",
+      "csvName": "Galatasaray",
+      "rank": null,
+      "mp": 14,
+      "w": 11,
+      "d": 2,
+      "l": 1,
+      "gf": 33,
+      "ga": 19,
+      "pts": 35,
+      "cs": 4,
+      "home": {
+        "mp": 8,
+        "w": 7,
+        "d": 1,
+        "l": 0,
+        "gf": 20,
+        "ga": 12,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 6,
+        "w": 4,
+        "d": 1,
+        "l": 1,
+        "gf": 13,
+        "ga": 7,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "WWWDW"
+    },
+    {
       "id": "caykur-rizespor",
       "league": "tur.1",
       "name": "Çaykur Rizespor",
       "csvName": "Çaykur Rizespor",
       "rank": null,
-      "mp": 13,
+      "mp": 14,
       "w": 6,
       "d": 2,
-      "l": 5,
-      "gf": 18,
-      "ga": 18,
+      "l": 6,
+      "gf": 20,
+      "ga": 21,
       "pts": 20,
       "cs": 4,
       "home": {
@@ -9695,16 +9695,16 @@
         "cs": 0
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 4,
         "d": 2,
-        "l": 1,
-        "gf": 10,
-        "ga": 5,
+        "l": 2,
+        "gf": 12,
+        "ga": 8,
         "pts": 0,
         "cs": 4
       },
-      "form": "LDWWW"
+      "form": "DWWWL"
     },
     {
       "id": "alanyaspor",
