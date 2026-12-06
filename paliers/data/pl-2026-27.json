@@ -2,10 +2,10 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-12-05T20:23:50Z",
+  "updatedAt": "2026-12-06T07:24:06Z",
   "matchday": 14,
   "source": "Fantasy Premier League officiel (J14)",
-  "matchesPlayed": 136,
+  "matchesPlayed": 137,
   "totalCleanSheets": 76,
   "teams": [
     {
@@ -48,13 +48,13 @@
       "name": "Manchester City",
       "short": "MCI",
       "pos": 2,
-      "mp": 13,
+      "mp": 14,
       "w": 8,
-      "d": 2,
+      "d": 3,
       "l": 3,
-      "gf": 26,
-      "ga": 16,
-      "pts": 26,
+      "gf": 27,
+      "ga": 17,
+      "pts": 27,
       "cs": 4,
       "home": {
         "mp": 7,
@@ -67,16 +67,16 @@
         "cs": 2
       },
       "away": {
-        "mp": 6,
+        "mp": 7,
         "w": 3,
-        "d": 1,
+        "d": 2,
         "l": 2,
-        "gf": 12,
-        "ga": 8,
-        "pts": 10,
+        "gf": 13,
+        "ga": 9,
+        "pts": 11,
         "cs": 2
       },
-      "form": "LLDDW"
+      "form": "LDDWD"
     },
     {
       "id": "liverpool",
@@ -184,10 +184,45 @@
       "form": "WWWLW"
     },
     {
+      "id": "brentford",
+      "name": "Brentford",
+      "short": "BRE",
+      "pos": 6,
+      "mp": 14,
+      "w": 5,
+      "d": 7,
+      "l": 2,
+      "gf": 26,
+      "ga": 13,
+      "pts": 22,
+      "cs": 5,
+      "home": {
+        "mp": 8,
+        "w": 4,
+        "d": 3,
+        "l": 1,
+        "gf": 16,
+        "ga": 5,
+        "pts": 15,
+        "cs": 4
+      },
+      "away": {
+        "mp": 6,
+        "w": 1,
+        "d": 4,
+        "l": 1,
+        "gf": 10,
+        "ga": 8,
+        "pts": 7,
+        "cs": 1
+      },
+      "form": "LWWDD"
+    },
+    {
       "id": "chelsea",
       "name": "Chelsea",
       "short": "CHE",
-      "pos": 6,
+      "pos": 7,
       "mp": 14,
       "w": 7,
       "d": 1,
@@ -222,7 +257,7 @@
       "id": "bournemouth",
       "name": "AFC Bournemouth",
       "short": "BOU",
-      "pos": 7,
+      "pos": 8,
       "mp": 14,
       "w": 6,
       "d": 4,
@@ -252,41 +287,6 @@
         "cs": 1
       },
       "form": "WWWDL"
-    },
-    {
-      "id": "brentford",
-      "name": "Brentford",
-      "short": "BRE",
-      "pos": 8,
-      "mp": 13,
-      "w": 5,
-      "d": 6,
-      "l": 2,
-      "gf": 25,
-      "ga": 12,
-      "pts": 21,
-      "cs": 5,
-      "home": {
-        "mp": 7,
-        "w": 4,
-        "d": 2,
-        "l": 1,
-        "gf": 15,
-        "ga": 4,
-        "pts": 14,
-        "cs": 4
-      },
-      "away": {
-        "mp": 6,
-        "w": 1,
-        "d": 4,
-        "l": 1,
-        "gf": 10,
-        "ga": 8,
-        "pts": 7,
-        "cs": 1
-      },
-      "form": "WLWWD"
     },
     {
       "id": "hull",
@@ -711,13 +711,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-05",
-      "time": "20:00",
-      "round": "J14",
-      "home": "Brentford",
-      "away": "Manchester City"
-    },
-    {
       "date": "2026-12-06",
       "time": "14:00",
       "round": "J14",
@@ -849,6 +842,13 @@
       "round": "J16",
       "home": "Brighton & Hove Albion",
       "away": "Ipswich Town"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "14:00",
+      "round": "J16",
+      "home": "Nott'm Forest",
+      "away": "Everton"
     }
   ]
 }
