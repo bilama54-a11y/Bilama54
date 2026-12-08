@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-07T08:03:53Z",
+  "updatedAt": "2026-12-08T01:58:05Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9375,83 +9375,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-07",
-      "time": "18:00",
-      "round": "J14",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "Panetolikos",
-      "away": "Atromitos",
-      "homeId": "panetolikos",
-      "awayId": "atromitos"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "18:00",
-      "round": "J14",
-      "league": "tur.1",
-      "leagueName": "Süper Lig",
-      "home": "Kasimpasa",
-      "away": "Göztepe",
-      "homeId": "kasimpasa",
-      "awayId": "goztepe"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "18:30",
-      "round": "J14",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Venezia",
-      "away": "Sassuolo",
-      "homeId": "venezia",
-      "awayId": "sassuolo"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "19:00",
-      "round": "J17",
-      "league": "pol.1",
-      "leagueName": "Ekstraklasa",
-      "home": "Wisla Plock",
-      "away": "Slask Wroclaw",
-      "homeId": "wisla-plock",
-      "awayId": "slask-wroclaw"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "20:45",
-      "round": "J14",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Fiorentina",
-      "away": "Cagliari",
-      "homeId": "fiorentina",
-      "awayId": "cagliari"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "21:00",
-      "round": "J15",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "Sevilla FC",
-      "away": "Málaga CF",
-      "homeId": "sevilla-fc",
-      "awayId": "malaga-cf"
-    },
-    {
-      "date": "2026-12-07",
-      "time": "21:15",
-      "round": "J13",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "FC Alverca",
-      "away": "Moreirense FC",
-      "homeId": "fc-alverca",
-      "awayId": "moreirense-fc"
-    },
-    {
       "date": "2026-12-09",
       "time": "20:00",
       "round": "J8",
@@ -11749,6 +11672,28 @@
       "away": "FC Porto",
       "homeId": "fc-famalicao",
       "awayId": "fc-porto"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "19:45",
+      "round": "J15",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "SC Braga",
+      "away": "Académico",
+      "homeId": "sc-braga",
+      "awayId": "academico"
+    },
+    {
+      "date": "2026-12-22",
+      "time": "21:45",
+      "round": "J15",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Sporting CP",
+      "away": "Estoril Praia",
+      "homeId": "sporting-cp",
+      "awayId": "estoril-praia"
     }
   ]
 }
