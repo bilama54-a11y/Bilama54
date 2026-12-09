@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-08T18:20:03Z",
+  "updatedAt": "2026-12-09T11:16:27Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -11694,6 +11694,17 @@
       "away": "Estoril Praia",
       "homeId": "sporting-cp",
       "awayId": "estoril-praia"
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:00",
+      "round": "J16",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "Olympiacos",
+      "away": "AEK Athens",
+      "homeId": "olympiacos",
+      "awayId": "aek-athens"
     }
   ]
 }
