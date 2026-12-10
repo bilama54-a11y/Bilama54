@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-10T02:58:44Z",
+  "updatedAt": "2026-12-10T22:37:20Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -19,9 +19,9 @@
       "name": "LaLiga",
       "country": "Espagne",
       "teamsCount": 20,
-      "matchesPlayed": 151,
-      "totalCleanSheets": 75,
-      "csPerMatch": 0.4967,
+      "matchesPlayed": 152,
+      "totalCleanSheets": 76,
+      "csPerMatch": 0.5,
       "source": "open-matchday"
     },
     "ita.1": {
@@ -2569,6 +2569,42 @@
       "form": "LWWLL"
     },
     {
+      "id": "athletic-club",
+      "league": "esp.1",
+      "name": "Athletic Club",
+      "csvName": "Athletic Club",
+      "rank": null,
+      "mp": 15,
+      "w": 6,
+      "d": 5,
+      "l": 4,
+      "gf": 25,
+      "ga": 16,
+      "pts": 23,
+      "cs": 6,
+      "home": {
+        "mp": 8,
+        "w": 3,
+        "d": 3,
+        "l": 2,
+        "gf": 12,
+        "ga": 7,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 7,
+        "w": 3,
+        "d": 2,
+        "l": 2,
+        "gf": 13,
+        "ga": 9,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "DLWDW"
+    },
+    {
       "id": "celta",
       "league": "esp.1",
       "name": "Celta",
@@ -2711,42 +2747,6 @@
         "cs": 4
       },
       "form": "WLWDW"
-    },
-    {
-      "id": "athletic-club",
-      "league": "esp.1",
-      "name": "Athletic Club",
-      "csvName": "Athletic Club",
-      "rank": null,
-      "mp": 14,
-      "w": 5,
-      "d": 5,
-      "l": 4,
-      "gf": 20,
-      "ga": 16,
-      "pts": 20,
-      "cs": 5,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 3,
-        "l": 2,
-        "gf": 12,
-        "ga": 7,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 6,
-        "w": 2,
-        "d": 2,
-        "l": 2,
-        "gf": 8,
-        "ga": 9,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WDLWD"
     },
     {
       "id": "ca-osasuna",
@@ -3042,21 +3042,21 @@
       "name": "Rayo Vallecano",
       "csvName": "Rayo Vallecano",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 5,
       "d": 3,
-      "l": 6,
+      "l": 7,
       "gf": 18,
-      "ga": 23,
+      "ga": 28,
       "pts": 18,
       "cs": 2,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 4,
         "d": 1,
-        "l": 2,
+        "l": 3,
         "gf": 11,
-        "ga": 9,
+        "ga": 14,
         "pts": 0,
         "cs": 1
       },
@@ -3070,7 +3070,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "WLLWW"
+      "form": "LLWWL"
     },
     {
       "id": "villarreal-cf",
