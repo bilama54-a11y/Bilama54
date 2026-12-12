@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-10T22:37:20Z",
+  "updatedAt": "2026-12-12T09:31:31Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9375,116 +9375,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-11",
-      "time": "18:00",
-      "round": "J18",
-      "league": "pol.1",
-      "leagueName": "Ekstraklasa",
-      "home": "Wisla Plock",
-      "away": "Rakow",
-      "homeId": "wisla-plock",
-      "awayId": "rakow"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "18:00",
-      "round": "J15",
-      "league": "tur.1",
-      "leagueName": "Süper Lig",
-      "home": "Çorum",
-      "away": "Amedspor",
-      "homeId": "corum",
-      "awayId": "amedspor"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "19:30",
-      "round": "J16",
-      "league": "aut.1",
-      "leagueName": "Bundesliga (Autriche)",
-      "home": "A. Lustenau",
-      "away": "Hartberg",
-      "homeId": "a-lustenau",
-      "awayId": "hartberg"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:30",
-      "round": "J13",
-      "league": "ger.1",
-      "leagueName": "Bundesliga",
-      "home": "Hamburger SV",
-      "away": "FC Schalke 04",
-      "homeId": "hamburger-sv",
-      "awayId": "fc-schalke-04"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:30",
-      "round": "J18",
-      "league": "pol.1",
-      "leagueName": "Ekstraklasa",
-      "home": "Legia",
-      "away": "Pogon Szczecin",
-      "homeId": "legia",
-      "awayId": "pogon-szczecin"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:45",
-      "round": "J14",
-      "league": "fra.1",
-      "leagueName": "Ligue 1",
-      "home": "AJ Auxerre",
-      "away": "Toulouse FC",
-      "homeId": "aj-auxerre",
-      "awayId": "toulouse-fc"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:45",
-      "round": "J14",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "Racing Genk",
-      "away": "OH Leuven",
-      "homeId": "racing-genk",
-      "awayId": "oh-leuven"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "20:45",
-      "round": "J15",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Udinese",
-      "away": "Frosinone",
-      "homeId": "udinese",
-      "awayId": "frosinone"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "21:00",
-      "round": "J16",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "Elche CF",
-      "away": "Sevilla FC",
-      "homeId": "elche-cf",
-      "awayId": "sevilla-fc"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "21:15",
-      "round": "J14",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Académico",
-      "away": "FC Arouca",
-      "homeId": "academico",
-      "awayId": "fc-arouca"
-    },
-    {
       "date": "2026-12-12",
       "time": "11:30",
       "round": "J15",
@@ -11694,6 +11584,138 @@
       "away": "AEK Athens",
       "homeId": "olympiacos",
       "awayId": "aek-athens"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "13:30",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Aston Villa",
+      "away": "Leeds",
+      "homeId": "aston-villa",
+      "awayId": "leeds"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "13:30",
+      "round": "J16",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Club Brugge",
+      "away": "Royal Charleroi SC",
+      "homeId": "club-brugge",
+      "awayId": "royal-charleroi-sc"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:00",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Everton",
+      "away": "Sunderland",
+      "homeId": "everton",
+      "awayId": "sunderland"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:00",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Fulham",
+      "away": "Brighton",
+      "homeId": "fulham",
+      "awayId": "brighton"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:00",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Ipswich",
+      "away": "Brentford",
+      "homeId": "ipswich",
+      "awayId": "brentford"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:00",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Spurs",
+      "away": "Bournemouth",
+      "homeId": "spurs",
+      "awayId": "bournemouth"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "16:00",
+      "round": "J16",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "KV Kortrijk",
+      "away": "Cercle Brugge KSV",
+      "homeId": "kv-kortrijk",
+      "awayId": "cercle-brugge-ksv"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "18:15",
+      "round": "J16",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "OH Leuven",
+      "away": "KVC Westerlo",
+      "homeId": "oh-leuven",
+      "awayId": "kvc-westerlo"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "18:30",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Hull",
+      "away": "Liverpool",
+      "homeId": "hull",
+      "awayId": "liverpool"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:45",
+      "round": "J16",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "RAAL La Louvière",
+      "away": "Waasland-Beveren",
+      "homeId": "raal-la-louviere",
+      "awayId": "waasland-beveren"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "20:45",
+      "round": "J16",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Standard Liege",
+      "away": "Union St.-Gilloise",
+      "homeId": "standard-liege",
+      "awayId": "union-st-gilloise"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "21:00",
+      "round": "J17",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Newcastle",
+      "away": "Man City",
+      "homeId": "newcastle",
+      "awayId": "manchester-city"
     }
   ]
 }
