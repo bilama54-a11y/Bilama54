@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-13T21:29:33Z",
+  "updatedAt": "2026-12-14T13:59:16Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9375,204 +9375,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-13",
-      "time": "16:45",
-      "round": "J16",
-      "league": "ned.1",
-      "leagueName": "Eredivisie",
-      "home": "AZ",
-      "away": "N.E.C. Nijmegen",
-      "homeId": "az",
-      "awayId": "n-e-c-nijmegen"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "17:00",
-      "round": "J15",
-      "league": "tur.1",
-      "leagueName": "Süper Lig",
-      "home": "Fenerbahçe",
-      "away": "Trabzonspor",
-      "homeId": "fenerbahce",
-      "awayId": "trabzonspor"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "17:15",
-      "round": "J14",
-      "league": "fra.1",
-      "leagueName": "Ligue 1",
-      "home": "Stade Rennais FC",
-      "away": "AS Monaco",
-      "homeId": "stade-rennais-fc",
-      "awayId": "as-monaco"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "17:30",
-      "round": "J15",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Coventry",
-      "away": "Aston Villa",
-      "homeId": "coventry",
-      "awayId": "aston-villa"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "18:00",
-      "round": "J15",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Parma",
-      "away": "Fiorentina",
-      "homeId": "parma",
-      "awayId": "fiorentina"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "18:00",
-      "round": "J14",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "AEK Athens",
-      "away": "Volos NFC",
-      "homeId": "aek-athens",
-      "awayId": "volos-nfc"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "18:30",
-      "round": "J16",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "Real Sociedad",
-      "away": "Getafe CF",
-      "homeId": "real-sociedad",
-      "awayId": "getafe-cf"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "18:30",
-      "round": "J14",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "KV Mechelen",
-      "away": "Union St.-Gilloise",
-      "homeId": "kv-mechelen",
-      "awayId": "union-st-gilloise"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "18:30",
-      "round": "J14",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "PAOK",
-      "away": "Panathinaikos",
-      "homeId": "paok",
-      "awayId": "panathinaikos"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "19:00",
-      "round": "J14",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Vitória SC",
-      "away": "FC Alverca",
-      "homeId": "vitoria-sc",
-      "awayId": "fc-alverca"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "19:15",
-      "round": "J14",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "KAA Gent",
-      "away": "Sint-Truidense",
-      "homeId": "kaa-gent",
-      "awayId": "sint-truidense"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "19:30",
-      "round": "J13",
-      "league": "ger.1",
-      "leagueName": "Bundesliga",
-      "home": "SV Werder Bremen",
-      "away": "Bayer 04 Leverkusen",
-      "homeId": "sv-werder-bremen",
-      "awayId": "bayer-leverkusen"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "20:00",
-      "round": "J16",
-      "league": "ned.1",
-      "leagueName": "Eredivisie",
-      "home": "Ajax",
-      "away": "SC Cambuur",
-      "homeId": "ajax",
-      "awayId": "sc-cambuur"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "20:00",
-      "round": "J15",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Crystal Palace",
-      "away": "Man Utd",
-      "homeId": "crystal-palace",
-      "awayId": "man-utd"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "20:45",
-      "round": "J14",
-      "league": "fra.1",
-      "leagueName": "Ligue 1",
-      "home": "Olympique Lyonnais",
-      "away": "Olympique de Marseille",
-      "homeId": "olympique-lyonnais",
-      "awayId": "olympique-de-marseille"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "20:45",
-      "round": "J15",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Napoli",
-      "away": "Milan",
-      "homeId": "napoli",
-      "awayId": "milan"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "21:00",
-      "round": "J16",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "Real Madrid",
-      "away": "CA Osasuna",
-      "homeId": "real-madrid",
-      "awayId": "ca-osasuna"
-    },
-    {
-      "date": "2026-12-13",
-      "time": "21:30",
-      "round": "J14",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "FC Porto",
-      "away": "Estrela Amadora",
-      "homeId": "fc-porto",
-      "awayId": "estrela-amadora"
-    },
-    {
       "date": "2026-12-14",
       "time": "18:00",
       "round": "J15",
@@ -10902,6 +10704,39 @@
       "away": "Arsenal",
       "homeId": "crystal-palace",
       "awayId": "arsenal"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "19:00",
+      "round": "J16",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Marítimo M.",
+      "away": "SC Braga",
+      "homeId": "maritimo-m",
+      "awayId": "sc-braga"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "19:45",
+      "round": "J16",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Gil Vicente FC",
+      "away": "FC Arouca",
+      "homeId": "gil-vicente-fc",
+      "awayId": "fc-arouca"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "21:45",
+      "round": "J16",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "FC Porto",
+      "away": "CD Nacional",
+      "homeId": "fc-porto",
+      "awayId": "cd-nacional"
     }
   ]
 }
