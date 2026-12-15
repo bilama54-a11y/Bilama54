@@ -2,11 +2,11 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-12-14T07:47:20Z",
+  "updatedAt": "2026-12-15T10:00:39Z",
   "matchday": 15,
   "source": "Fantasy Premier League officiel (J15)",
-  "matchesPlayed": 149,
-  "totalCleanSheets": 82,
+  "matchesPlayed": 150,
+  "totalCleanSheets": 83,
   "teams": [
     {
       "id": "arsenal",
@@ -184,10 +184,45 @@
       "form": "WWDDW"
     },
     {
+      "id": "hull",
+      "name": "Hull City",
+      "short": "HUL",
+      "pos": 6,
+      "mp": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14,
+      "pts": 24,
+      "cs": 6,
+      "home": {
+        "mp": 8,
+        "w": 3,
+        "d": 5,
+        "l": 0,
+        "gf": 12,
+        "ga": 6,
+        "pts": 14,
+        "cs": 4
+      },
+      "away": {
+        "mp": 7,
+        "w": 3,
+        "d": 1,
+        "l": 3,
+        "gf": 9,
+        "ga": 8,
+        "pts": 10,
+        "cs": 2
+      },
+      "form": "WWDWW"
+    },
+    {
       "id": "leeds",
       "name": "Leeds United",
       "short": "LEE",
-      "pos": 6,
+      "pos": 7,
       "mp": 15,
       "w": 6,
       "d": 6,
@@ -222,7 +257,7 @@
       "id": "chelsea",
       "name": "Chelsea",
       "short": "CHE",
-      "pos": 7,
+      "pos": 8,
       "mp": 15,
       "w": 7,
       "d": 2,
@@ -257,7 +292,7 @@
       "id": "aston-villa",
       "name": "Aston Villa",
       "short": "AVL",
-      "pos": 8,
+      "pos": 9,
       "mp": 15,
       "w": 5,
       "d": 7,
@@ -292,7 +327,7 @@
       "id": "newcastle",
       "name": "Newcastle United",
       "short": "NEW",
-      "pos": 9,
+      "pos": 10,
       "mp": 15,
       "w": 6,
       "d": 4,
@@ -327,7 +362,7 @@
       "id": "bournemouth",
       "name": "AFC Bournemouth",
       "short": "BOU",
-      "pos": 10,
+      "pos": 11,
       "mp": 15,
       "w": 6,
       "d": 4,
@@ -359,51 +394,16 @@
       "form": "WWDLL"
     },
     {
-      "id": "hull",
-      "name": "Hull City",
-      "short": "HUL",
-      "pos": 11,
-      "mp": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14,
-      "pts": 21,
-      "cs": 5,
-      "home": {
-        "mp": 7,
-        "w": 2,
-        "d": 5,
-        "l": 0,
-        "gf": 10,
-        "ga": 6,
-        "pts": 11,
-        "cs": 3
-      },
-      "away": {
-        "mp": 7,
-        "w": 3,
-        "d": 1,
-        "l": 3,
-        "gf": 9,
-        "ga": 8,
-        "pts": 10,
-        "cs": 2
-      },
-      "form": "LWWDW"
-    },
-    {
       "id": "tottenham",
       "name": "Tottenham Hotspur",
       "short": "TOT",
       "pos": 12,
-      "mp": 14,
+      "mp": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13,
+      "ga": 15,
       "pts": 20,
       "cs": 6,
       "home": {
@@ -417,16 +417,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 6,
+        "mp": 7,
         "w": 2,
         "d": 2,
-        "l": 2,
+        "l": 3,
         "gf": 5,
-        "ga": 5,
+        "ga": 7,
         "pts": 8,
         "cs": 3
       },
-      "form": "LWWDD"
+      "form": "WWDDL"
     },
     {
       "id": "everton",
@@ -711,13 +711,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-14",
-      "time": "20:00",
-      "round": "J15",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur"
-    },
-    {
       "date": "2026-12-19",
       "time": "12:30",
       "round": "J16",
@@ -849,6 +842,13 @@
       "round": "J17",
       "home": "Manchester United",
       "away": "Nott'm Forest"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "19:00",
+      "round": "J17",
+      "home": "Crystal Palace",
+      "away": "Arsenal"
     }
   ]
 }
