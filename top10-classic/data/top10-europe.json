@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-14T13:59:16Z",
+  "updatedAt": "2026-12-15T13:54:29Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9375,105 +9375,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-14",
-      "time": "18:00",
-      "round": "J15",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "Kifisia",
-      "away": "OFI Crete",
-      "homeId": "kifisia",
-      "awayId": "ofi-crete"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "18:00",
-      "round": "J15",
-      "league": "tur.1",
-      "leagueName": "Süper Lig",
-      "home": "Gaziantep",
-      "away": "Besiktas",
-      "homeId": "gaziantep",
-      "awayId": "besiktas"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "18:30",
-      "round": "J15",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Atalanta",
-      "away": "Genoa",
-      "homeId": "atalanta",
-      "awayId": "genoa"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "19:00",
-      "round": "J18",
-      "league": "cze.1",
-      "leagueName": "Chance Liga",
-      "home": "Teplice",
-      "away": "Sparta Prague",
-      "homeId": "teplice",
-      "awayId": "sparta-prague"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "19:00",
-      "round": "J18",
-      "league": "pol.1",
-      "leagueName": "Ekstraklasa",
-      "home": "Piast Gliwice",
-      "away": "Zaglebie",
-      "homeId": "piast-gliwice",
-      "awayId": "zaglebie"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "20:45",
-      "round": "J15",
-      "league": "ita.1",
-      "leagueName": "Serie A",
-      "home": "Juventus",
-      "away": "Monza",
-      "homeId": "juventus",
-      "awayId": "monza"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "21:00",
-      "round": "J16",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "RCD Espanyol de Barcelona",
-      "away": "Celta",
-      "homeId": "rcd-espanyol-de-barcelona",
-      "awayId": "celta"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "21:00",
-      "round": "J15",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Hull",
-      "away": "Spurs",
-      "homeId": "hull",
-      "awayId": "spurs"
-    },
-    {
-      "date": "2026-12-14",
-      "time": "21:15",
-      "round": "J14",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "SL Benfica",
-      "away": "SC Braga",
-      "homeId": "sl-benfica",
-      "awayId": "sc-braga"
-    },
-    {
       "date": "2026-12-16",
       "time": "18:00",
       "round": "J15",
@@ -10737,6 +10638,61 @@
       "away": "CD Nacional",
       "homeId": "fc-porto",
       "awayId": "cd-nacional"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "19:45",
+      "round": "J16",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Casa Pia AC",
+      "away": "FC Famalicão",
+      "homeId": "casa-pia-ac",
+      "awayId": "fc-famalicao"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:30",
+      "round": "J18",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Hull",
+      "away": "Leeds",
+      "homeId": "hull",
+      "awayId": "leeds"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "20:30",
+      "round": "J18",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Spurs",
+      "away": "Brighton",
+      "homeId": "spurs",
+      "awayId": "brighton"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "21:15",
+      "round": "J18",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Everton",
+      "away": "Man City",
+      "homeId": "everton",
+      "awayId": "manchester-city"
+    },
+    {
+      "date": "2026-12-29",
+      "time": "21:45",
+      "round": "J16",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "SL Benfica",
+      "away": "Sporting CP",
+      "homeId": "sl-benfica",
+      "awayId": "sporting-cp"
     }
   ]
 }
