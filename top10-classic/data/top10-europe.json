@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-17T05:48:50Z",
+  "updatedAt": "2026-12-18T05:18:12Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -119,9 +119,9 @@
       "name": "Ekstraklasa",
       "country": "Pologne",
       "teamsCount": 18,
-      "matchesPlayed": 103,
+      "matchesPlayed": 104,
       "totalCleanSheets": 43,
-      "csPerMatch": 0.4175,
+      "csPerMatch": 0.4135,
       "source": "open-matchday"
     },
     "rus.1": {
@@ -6714,21 +6714,21 @@
       "name": "Wisla Plock",
       "csvName": "Wisla Plock",
       "rank": null,
-      "mp": 11,
+      "mp": 12,
       "w": 4,
-      "d": 1,
+      "d": 2,
       "l": 6,
-      "gf": 14,
-      "ga": 16,
-      "pts": 13,
+      "gf": 15,
+      "ga": 17,
+      "pts": 14,
       "cs": 3,
       "home": {
-        "mp": 6,
+        "mp": 7,
         "w": 3,
-        "d": 1,
+        "d": 2,
         "l": 2,
-        "gf": 8,
-        "ga": 6,
+        "gf": 9,
+        "ga": 7,
         "pts": 0,
         "cs": 2
       },
@@ -6742,7 +6742,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LLLWL"
+      "form": "LLWLD"
     },
     {
       "id": "radomiak-radom",
@@ -6853,42 +6853,6 @@
       "form": "LWWWL"
     },
     {
-      "id": "lech-poznan",
-      "league": "pol.1",
-      "name": "Lech Poznan",
-      "csvName": "Lech Poznan",
-      "rank": null,
-      "mp": 11,
-      "w": 7,
-      "d": 2,
-      "l": 2,
-      "gf": 30,
-      "ga": 15,
-      "pts": 23,
-      "cs": 1,
-      "home": {
-        "mp": 5,
-        "w": 3,
-        "d": 1,
-        "l": 1,
-        "gf": 16,
-        "ga": 8,
-        "pts": 0,
-        "cs": 0
-      },
-      "away": {
-        "mp": 6,
-        "w": 4,
-        "d": 1,
-        "l": 1,
-        "gf": 14,
-        "ga": 7,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "DWLDW"
-    },
-    {
       "id": "motor-lublin",
       "league": "pol.1",
       "name": "Motor Lublin",
@@ -6995,6 +6959,42 @@
         "cs": 0
       },
       "form": "LLLWW"
+    },
+    {
+      "id": "lech-poznan",
+      "league": "pol.1",
+      "name": "Lech Poznan",
+      "csvName": "Lech Poznan",
+      "rank": null,
+      "mp": 12,
+      "w": 7,
+      "d": 3,
+      "l": 2,
+      "gf": 31,
+      "ga": 16,
+      "pts": 24,
+      "cs": 1,
+      "home": {
+        "mp": 5,
+        "w": 3,
+        "d": 1,
+        "l": 1,
+        "gf": 16,
+        "ga": 8,
+        "pts": 0,
+        "cs": 0
+      },
+      "away": {
+        "mp": 7,
+        "w": 4,
+        "d": 2,
+        "l": 1,
+        "gf": 15,
+        "ga": 8,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "WLDWD"
     },
     {
       "id": "rakow",
@@ -9375,17 +9375,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-17",
-      "time": "20:00",
-      "round": "J4",
-      "league": "pol.1",
-      "leagueName": "Ekstraklasa",
-      "home": "Wisla Plock",
-      "away": "Lech Poznan",
-      "homeId": "wisla-plock",
-      "awayId": "lech-poznan"
-    },
-    {
       "date": "2026-12-18",
       "time": "18:00",
       "round": "J16",
@@ -10759,6 +10748,17 @@
       "away": "FC Alverca",
       "homeId": "estoril-praia",
       "awayId": "fc-alverca"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "21:00",
+      "round": "J19",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Leeds",
+      "away": "Everton",
+      "homeId": "leeds",
+      "awayId": "everton"
     }
   ]
 }
