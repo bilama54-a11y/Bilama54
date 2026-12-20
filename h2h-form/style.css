@@ -358,7 +358,9 @@ input[type="range"] {
   font-weight: 600;
 }
 
-.field input {
+.field input,
+.field select,
+.select-input {
   width: 100%;
   padding: 8px 10px;
   border-radius: 8px;
