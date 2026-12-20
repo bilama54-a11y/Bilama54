@@ -1,0 +1,40 @@
+name: Update H2H × Forme Récente Data
+
+on:
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-h2h-form-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect free H2H + recent form data
+        run: python3 scripts/update_h2h_form_data.py --out data/h2h-form.json
+
+      - name: Commit updated JSON if changed
+        run: |
+          if git diff --quiet data/h2h-form.json; then
+            echo "No changes to data/h2h-form.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/h2h-form.json
+          git commit -m "chore(data): update h2h-form.json"
+          git push

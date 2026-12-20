@@ -1,0 +1,491 @@
+{
+  "updatedAt": "2026-12-20T12:34:39Z",
+  "source": "Base locale PL/Europe (secours hors-ligne — prêt pour OpenLigaDB/ESPN via GitHub Actions)",
+  "weighting": {
+    "h2hDefault": 0.65,
+    "formDefault": 0.35,
+    "laplaceAlpha": 0.5
+  },
+  "matches": [
+    {
+      "id": "pl-ars-che",
+      "league": "Premier League",
+      "kickoff": "2026-12-22T20:00:00Z",
+      "home": "Arsenal",
+      "away": "Chelsea",
+      "odds": {
+        "home": 1.85,
+        "draw": 3.6,
+        "away": 4.2
+      },
+      "h2h": {
+        "total": 8,
+        "homeWins": 5,
+        "draws": 2,
+        "awayWins": 1,
+        "avgGoals": 2.88,
+        "bttsPct": 62.5,
+        "history": [
+          {
+            "date": "2026-03-14",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-11-08",
+            "home": "Chelsea",
+            "away": "Arsenal",
+            "score": "1-1"
+          },
+          {
+            "date": "2025-04-20",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "score": "3-1"
+          },
+          {
+            "date": "2024-11-10",
+            "home": "Chelsea",
+            "away": "Arsenal",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-04-23",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "score": "5-0"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "pts": 13,
+        "ppg": 2.27,
+        "gfAvg": 1.67,
+        "gaAvg": 0.8
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "D",
+          "L",
+          "W",
+          "D"
+        ],
+        "pts": 8,
+        "ppg": 1.53,
+        "gfAvg": 2.0,
+        "gaAvg": 1.8
+      }
+    },
+    {
+      "id": "pl-liv-mci",
+      "league": "Premier League",
+      "kickoff": "2026-12-23T17:30:00Z",
+      "home": "Liverpool",
+      "away": "Manchester City",
+      "odds": {
+        "home": 2.25,
+        "draw": 3.45,
+        "away": 3.1
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 4,
+        "draws": 4,
+        "awayWins": 2,
+        "avgGoals": 2.9,
+        "bttsPct": 70.0,
+        "history": [
+          {
+            "date": "2026-02-22",
+            "home": "Manchester City",
+            "away": "Liverpool",
+            "score": "1-1"
+          },
+          {
+            "date": "2025-11-30",
+            "home": "Liverpool",
+            "away": "Manchester City",
+            "score": "2-0"
+          },
+          {
+            "date": "2025-03-10",
+            "home": "Liverpool",
+            "away": "Manchester City",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-11-25",
+            "home": "Manchester City",
+            "away": "Liverpool",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-04-01",
+            "home": "Manchester City",
+            "away": "Liverpool",
+            "score": "4-1"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "pts": 13,
+        "ppg": 1.81,
+        "gfAvg": 1.44,
+        "gaAvg": 1.0
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "pts": 10,
+        "ppg": 1.94,
+        "gfAvg": 2.0,
+        "gaAvg": 1.31
+      }
+    },
+    {
+      "id": "lal-rma-fcb",
+      "league": "LaLiga",
+      "kickoff": "2026-12-22T21:00:00Z",
+      "home": "Real Madrid",
+      "away": "FC Barcelone",
+      "odds": {
+        "home": 2.1,
+        "draw": 3.55,
+        "away": 3.3
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 5,
+        "draws": 1,
+        "awayWins": 4,
+        "avgGoals": 3.4,
+        "bttsPct": 80.0,
+        "history": [
+          {
+            "date": "2026-05-03",
+            "home": "FC Barcelone",
+            "away": "Real Madrid",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-10-26",
+            "home": "Real Madrid",
+            "away": "FC Barcelone",
+            "score": "3-1"
+          },
+          {
+            "date": "2025-04-21",
+            "home": "Real Madrid",
+            "away": "FC Barcelone",
+            "score": "3-2"
+          },
+          {
+            "date": "2024-10-28",
+            "home": "FC Barcelone",
+            "away": "Real Madrid",
+            "score": "1-2"
+          },
+          {
+            "date": "2024-04-05",
+            "home": "FC Barcelone",
+            "away": "Real Madrid",
+            "score": "0-4"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "pts": 13,
+        "ppg": 2.6,
+        "gfAvg": 2.2,
+        "gaAvg": 0.9
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "D"
+        ],
+        "pts": 10,
+        "ppg": 2.0,
+        "gfAvg": 2.1,
+        "gaAvg": 1.2
+      }
+    },
+    {
+      "id": "l1-psg-om",
+      "league": "Ligue 1",
+      "kickoff": "2026-12-21T20:45:00Z",
+      "home": "PSG",
+      "away": "Marseille",
+      "odds": {
+        "home": 1.48,
+        "draw": 4.5,
+        "away": 6.4
+      },
+      "h2h": {
+        "total": 9,
+        "homeWins": 7,
+        "draws": 1,
+        "awayWins": 1,
+        "avgGoals": 3.0,
+        "bttsPct": 55.6,
+        "history": [
+          {
+            "date": "2026-03-16",
+            "home": "PSG",
+            "away": "Marseille",
+            "score": "3-1"
+          },
+          {
+            "date": "2025-10-27",
+            "home": "Marseille",
+            "away": "PSG",
+            "score": "0-2"
+          },
+          {
+            "date": "2025-03-31",
+            "home": "Marseille",
+            "away": "PSG",
+            "score": "0-2"
+          },
+          {
+            "date": "2024-09-24",
+            "home": "PSG",
+            "away": "Marseille",
+            "score": "4-0"
+          },
+          {
+            "date": "2024-02-26",
+            "home": "Marseille",
+            "away": "PSG",
+            "score": "0-3"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "pts": 13,
+        "ppg": 2.6,
+        "gfAvg": 2.4,
+        "gaAvg": 0.8
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "pts": 10,
+        "ppg": 2.0,
+        "gfAvg": 1.7,
+        "gaAvg": 1.1
+      }
+    },
+    {
+      "id": "bl1-fcb-bvb",
+      "league": "Bundesliga",
+      "kickoff": "2026-12-22T18:30:00Z",
+      "home": "Bayern Munich",
+      "away": "Borussia Dortmund",
+      "odds": {
+        "home": 1.62,
+        "draw": 4.2,
+        "away": 4.9
+      },
+      "h2h": {
+        "total": 10,
+        "homeWins": 6,
+        "draws": 2,
+        "awayWins": 2,
+        "avgGoals": 3.5,
+        "bttsPct": 70.0,
+        "history": [
+          {
+            "date": "2026-04-12",
+            "home": "Bayern Munich",
+            "away": "Borussia Dortmund",
+            "score": "2-2"
+          },
+          {
+            "date": "2025-11-30",
+            "home": "Borussia Dortmund",
+            "away": "Bayern Munich",
+            "score": "1-1"
+          },
+          {
+            "date": "2025-03-30",
+            "home": "Bayern Munich",
+            "away": "Borussia Dortmund",
+            "score": "0-2"
+          },
+          {
+            "date": "2024-11-04",
+            "home": "Borussia Dortmund",
+            "away": "Bayern Munich",
+            "score": "0-4"
+          },
+          {
+            "date": "2024-04-01",
+            "home": "Bayern Munich",
+            "away": "Borussia Dortmund",
+            "score": "4-2"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "pts": 13,
+        "ppg": 2.6,
+        "gfAvg": 2.5,
+        "gaAvg": 1.0
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "L",
+          "W",
+          "D",
+          "W",
+          "L"
+        ],
+        "pts": 7,
+        "ppg": 1.4,
+        "gfAvg": 1.6,
+        "gaAvg": 1.4
+      }
+    },
+    {
+      "id": "sa-int-mil",
+      "league": "Serie A",
+      "kickoff": "2026-12-23T19:45:00Z",
+      "home": "Inter Milan",
+      "away": "AC Milan",
+      "odds": {
+        "home": 1.92,
+        "draw": 3.45,
+        "away": 3.95
+      },
+      "h2h": {
+        "total": 9,
+        "homeWins": 5,
+        "draws": 2,
+        "awayWins": 2,
+        "avgGoals": 2.67,
+        "bttsPct": 55.6,
+        "history": [
+          {
+            "date": "2026-02-02",
+            "home": "AC Milan",
+            "away": "Inter Milan",
+            "score": "1-1"
+          },
+          {
+            "date": "2025-09-22",
+            "home": "Inter Milan",
+            "away": "AC Milan",
+            "score": "1-2"
+          },
+          {
+            "date": "2025-04-22",
+            "home": "AC Milan",
+            "away": "Inter Milan",
+            "score": "1-2"
+          },
+          {
+            "date": "2024-09-16",
+            "home": "Inter Milan",
+            "away": "AC Milan",
+            "score": "5-1"
+          },
+          {
+            "date": "2024-05-16",
+            "home": "Inter Milan",
+            "away": "AC Milan",
+            "score": "1-0"
+          }
+        ]
+      },
+      "homeForm": {
+        "mp": 5,
+        "form": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "pts": 13,
+        "ppg": 2.6,
+        "gfAvg": 2.1,
+        "gaAvg": 0.7
+      },
+      "awayForm": {
+        "mp": 5,
+        "form": [
+          "D",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "pts": 8,
+        "ppg": 1.6,
+        "gfAvg": 1.5,
+        "gaAvg": 1.1
+      }
+    }
+  ]
+}
