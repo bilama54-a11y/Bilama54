@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'matchlab/**'
+      - 'h2h-form/**'
+      - 'data/h2h-form.json'
       - 'scripts/build_matchlab_pages.py'
       - 'scripts/update_matchlab_free.py'
       - 'scripts/update_matchlab_goals.py'
