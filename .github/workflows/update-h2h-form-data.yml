@@ -1,22 +1,29 @@
-name: Update H2H × Forme Récente Data
+name: H2H × Forme Récente — collecte + publication PWA
 
 on:
   schedule:
     - cron: '20 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'h2h-form/**'
+      - 'data/h2h-form.json'
+      - 'scripts/update_h2h_form_data.py'
+      - '.github/workflows/update-h2h-form-data.yml'
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-h2h-form-data
+  group: deploy-h2h-form
   cancel-in-progress: false
 
 jobs:
-  update:
+  refresh-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (main)
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -27,14 +34,46 @@ jobs:
       - name: Collect free H2H + recent form data
         run: python3 scripts/update_h2h_form_data.py --out data/h2h-form.json
 
-      - name: Commit updated JSON if changed
+      - name: Commit updated JSON on main if changed
         run: |
-          if git diff --quiet data/h2h-form.json; then
+          if git diff --quiet -- data/h2h-form.json; then
             echo "No changes to data/h2h-form.json"
-            exit 0
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/h2h-form.json
+            git commit -m "chore(data): update h2h-form.json [skip ci]"
+            git push origin HEAD:main
           fi
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Deploy app to /h2h-form/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p h2h-form data
+          cp ../h2h-form/index.html ../h2h-form/style.css ../h2h-form/app.js \
+             ../h2h-form/manifest.webmanifest ../h2h-form/sw.js ../h2h-form/icon.svg h2h-form/
+          cp ../data/h2h-form.json data/h2h-form.json
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/h2h-form.json
-          git commit -m "chore(data): update h2h-form.json"
-          git push
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(h2h-form): H2H x Forme $(date -u +%Y-%m-%dT%H:%MZ)"
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
