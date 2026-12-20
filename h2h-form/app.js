@@ -9,8 +9,119 @@
 
   let appData = null;
   let wH2h = loadWeight();
+  let teamMap = new Map();
+  let selectedLeague = '';
+  let selectedHome = '';
+  let selectedAway = '';
 
   const el = (id) => document.getElementById(id);
+
+  function buildSelectors() {
+    if (!appData || !Array.isArray(appData.matches)) return;
+    const leagues = new Set();
+    teamMap = new Map();
+
+    appData.matches.forEach((m) => {
+      if (m.league) leagues.add(m.league);
+      if (m.home && m.homeForm) teamMap.set(m.home, { league: m.league, form: m.homeForm });
+      if (m.away && m.awayForm) teamMap.set(m.away, { league: m.league, form: m.awayForm });
+    });
+
+    const leagueEl = el('leagueFilter');
+    const prevLeague = leagueEl.value || selectedLeague;
+    leagueEl.innerHTML = '<option value="">Tous les championnats</option>' +
+      Array.from(leagues).sort().map((l) => `<option value="${l}">${l}</option>`).join('');
+    leagueEl.value = leagues.has(prevLeague) ? prevLeague : '';
+    selectedLeague = leagueEl.value;
+
+    const teams = Array.from(teamMap.keys())
+      .filter((t) => !selectedLeague || teamMap.get(t).league === selectedLeague)
+      .sort();
+
+    const homeEl = el('teamHomeSelect');
+    const awayEl = el('teamAwaySelect');
+    const opts = '<option value="">— Choisir une équipe —</option>' +
+      teams.map((t) => `<option value="${t}">${t}</option>`).join('');
+    homeEl.innerHTML = opts;
+    awayEl.innerHTML = opts;
+    if (teams.includes(selectedHome)) homeEl.value = selectedHome;
+    if (teams.includes(selectedAway)) awayEl.value = selectedAway;
+  }
+
+  function renderCustomCompare() {
+    const out = el('customCompareResult');
+    if (!out) return;
+    if (!selectedHome || !selectedAway) {
+      out.innerHTML = '';
+      return;
+    }
+    if (selectedHome === selectedAway) {
+      out.innerHTML = '<div class="empty-state">Choisissez deux équipes différentes.</div>';
+      return;
+    }
+
+    const homeEntry = teamMap.get(selectedHome);
+    const awayEntry = teamMap.get(selectedAway);
+    if (!homeEntry || !awayEntry) {
+      out.innerHTML = '';
+      return;
+    }
+
+    // Cherche un H2H direct dans les données chargées
+    const direct = (appData.matches || []).find(
+      (m) => (m.home === selectedHome && m.away === selectedAway) ||
+             (m.home === selectedAway && m.away === selectedHome)
+    );
+
+    let h2h;
+    let h2hNote;
+    let odds = null;
+    if (direct && direct.home === selectedHome) {
+      h2h = direct.h2h;
+      odds = direct.odds || null;
+      h2hNote = `H2H direct chargé (${h2h.total} matchs)`;
+    } else if (direct && direct.home === selectedAway) {
+      h2h = {
+        total: direct.h2h.total,
+        homeWins: direct.h2h.awayWins,
+        draws: direct.h2h.draws,
+        awayWins: direct.h2h.homeWins,
+        avgGoals: direct.h2h.avgGoals,
+      };
+      h2hNote = `H2H direct inversé (${h2h.total} matchs)`;
+    } else {
+      h2h = { total: 0, homeWins: 0, draws: 0, awayWins: 0, avgGoals: 2.55 };
+      h2hNote = 'Pas de H2H direct dans la base — lissage neutre appliqué';
+    }
+
+    const res = computeWeightedModel(h2h, homeEntry.form, awayEntry.form, odds, wH2h);
+    const wPct = Math.round(wH2h * 100);
+    const fPct = 100 - wPct;
+    out.innerHTML = `
+      <div class="signal-box" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <strong>${selectedHome} vs ${selectedAway}</strong>
+          <span class="c-muted" style="font-size:0.76rem;">${h2hNote}</span>
+        </div>
+        <div class="form-badges">
+          <div class="seq" title="Forme ${selectedHome}">${renderFormBadges(homeEntry.form.form)}</div>
+          <div class="seq" title="Forme ${selectedAway}">${renderFormBadges(awayEntry.form.form)}</div>
+        </div>
+        <table class="prob-table">
+          <thead><tr><th>Composante</th><th>1 (${selectedHome})</th><th>X (Nul)</th><th>2 (${selectedAway})</th></tr></thead>
+          <tbody>
+            <tr><td class="c-h2h">H2H (${wPct}%)</td><td>${pct(res.pH2h.home)}</td><td>${pct(res.pH2h.draw)}</td><td>${pct(res.pH2h.away)}</td></tr>
+            <tr><td class="c-form">Forme (${fPct}%)</td><td>${pct(res.pForm.home)}</td><td>${pct(res.pForm.draw)}</td><td>${pct(res.pForm.away)}</td></tr>
+            <tr class="final-row"><td>Pondéré</td><td>${pct(res.pFinal.home)}</td><td>${pct(res.pFinal.draw)}</td><td>${pct(res.pFinal.away)}</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.82rem;">
+          <span>Buts proj. <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouSignal}</span>
+          <span class="signal-tag tag-info">Issue dominante : ${res.pick} (${pct(res.pickProb)})</span>
+        </div>
+      </div>
+    `;
+  }
 
   function loadWeight() {
     const saved = parseFloat(localStorage.getItem(STORAGE_WEIGHT));
@@ -142,7 +253,13 @@
     el('lastUpdate').textContent = `Dernière MAJ : ${formatDate(appData.updatedAt)}`;
     el('dataSource').textContent = `Source : ${appData.source || 'locale'}`;
 
-    grid.innerHTML = appData.matches.map((m) => {
+    const filtered = appData.matches.filter((m) => !selectedLeague || m.league === selectedLeague);
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state">Aucun match pour ce championnat.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((m) => {
       const res = computeWeightedModel(m.h2h, m.homeForm, m.awayForm, m.odds, wH2h);
       const valTag = res.valueInfo
         ? `<span class="signal-tag tag-value">Value ${res.valueInfo.label} @${res.valueInfo.odd.toFixed(2)} (+${(res.valueInfo.edge * 100).toFixed(1)} pts)</span>`
@@ -324,7 +441,9 @@
       if (!json || !Array.isArray(json.matches)) throw new Error('Format JSON invalide');
       appData = json;
       localStorage.setItem(STORAGE_CACHE, JSON.stringify(json));
+      buildSelectors();
       renderMatches();
+      renderCustomCompare();
       if (showAlert) alert('Données mises à jour avec succès.');
     } catch {
       const cached = localStorage.getItem(STORAGE_CACHE);
@@ -369,7 +488,33 @@
       saveWeight(Number(e.target.value) / 100);
       renderWeightUI();
       renderMatches();
+      renderCustomCompare();
       runManualCalc();
+    });
+
+    el('leagueFilter').addEventListener('change', (e) => {
+      selectedLeague = e.target.value;
+      buildSelectors();
+      renderMatches();
+      renderCustomCompare();
+    });
+    el('teamHomeSelect').addEventListener('change', (e) => {
+      selectedHome = e.target.value;
+      renderCustomCompare();
+    });
+    el('teamAwaySelect').addEventListener('change', (e) => {
+      selectedAway = e.target.value;
+      renderCustomCompare();
+    });
+    el('compareTeamsBtn').addEventListener('click', renderCustomCompare);
+    el('resetFilterBtn').addEventListener('click', () => {
+      selectedLeague = '';
+      selectedHome = '';
+      selectedAway = '';
+      el('leagueFilter').value = '';
+      buildSelectors();
+      renderMatches();
+      renderCustomCompare();
     });
 
     el('refreshBtn').addEventListener('click', () => fetchLatestData(true));
@@ -390,7 +535,9 @@
     if (cached) {
       try {
         appData = JSON.parse(cached);
+        buildSelectors();
         renderMatches();
+        renderCustomCompare();
       } catch {
         // ignore
       }
