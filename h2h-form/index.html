@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>H2H × Forme Récente — Analyse Football Auto-MAJ</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="Logo H2H Forme">
+        <div>
+          <h1>H2H × Forme Récente</h1>
+          <p>H2H comme base · Pondéré par les 5 derniers matchs · Auto-MAJ</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="netPill" class="pill online">
+          <span class="dot"></span>
+          <span id="netText">En ligne</span>
+        </span>
+        <button id="refreshBtn" class="btn">↻ Actualiser</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="weight-panel">
+        <div>
+          <div class="legend">
+            <span id="wH2hLabel" class="c-h2h">H2H (base) : 65%</span>
+            <span id="wFormLabel" class="c-form">Forme récente : 35%</span>
+          </div>
+          <div class="weight-bar">
+            <div id="barH2h" class="weight-h2h" style="width:65%"></div>
+            <div id="barForm" class="weight-form" style="width:35%"></div>
+          </div>
+          <input id="weightSlider" type="range" min="50" max="85" step="5" value="65" aria-label="Poids du H2H en pourcentage">
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); max-width:240px;">
+          Le H2H reste toujours majoritaire (50–85%). La forme récente ajuste la probabilité finale et la projection de buts.
+        </div>
+      </div>
+      <div class="meta-row">
+        <span id="lastUpdate">Dernière MAJ : —</span>
+        <span id="dataSource">Source : chargement…</span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab-btn active" data-tab="matches">Matchs &amp; Signaux</button>
+      <button class="tab-btn" data-tab="manual">Calculateur manuel</button>
+      <button class="tab-btn" data-tab="journal">Journal local</button>
+      <button class="tab-btn" data-tab="method">Méthode</button>
+    </nav>
+
+    <section data-panel="matches">
+      <div id="matchGrid" class="match-grid">
+        <div class="empty-state">Chargement des données…</div>
+      </div>
+    </section>
+
+    <section data-panel="manual" class="hidden">
+      <div class="card">
+        <h2 style="font-size:1rem; margin-bottom:12px;">Simuler une affiche libre</h2>
+        <div class="grid-2">
+          <div class="field"><label>H2H Victoires Domicile</label><input id="mHw" type="number" min="0" value="5"></div>
+          <div class="field"><label>H2H Nuls</label><input id="mD" type="number" min="0" value="2"></div>
+          <div class="field"><label>H2H Victoires Extérieur</label><input id="mAw" type="number" min="0" value="1"></div>
+          <div class="field"><label>H2H Moy. buts / match</label><input id="mGoals" type="number" step="0.1" min="0" value="2.8"></div>
+          <div class="field"><label>Forme Dom (pts/match sur 5m)</label><input id="mHppg" type="number" step="0.1" min="0" max="3" value="2.2"></div>
+          <div class="field"><label>Forme Ext (pts/match sur 5m)</label><input id="mAppg" type="number" step="0.1" min="0" max="3" value="1.4"></div>
+          <div class="field"><label>Cote 1 (optionnel)</label><input id="mOdd1" type="number" step="0.01" min="1.01" placeholder="1.85"></div>
+          <div class="field"><label>Cote X (optionnel)</label><input id="mOddX" type="number" step="0.01" min="1.01" placeholder="3.60"></div>
+          <div class="field"><label>Cote 2 (optionnel)</label><input id="mOdd2" type="number" step="0.01" min="1.01" placeholder="4.20"></div>
+        </div>
+        <button id="manualBtn" class="btn btn-primary" style="margin-top:14px;">Calculer la pondération</button>
+        <div id="manualOut" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section data-panel="journal" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="font-size:1rem;">Journal local des analyses</h2>
+          <div style="display:flex; gap:8px;">
+            <button id="exportCsvBtn" class="btn">Export CSV</button>
+            <button id="clearJournalBtn" class="btn">Vider</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr><th>Date</th><th>Match</th><th>H2H/Forme</th><th>Signal</th><th>Proba</th><th>Buts proj.</th></tr>
+            </thead>
+            <tbody id="journalBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="method" class="hidden">
+      <div class="card" style="font-size:0.9rem; display:grid; gap:10px;">
+        <h2 style="font-size:1.05rem;">Formule de pondération (H2H = donnée de base)</h2>
+        <p><strong>1. Probabilité H2H lissée (Laplace α = 0,5)</strong> : évite les 0 % ou 100 % extrêmes lorsque l’historique direct est court.</p>
+        <p><code>P_h2h(i) = (nb_i + 0,5) / (N_h2h + 1,5)</code></p>
+        <p><strong>2. Probabilité Forme récente (5 derniers matchs)</strong> : calculée à partir des points/match de chaque équipe avec un léger avantage domicile (+0,35 pt/m) et une probabilité de nul ajustée selon l’écart de niveau.</p>
+        <p><strong>3. Pondération finale</strong> (curseur 50–85 %, défaut <strong>65 % H2H / 35 % Forme</strong>) :</p>
+        <p><code>P_final = w_h2h × P_h2h + (1 − w_h2h) × P_form</code></p>
+        <p><strong>4. Projection de buts</strong> : moyenne pondérée entre les buts/match du H2H et les moyennes récentes (BM + BE).</p>
+        <p><strong>5. Mise à jour automatique</strong> : un workflow GitHub Actions exécute <code>scripts/update_h2h_form_data.py</code> toutes les 6 heures sur des sources gratuites sans clé (OpenLigaDB / secours local). Côté navigateur, la PWA détecte le retour de la connexion (<code>online</code>) et rafraîchit automatiquement <code>data/h2h-form.json</code>.</p>
+        <p style="color:var(--muted); font-size:0.8rem;">Avertissement : outil statistique expérimental, aucune garantie de gain. Réservé aux adultes.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

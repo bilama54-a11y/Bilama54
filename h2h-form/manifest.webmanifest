@@ -1,0 +1,19 @@
+{
+  "name": "H2H × Forme Récente",
+  "short_name": "H2H Forme",
+  "description": "Analyse football basée sur les confrontations directes (H2H) pondérées par les performances récentes. Mise à jour automatique.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

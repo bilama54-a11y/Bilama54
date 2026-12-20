@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#0b1220"/>
+  <rect x="16" y="16" width="160" height="160" rx="30" fill="#132038" stroke="#22c55e" stroke-width="4"/>
+  <text x="96" y="88" font-family="system-ui, sans-serif" font-size="44" font-weight="800" fill="#22c55e" text-anchor="middle">H2H</text>
+  <rect x="38" y="106" width="76" height="14" rx="7" fill="#22c55e"/>
+  <rect x="118" y="106" width="36" height="14" rx="7" fill="#38bdf8"/>
+  <text x="96" y="148" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#94a3b8" text-anchor="middle">65 / 35</text>
+</svg>
