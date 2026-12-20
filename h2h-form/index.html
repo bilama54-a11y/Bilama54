@@ -61,6 +61,33 @@
     </nav>
 
     <section data-panel="matches">
+      <div class="card">
+        <div class="grid-2" style="align-items:end;">
+          <div class="field">
+            <label for="leagueFilter">Championnat</label>
+            <select id="leagueFilter" class="select-input">
+              <option value="">Tous les championnats</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teamHomeSelect">Équipe Domicile</label>
+            <select id="teamHomeSelect" class="select-input">
+              <option value="">— Choisir une équipe —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teamAwaySelect">Équipe Extérieur</label>
+            <select id="teamAwaySelect" class="select-input">
+              <option value="">— Choisir une équipe —</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex; gap:8px;">
+            <button id="compareTeamsBtn" class="btn btn-primary" style="flex:1;">Analyser</button>
+            <button id="resetFilterBtn" class="btn">Tout</button>
+          </div>
+        </div>
+        <div id="customCompareResult" style="margin-top:14px;"></div>
+      </div>
       <div id="matchGrid" class="match-grid">
         <div class="empty-state">Chargement des données…</div>
       </div>
