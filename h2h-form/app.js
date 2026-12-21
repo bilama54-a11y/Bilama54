@@ -17,26 +17,59 @@
   const el = (id) => document.getElementById(id);
 
   function buildSelectors() {
-    if (!appData || !Array.isArray(appData.matches)) return;
-    const leagues = new Set();
+    if (!appData) return;
     teamMap = new Map();
+    const leagueList = [];
+    const seenLeague = new Set();
 
-    appData.matches.forEach((m) => {
-      if (m.league) leagues.add(m.league);
-      if (m.home && m.homeForm) teamMap.set(m.home, { league: m.league, form: m.homeForm });
-      if (m.away && m.awayForm) teamMap.set(m.away, { league: m.league, form: m.awayForm });
-    });
+    // Source prioritaire : catalogue complet appData.teams (264+ équipes sur 15+ championnats)
+    if (Array.isArray(appData.teams) && appData.teams.length) {
+      appData.teams.forEach((t) => {
+        const lName = t.leagueName || t.league;
+        if (lName && !seenLeague.has(lName)) {
+          seenLeague.add(lName);
+          leagueList.push({
+            name: lName,
+            division: t.division || 'D1',
+          });
+        }
+        if (t.name) {
+          teamMap.set(t.name, {
+            league: lName,
+            division: t.division || 'D1',
+            form: {
+              mp: t.mp || 0,
+              form: t.form || [],
+              ppg: t.ppg || 0,
+              gfAvg: t.gfAvg || 0,
+              gaAvg: t.gaAvg || 0,
+            },
+          });
+        }
+      });
+    } else if (Array.isArray(appData.matches)) {
+      appData.matches.forEach((m) => {
+        if (m.league && !seenLeague.has(m.league)) {
+          seenLeague.add(m.league);
+          leagueList.push({ name: m.league, division: m.division || 'D1' });
+        }
+        if (m.home && m.homeForm) teamMap.set(m.home, { league: m.league, division: m.division || 'D1', form: m.homeForm });
+        if (m.away && m.awayForm) teamMap.set(m.away, { league: m.league, division: m.division || 'D1', form: m.awayForm });
+      });
+    }
+
+    leagueList.sort((a, b) => a.division.localeCompare(b.division) || a.name.localeCompare(b.name));
 
     const leagueEl = el('leagueFilter');
     const prevLeague = leagueEl.value || selectedLeague;
-    leagueEl.innerHTML = '<option value="">Tous les championnats</option>' +
-      Array.from(leagues).sort().map((l) => `<option value="${l}">${l}</option>`).join('');
-    leagueEl.value = leagues.has(prevLeague) ? prevLeague : '';
+    leagueEl.innerHTML = `<option value="">Tous (${leagueList.length} ch. · ${teamMap.size} éq.)</option>` +
+      leagueList.map((l) => `<option value="${l.name}">[${l.division}] ${l.name}</option>`).join('');
+    leagueEl.value = seenLeague.has(prevLeague) ? prevLeague : '';
     selectedLeague = leagueEl.value;
 
     const teams = Array.from(teamMap.keys())
       .filter((t) => !selectedLeague || teamMap.get(t).league === selectedLeague)
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
 
     const homeEl = el('teamHomeSelect');
     const awayEl = el('teamAwaySelect');
