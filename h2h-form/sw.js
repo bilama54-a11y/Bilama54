@@ -1,4 +1,4 @@
-const CACHE_NAME = 'h2h-form-v2';
+const CACHE_NAME = 'h2h-form-v3';
 const ASSETS = [
   './',
   './index.html',
