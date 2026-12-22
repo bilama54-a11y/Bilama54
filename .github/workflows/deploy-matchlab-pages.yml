@@ -9,6 +9,7 @@ on:
       - 'orientation/**'
       - 'top10/**'
       - 'top10-classic/**'
+      - 'top10-classic-equilibre/**'
       - 'data/h2h-form.json'
       - 'data/top10-europe.json'
       - 'scripts/build_matchlab_pages.py'

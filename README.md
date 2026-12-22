@@ -137,11 +137,14 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5,
   + module **⚖️ Équilibre** (BM/BE vs μ → 1X / X2), verdicts automatiques des affiches à venir,
   analyseur Poisson/EV/Kelly, `Journal_Paris` unifié. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
-- **[`top10-classic/index.html`](top10-classic/index.html)** — **Top 10 Cages + Équilibre — MODÈLE ANCIEN** (déployé sur `/top10-classic/`) :
-  version comparative conservant la règle d'avant audit (somme < moyenne → Under 3.5 · somme > → Over 1.5),
-  **+ module ⚖️ Équilibre (1X / X2) identique à `/top10/`** : mêmes données, verdicts cages opposés,
-  design bordeaux/or + bandeau « MODÈLE ANCIEN », stockage `t10c_*` isolé,
+- **[`top10-classic/index.html`](top10-classic/index.html)** — **Top 10 Cages — MODÈLE ANCIEN** (déployé sur `/top10-classic/`) :
+  version comparative **cages seules** conservant la règle d'avant audit (somme < moyenne → Under 3.5 · somme > → Over 1.5) :
+  mêmes données que `/top10/`, verdicts opposés, design bordeaux/or + bandeau « MODÈLE ANCIEN », stockage `t10c_*` isolé,
   APK séparé `com.bilama54.top10classic` installable à côté de l'app corrigée.
+- **[`top10-classic-equilibre/index.html`](top10-classic-equilibre/index.html)** — **Top 10 Cages Ancien + Équilibre** (déployé sur `/top10-classic-equilibre/`) :
+  fusion de l'ancienne règle cages avec le module **⚖️ Équilibre** (μ par ligue → 1X / X2) de la dernière version d'Orientation,
+  sans modifier l'ancienne version cages seules : design bordeaux/or + badge « + », stockage `t10ce_*` isolé,
+  journal unifié avec colonne `Strategie`, APK séparé `com.bilama54.top10classicequilibre`.
 - **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
