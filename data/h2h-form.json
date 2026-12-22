@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T16:53:28Z",
+  "updatedAt": "2026-12-22T00:48:34Z",
   "source": "16 championnats D1/D2 (282 équipes) — top10-europe.json + OpenLigaDB",
   "weighting": {
     "h2hDefault": 0.65,
@@ -7425,232 +7425,7 @@
   ],
   "matches": [
     {
-      "id": "fx-0-trabzo-kocael",
-      "league": "Süper Lig",
-      "leagueSlug": "tur.1",
-      "division": "D1",
-      "kickoff": "2026-12-21",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.56,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "L"
-        ],
-        "ppg": 2.27,
-        "gfAvg": 2.13,
-        "gaAvg": 0.73
-      },
-      "awayForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "D",
-          "W"
-        ],
-        "ppg": 1.8,
-        "gfAvg": 1.33,
-        "gaAvg": 0.93
-      }
-    },
-    {
-      "id": "fx-1-rio-av-sl-ben",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-21",
-      "home": "Rio Ave FC",
-      "away": "SL Benfica",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 3.33,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "L",
-          "L",
-          "D",
-          "D",
-          "W"
-        ],
-        "ppg": 0.86,
-        "gfAvg": 0.93,
-        "gaAvg": 1.93
-      },
-      "awayForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "ppg": 2.64,
-        "gfAvg": 2.93,
-        "gaAvg": 0.86
-      }
-    },
-    {
-      "id": "fx-2-athlet-real-b",
-      "league": "LaLiga",
-      "leagueSlug": "esp.1",
-      "division": "D1",
-      "kickoff": "2026-12-21",
-      "home": "Athletic Club",
-      "away": "Real Betis",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.94,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 16,
-        "form": [
-          "L",
-          "W",
-          "D",
-          "W",
-          "D"
-        ],
-        "ppg": 1.5,
-        "gfAvg": 1.62,
-        "gaAvg": 1.06
-      },
-      "awayForm": {
-        "mp": 16,
-        "form": [
-          "W",
-          "D",
-          "L",
-          "W",
-          "D"
-        ],
-        "ppg": 1.94,
-        "gfAvg": 1.75,
-        "gaAvg": 1.44
-      }
-    },
-    {
-      "id": "fx-3-chelse-aston-",
-      "league": "Premier League",
-      "leagueSlug": "eng.1",
-      "division": "D1",
-      "kickoff": "2026-12-21",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 3.56,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 15,
-        "form": [
-          "L",
-          "L",
-          "W",
-          "W",
-          "D"
-        ],
-        "ppg": 1.53,
-        "gfAvg": 2.0,
-        "gaAvg": 1.8
-      },
-      "awayForm": {
-        "mp": 15,
-        "form": [
-          "D",
-          "D",
-          "W",
-          "D",
-          "W"
-        ],
-        "ppg": 1.47,
-        "gfAvg": 1.8,
-        "gaAvg": 1.53
-      }
-    },
-    {
-      "id": "fx-4-fc-fam-fc-por",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-21",
-      "home": "FC Famalicão",
-      "away": "FC Porto",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 3.0,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "L",
-          "W",
-          "L",
-          "W",
-          "D"
-        ],
-        "ppg": 1.21,
-        "gfAvg": 1.43,
-        "gaAvg": 1.5
-      },
-      "awayForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "W",
-          "W",
-          "D",
-          "W"
-        ],
-        "ppg": 2.86,
-        "gfAvg": 2.43,
-        "gaAvg": 0.64
-      }
-    },
-    {
-      "id": "fx-5-sc-bra-academ",
+      "id": "fx-0-sc-bra-academ",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -7695,7 +7470,7 @@
       }
     },
     {
-      "id": "fx-6-sporti-estori",
+      "id": "fx-1-sporti-estori",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -7740,7 +7515,7 @@
       }
     },
     {
-      "id": "fx-7-olympi-aek-at",
+      "id": "fx-2-olympi-aek-at",
       "league": "Super League (Grèce)",
       "leagueSlug": "gre.1",
       "division": "D1",
@@ -7785,7 +7560,7 @@
       }
     },
     {
-      "id": "fx-8-aston--leeds",
+      "id": "fx-3-aston--leeds",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7830,7 +7605,7 @@
       }
     },
     {
-      "id": "fx-9-club-b-royal-",
+      "id": "fx-4-club-b-royal-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -7875,7 +7650,7 @@
       }
     },
     {
-      "id": "fx-10-everto-sunder",
+      "id": "fx-5-everto-sunder",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7920,7 +7695,7 @@
       }
     },
     {
-      "id": "fx-11-fulham-bright",
+      "id": "fx-6-fulham-bright",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7965,7 +7740,7 @@
       }
     },
     {
-      "id": "fx-12-ipswic-brentf",
+      "id": "fx-7-ipswic-brentf",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8010,7 +7785,7 @@
       }
     },
     {
-      "id": "fx-13-spurs-bourne",
+      "id": "fx-8-spurs-bourne",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8055,7 +7830,7 @@
       }
     },
     {
-      "id": "fx-14-kv-kor-cercle",
+      "id": "fx-9-kv-kor-cercle",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8100,7 +7875,7 @@
       }
     },
     {
-      "id": "fx-15-oh-leu-kvc-we",
+      "id": "fx-10-oh-leu-kvc-we",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8145,7 +7920,7 @@
       }
     },
     {
-      "id": "fx-16-hull-liverp",
+      "id": "fx-11-hull-liverp",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8190,7 +7965,7 @@
       }
     },
     {
-      "id": "fx-17-raal-l-waasla",
+      "id": "fx-12-raal-l-waasla",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8235,7 +8010,7 @@
       }
     },
     {
-      "id": "fx-18-standa-union-",
+      "id": "fx-13-standa-union-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8280,7 +8055,7 @@
       }
     },
     {
-      "id": "fx-20-anderl-sint-t",
+      "id": "fx-15-anderl-sint-t",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8325,7 +8100,7 @@
       }
     },
     {
-      "id": "fx-21-covent-chelse",
+      "id": "fx-16-covent-chelse",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8370,7 +8145,7 @@
       }
     },
     {
-      "id": "fx-22-racing-lommel",
+      "id": "fx-17-racing-lommel",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8415,7 +8190,7 @@
       }
     },
     {
-      "id": "fx-23-santa--estrel",
+      "id": "fx-18-santa--estrel",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8457,6 +8232,231 @@
         "ppg": 1.0,
         "gfAvg": 1.47,
         "gaAvg": 1.8
+      }
+    },
+    {
+      "id": "fx-19-man-ut-nott-m",
+      "league": "Premier League",
+      "leagueSlug": "eng.1",
+      "division": "D1",
+      "kickoff": "2026-12-27",
+      "home": "Man Utd",
+      "away": "Nott'm Forest",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.94,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 16,
+        "form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "ppg": 0.69,
+        "gfAvg": 1.31,
+        "gaAvg": 2.19
+      },
+      "awayForm": {
+        "mp": 16,
+        "form": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "W"
+        ],
+        "ppg": 1.12,
+        "gfAvg": 1.06,
+        "gaAvg": 1.31
+      }
+    },
+    {
+      "id": "fx-20-kaa-ge-antwer",
+      "league": "Pro League",
+      "leagueSlug": "bel.1",
+      "division": "D1",
+      "kickoff": "2026-12-27",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 3.06,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 15,
+        "form": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "ppg": 1.93,
+        "gfAvg": 1.67,
+        "gaAvg": 1.0
+      },
+      "awayForm": {
+        "mp": 15,
+        "form": [
+          "D",
+          "D",
+          "L",
+          "D",
+          "W"
+        ],
+        "ppg": 1.07,
+        "gfAvg": 1.53,
+        "gaAvg": 1.93
+      }
+    },
+    {
+      "id": "fx-21-kv-mec-zulte-",
+      "league": "Pro League",
+      "leagueSlug": "bel.1",
+      "division": "D1",
+      "kickoff": "2026-12-27",
+      "home": "KV Mechelen",
+      "away": "Zulte-Waregem",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 3.3,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 15,
+        "form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "D"
+        ],
+        "ppg": 0.87,
+        "gfAvg": 1.07,
+        "gaAvg": 2.2
+      },
+      "awayForm": {
+        "mp": 15,
+        "form": [
+          "L",
+          "D",
+          "W",
+          "W",
+          "D"
+        ],
+        "ppg": 1.27,
+        "gfAvg": 1.53,
+        "gaAvg": 1.8
+      }
+    },
+    {
+      "id": "fx-22-crysta-arsena",
+      "league": "Premier League",
+      "leagueSlug": "eng.1",
+      "division": "D1",
+      "kickoff": "2026-12-27",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 3.19,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 16,
+        "form": [
+          "L",
+          "L",
+          "D",
+          "W",
+          "D"
+        ],
+        "ppg": 0.75,
+        "gfAvg": 1.38,
+        "gaAvg": 2.38
+      },
+      "awayForm": {
+        "mp": 16,
+        "form": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "W"
+        ],
+        "ppg": 2.31,
+        "gfAvg": 1.75,
+        "gaAvg": 0.88
+      }
+    },
+    {
+      "id": "fx-23-mariti-sc-bra",
+      "league": "Primeira Liga",
+      "leagueSlug": "por.1",
+      "division": "D1",
+      "kickoff": "2026-12-28",
+      "home": "Marítimo M.",
+      "away": "SC Braga",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.82,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 14,
+        "form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "D"
+        ],
+        "ppg": 0.64,
+        "gfAvg": 1.0,
+        "gaAvg": 2.07
+      },
+      "awayForm": {
+        "mp": 14,
+        "form": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.5,
+        "gfAvg": 1.36,
+        "gaAvg": 1.21
       }
     },
     {
