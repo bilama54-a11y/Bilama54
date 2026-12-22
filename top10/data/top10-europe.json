@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-22T00:31:35Z",
+  "updatedAt": "2026-12-22T13:57:34Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9,9 +9,9 @@
       "name": "Premier League",
       "country": "Angleterre",
       "teamsCount": 20,
-      "matchesPlayed": 159,
-      "totalCleanSheets": 85,
-      "csPerMatch": 0.5346,
+      "matchesPlayed": 160,
+      "totalCleanSheets": 86,
+      "csPerMatch": 0.5375,
       "source": "open-matchday"
     },
     "esp.1": {
@@ -19,9 +19,9 @@
       "name": "LaLiga",
       "country": "Espagne",
       "teamsCount": 20,
-      "matchesPlayed": 171,
+      "matchesPlayed": 172,
       "totalCleanSheets": 89,
-      "csPerMatch": 0.5205,
+      "csPerMatch": 0.5174,
       "source": "open-matchday"
     },
     "ita.1": {
@@ -59,9 +59,9 @@
       "name": "Süper Lig",
       "country": "Turquie",
       "teamsCount": 18,
-      "matchesPlayed": 143,
-      "totalCleanSheets": 79,
-      "csPerMatch": 0.5524,
+      "matchesPlayed": 144,
+      "totalCleanSheets": 80,
+      "csPerMatch": 0.5556,
       "source": "open-matchday"
     },
     "bel.1": {
@@ -79,9 +79,9 @@
       "name": "Primeira Liga",
       "country": "Portugal",
       "teamsCount": 18,
-      "matchesPlayed": 130,
+      "matchesPlayed": 132,
       "totalCleanSheets": 70,
-      "csPerMatch": 0.5385,
+      "csPerMatch": 0.5303,
       "source": "open-matchday"
     },
     "ned.1": {
@@ -2101,6 +2101,42 @@
       "form": "WDDLL"
     },
     {
+      "id": "aston-villa",
+      "league": "eng.1",
+      "name": "Aston Villa",
+      "csvName": "Aston Villa",
+      "rank": null,
+      "mp": 16,
+      "w": 6,
+      "d": 7,
+      "l": 3,
+      "gf": 29,
+      "ga": 23,
+      "pts": 25,
+      "cs": 5,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 4,
+        "l": 2,
+        "gf": 11,
+        "ga": 11,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 8,
+        "w": 4,
+        "d": 3,
+        "l": 1,
+        "gf": 18,
+        "ga": 12,
+        "pts": 0,
+        "cs": 4
+      },
+      "form": "DWDWW"
+    },
+    {
       "id": "bournemouth",
       "league": "eng.1",
       "name": "Bournemouth",
@@ -2171,42 +2207,6 @@
         "cs": 2
       },
       "form": "LLWDD"
-    },
-    {
-      "id": "aston-villa",
-      "league": "eng.1",
-      "name": "Aston Villa",
-      "csvName": "Aston Villa",
-      "rank": null,
-      "mp": 15,
-      "w": 5,
-      "d": 7,
-      "l": 3,
-      "gf": 27,
-      "ga": 23,
-      "pts": 22,
-      "cs": 4,
-      "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 4,
-        "l": 2,
-        "gf": 11,
-        "ga": 11,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 7,
-        "w": 3,
-        "d": 3,
-        "l": 1,
-        "gf": 16,
-        "ga": 12,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "DDWDW"
     },
     {
       "id": "everton",
@@ -2322,21 +2322,21 @@
       "name": "Chelsea",
       "csvName": "Chelsea",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 7,
       "d": 2,
-      "l": 6,
+      "l": 7,
       "gf": 30,
-      "ga": 27,
+      "ga": 29,
       "pts": 23,
       "cs": 3,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 5,
         "d": 1,
-        "l": 2,
+        "l": 3,
         "gf": 19,
-        "ga": 13,
+        "ga": 15,
         "pts": 0,
         "cs": 2
       },
@@ -2350,7 +2350,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LLWWD"
+      "form": "LWWDL"
     },
     {
       "id": "fulham",
@@ -2682,21 +2682,21 @@
       "name": "Athletic Club",
       "csvName": "Athletic Club",
       "rank": null,
-      "mp": 16,
-      "w": 6,
+      "mp": 17,
+      "w": 7,
       "d": 6,
       "l": 4,
-      "gf": 26,
-      "ga": 17,
-      "pts": 24,
+      "gf": 28,
+      "ga": 18,
+      "pts": 27,
       "cs": 6,
       "home": {
-        "mp": 8,
-        "w": 3,
+        "mp": 9,
+        "w": 4,
         "d": 3,
         "l": 2,
-        "gf": 12,
-        "ga": 7,
+        "gf": 14,
+        "ga": 8,
         "pts": 0,
         "cs": 3
       },
@@ -2710,43 +2710,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "LWDWD"
-    },
-    {
-      "id": "real-betis",
-      "league": "esp.1",
-      "name": "Real Betis",
-      "csvName": "Real Betis",
-      "rank": null,
-      "mp": 16,
-      "w": 9,
-      "d": 4,
-      "l": 3,
-      "gf": 28,
-      "ga": 23,
-      "pts": 31,
-      "cs": 6,
-      "home": {
-        "mp": 8,
-        "w": 5,
-        "d": 1,
-        "l": 2,
-        "gf": 13,
-        "ga": 10,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 4,
-        "d": 3,
-        "l": 1,
-        "gf": 15,
-        "ga": 13,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "WDLWD"
+      "form": "WDWDW"
     },
     {
       "id": "celta",
@@ -2783,6 +2747,42 @@
         "cs": 3
       },
       "form": "LLLDL"
+    },
+    {
+      "id": "real-betis",
+      "league": "esp.1",
+      "name": "Real Betis",
+      "csvName": "Real Betis",
+      "rank": null,
+      "mp": 17,
+      "w": 9,
+      "d": 4,
+      "l": 4,
+      "gf": 29,
+      "ga": 25,
+      "pts": 31,
+      "cs": 6,
+      "home": {
+        "mp": 8,
+        "w": 5,
+        "d": 1,
+        "l": 2,
+        "gf": 13,
+        "ga": 10,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 9,
+        "w": 4,
+        "d": 3,
+        "l": 2,
+        "gf": 16,
+        "ga": 15,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "DLWDL"
     },
     {
       "id": "sevilla-fc",
@@ -7105,78 +7105,6 @@
       "form": "LWLLW"
     },
     {
-      "id": "fc-porto",
-      "league": "por.1",
-      "name": "FC Porto",
-      "csvName": "FC Porto",
-      "rank": null,
-      "mp": 14,
-      "w": 13,
-      "d": 1,
-      "l": 0,
-      "gf": 34,
-      "ga": 9,
-      "pts": 40,
-      "cs": 7,
-      "home": {
-        "mp": 7,
-        "w": 7,
-        "d": 0,
-        "l": 0,
-        "gf": 18,
-        "ga": 4,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 7,
-        "w": 6,
-        "d": 1,
-        "l": 0,
-        "gf": 16,
-        "ga": 5,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "WWWDW"
-    },
-    {
-      "id": "sl-benfica",
-      "league": "por.1",
-      "name": "SL Benfica",
-      "csvName": "SL Benfica",
-      "rank": null,
-      "mp": 14,
-      "w": 12,
-      "d": 1,
-      "l": 1,
-      "gf": 41,
-      "ga": 12,
-      "pts": 37,
-      "cs": 7,
-      "home": {
-        "mp": 7,
-        "w": 6,
-        "d": 1,
-        "l": 0,
-        "gf": 17,
-        "ga": 6,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 7,
-        "w": 6,
-        "d": 0,
-        "l": 1,
-        "gf": 24,
-        "ga": 6,
-        "pts": 0,
-        "cs": 4
-      },
-      "form": "WWWWW"
-    },
-    {
       "id": "fc-arouca",
       "league": "por.1",
       "name": "FC Arouca",
@@ -7211,6 +7139,78 @@
         "cs": 3
       },
       "form": "LDLDD"
+    },
+    {
+      "id": "fc-porto",
+      "league": "por.1",
+      "name": "FC Porto",
+      "csvName": "FC Porto",
+      "rank": null,
+      "mp": 15,
+      "w": 14,
+      "d": 1,
+      "l": 0,
+      "gf": 38,
+      "ga": 12,
+      "pts": 43,
+      "cs": 7,
+      "home": {
+        "mp": 7,
+        "w": 7,
+        "d": 0,
+        "l": 0,
+        "gf": 18,
+        "ga": 4,
+        "pts": 0,
+        "cs": 4
+      },
+      "away": {
+        "mp": 8,
+        "w": 7,
+        "d": 1,
+        "l": 0,
+        "gf": 20,
+        "ga": 8,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "WWDWW"
+    },
+    {
+      "id": "sl-benfica",
+      "league": "por.1",
+      "name": "SL Benfica",
+      "csvName": "SL Benfica",
+      "rank": null,
+      "mp": 15,
+      "w": 13,
+      "d": 1,
+      "l": 1,
+      "gf": 46,
+      "ga": 14,
+      "pts": 40,
+      "cs": 7,
+      "home": {
+        "mp": 7,
+        "w": 6,
+        "d": 1,
+        "l": 0,
+        "gf": 17,
+        "ga": 6,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 8,
+        "w": 7,
+        "d": 0,
+        "l": 1,
+        "gf": 29,
+        "ga": 8,
+        "pts": 0,
+        "cs": 4
+      },
+      "form": "WWWWW"
     },
     {
       "id": "santa-clara",
@@ -7393,42 +7393,6 @@
       "form": "LDDWD"
     },
     {
-      "id": "fc-famalicao",
-      "league": "por.1",
-      "name": "FC Famalicão",
-      "csvName": "FC Famalicão",
-      "rank": null,
-      "mp": 14,
-      "w": 4,
-      "d": 5,
-      "l": 5,
-      "gf": 20,
-      "ga": 21,
-      "pts": 17,
-      "cs": 4,
-      "home": {
-        "mp": 6,
-        "w": 2,
-        "d": 2,
-        "l": 2,
-        "gf": 7,
-        "ga": 8,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 13,
-        "ga": 13,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LWLWD"
-    },
-    {
       "id": "cd-nacional",
       "league": "por.1",
       "name": "CD Nacional",
@@ -7463,6 +7427,42 @@
         "cs": 1
       },
       "form": "WWLWD"
+    },
+    {
+      "id": "fc-famalicao",
+      "league": "por.1",
+      "name": "FC Famalicão",
+      "csvName": "FC Famalicão",
+      "rank": null,
+      "mp": 15,
+      "w": 4,
+      "d": 5,
+      "l": 6,
+      "gf": 23,
+      "ga": 25,
+      "pts": 17,
+      "cs": 4,
+      "home": {
+        "mp": 7,
+        "w": 2,
+        "d": 2,
+        "l": 3,
+        "gf": 10,
+        "ga": 12,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 13,
+        "ga": 13,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "WLWDL"
     },
     {
       "id": "estoril-praia",
@@ -7537,42 +7537,6 @@
       "form": "WLLLD"
     },
     {
-      "id": "rio-ave-fc",
-      "league": "por.1",
-      "name": "Rio Ave FC",
-      "csvName": "Rio Ave FC",
-      "rank": null,
-      "mp": 14,
-      "w": 3,
-      "d": 3,
-      "l": 8,
-      "gf": 13,
-      "ga": 27,
-      "pts": 12,
-      "cs": 2,
-      "home": {
-        "mp": 7,
-        "w": 1,
-        "d": 2,
-        "l": 4,
-        "gf": 8,
-        "ga": 18,
-        "pts": 0,
-        "cs": 0
-      },
-      "away": {
-        "mp": 7,
-        "w": 2,
-        "d": 1,
-        "l": 4,
-        "gf": 5,
-        "ga": 9,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LLDDW"
-    },
-    {
       "id": "casa-pia-ac",
       "league": "por.1",
       "name": "Casa Pia AC",
@@ -7607,6 +7571,42 @@
         "cs": 2
       },
       "form": "DDDLD"
+    },
+    {
+      "id": "rio-ave-fc",
+      "league": "por.1",
+      "name": "Rio Ave FC",
+      "csvName": "Rio Ave FC",
+      "rank": null,
+      "mp": 15,
+      "w": 3,
+      "d": 3,
+      "l": 9,
+      "gf": 15,
+      "ga": 32,
+      "pts": 12,
+      "cs": 2,
+      "home": {
+        "mp": 8,
+        "w": 1,
+        "d": 2,
+        "l": 5,
+        "gf": 10,
+        "ga": 23,
+        "pts": 0,
+        "cs": 0
+      },
+      "away": {
+        "mp": 7,
+        "w": 2,
+        "d": 1,
+        "l": 4,
+        "gf": 5,
+        "ga": 9,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LDDWL"
     },
     {
       "id": "maritimo-m",
@@ -9018,21 +9018,21 @@
       "name": "Trabzonspor",
       "csvName": "Trabzonspor",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 11,
       "d": 1,
-      "l": 3,
+      "l": 4,
       "gf": 32,
-      "ga": 11,
+      "ga": 12,
       "pts": 34,
       "cs": 9,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 7,
         "d": 0,
-        "l": 0,
+        "l": 1,
         "gf": 19,
-        "ga": 1,
+        "ga": 2,
         "pts": 0,
         "cs": 6
       },
@@ -9046,7 +9046,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WWWWL"
+      "form": "WWWLL"
     },
     {
       "id": "fenerbahce",
@@ -9090,14 +9090,14 @@
       "name": "Kocaelispor",
       "csvName": "Kocaelispor",
       "rank": null,
-      "mp": 15,
-      "w": 8,
+      "mp": 16,
+      "w": 9,
       "d": 3,
       "l": 4,
-      "gf": 20,
+      "gf": 21,
       "ga": 14,
-      "pts": 27,
-      "cs": 6,
+      "pts": 30,
+      "cs": 7,
       "home": {
         "mp": 7,
         "w": 4,
@@ -9109,16 +9109,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 8,
-        "w": 4,
+        "mp": 9,
+        "w": 5,
         "d": 1,
         "l": 3,
-        "gf": 10,
+        "gf": 11,
         "ga": 9,
         "pts": 0,
-        "cs": 2
+        "cs": 3
       },
-      "form": "WDWDW"
+      "form": "DWDWW"
     },
     {
       "id": "kasimpasa",
