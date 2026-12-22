@@ -105,11 +105,12 @@ somme **<** moyenne → **Over 1.5** (sens corrigé le 04/12, audit empirique).
 Projection Poisson vs ligne/cote, EV, Kelly ¼ et `Journal_Paris` (badge 📐/🥅 par pari).
 Doc : [`docs/pl-paliers.md`](docs/pl-paliers.md)
 
-**https://bilama54-a11y.github.io/Bilama54/top10/** — **Top 10 Europe — Cages 2026-27** 🌍🥅 *(nouveau)*
+**https://bilama54-a11y.github.io/Bilama54/top10/** — **Top 10 Europe — Cages + Équilibre 2026-27** 🌍🥅⚖️
 La stratégie cages appliquée aux **10 meilleurs clubs européens (coefficients UEFA)** sur leurs matchs de
 **championnat** (PL, LaLiga, Serie A, Bundesliga, L1) : somme CS/m vs **moyenne de leur championnat** →
-somme > moyenne : Under 3.5 · somme < : Over 1.5 (sens corrigé le 04/12, audit empirique), verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
-et `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md)
+somme > moyenne : Under 3.5 · somme < : Over 1.5 (sens corrigé le 04/12, audit empirique), **fusionnée avec le module ⚖️ Équilibre d'Orientation** (faces BM/BE vs μ → équipe la plus équilibrée → 1X / X2),
+verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
+et `Journal_Paris` unifié (badges 🥅 / ⚖️). Doc : [`docs/top10-europe.md`](docs/top10-europe.md)
 
 **https://bilama54-a11y.github.io/Bilama54/h2h/** — **H2H Scanner 2026-27** 🎯
 Registre face-à-face : taux H2H ≥ 50 % + cotes 1X2 FootyStats → **victoire sèche** si la value dépasse
@@ -131,10 +132,11 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   (déployé sur `/orientation/`) : 15 championnats D1, comparaison des 4 faces BM/BE à μ par ligue →
   Over 2,5 / Under 3,5 / No Bet, équipe la plus équilibrée → 1X / X2, analyseur Poisson/EV/Kelly et
   `Journal_Paris`. Doc : [`docs/orientation-europe.md`](docs/orientation-europe.md).
-- **[`top10/index.html`](top10/index.html)** — **Top 10 Europe — Cages 2026-27** (déployé sur `/top10/`) :
+- **[`top10/index.html`](top10/index.html)** — **Top 10 Europe — Cages + Équilibre 2026-27** (déployé sur `/top10/`) :
   les 10 meilleurs clubs européens (coefficients UEFA) en championnat, CS/m vs **moyenne de leur
-  championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5, verdicts automatiques des
-  affiches à venir, analyseur Poisson/EV/Kelly, `Journal_Paris`. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
+  championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5,
+  + module **⚖️ Équilibre** (BM/BE vs μ → 1X / X2), verdicts automatiques des affiches à venir,
+  analyseur Poisson/EV/Kelly, `Journal_Paris` unifié. Doc : [`docs/top10-europe.md`](docs/top10-europe.md).
 - **[`top10-classic/index.html`](top10-classic/index.html)** — **Top 10 Cages — MODÈLE ANCIEN** (déployé sur `/top10-classic/`) :
   version comparative conservant la règle d'avant audit (somme < moyenne → Under 3.5 · somme > → Over 1.5) :
   mêmes données que `/top10/`, verdicts opposés, design bordeaux/or + bandeau « MODÈLE ANCIEN », stockage `t10c_*` isolé,
