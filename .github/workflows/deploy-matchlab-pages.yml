@@ -6,7 +6,10 @@ on:
     paths:
       - 'matchlab/**'
       - 'h2h-form/**'
+      - 'orientation/**'
+      - 'top10/**'
       - 'data/h2h-form.json'
+      - 'data/top10-europe.json'
       - 'scripts/build_matchlab_pages.py'
       - 'scripts/update_matchlab_free.py'
       - 'scripts/update_matchlab_goals.py'
