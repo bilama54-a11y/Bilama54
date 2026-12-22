@@ -168,6 +168,17 @@ même temps.
 
 ## APK Android
 
+**[`android-orientation/`](android-orientation)** — coquille WebView qui empaquette **Orientation Europe 15 D1** (`com.bilama54.orientation`) :
+
+- charge `https://bilama54-a11y.github.io/Bilama54/orientation/` (plein écran, sans barre d'URL),
+  service worker + stockage DOM activés → `Journal_Paris` persistant, MAJ auto toutes les 6 h ;
+- **repli hors-ligne embarqué** : `assets/www/` (copié depuis `orientation/` au build) avec
+  `engine.mjs`, `fallback.js` (15 ligues) et `data/top10-europe.json` ;
+- construit par [`build-apk-orientation.yml`](.github/workflows/build-apk-orientation.yml)
+  (`workflow_dispatch` ou push sur `main`) : APK debug signé `Orientation-Europe-15D1-2026-27.apk`,
+  publié comme **artifact** (`apk-orientation-15d1`), en **Release** (`apk-orientation-v1.0.0`)
+  et sur la branche `apk-dist-orientation` (`git show apk-dist-orientation:Orientation-Europe-15D1-2026-27.apk`).
+
 **[`android/`](android)** — coquille WebView qui empaquette la PWA **PL Paliers & Cages** :
 
 - charge `https://bilama54-a11y.github.io/Bilama54/paliers/` (plein écran, sans barre d'URL),
