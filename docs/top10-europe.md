@@ -1,9 +1,10 @@
-# Top 10 Europe — Cages inviolées en championnat 2026-27
+# Top 10 Europe — Cages inviolées + Équilibre en championnat 2026-27
 
-La stratégie **cages inviolées** (née avec la PL Paliers & Cages) appliquée aux **10 meilleurs clubs
+La stratégie **cages inviolées** (née avec la PL Paliers & Cages), fusionnée avec le module
+**⚖️ Équilibre** issu de [`Orientation Europe`](orientation-europe.md), appliquée aux **10 meilleurs clubs
 européens** — classement des **coefficients UEFA au 26/11/2026** — mais sur leurs matchs de
 **championnat** (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1). La référence de chaque
-confrontation est la **moyenne CS/match du championnat du match**, pas une moyenne européenne.
+confrontation est la **moyenne du championnat du match**, pas une moyenne européenne.
 Les références et les affiches couvrent **16 championnats européens** : les 5 ci-dessus +
 Süper Lig (Turquie), Pro League (Belgique), Primeira Liga (Portugal), Eredivisie (Pays-Bas),
 Super League (Grèce), Allsvenskan (Suède), Bundesliga (Autriche), Ekstraklasa (Pologne),
@@ -55,6 +56,33 @@ position **vs la moyenne de leur propre championnat** (▲ au-dessus, ▼ en des
 
 Un match entre deux clubs de **ligues différentes** n'est pas évaluable : l'analyseur affiche
 « NON ÉVALUABLE » (une seule moyenne ne peut pas servir de référence aux deux équipes).
+
+## 2 bis. Module ⚖️ Équilibre (fusion avec Orientation Europe)
+
+Même référence de championnat, mais sur les buts : `μ = Σ buts marqués de toutes les équipes ÷ Σ matchs joués de toutes les équipes` (buts / équipe / match ; `2μ` = buts/match de la ligue). Comparaison exacte sur compteurs entiers, sans arrondi.
+
+Pour chaque équipe :
+
+```
+rAtt     = (BM/m − μ) / μ        attaque relative
+rDef     = (μ − BE/m) / μ        défense relative (positif = meilleure que la norme)
+équilibre = min(rAtt, rDef)      la plus faible des deux faces (« talon d'Achille »)
+```
+
+L'équipe dont l'**équilibre** est le plus élevé est désignée « la mieux placée pour gagner ou faire
+match nul » : **1X** si elle reçoit, **X2** si elle se déplace ; si l'écart est `< 0,03`, aucun
+dégagement n'est affiché. Les probabilités `1 / X / 2`, `1X` et `X2` sont calculées par deux lois
+de Poisson indépendantes (`λ_dom = (BM_dom + BE_ext)/2`, `λ_ext = (BM_ext + BE_dom)/2`).
+
+Dans l'app :
+- tableau **Clubs** : colonne `Équil.` triable visuellement, carte des moyennes avec `μ` et `2μ` ;
+- onglet **Matchs** : second badge `1X` / `X2` à côté du badge cages `U3.5` / `O1.5` ;
+- **Analyseur** : verdict ⚖️ Équilibre avec contrôle croisé du verdict 🥅 Cages, P(1)/P(N)/P(2),
+  cote juste, edge et Kelly ¼ ; deux paris indépendants (cages + équilibre) ;
+- **Journal_Paris** : les deux stratégies cohabitent avec badge `🥅 Cages` / `⚖️ Équilibre`,
+  winrate/ROI communs et export CSV/JSON incluant la colonne `Strategie`.
+
+Modèles descriptifs non calibrés, cotes saisies manuellement, aucune garantie de gain.
 
 ---
 
