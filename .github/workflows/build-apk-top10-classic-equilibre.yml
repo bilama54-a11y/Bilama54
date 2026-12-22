@@ -1,0 +1,129 @@
+name: APK — Top 10 Cages Ancien + Équilibre (comparaison, Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'top10-classic-equilibre/**'
+      - 'android-top10-classic-equilibre/**'
+      - '.github/workflows/build-apk-top10-classic-equilibre.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-top10-classic-equilibre
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Préparer les assets embarqués (repli hors-ligne)
+        run: |
+          mkdir -p android-top10-classic-equilibre/app/src/main/assets/www/data
+          cp top10-classic-equilibre/index.html top10-classic-equilibre/manifest.webmanifest top10-classic-equilibre/sw.js \
+             top10-classic-equilibre/icon-192.png top10-classic-equilibre/icon-512.png \
+             top10-classic-equilibre/apple-touch-icon.png android-top10-classic-equilibre/app/src/main/assets/www/
+          cp data/top10-europe.json android-top10-classic-equilibre/app/src/main/assets/www/data/
+          ls -la android-top10-classic-equilibre/app/src/main/assets/www
+
+      - name: Vérifier le JSON embarqué (16 championnats, top 10 complet)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('android-top10-classic-equilibre/app/src/main/assets/www/data/top10-europe.json')
+                         .read_text(encoding='utf-8'))
+          ranked = [t for t in d['teams'] if t.get('rank') is not None]
+          assert sorted(t['rank'] for t in ranked) == list(range(1, 11)), 'top 10 incomplet'
+          assert len(d['leagues']) >= 14, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} équipes · "
+                f"{len(d['fixtures'])} affiches embarquées")
+          PY
+
+      - name: Vérifier que l'app embarquée est bien « ANCIEN + ÉQUILIBRE »
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          html = pathlib.Path('android-top10-classic-equilibre/app/src/main/assets/www/index.html').read_text(encoding='utf-8')
+          assert "if (sum < avg) return { key: 'under'" in html, 'règle ancienne absente !'
+          assert "if (sum > avg) return { key: 'under'" not in html, 'règle corrigée présente par erreur !'
+          assert 'classicBanner' in html and 'MODÈLE ANCIEN' in html, 'bandeau de comparaison absent'
+          assert "t10ce_journal_v1" in html, 'stockage journal séparé absent'
+          assert "BALANCE_EPS" in html and "oneXtwo" in html, 'module Équilibre absent'
+          print("OK — règle ancienne + Équilibre + bandeau de comparaison + stockage t10ce_* isolé")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-top10-classic-equilibre assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-top10-classic-equilibre/app/build/outputs/apk/debug/app-debug.apk "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-top10-cages-classic-equilibre
+          path: dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-top10-classic-equilibre-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" --clobber
+          } || {
+            gh release create apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" \
+              --title "Top 10 Cages Ancien + Équilibre — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la version COMPARATIVE « Top 10 Cages Ancien + Équilibre » : règle cages d'avant audit + module ⚖️ Équilibre.
+
+          - ⚠️ Règle ANCIENNE (conservée telle quelle pour comparaison A/B) : somme CS/m < moyenne → Under 3.5 · somme > moyenne → Over 1.5
+          - L'app corrigée (somme > moyenne → Under 3.5) est dans « Top 10 Cages » (package com.bilama54.top10)
+          - Mêmes données (16 championnats, mises à jour toutes les 6 h), verdicts opposés
+          - Module ⚖️ Équilibre identique à Orientation : μ par ligue, 1X / X2, journal unifié avec colonne Strategie
+          - Journal et préférences stockés séparément (t10ce_*) — aucune confusion avec l'ancienne version cages seules (t10c_*) ni l'app corrigée
+          - Design bordeaux/or distinct + bandeau permanent « MODÈLE ANCIEN »
+
+          Installation : télécharger, autoriser « Installer des applis inconnues », installer.
+          Peut être installée À CÔTÉ de l'ancienne version cages seules et de l'app corrigée (3 packages distincts)." \
+              --latest
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-top10-classic-equilibre (récupération sans interface)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-top10-classic-equilibre
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk .
+          git add Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk
+          git commit -m "apk(top10-classic-equilibre): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-top10-classic-equilibre

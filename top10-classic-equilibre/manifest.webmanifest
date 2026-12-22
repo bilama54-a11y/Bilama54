@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/top10-classic-equilibre/",
+  "name": "Top 10 Cages Ancien + Équilibre — Modèle ancien",
+  "short_name": "Cages Ancien + Éq.",
+  "description": "Version comparative « Cages Ancien + Equilibre » du modele ancien (regle d'avant audit 04/12/2026 : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5) + module Equilibre (faces vs mu -> 1X / X2). Memes donnees que l'app corrigee, verdicts cages opposes.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#200a08",
+  "theme_color": "#200a08",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -10,6 +10,7 @@ on:
     paths:
       - 'top10/**'
       - 'top10-classic/**'
+      - 'top10-classic-equilibre/**'
       - 'orientation/**'
       - 'scripts/update_top10_data.py'
       - 'scripts/build_orientation_fallback.py'
@@ -98,7 +99,7 @@ jobs:
         run: |
           set -e
           cd .deploy
-          mkdir -p top10/data top10-classic/data orientation/data
+          mkdir -p top10/data top10-classic/data top10-classic-equilibre/data orientation/data
           cp ../top10/index.html ../top10/manifest.webmanifest ../top10/sw.js \
              ../top10/icon-192.png ../top10/icon-512.png \
              ../top10/apple-touch-icon.png top10/
@@ -114,6 +115,11 @@ jobs:
              ../top10-classic/icon-192.png ../top10-classic/icon-512.png \
              ../top10-classic/apple-touch-icon.png top10-classic/
           cp ../data/top10-europe.json top10-classic/data/top10-europe.json
+          # version comparative « ancien cages + équilibre » : nom, icône et stockage distincts
+          cp ../top10-classic-equilibre/index.html ../top10-classic-equilibre/manifest.webmanifest ../top10-classic-equilibre/sw.js \
+             ../top10-classic-equilibre/icon-192.png ../top10-classic-equilibre/icon-512.png \
+             ../top10-classic-equilibre/apple-touch-icon.png top10-classic-equilibre/
+          cp ../data/top10-europe.json top10-classic-equilibre/data/top10-europe.json
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -144,4 +150,6 @@ jobs:
               print(f"- {lg['name']} : {lg['csPerMatch']:.4f} CS/match ({lg['totalCleanSheets']} CS / {lg['matchesPlayed']} matchs)")
           print("Publié sur https://bilama54-a11y.github.io/Bilama54/top10/")
           print("et https://bilama54-a11y.github.io/Bilama54/orientation/ (15 D1)")
+          print("et https://bilama54-a11y.github.io/Bilama54/top10-classic/ (ancien cages seul)")
+          print("et https://bilama54-a11y.github.io/Bilama54/top10-classic-equilibre/ (ancien cages + Equilibre)")
           PY
