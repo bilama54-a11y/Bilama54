@@ -114,6 +114,32 @@ Braga étant la plus équilibrée → **1X** (`P(1X) = 65,7 %`, cote juste 1,52)
 4. **📒 Journal** — paris persistants, règlement G/P/N, winrate, ROI, export CSV/JSON.
 5. **⬇️ Installer** — PWA installable (Android/Chrome), hors-ligne via `fallback.js` + service worker `ori-v1`.
 
+## 4 bis. APK Android (installation « une bonne fois »)
+
+**[`android-orientation/`](../android-orientation/)** empaquette la PWA dans une coquille WebView
+(`com.bilama54.orientation`, icône dédiée, plein écran) :
+
+- charge l'URL publiée `https://bilama54-a11y.github.io/Bilama54/orientation/` → mises à jour
+  automatiques toutes les 6 h sans réinstaller l'APK ;
+- service worker + stockage DOM activés → journal et préférences persistants sur l'appareil ;
+- **repli hors-ligne embarqué** (`assets/www/`) : modules JS, `fallback.js` (15 ligues) et
+  `data/top10-europe.json` copiés au build, accessibles depuis `file:///android_asset/www/`
+  (`allowFileAccessFromFileURLs` + `allowUniversalAccessFromFileURLs` activés pour les modules ES).
+
+Construit par [`.github/workflows/build-apk-orientation.yml`](../.github/workflows/build-apk-orientation.yml) :
+APK debug signé `Orientation-Europe-15D1-2026-27.apk`, disponible en **Release GitHub**
+(`apk-orientation-v1.0.0`), en **artifact** (`apk-orientation-15d1`) et sur la branche
+`apk-dist-orientation` :
+
+```
+https://github.com/bilama54-a11y/Bilama54/raw/apk-dist-orientation/Orientation-Europe-15D1-2026-27.apk
+```
+
+Installation : télécharger l'APK → autoriser « Installer des applis inconnues » pour le
+navigateur/fichier → installer. Signé en clé debug : une mise à jour avec une signature
+différente peut demander une désinstallation/réinstallation (mais l'app se met à jour
+elle-même via GitHub Pages, sans nouvelle installation).
+
 ## 5. Limites connues
 
 - Modèle **descriptif, non calibré, sans backtest validé ni cotes automatiques** : aucune
