@@ -162,14 +162,20 @@ Après l'audit du 04/12/2026 (règle inversée), l'**ancienne règle** est conse
 jumelle pour comparaison A/B : [`/top10-classic/`](https://bilama54-a11y.github.io/Bilama54/top10-classic/).
 
 - **Mêmes données** (le même `top10-europe.json` est publié dans `/top10-classic/data/`) ;
-  seuls les **verdicts diffèrent** (somme `<` moyenne → Under 3.5 · somme `>` moyenne → Over 1.5).
+  seuls les **verdicts cages diffèrent** (somme `<` moyenne → Under 3.5 · somme `>` moyenne → Over 1.5).
+- **Module ⚖️ Équilibre greffé** (identique à celui de la section 2 bis, issu d'Orientation Europe) :
+  `μ` par ligue, `équilibre = min((BM/m − μ)/μ, (μ − BE/m)/μ)` → équipe la plus équilibrée → **1X / X2**
+  (Poisson 1X2, cote juste, edge, Kelly ¼). Colonne `Équil.`, double badge sur les affiches,
+  verdicts croisés et journal unifié `t10c_journal_v1` (badges `🥅 Cages` / `⚖️ Équilibre`, CSV/JSON
+  avec colonne `Strategie`). La règle cages reste strictement **l'ancienne**, le module Équilibre
+  étant identique dans les deux apps.
 - **Design distinct** : palette bordeaux/or, bandeau permanent « ⚠️ MODÈLE ANCIEN », icône rétro.
 - **Stockage isolé** (`t10c_*`) : journal et préférences ne se mélangent jamais avec l'app corrigée.
-- PWA séparée (manifest `top10-classic`, cache SW `t10c-v1`) + **APK séparé**
+- PWA séparée (manifest `top10-classic`, cache SW `t10c-v2`) + **APK séparé**
   (`com.bilama54.top10classic`, installable à côté de l'app corrigée, branche `apk-dist-top10-classic`).
 
-Objectif : suivre les deux modèles en parallèle (journal gagné/perdu) pour comparer leurs
-performances réelles sur la saison.
+Objectif : suivre les deux modèles cages en parallèle (journal gagné/perdu) pour comparer leurs
+performances réelles sur la saison, avec le même signal d'équilibre dans les deux apps.
 
 ---
 

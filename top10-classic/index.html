@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Top 10 Cages — MODÈLE ANCIEN (comparaison)</title>
-<meta name="description" content="Version comparative du modele ancien (regle d'avant audit 04/12/2026) : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5. Memes donnees que l'app corrigee, verdicts opposes." />
+<title>Top 10 Cages + Équilibre — MODÈLE ANCIEN (comparaison)</title>
+<meta name="description" content="Version comparative du modele ancien (regle d'avant audit 04/12/2026 : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5) + module Equilibre (faces vs mu -> 1X / X2). Memes donnees que l'app corrigee, verdicts cages opposes." />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -75,6 +75,11 @@
   .chip{background:#16304d;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-weight:800;font-size:12px;white-space:nowrap}
   .chip.alt{background:#12294a;border-color:#2563eb;color:#bfdbfe}
   .chip.mut{color:var(--mut)}
+  .chip.eq{background:#3a2410;border-color:#b45309;color:#fde68a}
+  .v-green{background:#3a2410;border-color:#b45309;color:#fde68a}
+  .betrow{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+  .betrow h3{font-size:13px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .betrow .inline{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
   .datehdr{color:#93c5fd;font-weight:900;font-size:12px;letter-spacing:.5px;margin:12px 0 2px}
   .field{flex:1}
   .field label{display:block;color:var(--mut);font-size:11px;font-weight:800;margin-bottom:3px}
@@ -148,13 +153,14 @@
     <small>l'app corrigée est dans « Top 10 Cages » · mêmes données, verdicts opposés</small></div>
 
   <p class="sub" style="padding:2px 4px">Les 10 meilleurs clubs européens (coefficients UEFA 26/11/2026) en championnat ·
-  moyenne CS/match de <b>leur</b> championnat parmi <b>16 couverts</b> · somme CS/m → Under 3.5 / Over 1.5</p>
+  <b>🥅 Cages (règle ancienne)</b> : somme CS/m vs moyenne → Under 3.5 / Over 1.5 ·
+  <b>⚖️ Équilibre</b> : faces vs μ → équipe la plus équilibrée (1X / X2)</p>
 
   <!-- ================= CLUBS ================= -->
   <section id="tab-clubs">
     <div class="card">
-      <h2><span class="step">⭐</span>Top 10 UEFA — cages inviolées</h2>
-      <p class="sub">CS/match vs moyenne du championnat du club</p>
+      <h2><span class="step">⭐</span>Top 10 UEFA — cages & équilibre</h2>
+      <p class="sub">CS/match vs moyenne CS du club · Équilibre = min(attaque, défense) vs μ</p>
       <div class="seg neutral" id="cagesMode">
         <button data-m="total" class="on">Global</button>
         <button data-m="home">Domicile</button>
@@ -164,7 +170,7 @@
       <div class="tblwrap">
         <table>
           <thead>
-            <tr><th>#</th><th>Club</th><th>J</th><th>CS</th><th>CS/m</th><th>vs moy.</th><th>BE/m</th></tr>
+            <tr><th>#</th><th>Club</th><th>J</th><th>CS</th><th>CS/m</th><th>vs moy.</th><th>BE/m</th><th>Équil.</th></tr>
           </thead>
           <tbody id="clubsBody"></tbody>
         </table>
@@ -172,29 +178,32 @@
       <div class="legend">
         <span><i class="sw" style="background:#7fe0a2"></i>CS/m &gt; moyenne du championnat → cage fermée plus souvent</span>
         <span><i class="sw" style="background:#9cc4ff"></i>CS/m &lt; moyenne du championnat → cage ouverte plus souvent</span>
+        <span><b>Équil.</b> = min((BM/m − μ)/μ, (μ − BE/m)/μ) : la plus faible des deux faces vs μ</span>
         <span>Le rang = classement des coefficients UEFA (26/11/2026)</span>
       </div>
     </div>
 
     <div class="card">
       <h2><span class="step">📏</span>Moyennes par championnat</h2>
-      <p class="sub">Référence de la stratégie : Σ cages inviolées ÷ matchs joués, par ligue</p>
+      <p class="sub">Références : Σ cages inviolées ÷ matchs joués (CS/m) et Σ buts marqués ÷ Σ participations (μ)</p>
       <div id="leaguesBox"></div>
     </div>
 
     <details class="note">
-      <summary>La stratégie cages en 2 étapes</summary>
+      <summary>Les deux stratégies (🥅 Cages anciennes + ⚖️ Équilibre)</summary>
       <p><b>① Moyenne du championnat du match</b> : cages inviolées de toute la ligue ÷ matchs joués. Chaque championnat a sa propre référence (calendriers, styles et niveaux différents).</p>
       <p><b>② Confrontation</b> : somme des CS/m des deux équipes — CS/m <b>domicile</b> du recevant + CS/m <b>extérieur</b> du visiteur. Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> <span style="color:#fbbf24">(règle ancienne)</span> · égalité → no bet.</p>
+      <p><b>⚖️ Équilibre (issu d'Orientation Europe)</b> — <code>μ = Σ buts marqués ÷ Σ matchs joués</code> de toutes les équipes de la ligue (buts / équipe / match). Pour chaque équipe : <code>rAtt = (BM/m − μ)/μ</code>, <code>rDef = (μ − BE/m)/μ</code>, <code>équilibre = min(rAtt, rDef)</code>. L'équipe au score le plus élevé est la mieux placée pour gagner ou faire match nul → <b>1X</b> si elle reçoit, <b>X2</b> si elle se déplace (écart &lt; 0,03 → pas de dégagement). Probabilités 1X2 par deux lois de Poisson indépendantes. Cette règle est identique à celle de l'app corrigée.</p>
       <p>Un match entre deux clubs de <b>ligues différentes</b> n'est pas évaluable (une seule référence ne s'applique pas) : l'analyseur le signale.</p>
+      <p>Modèles descriptifs non calibrés, cotes saisies manuellement, aucune garantie de gain.</p>
     </details>
   </section>
 
   <!-- ================= MATCHS ================= -->
   <section id="tab-fixtures" class="hidden">
     <div class="card">
-      <h2><span class="step">📅</span>Prochains matchs — verdict cages</h2>
-      <p class="sub">Somme CS/m (dom + ext) vs moyenne du championnat · 16 championnats, 14 jours · 1 tap = analyse</p>
+      <h2><span class="step">📅</span>Prochains matchs — cages anciennes + équilibre</h2>
+      <p class="sub">U3.5 / O1.5 (règle ancienne) + 1X / X2 (équilibre) · 16 championnats, 14 jours · 1 tap = analyse</p>
       <div class="field"><label>Championnat</label><select id="fxLeague"></select></div>
       <div id="fixturesList"></div>
     </div>
@@ -203,8 +212,8 @@
   <!-- ================= ANALYSE ================= -->
   <section id="tab-analyse" class="hidden">
     <div class="card">
-      <h2><span class="step">⚖️</span>Analyseur — cages inviolées</h2>
-      <p class="sub">Recevant (CS/m domicile) + visiteur (CS/m extérieur) vs moyenne du championnat</p>
+      <h2><span class="step">🥅⚖️</span>Analyseur — cages anciennes + équilibre</h2>
+      <p class="sub">Cages : CS/m dom + ext vs moyenne (règle ancienne) · Équilibre : BM/m &amp; BE/m vs μ</p>
       <div class="grid2" style="margin-top:10px">
         <div class="field"><label>Domicile (recevant)</label><select id="selDom"></select></div>
         <div class="field"><label>Extérieur (visiteur)</label><select id="selExt"></select></div>
@@ -225,13 +234,31 @@
         <div class="vscore" id="verdictScore">—</div>
       </div>
       <div style="margin-top:12px" id="projBox"></div>
-      <div class="grid2">
-        <div class="field"><label>Cote du pari</label><input id="inOdds" type="number" step="0.05" value="1.90" /></div>
-        <div class="field"><label>Mise (€)</label><input id="inStake" type="number" step="1" value="10" /></div>
+
+      <div class="verdict v-green" id="balBox" style="margin-top:12px">
+        <div class="vlabel" id="balLabel">⚖️ Équilibre —</div>
+        <div class="vadvice" id="balAdvice">—</div>
+        <div class="vscore" id="balScore">—</div>
       </div>
-      <div class="metrics" id="betMetrics"></div>
-      <div class="actions">
-        <button class="btn primary" id="saveBet">＋ Enregistrer le pari</button>
+      <div style="margin-top:10px" id="balMetrics"></div>
+
+      <div class="betrow">
+        <h3><span>🥅 Pari cages (ancien modèle)</span><span class="chip alt" id="cagesPick">—</span></h3>
+        <div class="inline">
+          <div class="field"><label>Cote</label><input id="inOdds" type="number" step="0.05" value="1.90" /></div>
+          <div class="field"><label>Mise (€)</label><input id="inStake" type="number" step="1" value="10" /></div>
+          <button class="btn primary" id="saveBet">＋</button>
+        </div>
+        <div class="metrics" id="betMetrics"></div>
+      </div>
+      <div class="betrow">
+        <h3><span>⚖️ Pari équilibre (1X / X2)</span><span class="chip eq" id="balPick">—</span></h3>
+        <div class="inline">
+          <div class="field"><label>Cote</label><input id="inDcOdds" type="number" step="0.05" value="1.45" /></div>
+          <div class="field"><label>Mise (€)</label><input id="inDcStake" type="number" step="1" value="10" /></div>
+          <button class="btn primary" id="saveDcBet">＋</button>
+        </div>
+        <div class="metrics" id="dcMetrics"></div>
       </div>
     </div>
   </section>
@@ -261,7 +288,7 @@
     </div>
   </section>
 
-  <footer id="buildTag">Top 10 Europe · Cages · 2026-27</footer>
+  <footer id="buildTag">Top 10 Europe · Cages (ancien) + Équilibre · 2026-27</footer>
 </div>
 
 <nav class="tabbar">
@@ -303,6 +330,8 @@ const state = {
   ext: '',
   odds: 1.9,
   stake: 10,
+  dcOdds: 1.45,
+  dcStake: 10,
   journal: []
 };
 
@@ -401,7 +430,7 @@ function pairInfo(domId, extId) {
   const avg = leagueAvg(H);
   const proj = goalsProjection(H, A);
   return { H, A, sameLeague: true, rH, rA, sum, avg, verdict: verdictOf(sum, avg),
-    gap: (sum != null && avg != null) ? sum - avg : null, proj };
+    gap: (sum != null && avg != null) ? sum - avg : null, proj, bal: balanceInfo(H, A) };
 }
 
 /* Projection de buts : (att dom + déf ext) et (att ext + déf dom), moyennées. */
@@ -431,27 +460,89 @@ function kelly(p, odds, cap) {
   return Math.min(f * (cap || 1), cap || 1);
 }
 
+/* ----------------------- module ⚖️ Équilibre (issu d'Orientation Europe) ----------------------- */
+const BALANCE_EPS = 0.03;
+
+/* μ = buts marqués par équipe et par match dans le championnat (ΣBM ÷ ΣMJ). */
+function leagueMu(slug) {
+  const ts = (state.data.teams || []).filter(t => t.league === slug && t.mp > 0);
+  const totalMP = ts.reduce((s, t) => s + t.mp, 0);
+  const totalGF = ts.reduce((s, t) => s + t.gf, 0);
+  return totalMP > 0 ? totalGF / totalMP : null;
+}
+function balanceOf(t, mu) {
+  if (!t || !t.mp || !(mu > 0)) return null;
+  const bm = t.gf / t.mp, be = t.ga / t.mp;
+  const rAtt = (bm - mu) / mu;
+  const rDef = (mu - be) / mu;
+  const bal = Math.min(rAtt, rDef);
+  const a = bm > mu ? 1 : bm < mu ? -1 : 0;
+  const d = be < mu ? 1 : be > mu ? -1 : 0;
+  let profile = 'NEUTRE';
+  if (a > 0 && d > 0) profile = 'DOMINANTE';
+  else if (a > 0 && d < 0) profile = 'OUVERTE';
+  else if (a < 0 && d > 0) profile = 'FERMÉE';
+  else if (a < 0 && d < 0) profile = 'SUBIE';
+  return { bm, be, rAtt, rDef, bal, profile };
+}
+function poissonPmf(lambda, max) {
+  const n = max || 30, p = [Math.exp(-lambda)];
+  for (let k = 1; k <= n; k++) p.push(p[k - 1] * lambda / k);
+  return p;
+}
+function oneXtwo(lamH, lamA) {
+  const ph = poissonPmf(lamH), pa = poissonPmf(lamA);
+  let p1 = 0, px = 0, p2 = 0;
+  for (let i = 0; i < ph.length; i++) {
+    for (let j = 0; j < pa.length; j++) {
+      const w = ph[i] * pa[j];
+      if (i > j) p1 += w;
+      else if (i === j) px += w;
+      else p2 += w;
+    }
+  }
+  return { p1, px, p2, p1x: p1 + px, px2: p2 + px };
+}
+function balanceInfo(H, A) {
+  const mu = leagueMu(H.league);
+  const bH = balanceOf(H, mu), bA = balanceOf(A, mu);
+  if (!bH || !bA) return null;
+  const diff = bH.bal - bA.bal;
+  const best = Math.abs(diff) < BALANCE_EPS ? null : (diff > 0 ? H : A);
+  const pick = best ? (best === H ? '1X' : 'X2') : null;
+  const lamH = (bH.bm + bA.be) / 2, lamA = (bA.bm + bH.be) / 2;
+  const p = oneXtwo(lamH, lamA);
+  const pPick = pick === '1X' ? p.p1x : pick === 'X2' ? p.px2 : null;
+  return { mu, bH, bA, diff, best, pick, p, pPick,
+    fair: pPick ? 1 / pPick : null, lambda: lamH + lamA };
+}
+
 /* ----------------------- rendu : moyennes championnats ----------------------- */
 function renderLeaguesCard() {
   const box = $('#leaguesBox');
   if (!hasData()) { box.innerHTML = '<div class="empty">Chargement…</div>'; return; }
   const lgs = Object.values(state.data.leagues || {});
   if (!lgs.length) { box.innerHTML = '<div class="empty">Aucun championnat dans l\'instantané.</div>'; return; }
-  box.innerHTML = lgs.map(lg =>
-    '<div class="avgrow">' +
-    '<div class="nm">' + esc(lg.name) + '</div>' +
-    '<div class="dt">' + lg.matchesPlayed + ' matchs · ' + lg.totalCleanSheets + ' cages</div>' +
-    '<div class="val">' + fmt2(lg.csPerMatch) + '</div>' +
-    '</div>').join('');
+  box.innerHTML = lgs.map(lg => {
+    const mu = leagueMu(lg.id || Object.keys(state.data.leagues || {})
+      .find(k => (state.data.leagues[k] || {}).name === lg.name));
+    return '<div class="avgrow">' +
+      '<div class="nm">' + esc(lg.name) + '</div>' +
+      '<div class="dt">' + lg.matchesPlayed + ' matchs · μ ' + fmt2(mu) +
+      ' (' + fmt2(mu != null ? mu * 2 : null) + ' buts/m) · ' + lg.totalCleanSheets + ' cages</div>' +
+      '<div class="val">' + fmt2(lg.csPerMatch) + '</div>' +
+      '</div>';
+  }).join('');
 }
 
 /* ----------------------- rendu : clubs ----------------------- */
 function renderClubsTable() {
   const body = $('#clubsBody');
-  if (!hasData()) { body.innerHTML = '<tr><td colspan="7" class="empty">Chargement… — touchez « Sync »</td></tr>'; return; }
+  if (!hasData()) { body.innerHTML = '<tr><td colspan="8" class="empty">Chargement… — touchez « Sync »</td></tr>'; return; }
   const mode = state.cagesMode;
   const rowHtml = t => {
     const avg = leagueAvg(t);
+    const bal = balanceOf(t, leagueMu(t.league));
     const r = csRate(t, mode);
     const be = beRate(t, mode);
     const csV = (lineOf(t, mode) || {}).cs;
@@ -471,18 +562,21 @@ function renderClubsTable() {
       '<td><b>' + fmt2(r) + '</b></td>' +
       '<td>' + flag + '</td>' +
       '<td>' + fmt2(be) + '</td>' +
+      '<td>' + (bal ? '<span class="tbadge ' +
+        (bal.bal >= 0.1 ? 't-pos' : bal.bal < -0.1 ? 't-def3' : 't-zero') + '">' +
+        (bal.bal >= 0 ? '+' : '') + fmt2(bal.bal) + '</span>' : '—') + '</td>' +
       '</tr>';
   };
   if (state.clubLeague && (state.data.leagues || {})[state.clubLeague]) {
     const rows = state.data.teams.filter(t => t.league === state.clubLeague)
       .sort((a, b) => (b.cs / Math.max(1, b.mp)) - (a.cs / Math.max(1, a.mp)) || a.name.localeCompare(b.name, 'fr'));
     body.innerHTML = rows.length ? rows.map(rowHtml).join('')
-      : '<tr><td colspan="7" class="empty">Aucune équipe pour ce championnat.</td></tr>';
+      : '<tr><td colspan="8" class="empty">Aucune équipe pour ce championnat.</td></tr>';
     return;
   }
   const clubs = state.data.teams.filter(t => t.rank != null).sort((a, b) => a.rank - b.rank);
   if (!clubs.length) {
-    body.innerHTML = '<tr><td colspan="7" class="empty">Aucun club du top 10 dans cet instantané — synchronisez.</td></tr>';
+    body.innerHTML = '<tr><td colspan="8" class="empty">Aucun club du top 10 dans cet instantané — synchronisez.</td></tr>';
     return;
   }
   body.innerHTML = clubs.map(rowHtml).join('');
@@ -525,20 +619,33 @@ function renderFixtures() {
         : '<button class="chip ' + (p.verdict.key === 'over' ? '' : 'alt') +
           '" data-h="' + esc(f.homeId) + '" data-a="' + esc(f.awayId) + '">' +
           (p.verdict.key === 'under' ? 'U3.5' : 'O1.5') + ' ' + fmt2(p.sum) + '</button>';
-      return '<div class="fx">' +
+      const bal = (p && p.bal) ? p.bal : null;
+      const balBadge = !bal ? '' : '<span class="chip eq">' + (bal.pick || '=') + '</span>';
+      return '<div class="fx" data-h="' + esc(f.homeId) + '" data-a="' + esc(f.awayId) + '">' +
         '<div class="when"><span class="lg">' + esc((f.leagueName || '') + (f.round ? ' · ' + f.round : '')) + '</span>' + esc(f.time || '') + '</div>' +
         '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) + '</div>' +
-        badge + '</div>';
+        '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">' + badge + balBadge + '</div>' +
+        '</div>';
     }).join('');
   });
   box.innerHTML = html;
 
-  $$('#fixturesList .chip[data-h]').forEach(b => b.addEventListener('click', () => {
-    loadMatch(b.dataset.h, b.dataset.a);
+  $$('#fixturesList .fx[data-h]').forEach(row => row.addEventListener('click', () => {
+    loadMatch(row.dataset.h, row.dataset.a);
   }));
 }
 
 /* ----------------------- rendu : analyse ----------------------- */
+function loadMatch(homeId, awayId) {
+  state.dom = homeId;
+  state.ext = awayId;
+  $('#selDom').value = homeId;
+  $('#selExt').value = awayId;
+  renderAnalysis();
+  showTab('analyse');
+  savePrefs();
+}
+
 function fillSelects() {
   if (!hasData()) return;
   const lgs = state.data.leagues || {};
@@ -592,6 +699,7 @@ function renderAnalysis() {
     $('#verdictScore').textContent = '0';
     $('#projBox').innerHTML = '';
     $('#betMetrics').innerHTML = '';
+    clearBalance();
     return;
   }
 
@@ -606,6 +714,7 @@ function renderAnalysis() {
     $('#verdictScore').textContent = '—';
     $('#projBox').innerHTML = '';
     $('#betMetrics').innerHTML = '';
+    clearBalance();
     return;
   }
 
@@ -640,7 +749,58 @@ function renderAnalysis() {
       (p.gap >= 0 ? '+' : '') + fmt2(p.gap) + '</b></div>' +
     '<div class="kv"><span>Projection de buts</span><b>' + fmt2(p.proj) + '</b></div>';
 
+  $('#cagesPick').textContent = p.verdict.key === 'under' ? 'U3.5' : p.verdict.key === 'over' ? 'O1.5' : 'NO BET';
   renderBetMetrics(p);
+  renderBalanceSection(p);
+}
+
+function clearBalance() {
+  $('#balBox').className = 'verdict v-yellow';
+  $('#balLabel').textContent = '⚖️ Équilibre —';
+  $('#balAdvice').textContent = 'Sélection incomplète ou ligues différentes';
+  $('#balScore').textContent = '—';
+  $('#balMetrics').innerHTML = '';
+  $('#dcMetrics').innerHTML = '';
+  $('#balPick').textContent = '—';
+}
+
+function renderBalanceSection(p) {
+  const b = p && p.bal;
+  if (!b) { clearBalance(); return; }
+  const H = p.H, A = p.A;
+  $('#balBox').className = 'verdict ' + (b.pick ? 'v-green' : 'v-yellow');
+  $('#balLabel').textContent = b.pick ? `⚖️ ${b.best.name} — ${b.pick}` : '⚖️ Équilibre comparable — pas de dégagement';
+  $('#balAdvice').textContent = b.pick
+    ? `Équilibre ${fmt2(b.best === H ? b.bH.bal : b.bA.bal)} vs ` +
+      `${fmt2(b.best === H ? b.bA.bal : b.bH.bal)} · P(${b.pick}) ${fmtPct(b.pPick)} · cote juste ${fmt2(b.fair)}`
+    : `Équilibre ${fmt2(b.bH.bal)} vs ${fmt2(b.bA.bal)} (seuil ${fmt2(BALANCE_EPS)})`;
+  $('#balScore').textContent = b.pPick != null ? fmtPct(b.pPick) : '—';
+  $('#balPick').textContent = b.pick || 'NO BET';
+
+  $('#balMetrics').innerHTML =
+    '<div class="kv"><span>μ ' + esc((leagueOf(H) || {}).name || H.league) + ' (buts/équipe/match)</span><b>' + fmt2(b.mu) + '</b></div>' +
+    '<div class="kv"><span>Équilibre ' + esc(H.name) + ' · ' + esc(b.bH.profile) + '</span><b>' +
+      (b.bH.bal >= 0 ? '+' : '') + fmt2(b.bH.bal) + ' <span class="fine">(Att ' + fmt2(b.bH.bm) + ' / Déf ' + fmt2(b.bH.be) + ')</span></b></div>' +
+    '<div class="kv"><span>Équilibre ' + esc(A.name) + ' · ' + esc(b.bA.profile) + '</span><b>' +
+      (b.bA.bal >= 0 ? '+' : '') + fmt2(b.bA.bal) + ' <span class="fine">(Att ' + fmt2(b.bA.bm) + ' / Déf ' + fmt2(b.bA.be) + ')</span></b></div>' +
+    '<div class="kv"><span>1 · Nul · 2 (Poisson)</span><b>' + fmtPct(b.p.p1) + ' · ' + fmtPct(b.p.px) + ' · ' + fmtPct(b.p.p2) + '</b></div>' +
+    '<div class="kv"><span>1X · X2</span><b>' + fmtPct(b.p.p1x) + ' · ' + fmtPct(b.p.px2) + '</b></div>' +
+    '<div class="kv"><span>Contrôle croisé cages (ancien)</span><b>' + p.verdict.label + '</b></div>';
+
+  const pPick = b.pPick, odds = state.dcOdds;
+  const implied = odds > 0 ? 1 / odds : null;
+  const edge = (pPick != null && odds > 1) ? pPick * odds - 1 : null;
+  const k = kelly(pPick, odds, 0.25);
+  $('#dcMetrics').innerHTML = b.pick ?
+    '<div class="metric"><div class="k">P(' + b.pick + ') modèle / cote juste</div><div class="v">' +
+      fmtPct(pPick) + ' <span class="fine">' + fmt2(b.fair) + '</span></div></div>' +
+    '<div class="metric"><div class="k">P implicite (' + fmt2(odds) + ')</div><div class="v">' + fmtPct(implied) + '</div></div>' +
+    '<div class="metric"><div class="k">Valeur (edge)</div><div class="v" style="color:' +
+      (edge != null && edge > 0 ? '#7fe0a2' : '#ffb4b4') + '">' + fmtPct(edge) + '</div></div>' +
+    '<div class="metric"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
+      (k != null ? nf2.format(k * state.dcStake) + ' € sur ' + fmt2(state.dcStake) + ' €' : '—') + '</div></div>'
+    : '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div class="v" style="font-size:12px">' +
+      'Aucun écart d’équilibre suffisant (&lt; ' + fmt2(BALANCE_EPS) + ') : No Bet sur 1X / X2.</div></div>';
 }
 
 function renderBetMetrics(p) {
@@ -726,12 +886,17 @@ function renderJournal() {
       : '<span class="result-x">en cours</span>';
     const profit = b.result === 'g' || b.result === 'p' || b.result === 'x'
       ? (betProfit(b) >= 0 ? '+' : '') + nf2.format(betProfit(b)) + ' €' : '—';
+    const isBal = b.strategie === 'Équilibre';
+    const detail = isBal
+      ? '<span>Équilibre <b>' + fmt2(b.balanceBest) + '</b> vs <b>' + fmt2(b.balanceOther) + '</b></span>' +
+        '<span>μ <b>' + fmt2(b.mu) + '</b></span>' +
+        '<span>P <b>' + fmtPct(b.prob) + '</b></span>'
+      : '<span>Somme <b>' + fmt2(b.sum) + '</b> vs moy. <b>' + fmt2(b.avg) + '</b></span>' +
+        '<span>Proj. <b>' + (b.projection != null ? fmt2(b.projection) : '—') + '</b></span>';
     return '<div class="jb">' +
       '<div class="l1">' + esc(b.dom) + ' <span style="color:var(--mut)">vs</span> ' + esc(b.ext) +
-      ' <span class="jbadge">🥅 Cages</span>' +
-      '<div class="l2"><span>' + esc(b.leagueName || '') + '</span>' +
-      '<span>Somme <b>' + fmt2(b.sum) + '</b> vs moy. <b>' + fmt2(b.avg) + '</b></span>' +
-      '<span>Proj. <b>' + (b.projection != null ? fmt2(b.projection) : '—') + '</b></span>' +
+      ' <span class="jbadge">' + (isBal ? '⚖️ Équilibre' : '🥅 Cages') + '</span>' +
+      '<div class="l2"><span>' + esc(b.leagueName || '') + '</span>' + detail +
       '<span>Cote <b>' + fmt2(b.odds) + '</b></span></div></div>' +
       '<div class="st">' + res + '<br><b>' + profit + '</b>' +
       (b.result === 'pending'
@@ -763,6 +928,7 @@ function saveBet() {
     date: new Date().toISOString(),
     dom: p.H.name, ext: p.A.name,
     league: p.H.league, leagueName: (leagueOf(p.H) || {}).name || '',
+    strategie: 'Cages',
     pick: under ? 'UNDER 3.5' : 'OVER 1.5',
     line: under ? 3.5 : 1.5,
     verdict: p.verdict.label,
@@ -773,7 +939,32 @@ function saveBet() {
   });
   saveJournal();
   renderJournal();
-  toast('Pari enregistré dans le Journal ✓');
+  toast('Pari 🥅 Cages (ancien modèle) enregistré ✓');
+}
+
+function saveDcBet() {
+  const p = pairInfo(state.dom, state.ext);
+  if (!p) { toast('Sélectionnez deux équipes différentes', true); return; }
+  if (!p.sameLeague) { toast('Ligues différentes : pari non évaluable', true); return; }
+  const b = p.bal;
+  if (!b || !b.pick) { toast('Équilibre comparable : No Bet sur 1X / X2', true); return; }
+  state.journal.push({
+    id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
+    date: new Date().toISOString(),
+    dom: p.H.name, ext: p.A.name,
+    league: p.H.league, leagueName: (leagueOf(p.H) || {}).name || '',
+    strategie: 'Équilibre',
+    pick: b.pick,
+    verdict: b.best.name + ' — ' + b.pick,
+    balanceBest: b.best === p.H ? b.bH.bal : b.bA.bal,
+    balanceOther: b.best === p.H ? b.bA.bal : b.bH.bal,
+    mu: b.mu, prob: b.pPick,
+    odds: Number(state.dcOdds), stake: Number(state.dcStake),
+    result: 'pending'
+  });
+  saveJournal();
+  renderJournal();
+  toast('Pari ⚖️ Équilibre enregistré dans le Journal ✓');
 }
 
 /* ----------------------- export ----------------------- */
@@ -787,25 +978,25 @@ function download(name, text, type) {
 }
 function exportCsv() {
   if (!state.journal.length) { toast('Journal vide', true); return; }
-  const head = ['Date', 'Domicile', 'Exterieur', 'Championnat', 'Pari', 'Ligne', 'Somme', 'Moyenne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
+  const head = ['Date', 'Strategie', 'Domicile', 'Exterieur', 'Championnat', 'Pari', 'Ligne',
+    'Somme', 'Moyenne', 'Projection', 'Mu', 'Equilibre', 'Prob', 'Cote', 'Mise', 'Resultat', 'Profit'];
   const resTxt = { g: 'Gagne', p: 'Perdu', x: 'Nul', pending: 'En cours' };
+  const n = v => String(v == null ? '' : v).replace('.', ',');
   const rows = state.journal.map(b => [
-    (b.date || '').slice(0, 19).replace('T', ' '), b.dom, b.ext, b.leagueName,
-    b.pick, String(b.line).replace('.', ','),
-    String(b.sum).replace('.', ','), String(b.avg).replace('.', ','),
-    String(b.projection == null ? '' : b.projection).replace('.', ','),
-    String(b.odds).replace('.', ','), String(b.stake).replace('.', ','),
-    resTxt[b.result] || '', String(b.result === 'pending' ? '' : betProfit(b)).replace('.', ',')
+    (b.date || '').slice(0, 19).replace('T', ' '), b.strategie || 'Cages', b.dom, b.ext, b.leagueName,
+    b.pick, n(b.line), n(b.sum), n(b.avg), n(b.projection), n(b.mu),
+    n(b.balanceBest), n(b.prob), n(b.odds), n(b.stake),
+    resTxt[b.result] || '', n(b.result === 'pending' ? '' : betProfit(b))
   ]);
   const csv = [head, ...rows]
     .map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(';'))
     .join('\r\n');
-  download('journal_paris_top10_2026-27.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
+  download('journal_paris_top10_classic_equilibre_2026-27.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
   toast('CSV exporté');
 }
 function exportJson() {
   if (!state.journal.length) { toast('Journal vide', true); return; }
-  download('journal_paris_top10_2026-27.json', JSON.stringify(state.journal, null, 2), 'application/json');
+  download('journal_paris_top10_classic_equilibre_2026-27.json', JSON.stringify(state.journal, null, 2), 'application/json');
   toast('JSON exporté');
 }
 
@@ -816,7 +1007,8 @@ function savePrefs() {
       cagesMode: state.cagesMode, tab: state.tab,
       clubLeague: state.clubLeague, fxLeague: state.fxLeague,
       dom: state.dom, ext: state.ext,
-      odds: state.odds, stake: state.stake
+      odds: state.odds, stake: state.stake,
+      dcOdds: state.dcOdds, dcStake: state.dcStake
     }));
   } catch (e) {}
 }
@@ -831,13 +1023,15 @@ function loadPrefs() {
   if (p.ext) state.ext = p.ext;
   if (Number(p.odds) > 0) state.odds = Number(p.odds);
   if (Number(p.stake) >= 0) state.stake = Number(p.stake);
+  if (Number(p.dcOdds) > 0) state.dcOdds = Number(p.dcOdds);
+  if (Number(p.dcStake) >= 0) state.dcStake = Number(p.dcStake);
 }
 
 /* ----------------------- fusion / refresh ----------------------- */
 function refreshMeta(origin) {
   const d = state.data;
   const day = new Date((d.updatedAt || '')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-  $('#buildTag').textContent = 'Top 10 Europe · Cages · ' + (d.season || '2026-27') +
+  $('#buildTag').textContent = 'Top 10 Europe · Cages (ancien) + Équilibre · ' + (d.season || '2026-27') +
     ' · maj ' + day + (origin ? ' · ' + origin : '');
 }
 
@@ -938,6 +1132,8 @@ function boot() {
   $$('#cagesMode button').forEach(b => b.classList.toggle('on', b.dataset.m === state.cagesMode));
   $('#inOdds').value = state.odds;
   $('#inStake').value = state.stake;
+  $('#inDcOdds').value = state.dcOdds;
+  $('#inDcStake').value = state.dcStake;
   updateNetUi();
   showTab(state.tab || 'clubs');
   renderLeaguesCard();
@@ -986,8 +1182,11 @@ function boot() {
 
   $('#inOdds').addEventListener('input', e => { state.odds = Number(e.target.value) || 1.9; renderAnalysis(); savePrefs(); });
   $('#inStake').addEventListener('input', e => { state.stake = Number(e.target.value) || 0; renderAnalysis(); savePrefs(); });
+  $('#inDcOdds').addEventListener('input', e => { state.dcOdds = Number(e.target.value) || 1.45; renderAnalysis(); savePrefs(); });
+  $('#inDcStake').addEventListener('input', e => { state.dcStake = Number(e.target.value) || 0; renderAnalysis(); savePrefs(); });
 
   $('#saveBet').addEventListener('click', saveBet);
+  $('#saveDcBet').addEventListener('click', saveDcBet);
   $('#resetBet').addEventListener('click', () => {
     state.dom = ''; state.ext = '';
     fillSelects(); renderAnalysis(); savePrefs();
@@ -1013,7 +1212,7 @@ function boot() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-  $('#buildTag').textContent = 'Top 10 Cages · MODÈLE ANCIEN · comparaison';
+  $('#buildTag').textContent = 'Top 10 Cages · MODÈLE ANCIEN + Équilibre · comparaison';
 }
 
 document.addEventListener('DOMContentLoaded', boot);

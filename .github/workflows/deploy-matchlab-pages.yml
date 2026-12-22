@@ -8,6 +8,7 @@ on:
       - 'h2h-form/**'
       - 'orientation/**'
       - 'top10/**'
+      - 'top10-classic/**'
       - 'data/h2h-form.json'
       - 'data/top10-europe.json'
       - 'scripts/build_matchlab_pages.py'

@@ -1,8 +1,8 @@
 {
   "id": "/Bilama54/top10-classic/",
-  "name": "Top 10 Cages — Modèle ancien (comparaison)",
-  "short_name": "Cages Ancien",
-  "description": "Version comparative du modele ancien (regle d'avant audit 04/12/2026) : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5. Memes donnees que l'app corrigee, verdicts opposes.",
+  "name": "Top 10 Cages + Équilibre — Modèle ancien (comparaison)",
+  "short_name": "Cages Ancien + Éq.",
+  "description": "Version comparative du modele ancien (regle d'avant audit 04/12/2026 : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5) + module Equilibre (faces vs mu -> 1X / X2). Memes donnees que l'app corrigee, verdicts cages opposes.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
