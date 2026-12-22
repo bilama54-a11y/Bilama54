@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-21T05:36:05Z",
+  "updatedAt": "2026-12-22T00:31:35Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9663,61 +9663,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-21",
-      "time": "18:00",
-      "round": "J16",
-      "league": "tur.1",
-      "leagueName": "Süper Lig",
-      "home": "Trabzonspor",
-      "away": "Kocaelispor",
-      "homeId": "trabzonspor",
-      "awayId": "kocaelispor"
-    },
-    {
-      "date": "2026-12-21",
-      "time": "19:45",
-      "round": "J15",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Rio Ave FC",
-      "away": "SL Benfica",
-      "homeId": "rio-ave-fc",
-      "awayId": "sl-benfica"
-    },
-    {
-      "date": "2026-12-21",
-      "time": "21:00",
-      "round": "J17",
-      "league": "esp.1",
-      "leagueName": "LaLiga",
-      "home": "Athletic Club",
-      "away": "Real Betis",
-      "homeId": "athletic-club",
-      "awayId": "real-betis"
-    },
-    {
-      "date": "2026-12-21",
-      "time": "21:00",
-      "round": "J16",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "homeId": "chelsea",
-      "awayId": "aston-villa"
-    },
-    {
-      "date": "2026-12-21",
-      "time": "21:45",
-      "round": "J15",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "FC Famalicão",
-      "away": "FC Porto",
-      "homeId": "fc-famalicao",
-      "awayId": "fc-porto"
-    },
-    {
       "date": "2026-12-22",
       "time": "19:45",
       "round": "J15",
@@ -10618,6 +10563,94 @@
       "away": "Marítimo M.",
       "homeId": "estoril-praia",
       "awayId": "maritimo-m"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "18:30",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Genoa",
+      "away": "Monza",
+      "homeId": "genoa",
+      "awayId": "monza"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "18:30",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Venezia",
+      "away": "Roma",
+      "homeId": "venezia",
+      "awayId": "roma"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Arsenal",
+      "away": "Brentford",
+      "homeId": "arsenal",
+      "awayId": "brentford"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Brighton",
+      "away": "Bournemouth",
+      "homeId": "brighton",
+      "awayId": "bournemouth"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Everton",
+      "away": "Aston Villa",
+      "homeId": "everton",
+      "awayId": "aston-villa"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Nott'm Forest",
+      "away": "Hull",
+      "homeId": "nott-m-forest",
+      "awayId": "hull"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "20:45",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Milan",
+      "away": "Fiorentina",
+      "homeId": "milan",
+      "awayId": "fiorentina"
+    },
+    {
+      "date": "2027-01-05",
+      "time": "21:15",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Sunderland",
+      "away": "Liverpool",
+      "homeId": "sunderland",
+      "awayId": "liverpool"
     }
   ]
 }
