@@ -1,8 +1,8 @@
 {
   "id": "/Bilama54/top10/",
-  "name": "Top 10 Europe — Cages 2026-27",
-  "short_name": "Top 10 Cages",
-  "description": "Stratégie cages inviolées appliquée aux 10 meilleurs clubs européens (coefficients UEFA) en championnat : CS/match vs moyenne de leur championnat → Under 3.5 / Over 1.5. Premier League, LaLiga, Serie A, Bundesliga, Ligue 1.",
+  "name": "Top 10 Europe — Cages + Équilibre 2026-27",
+  "short_name": "Top 10 Cages+Éq.",
+  "description": "Cages inviolées (CS/m vs moyenne → Under 3.5 / Over 1.5) + module Équilibre (faces vs μ → équipe la plus équilibrée → 1X / X2) sur les 10 meilleurs clubs européens et 16 championnats D1.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
