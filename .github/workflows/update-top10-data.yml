@@ -10,7 +10,9 @@ on:
     paths:
       - 'top10/**'
       - 'top10-classic/**'
+      - 'orientation/**'
       - 'scripts/update_top10_data.py'
+      - 'scripts/build_orientation_fallback.py'
       - '.github/workflows/update-top10-data.yml'
 
 permissions:
@@ -35,6 +37,9 @@ jobs:
 
       - name: Collecter les cages inviolées des 16 championnats (cascade open-matchday → football-data)
         run: python3 scripts/update_top10_data.py
+
+      - name: Régénérer l'instantané hors-ligne d'/orientation/ (15 ligues D1)
+        run: python3 scripts/build_orientation_fallback.py
 
       - name: Vérifier le JSON produit
         run: |
@@ -68,13 +73,16 @@ jobs:
                     f"moyenne {lg['csPerMatch']:.4f}")
           PY
 
+      - name: Vérifier l'instantané hors-ligne d'/orientation/
+        run: python3 scripts/build_orientation_fallback.py --check
+
       - name: Commit de l'instantané sur main
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/top10-europe.json; then
-            git add data/top10-europe.json
-            git commit -m "chore(data): MAJ auto cages Top 10 Europe 2026-27 [skip ci]"
+          if ! git diff --quiet -- data/top10-europe.json orientation/fallback.js; then
+            git add data/top10-europe.json orientation/fallback.js
+            git commit -m "chore(data): MAJ auto cages Top 10 Europe + orientation 15 D1 [skip ci]"
             git push origin HEAD:main
           else
             echo "Statistiques déjà à jour — pas de commit."
@@ -90,11 +98,17 @@ jobs:
         run: |
           set -e
           cd .deploy
-          mkdir -p top10/data top10-classic/data
+          mkdir -p top10/data top10-classic/data orientation/data
           cp ../top10/index.html ../top10/manifest.webmanifest ../top10/sw.js \
              ../top10/icon-192.png ../top10/icon-512.png \
              ../top10/apple-touch-icon.png top10/
           cp ../data/top10-europe.json top10/data/top10-europe.json
+          # Orientation 15 D1 (moteur μ relatif + équilibre) : mêmes données, MAJ auto 6 h
+          cp ../orientation/index.html ../orientation/app.mjs ../orientation/engine.mjs \
+             ../orientation/fallback.js ../orientation/manifest.webmanifest ../orientation/sw.js \
+             ../orientation/icon-192.png ../orientation/icon-512.png \
+             ../orientation/apple-touch-icon.png orientation/
+          cp ../data/top10-europe.json orientation/data/top10-europe.json
           # version comparative (modèle ancien) : mêmes données, verdicts opposés
           cp ../top10-classic/index.html ../top10-classic/manifest.webmanifest ../top10-classic/sw.js \
              ../top10-classic/icon-192.png ../top10-classic/icon-512.png \
@@ -129,4 +143,5 @@ jobs:
           for lg in d['leagues'].values():
               print(f"- {lg['name']} : {lg['csPerMatch']:.4f} CS/match ({lg['totalCleanSheets']} CS / {lg['matchesPlayed']} matchs)")
           print("Publié sur https://bilama54-a11y.github.io/Bilama54/top10/")
+          print("et https://bilama54-a11y.github.io/Bilama54/orientation/ (15 D1)")
           PY

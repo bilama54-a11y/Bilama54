@@ -66,6 +66,25 @@ scanner. La référence Toulouse–Rennes n’est complètement vérifiable que 
 3–2 ne prouve pas une capacité prédictive. Méthode et installation :
 **[`docs/matchlab-similarity.md`](docs/matchlab-similarity.md)**.
 
+### Orientation Europe — buts vs μ & équilibre (15 D1)
+
+**https://bilama54-a11y.github.io/Bilama54/orientation/** — application PWA dans **[`orientation/`](orientation/)**,
+sur le même principe d'auto-mise à jour que `top10/`. Elle analyse les **15 meilleurs championnats D1 européens**
+en comparant chaque équipe à **μ = Σ buts marqués ÷ Σ matchs joués** (buts / équipe / match) de **son**
+championnat (`2μ` = moyenne de buts par match de la ligue) : majorité des 4 faces sous μ et projection
+Poisson `λ < 2μ` → **Under 3,5** · au-dessus → **Over 2,5** · sinon **No Bet**. Elle désigne aussi
+**l'équipe la plus équilibrée** (`min((BM/m − μ)/μ, (μ − BE/m)/μ)`) comme la mieux placée pour
+**gagner ou faire match nul (1X / X2)**, avec cotes justes, edge, Kelly ¼ et `Journal_Paris`.
+Le moteur est issu de l'analyse **Braga – Académico** (Primeira Liga : μ = 1,386 ; 4 faces sous μ → Under 3,5 ;
+Braga le plus équilibré → 1X). Contrôles croisés split Dom/Ext et cages inviolées ; cotes saisies manuellement.
+Méthode, exemple chiffré et limites : **[`docs/orientation-europe.md`](docs/orientation-europe.md)**.
+
+```sh
+python3 scripts/build_orientation_fallback.py
+python3 -m http.server 8000     # puis http://localhost:8000/orientation/
+node --test tests/orientation-engine.test.mjs
+```
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅
@@ -108,6 +127,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
+- **[`orientation/index.html`](orientation/index.html)** — **Orientation Europe — buts vs μ & équilibre**
+  (déployé sur `/orientation/`) : 15 championnats D1, comparaison des 4 faces BM/BE à μ par ligue →
+  Over 2,5 / Under 3,5 / No Bet, équipe la plus équilibrée → 1X / X2, analyseur Poisson/EV/Kelly et
+  `Journal_Paris`. Doc : [`docs/orientation-europe.md`](docs/orientation-europe.md).
 - **[`top10/index.html`](top10/index.html)** — **Top 10 Europe — Cages 2026-27** (déployé sur `/top10/`) :
   les 10 meilleurs clubs européens (coefficients UEFA) en championnat, CS/m vs **moyenne de leur
   championnat** (16 championnats via open-matchday) → somme > moyenne : Under 3.5 · somme < : Over 1.5, verdicts automatiques des
@@ -134,7 +157,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Compétition | Collecteur | Workflow | Fréquence | Source |
 |---|---|---|---|---|
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
-| Top 10 Europe (16 championnats) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
+| Top 10 Europe (16 championnats) + Orientation (15 D1) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) + [`scripts/build_orientation_fallback.py`](scripts/build_orientation_fallback.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
