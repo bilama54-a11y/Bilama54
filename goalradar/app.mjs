@@ -136,7 +136,11 @@ function conditionsHtml(v) {
   if (v.verdict === 'OVER15') {
     bits.push(`A marque <b>${fmt2(home.gf / home.mp)}</b> ${v.aboveA ? '&gt;' : '&le;'} μ <b>${fmt3(lg.mu)}</b> ${ok(v.aboveA)}`);
     bits.push(`B marque <b>${fmt2(away.gf / away.mp)}</b> ${v.aboveB ? '&gt;' : '&le;'} μ <b>${fmt3(lg.mu)}</b> ${ok(v.aboveB)}`);
-    bits.push(`Encaissés ≥ 1,6 : <b>${v.leakyCount} équipe(s)</b> — au plus 1 ${ok(v.leakyCount <= 1)}`);
+    const leakySide = v.leakyA ? 'A' : 'B';
+    const otherSide = v.leakyA ? 'B' : 'A';
+    const leakyVal = v.leakyA ? home.ga / home.mp : away.ga / away.mp;
+    const otherVal = v.leakyA ? away.ga / away.mp : home.ga / home.mp;
+    bits.push(`Encaissés : <b>${leakySide}</b> <b>${fmt2(leakyVal)}</b> ≥ 1,6 ${ok(true)} · <b>${otherSide}</b> <b>${fmt2(otherVal)}</b> ≤ 1,3 ${ok(true)}`);
   } else if (v.verdict === 'UNDER15') {
     bits.push(`A encaisse <b>${fmt2(home.ga / home.mp)}</b> &lt; 1,3 ${ok(v.tightA)}`);
     bits.push(`B encaisse <b>${fmt2(away.ga / away.mp)}</b> &lt; 1,3 ${ok(v.tightB)}`);
