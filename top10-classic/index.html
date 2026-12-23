@@ -538,6 +538,16 @@ function renderFixtures() {
   }));
 }
 
+/* 1 tap sur une affiche = ouvrir l'analyseur avec les deux équipes */
+function loadMatch(homeId, awayId) {
+  state.dom = homeId;
+  state.ext = awayId;
+  $('#selDom').value = homeId;
+  $('#selExt').value = awayId;
+  renderAnalysis();
+  showTab('analyse');
+}
+
 /* ----------------------- rendu : analyse ----------------------- */
 function fillSelects() {
   if (!hasData()) return;
