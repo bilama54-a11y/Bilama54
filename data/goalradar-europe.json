@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-23T01:45:03Z",
+  "updatedAt": "2026-12-23T08:52:36Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -88,11 +88,11 @@
       "country": "Portugal",
       "tier": "D1",
       "teamsCount": 18,
-      "matchesPlayed": 132,
-      "totalGoals": 366,
+      "matchesPlayed": 134,
+      "totalGoals": 375,
       "totalCleanSheets": 70,
-      "csPerMatch": 0.5303,
-      "mu": 1.3864,
+      "csPerMatch": 0.5224,
+      "mu": 1.3993,
       "source": "open-matchday"
     },
     "bel.1": {
@@ -10964,21 +10964,21 @@
       "name": "Sporting CP",
       "csvName": "Sporting CP",
       "rank": null,
-      "mp": 14,
-      "w": 9,
+      "mp": 15,
+      "w": 10,
       "d": 3,
       "l": 2,
-      "gf": 31,
-      "ga": 15,
-      "pts": 30,
+      "gf": 34,
+      "ga": 16,
+      "pts": 33,
       "cs": 5,
       "home": {
-        "mp": 7,
-        "w": 5,
+        "mp": 8,
+        "w": 6,
         "d": 1,
         "l": 1,
-        "gf": 15,
-        "ga": 9,
+        "gf": 18,
+        "ga": 10,
         "pts": 0,
         "cs": 2
       },
@@ -10992,7 +10992,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WWLWW"
+      "form": "WLWWW"
     },
     {
       "id": "fc-famalicao",
@@ -11067,6 +11067,42 @@
       "form": "LDWLD"
     },
     {
+      "id": "sc-braga",
+      "league": "por.1",
+      "name": "SC Braga",
+      "csvName": "SC Braga",
+      "rank": null,
+      "mp": 15,
+      "w": 7,
+      "d": 3,
+      "l": 5,
+      "gf": 22,
+      "ga": 19,
+      "pts": 24,
+      "cs": 5,
+      "home": {
+        "mp": 7,
+        "w": 5,
+        "d": 0,
+        "l": 2,
+        "gf": 13,
+        "ga": 9,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 9,
+        "ga": 10,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "WDWLW"
+    },
+    {
       "id": "fc-alverca",
       "league": "por.1",
       "name": "FC Alverca",
@@ -11139,53 +11175,17 @@
       "form": "LWDLD"
     },
     {
-      "id": "sc-braga",
-      "league": "por.1",
-      "name": "SC Braga",
-      "csvName": "SC Braga",
-      "rank": null,
-      "mp": 14,
-      "w": 6,
-      "d": 3,
-      "l": 5,
-      "gf": 19,
-      "ga": 17,
-      "pts": 21,
-      "cs": 5,
-      "home": {
-        "mp": 6,
-        "w": 4,
-        "d": 0,
-        "l": 2,
-        "gf": 10,
-        "ga": 7,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 9,
-        "ga": 10,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WWDWL"
-    },
-    {
       "id": "academico",
       "league": "por.1",
       "name": "Académico",
       "csvName": "Académico",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 6,
       "d": 3,
-      "l": 5,
-      "gf": 18,
-      "ga": 19,
+      "l": 6,
+      "gf": 20,
+      "ga": 22,
       "pts": 21,
       "cs": 2,
       "home": {
@@ -11199,16 +11199,16 @@
         "cs": 0
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 3,
         "d": 2,
-        "l": 2,
-        "gf": 10,
-        "ga": 9,
+        "l": 3,
+        "gf": 12,
+        "ga": 12,
         "pts": 0,
         "cs": 2
       },
-      "form": "WLLLD"
+      "form": "LLLDL"
     },
     {
       "id": "moreirense-fc",
@@ -11504,12 +11504,12 @@
       "name": "Estoril Praia",
       "csvName": "Estoril Praia",
       "rank": null,
-      "mp": 13,
+      "mp": 14,
       "w": 1,
       "d": 3,
-      "l": 9,
-      "gf": 8,
-      "ga": 23,
+      "l": 10,
+      "gf": 9,
+      "ga": 26,
       "pts": 6,
       "cs": 3,
       "home": {
@@ -11523,16 +11523,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 6,
+        "mp": 7,
         "w": 0,
         "d": 0,
-        "l": 6,
-        "gf": 3,
-        "ga": 15,
+        "l": 7,
+        "gf": 4,
+        "ga": 18,
         "pts": 0,
         "cs": 0
       },
-      "form": "LLLDW"
+      "form": "LLDWL"
     },
     {
       "id": "zenit",

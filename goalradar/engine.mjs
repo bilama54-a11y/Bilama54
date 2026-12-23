@@ -5,12 +5,13 @@
    Comparaisons sur compteurs entiers (produits croisés), sans arrondi des moyennes.
 
    Règles (A = domicile, B = extérieur, même championnat) :
-   - OVER 1,5 : BM/m de A > μ ET BM/m de B > μ, ET au plus une équipe avec BE/m ≥ 1,6.
+   - OVER 1,5 : BM/m de A > μ ET BM/m de B > μ, ET exactement une des deux équipes
+     avec BE/m ≥ 1,6, l'autre équipe avec BE/m ≤ 1,3.
    - UNDER 1,5 : BE/m de A < 1,3 ET BE/m de B < 1,3, ET au moins une équipe avec BM/m < 1.
    - Sinon : NO BET (aucun signal).
-   Les deux règles sont mutuellement exclusives en pratique (μ > 1 dans toutes les ligues
-   couvertes : BM/m > μ ⇒ BM/m > 1, ce qui exclut la condition « au moins une BM/m < 1 »).
-   L'OVER est testé en premier ; un cas limite théorique (μ ≤ 1) resterait OVER. */
+   Les deux règles sont mutuellement exclusives : l'OVER exige une équipe avec BE/m ≥ 1,6
+   alors que l'UNDER impose BE/m < 1,3 aux deux équipes (et μ > 1 partout couvert ici).
+   L'OVER est testé en premier. */
 
 export const LEAGUES = [
   // --- 15 grands championnats D1 européens ---
@@ -152,6 +153,11 @@ export function isTight(team) {
   return team.ga * 10 < 13 * team.mp;
 }
 
+/** BE/m ≤ 1,3 ? Comparaison exacte : ga/mp ≤ 13/10 ⇔ ga × 10 ≤ 13 × mp. */
+export function isAtMost13(team) {
+  return team.ga * 10 <= 13 * team.mp;
+}
+
 /** BM/m < 1 ? Comparaison exacte : gf < mp. */
 export function isSterile(team) {
   return team.gf < team.mp;
@@ -172,8 +178,14 @@ export function matchVerdict(home, away, lg) {
 
   const aboveA = isAboveMu(home, lg);
   const aboveB = isAboveMu(away, lg);
-  const leakyCount = (isLeaky(home) ? 1 : 0) + (isLeaky(away) ? 1 : 0);
-  const overOk = aboveA && aboveB && leakyCount <= 1;
+  // OVER : exactement une équipe avec BE/m ≥ 1,6 et l'autre avec BE/m ≤ 1,3.
+  const leakyA = isLeaky(home);
+  const leakyB = isLeaky(away);
+  const atMost13A = isAtMost13(home);
+  const atMost13B = isAtMost13(away);
+  const leakyCount = (leakyA ? 1 : 0) + (leakyB ? 1 : 0);
+  const overDefOk = (leakyA && !leakyB && atMost13B) || (leakyB && !leakyA && atMost13A);
+  const overOk = aboveA && aboveB && overDefOk;
 
   const tightA = isTight(home);
   const tightB = isTight(away);
@@ -197,7 +209,8 @@ export function matchVerdict(home, away, lg) {
     home, away, lg,
     verdict,
     // Détail des conditions (pour l'affichage et les tests)
-    aboveA, aboveB, leakyCount, overOk,
+    aboveA, aboveB, leakyA, leakyB, atMost13A, atMost13B,
+    leakyCount, overDefOk, overOk,
     tightA, tightB, sterileA, sterileB, underOk,
     lamHome: lamH, lamAway: lamA, lambda: global.lambda,
     global, prob,
