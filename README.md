@@ -85,6 +85,29 @@ python3 -m http.server 8000     # puis http://localhost:8000/orientation/
 node --test tests/orientation-engine.test.mjs
 ```
 
+## GoalRadar — matchs prolifiques en buts (20 championnats)
+
+**https://bilama54-a11y.github.io/Bilama54/goalradar/** — application PWA dans **[`goalradar/`](goalradar/)**,
+nom retenu pour sa promesse : un **radar** qui repère les matchs **prolifiques**. Elle couvre les
+**15 grands championnats D1 européens + Championship + 2. Bundesliga + Liga 2 + Ligue 2 + Serie B**
+(20 championnats) et applique deux règles exactes sur les moyennes **par équipe et par match**, avec
+**μ = Σ buts marqués ÷ Σ matchs joués** du championnat comme référence :
+
+- 🔵 **OVER 1,5** : `BM/m(A) > μ` **et** `BM/m(B) > μ`, **et au plus une** équipe avec `BE/m ≥ 1,6` ;
+- 🟢 **UNDER 1,5** : `BE/m(A) < 1,3` **et** `BE/m(B) < 1,3`, **et au moins une** équipe avec `BM/m < 1` ;
+- ⏸ **NO BET** sinon (règles mutuellement exclusives, comparaisons exactes sans arrondi).
+
+Affiches sur 14 jours, contexte Poisson (λ, cotes justes, Kelly ¼) indicatif, journal local
+exportable, mise à jour **automatique toutes les 6 h** + à chaque lancement de l'APK.
+Méthode, seuils exacts et limites : **[`docs/goalradar.md`](docs/goalradar.md)**.
+
+```sh
+python3 scripts/update_goalradar_data.py
+python3 scripts/build_goalradar_fallback.py
+node --test tests/goalradar-engine.test.mjs     # 19 tests
+python3 -m http.server 8000                     # puis http://localhost:8000/goalradar/
+```
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅
@@ -165,6 +188,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
 | Top 10 Europe (16 championnats) + Orientation (15 D1) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) + [`scripts/build_orientation_fallback.py`](scripts/build_orientation_fallback.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
+| GoalRadar (20 championnats D1 + D2) | [`scripts/update_goalradar_data.py`](scripts/update_goalradar_data.py) + [`scripts/build_goalradar_fallback.py`](scripts/build_goalradar_fallback.py) | [`update-goalradar-data.yml`](.github/workflows/update-goalradar-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
 commite sur `main`
@@ -184,6 +208,18 @@ même temps.
   (`workflow_dispatch` ou push sur `main`) : APK debug signé `Orientation-Europe-15D1-2026-27.apk`,
   publié comme **artifact** (`apk-orientation-15d1`), en **Release** (`apk-orientation-v1.0.0`)
   et sur la branche `apk-dist-orientation` (`git show apk-dist-orientation:Orientation-Europe-15D1-2026-27.apk`).
+
+**[`android-goalradar/`](android-goalradar)** — coquille WebView qui empaquette **GoalRadar 20 championnats** (`com.bilama54.goalradar`) :
+
+- charge `https://bilama54-a11y.github.io/Bilama54/goalradar/` à chaque lancement →
+  **mise à jour automatique dès connexion** (PWA + données toujours fraîches), service worker +
+  stockage DOM activés → journal persistant ;
+- **repli hors-ligne embarqué** : `assets/www/` (copié depuis `goalradar/` au build) avec
+  `engine.mjs`, `fallback.js` (20 ligues) et `data/goalradar-europe.json` ;
+- construit par [`build-apk-goalradar.yml`](.github/workflows/build-apk-goalradar.yml)
+  (`workflow_dispatch` ou push sur `main`) : APK debug signé `GoalRadar-20championnats-2026-27.apk`,
+  publié comme **artifact** (`apk-goalradar`), en **Release** (`apk-goalradar-v1.0.0`)
+  et sur la branche `apk-dist-goalradar` (`git show apk-dist-goalradar:GoalRadar-20championnats-2026-27.apk`).
 
 **[`android/`](android)** — coquille WebView qui empaquette la PWA **PL Paliers & Cages** :
 

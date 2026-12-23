@@ -1,0 +1,125 @@
+name: APK — GoalRadar 20 championnats (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'goalradar/**'
+      - 'android-goalradar/**'
+      - 'data/goalradar-europe.json'
+      - '.github/workflows/build-apk-goalradar.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-goalradar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur de règles (20 ligues)
+        run: node --test tests/goalradar-engine.test.mjs
+
+      - name: Préparer les assets embarqués (repli hors-ligne 20 ligues)
+        run: |
+          mkdir -p android-goalradar/app/src/main/assets/www/data
+          cp goalradar/index.html goalradar/app.mjs goalradar/engine.mjs \
+             goalradar/fallback.js goalradar/manifest.webmanifest goalradar/sw.js \
+             goalradar/style.css \
+             goalradar/icon-192.png goalradar/icon-512.png \
+             goalradar/apple-touch-icon.png android-goalradar/app/src/main/assets/www/
+          cp data/goalradar-europe.json android-goalradar/app/src/main/assets/www/data/
+          ls -la android-goalradar/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (20 championnats)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-goalradar/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
+                       'style.css', 'manifest.webmanifest', 'data/goalradar-europe.json'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/goalradar-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) == 20, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['teams']) >= 300, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches embarquées + instantané hors-ligne")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-goalradar assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-goalradar/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/GoalRadar-20championnats-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-goalradar
+          path: dist/GoalRadar-20championnats-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-goalradar-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-goalradar-v1.0.0 "dist/GoalRadar-20championnats-2026-27.apk" --clobber
+          } || {
+            gh release create apk-goalradar-v1.0.0 "dist/GoalRadar-20championnats-2026-27.apk" \
+              --title "GoalRadar — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA GoalRadar — matchs prolifiques en buts, saison 2026-27.
+
+          - 📡 20 championnats : 15 grands D1 européens + Championship, 2. Bundesliga, Liga 2, Ligue 2, Serie B
+          - 🎯 OVER 1,5 : les deux équipes marquent plus que la moyenne μ de leur championnat, et au plus une encaisse ≥ 1,6 but/match
+          - 🛡 UNDER 1,5 : les deux encaissent < 1,3 but/match, et au moins une marque < 1 but/match
+          - ⏸ NO BET : aucune règle remplie → rien à jouer
+          - 📅 Affiches sur 14 jours, probabilités Poisson, cotes justes, Kelly ¼
+          - 📒 Journal local, export CSV/JSON
+          - Mises à jour automatiques dès connexion (PWA fraîche + données régénérées toutes les 6 h) ; repli hors-ligne embarqué (20 ligues)
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-goalradar (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/GoalRadar-20championnats-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-goalradar
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/GoalRadar-20championnats-2026-27.apk .
+          git add GoalRadar-20championnats-2026-27.apk
+          git commit -m "apk(goalradar): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-goalradar

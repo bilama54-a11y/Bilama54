@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="description" content="GoalRadar — détecte les matchs prolifiques en buts dans 20 championnats européens : verdict OVER 1,5 / UNDER 1,5 ou NO BET selon des règles transparentes." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GoalRadar — Matchs prolifiques</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <div class="brand-text">
+        <h1>GoalRadar</h1>
+        <p id="dataStatus">Chargement…</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="ghost-btn" type="button" title="Recharger les données">⟳</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="signaux" role="tab">Signaux</button>
+    <button class="tab" data-tab="matchs" role="tab">Matchs</button>
+    <button class="tab" data-tab="ligues" role="tab">Ligues</button>
+    <button class="tab" data-tab="journal" role="tab">Journal</button>
+    <button class="tab" data-tab="install" role="tab">Install</button>
+  </nav>
+
+  <main>
+    <!-- ============ SIGNAUX ============ -->
+    <section id="tab-signaux" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Filtre
+          <select id="signalFilter">
+            <option value="signals" selected>Signaux (OVER / UNDER)</option>
+            <option value="OVER15">OVER 1,5</option>
+            <option value="UNDER15">UNDER 1,5</option>
+            <option value="all">Tous les matchs (NO BET inclus)</option>
+          </select>
+        </label>
+        <label>Championnat
+          <select id="signalLeague">
+            <option value="">Tous</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="signalStrongOnly" />
+          Échantillons solides (≥ 8 matchs)
+        </label>
+      </div>
+      <div id="signalsSummary" class="summary"></div>
+      <div id="signalsList" class="cards"></div>
+    </section>
+
+    <!-- ============ MATCHS (affiches à venir) ============ -->
+    <section id="tab-matchs" class="panel" role="tabpanel">
+      <div class="controls">
+        <label>Championnat
+          <select id="fixtureLeague">
+            <option value="">Tous</option>
+          </select>
+        </label>
+        <label>Fenêtre
+          <select id="fixtureWindow">
+            <option value="7">7 jours</option>
+            <option value="14" selected>14 jours</option>
+          </select>
+        </label>
+      </div>
+      <div id="fixturesSummary" class="summary"></div>
+      <div id="fixturesList" class="cards"></div>
+    </section>
+
+    <!-- ============ LIGUES (moyennes du championnat) ============ -->
+    <section id="tab-ligues" class="panel" role="tabpanel">
+      <p class="hint">μ = Σ buts marqués ÷ Σ matchs joués de toutes les équipes du championnat (buts par équipe et par match). C'est la référence utilisée par les deux règles.</p>
+      <div id="leaguesList" class="cards"></div>
+    </section>
+
+    <!-- ============ JOURNAL ============ -->
+    <section id="tab-journal" class="panel" role="tabpanel">
+      <div class="controls">
+        <button id="journalExportJson" class="ghost-btn" type="button">Exporter JSON</button>
+        <button id="journalExportCsv" class="ghost-btn" type="button">Exporter CSV</button>
+        <button id="journalClear" class="ghost-btn danger" type="button">Vider</button>
+      </div>
+      <div id="journalList" class="cards"></div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section id="tab-install" class="panel" role="tabpanel">
+      <div class="cards">
+        <article class="card">
+          <h2>Installer GoalRadar</h2>
+          <p>Android : via le menu du navigateur → <strong>« Installer l'app »</strong> (ou le bandeau proposé). L'app s'ouvre en plein écran et se met à jour automatiquement à chaque connexion.</p>
+          <p>iPhone/iPad : Partager → <strong>Ajouter à l'écran d'accueil</strong>.</p>
+          <button id="installBtn" class="primary-btn" type="button" hidden>Installer maintenant</button>
+        </article>
+        <article class="card">
+          <h2>Les deux règles GoalRadar</h2>
+          <ul class="rules">
+            <li><strong>OVER 1,5</strong> : les deux équipes marquent <em>plus</em> que la moyenne μ de leur championnat, et <strong>au plus une</strong> équipe encaisse ≥ 1,6 but/match.</li>
+            <li><strong>UNDER 1,5</strong> : les deux équipes encaissent <em>moins de</em> 1,3 but/match, et <strong>au moins une</strong> équipe marque <em>moins de</em> 1 but/match.</li>
+            <li>Sinon : <strong>NO BET</strong> — aucun signal, rien à jouer.</li>
+          </ul>
+          <p class="muted">Modèle descriptif descriptif sur les moyennes du championnat. Aucune garantie de gain — jouez responsable.</p>
+        </article>
+        <article class="card">
+          <h2>Couverture</h2>
+          <p id="coverageText">15 grands championnats D1 d'Europe + Championship, 2. Bundesliga, Liga 2 (Segunda División), Ligue 2 et Serie B — 20 championnats au total.</p>
+          <p class="muted" id="installSource"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="footStatus"></span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
