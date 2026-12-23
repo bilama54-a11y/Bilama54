@@ -9,6 +9,11 @@ android/build/
 android/app/build/
 android/local.properties
 android/app/src/main/assets/www/
+android-goalradar/.gradle/
+android-goalradar/build/
+android-goalradar/app/build/
+android-goalradar/local.properties
+android-goalradar/app/src/main/assets/www/
 
 # Configuration privée et cache du collecteur MatchLab
 .env
