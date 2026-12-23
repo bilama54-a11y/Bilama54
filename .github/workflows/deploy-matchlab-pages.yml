@@ -10,8 +10,10 @@ on:
       - 'top10/**'
       - 'top10-classic/**'
       - 'top10-classic-equilibre/**'
+      - 'goalradar/**'
       - 'data/h2h-form.json'
       - 'data/top10-europe.json'
+      - 'data/goalradar-europe.json'
       - 'scripts/build_matchlab_pages.py'
       - 'scripts/update_matchlab_free.py'
       - 'scripts/update_matchlab_goals.py'
@@ -26,6 +28,7 @@ on:
       - 'PL 2026-27 — stats auto + publication PWA'
       - 'UCL 2026-27 — stats auto + publication PWA'
       - 'Top 10 Europe — cages championnats + publication PWA'
+      - 'GoalRadar — 20 championnats + publication PWA (MAJ auto)'
       - 'H2H Scanner — cotes FootyStats + publication PWA'
       - 'H2H × Forme Récente — collecte + publication PWA'
     types: [completed]
