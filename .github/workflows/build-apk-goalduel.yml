@@ -7,7 +7,7 @@ on:
     paths:
       - 'goalduel/**'
       - 'android-goalduel/**'
-      - 'data/goalduel-europe.json'
+      - 'data/goalradar-europe.json'
       - '.github/workflows/build-apk-goalduel.yml'
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
              goalduel/style.css \
              goalduel/icon-192.png goalduel/icon-512.png \
              goalduel/apple-touch-icon.png android-goalduel/app/src/main/assets/www/
-          cp data/goalduel-europe.json android-goalduel/app/src/main/assets/www/data/
+          cp data/goalradar-europe.json android-goalduel/app/src/main/assets/www/data/
           ls -la android-goalduel/app/src/main/assets/www
 
       - name: Vérifier les assets et le JSON embarqué (20 championnats)
@@ -56,9 +56,9 @@ jobs:
           import json, pathlib
           root = pathlib.Path('android-goalduel/app/src/main/assets/www')
           for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
-                       'style.css', 'manifest.webmanifest', 'data/goalduel-europe.json'):
+                       'style.css', 'manifest.webmanifest', 'data/goalradar-europe.json'):
               assert (root / name).is_file(), f"asset manquant : {name}"
-          d = json.loads((root / 'data/goalduel-europe.json').read_text(encoding='utf-8'))
+          d = json.loads((root / 'data/goalradar-europe.json').read_text(encoding='utf-8'))
           assert len(d['leagues']) == 20, f"{len(d['leagues'])} championnats seulement"
           assert len(d['teams']) >= 300, f"{len(d['teams'])} équipes seulement"
           assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
