@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/goalradar/",
+  "name": "GoalRadar — Matchs prolifiques en buts",
+  "short_name": "GoalRadar",
+  "description": "Détecte les matchs prolifiques dans 20 championnats européens (15 grands D1 + Championship, 2. Bundesliga, Liga 2, Ligue 2, Serie B) : verdict OVER 1,5 / UNDER 1,5 ou NO BET selon des règles transparentes (moyennes du championnat μ).",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
