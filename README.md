@@ -93,7 +93,7 @@ nom retenu pour sa promesse : un **radar** qui repère les matchs **prolifiques*
 (20 championnats) et applique deux règles exactes sur les moyennes **par équipe et par match**, avec
 **μ = Σ buts marqués ÷ Σ matchs joués** du championnat comme référence :
 
-- 🔵 **OVER 1,5** : `BM/m(A) > μ` **et** `BM/m(B) > μ`, **et au plus une** équipe avec `BE/m ≥ 1,6` ;
+- 🔵 **OVER 1,5** : `BM/m(A) > μ` **et** `BM/m(B) > μ`, **et exactement une** équipe avec `BE/m ≥ 1,6` **tandis que l'autre a `BE/m ≤ 1,3`** ;
 - 🟢 **UNDER 1,5** : `BE/m(A) < 1,3` **et** `BE/m(B) < 1,3`, **et au moins une** équipe avec `BM/m < 1` ;
 - ⏸ **NO BET** sinon (règles mutuellement exclusives, comparaisons exactes sans arrondi).
 

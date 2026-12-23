@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   LEAGUES, LEAGUE_SLUGS, leagueStats, teamProfile, matchVerdict,
   probabilities, kellyQuarter, prepare,
-  isLeaky, isTight, isSterile, isAboveMu,
+  isLeaky, isTight, isAtMost13, isSterile, isAboveMu,
 } from '../goalradar/engine.mjs';
 import { FALLBACK_DATA } from '../goalradar/fallback.js';
 
@@ -62,8 +62,11 @@ test('seuils exacts : BE ≥ 1,6 (leaky), BE < 1,3 (tight), BM < 1 (sterile)', (
   assert.equal(isLeaky({ gf: 10, ga: 16, mp: 10 }), true);
   // 15,9/10 → pas leaky
   assert.equal(isLeaky({ gf: 10, ga: 15, mp: 10 }), false);
-  // 13/10 = 1,3 pile → PAS tight (exigé < 1,3)
+  // 13/10 = 1,3 pile → PAS tight pour l'UNDER (exigé < 1,3)
   assert.equal(isTight({ gf: 10, ga: 13, mp: 10 }), false);
+  // …mais 1,3 pile → ≤ 1,3 ✓ pour la seconde condition de l'OVER
+  assert.equal(isAtMost13({ gf: 10, ga: 13, mp: 10 }), true);
+  assert.equal(isAtMost13({ gf: 10, ga: 14, mp: 10 }), false);
   // 12,9/10 → tight
   assert.equal(isTight({ gf: 10, ga: 12, mp: 10 }), true);
   // 9/10 < 1 → sterile ; 10/10 = 1 → pas sterile
@@ -76,37 +79,68 @@ test('seuils exacts : BE ≥ 1,6 (leaky), BE < 1,3 (tight), BM < 1 (sterile)', (
 const lgFake = { slug: 'x.1', name: 'Ligue X', country: 'X', tier: 'D1', totalMP: 200, totalGoals: 300, mu: 1.5 };
 const team = (over) => ({ league: 'x.1', mp: 20, ...over });
 
-test('OVER 1,5 : les deux marquent plus que μ (1,5) et au plus une équipe encaisse ≥ 1,6', () => {
-  const a = team({ id: 'a', name: 'A', gf: 40, ga: 20 }); // 2,00 > 1,5 · 1,00 < 1,6
-  const b = team({ id: 'b', name: 'B', gf: 35, ga: 30 }); // 1,75 > 1,5 · 1,50 < 1,6
+test('OVER 1,5 : les deux marquent plus que μ, une équipe ≥ 1,6 et l’autre ≤ 1,3', () => {
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 34 }); // 2,00 > 1,5 · 1,70 ≥ 1,6
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 26 }); // 1,75 > 1,5 · 1,30 ≤ 1,3
   const v = matchVerdict(a, b, lgFake);
-  assert.equal(v.verdict, 'OVER15');
   assert.equal(v.aboveA, true);
   assert.equal(v.aboveB, true);
-  assert.equal(v.leakyCount, 0);
-  assert.equal(v.overOk, true);
+  assert.equal(v.leakyA, true);
+  assert.equal(v.leakyB, false);
+  assert.equal(v.atMost13B, true);
+  assert.equal(v.overDefOk, true);
+  assert.equal(v.verdict, 'OVER15');
   assert.ok(v.prob > 0 && v.prob <= 1);
 });
 
-test('OVER 1,5 : une seule équipe encaisse ≥ 1,6 reste OVER (au plus une)', () => {
-  const a = team({ id: 'a', name: 'A', gf: 40, ga: 34 }); // 1,70 ≥ 1,6 → leaky
-  const b = team({ id: 'b', name: 'B', gf: 35, ga: 26 }); // 1,30 < 1,6
+test('OVER 1,5 : le sens inverse compte aussi (B ≥ 1,6 et A ≤ 1,3)', () => {
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 26 }); // 1,30 ≤ 1,3
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 34 }); // 1,70 ≥ 1,6
   const v = matchVerdict(a, b, lgFake);
-  assert.equal(v.leakyCount, 1);
+  assert.equal(v.overDefOk, true);
   assert.equal(v.verdict, 'OVER15');
 });
 
+test('OVER 1,5 : seuils exacts — 1,6 pile compte, 1,3 pile passe', () => {
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 32 }); // 1,60 pile → ≥ 1,6 ✓
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 26 }); // 1,30 pile → ≤ 1,3 ✓
+  const v = matchVerdict(a, b, lgFake);
+  assert.equal(v.leakyA, true);
+  assert.equal(v.atMost13B, true);
+  assert.equal(v.verdict, 'OVER15');
+});
+
+test('OVER 1,5 refusé si aucune des deux n’atteint 1,6', () => {
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 20 }); // 1,00 < 1,6
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 30 }); // 1,50 < 1,6
+  const v = matchVerdict(a, b, lgFake);
+  assert.equal(v.leakyCount, 0);
+  assert.equal(v.overDefOk, false);
+  assert.equal(v.verdict, 'NOBET');
+});
+
+test('OVER 1,5 refusé si l’autre équipe encaisse entre 1,3 et 1,6', () => {
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 34 }); // 1,70 ≥ 1,6
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 29 }); // 1,45 > 1,3 → refuse
+  const v = matchVerdict(a, b, lgFake);
+  assert.equal(v.leakyCount, 1);
+  assert.equal(v.atMost13B, false);
+  assert.equal(v.overDefOk, false);
+  assert.equal(v.verdict, 'NOBET');
+});
+
 test('OVER 1,5 refusé si les deux encaissent ≥ 1,6 (2 équipes leaky)', () => {
-  const a = team({ id: 'a', name: 'A', gf: 40, ga: 34 }); // leaky
-  const b = team({ id: 'b', name: 'B', gf: 36, ga: 33 }); // 1,65 ≥ 1,6 → leaky
+  const a = team({ id: 'a', name: 'A', gf: 40, ga: 34 }); // 1,70 ≥ 1,6
+  const b = team({ id: 'b', name: 'B', gf: 36, ga: 33 }); // 1,65 ≥ 1,6
   const v = matchVerdict(a, b, lgFake);
   assert.equal(v.leakyCount, 2);
+  assert.equal(v.overDefOk, false);
   assert.notEqual(v.verdict, 'OVER15');
 });
 
 test('OVER 1,5 refusé si une équipe marque ≤ μ', () => {
   const a = team({ id: 'a', name: 'A', gf: 28, ga: 20 }); // 1,40 ≤ 1,5
-  const b = team({ id: 'b', name: 'B', gf: 35, ga: 30 });
+  const b = team({ id: 'b', name: 'B', gf: 35, ga: 34 }); // défense perméable, mais A ≤ μ
   const v = matchVerdict(a, b, lgFake);
   assert.equal(v.aboveA, false);
   assert.equal(v.verdict, 'NOBET');

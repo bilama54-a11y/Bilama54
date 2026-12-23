@@ -61,12 +61,16 @@ Soient A (domicile) et B (extérieur), toutes deux dans le même championnat, av
 ### 🔵 OVER 1,5
 
 > « Équipe A et équipe B ont une moyenne de buts **supérieure à la moyenne de leur
-> championnat**. **Au plus une équipe** (soit A, soit B) a une moyenne de buts encaissés
-> **supérieure ou égale à 1,6**. Si ok, on joue over 1.5. »
+> championnat**. **Une seule des deux équipes** a une moyenne de buts encaissés
+> **supérieure ou égale à 1,6**, **et l'autre** est **inférieure ou égale à 1,3**.
+> Si ok, on joue over 1.5. »
+> *(Formulation rectifiée par la demande : « exactement une équipe ≥ 1,6 et l'autre ≤ 1,3 »
+> remplace l'ancienne condition « au plus une équipe ≥ 1,6 ».)*
 
 1. `BM/m(A) > μ` **et** `BM/m(B) > μ` ;
-2. **au plus une** des deux équipes a `BE/m ≥ 1,6` (zéro ou une seule — deux défenses
-   perméables annulent le signal) ;
+2. **exactement une** des deux équipes a `BE/m ≥ 1,6` **et l'autre** a `BE/m ≤ 1,3`
+   (zéro équipe ≥ 1,6, deux équipes ≥ 1,6, ou une seconde équipe entre 1,3 et 1,6 :
+   dans tous ces cas le signal est annulé) ;
 3. → **OVER 1,5**.
 
 ### 🟢 UNDER 1,5
@@ -80,16 +84,19 @@ Soient A (domicile) et B (extérieur), toutes deux dans le même championnat, av
 
 ### ⏸ NO BET
 
-Dans tous les autres cas : **aucun signal**, rien à jouer. Les deux règles sont testées
-dans cet ordre (OVER d'abord) et sont **mutuellement exclusives** en pratique : dans les
-20 ligues couvertes μ > 1,3, donc `BM/m > μ` interdit déjà `BM/m < 1`.
+Dans tous les autres cas : **aucun signal**, rien à jouer. Les deux règles sont
+**mutuellement exclusives** : l'OVER exige une équipe avec `BE/m ≥ 1,6` alors que
+l'UNDER impose `BE/m < 1,3` aux **deux** équipes — une équipe ≥ 1,6 ne peut pas être
+< 1,3. (Et dans les 20 ligues couvertes μ > 1,3, `BM/m > μ` interdit aussi
+`BM/m < 1`.)
 
 ### Limites de seuils (comparaisons exactes)
 
 | Seuil | Comparaison exacte (compteurs) |
 |---|---|
 | `BE/m ≥ 1,6` (perméable) | `GA × 10 ≥ 16 × MP` — 1,6 pile **compte** |
-| `BE/m < 1,3` (solide) | `GA × 10 < 13 × MP` — 1,3 pile **ne passe pas** |
+| `BE/m < 1,3` (solide, UNDER) | `GA × 10 < 13 × MP` — 1,3 pile **ne passe pas** |
+| `BE/m ≤ 1,3` (autre équipe, OVER) | `GA × 10 ≤ 13 × MP` — 1,3 pile **passe** |
 | `BM/m < 1` (stérile) | `GF < MP` — 1 pile **ne passe pas** |
 | `BM/m > μ` | `GF × ΣMJ > ΣBM × MP` — égalité **ne passe pas** |
 
