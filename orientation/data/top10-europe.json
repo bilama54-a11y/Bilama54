@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-22T13:57:34Z",
+  "updatedAt": "2026-12-23T00:44:38Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9663,28 +9663,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-22",
-      "time": "19:45",
-      "round": "J15",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "SC Braga",
-      "away": "Académico",
-      "homeId": "sc-braga",
-      "awayId": "academico"
-    },
-    {
-      "date": "2026-12-22",
-      "time": "21:45",
-      "round": "J15",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Sporting CP",
-      "away": "Estoril Praia",
-      "homeId": "sporting-cp",
-      "awayId": "estoril-praia"
-    },
-    {
       "date": "2026-12-23",
       "time": "19:00",
       "round": "J16",
@@ -10651,6 +10629,105 @@
       "away": "Liverpool",
       "homeId": "sunderland",
       "awayId": "liverpool"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "12:30",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Juventus",
+      "away": "Torino",
+      "homeId": "juventus",
+      "awayId": "torino"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "15:00",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Frosinone",
+      "away": "Bologna",
+      "homeId": "frosinone",
+      "awayId": "bologna"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "15:00",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Lecce",
+      "away": "Parma",
+      "homeId": "lecce",
+      "awayId": "parma"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "18:00",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Atalanta",
+      "away": "Como",
+      "homeId": "atalanta",
+      "awayId": "como"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Crystal Palace",
+      "away": "Chelsea",
+      "homeId": "crystal-palace",
+      "awayId": "chelsea"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Fulham",
+      "away": "Spurs",
+      "homeId": "fulham",
+      "awayId": "spurs"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:30",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Ipswich",
+      "away": "Coventry",
+      "homeId": "ipswich",
+      "awayId": "coventry"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "20:45",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Lazio",
+      "away": "Internazionale",
+      "homeId": "lazio",
+      "awayId": "inter-milan"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "21:15",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Leeds",
+      "away": "Man City",
+      "homeId": "leeds",
+      "awayId": "manchester-city"
     }
   ]
 }
