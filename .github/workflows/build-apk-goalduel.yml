@@ -1,0 +1,127 @@
+name: APK — GoalDuel duel manuel (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'goalduel/**'
+      - 'android-goalduel/**'
+      - 'data/goalduel-europe.json'
+      - '.github/workflows/build-apk-goalduel.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-goalduel
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur de règles (20 ligues)
+        run: node --test tests/goalduel-engine.test.mjs
+
+      - name: Préparer les assets embarqués (repli hors-ligne 20 ligues)
+        run: |
+          mkdir -p android-goalduel/app/src/main/assets/www/data
+          cp goalduel/index.html goalduel/app.mjs goalduel/engine.mjs \
+             goalduel/fallback.js goalduel/manifest.webmanifest goalduel/sw.js \
+             goalduel/style.css \
+             goalduel/icon-192.png goalduel/icon-512.png \
+             goalduel/apple-touch-icon.png android-goalduel/app/src/main/assets/www/
+          cp data/goalduel-europe.json android-goalduel/app/src/main/assets/www/data/
+          ls -la android-goalduel/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (20 championnats)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-goalduel/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
+                       'style.css', 'manifest.webmanifest', 'data/goalduel-europe.json'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/goalduel-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) == 20, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['teams']) >= 300, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches embarquées + instantané hors-ligne")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-goalduel assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-goalduel/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/GoalDuel-duel-manuel-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-goalduel
+          path: dist/GoalDuel-duel-manuel-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-goalduel-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-goalduel-v1.0.0 "dist/GoalDuel-duel-manuel-2026-27.apk" --clobber
+          } || {
+            gh release create apk-goalduel-v1.0.0 "dist/GoalDuel-duel-manuel-2026-27.apk" \
+              --title "GoalDuel — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA GoalDuel — duel Over/Under manuel, saison 2026-27.
+
+          - ⚔️ Analyse manuelle : choisis deux équipes (A reçoit, B visite) et touche « Analyser » → verdict complet
+          - 📡 20 championnats : 15 grands D1 européens + Championship, 2. Bundesliga, Liga 2, Ligue 2, Serie B
+          - 🎯 OVER 1,5 : les deux équipes marquent plus que la moyenne μ de leur championnat, une seule encaisse ≥ 1,6 et l'autre ≤ 1,3 but/match
+          - 🛡 UNDER 1,5 : les deux encaissent < 1,3 but/match, et au moins une marque < 1 but/match
+          - ⏸ NO BET : aucune règle remplie → rien à jouer
+          - 📡 Onglets Signaux / Matchs 14 jours / Ligues — mêmes critères que GoalRadar
+          - 🎲 Probabilités Poisson, cotes justes, Kelly ¼
+          - 📒 Journal local, export CSV/JSON
+          - Mises à jour automatiques dès connexion (PWA fraîche + données régénérées toutes les 6 h) ; repli hors-ligne embarqué (20 ligues)
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-goalduel (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/GoalDuel-duel-manuel-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-goalduel
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/GoalDuel-duel-manuel-2026-27.apk .
+          git add GoalDuel-duel-manuel-2026-27.apk
+          git commit -m "apk(goalduel): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-goalduel

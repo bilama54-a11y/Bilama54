@@ -9,8 +9,10 @@ on:
     branches: [main]
     paths:
       - 'goalradar/**'
+      - 'goalduel/**'
       - 'scripts/update_goalradar_data.py'
       - 'scripts/build_goalradar_fallback.py'
+      - 'scripts/build_goalduel_fallback.py'
       - '.github/workflows/update-goalradar-data.yml'
 
 permissions:
@@ -38,6 +40,9 @@ jobs:
 
       - name: Régénérer l'instantané hors-ligne de /goalradar/ (20 ligues)
         run: python3 scripts/build_goalradar_fallback.py
+
+      - name: Régénérer l'instantané hors-ligne de /goalduel/ (mêmes 20 ligues)
+        run: python3 scripts/build_goalduel_fallback.py
 
       - name: Vérifier le JSON produit (20 ligues, règles exploitables)
         run: |
@@ -73,16 +78,18 @@ jobs:
       - name: Vérifier les tests du moteur de règles
         run: node --test tests/goalradar-engine.test.mjs
 
-      - name: Vérifier l'instantané hors-ligne de /goalradar/
-        run: python3 scripts/build_goalradar_fallback.py --check
+      - name: Vérifier les instantanés hors-ligne (/goalradar/ et /goalduel/)
+        run: |
+          python3 scripts/build_goalradar_fallback.py --check
+          python3 scripts/build_goalduel_fallback.py --check
 
       - name: Commit de l'instantané sur main
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/goalradar-europe.json goalradar/fallback.js; then
-            git add data/goalradar-europe.json goalradar/fallback.js
-            git commit -m "chore(data): MAJ auto GoalRadar 20 championnats [skip ci]"
+          if ! git diff --quiet -- data/goalradar-europe.json goalradar/fallback.js goalduel/fallback.js; then
+            git add data/goalradar-europe.json goalradar/fallback.js goalduel/fallback.js
+            git commit -m "chore(data): MAJ auto GoalRadar/GoalDuel 20 championnats [skip ci]"
             git push origin HEAD:main
           else
             echo "Statistiques déjà à jour — pas de commit."
@@ -105,6 +112,14 @@ jobs:
              ../goalradar/icon-192.png ../goalradar/icon-512.png \
              ../goalradar/apple-touch-icon.png goalradar/
           cp ../data/goalradar-europe.json goalradar/data/goalradar-europe.json
+          # GoalDuel : même moteur et mêmes données, analyse manuelle (app duo)
+          mkdir -p goalduel/data
+          cp ../goalduel/index.html ../goalduel/app.mjs ../goalduel/engine.mjs \
+             ../goalduel/fallback.js ../goalduel/manifest.webmanifest ../goalduel/sw.js \
+             ../goalduel/style.css \
+             ../goalduel/icon-192.png ../goalduel/icon-512.png \
+             ../goalduel/apple-touch-icon.png goalduel/
+          cp ../data/goalradar-europe.json goalduel/data/goalradar-europe.json
           # données aussi à la racine : repli ../data/ de la PWA + autres clients
           mkdir -p data
           cp ../data/goalradar-europe.json data/goalradar-europe.json

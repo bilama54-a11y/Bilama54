@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/goalduel/",
+  "name": "GoalDuel — Duel Over/Under manuel",
+  "short_name": "GoalDuel",
+  "description": "Analyse manuelle de duel : choisis deux équipes, reçois le verdict OVER 1,5 / UNDER 1,5 / NO BET selon les règles de buts (moyennes du championnat μ) sur 20 championnats européens. Version duo de GoalRadar.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

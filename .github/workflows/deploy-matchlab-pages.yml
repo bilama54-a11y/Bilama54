@@ -11,6 +11,7 @@ on:
       - 'top10-classic/**'
       - 'top10-classic-equilibre/**'
       - 'goalradar/**'
+      - 'goalduel/**'
       - 'data/h2h-form.json'
       - 'data/top10-europe.json'
       - 'data/goalradar-europe.json'
