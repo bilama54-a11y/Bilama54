@@ -1,12 +1,18 @@
 {
-  "updatedAt": "2026-12-22T23:18:42Z",
-  "source": "16 championnats D1/D2 (282 équipes) — top10-europe.json + OpenLigaDB",
+  "updatedAt": "2026-12-23T06:16:29Z",
+  "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB",
   "weighting": {
     "h2hDefault": 0.65,
     "formDefault": 0.35,
     "laplaceAlpha": 0.5
   },
   "leagues": [
+    {
+      "slug": "swe.1",
+      "name": "Allsvenskan",
+      "division": "D1",
+      "teamCount": 16
+    },
     {
       "slug": "ger.1",
       "name": "Bundesliga",
@@ -105,6 +111,422 @@
     }
   ],
   "teams": [
+    {
+      "id": "aik",
+      "name": "AIK",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 8,
+      "d": 6,
+      "l": 6,
+      "gf": 34,
+      "ga": 38,
+      "pts": 30,
+      "ppg": 1.5,
+      "gfAvg": 1.7,
+      "gaAvg": 1.9,
+      "homePpg": 1.3,
+      "awayPpg": 1.7,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "id": "bk-hacken",
+      "name": "BK Häcken",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 9,
+      "d": 5,
+      "l": 6,
+      "gf": 32,
+      "ga": 21,
+      "pts": 32,
+      "ppg": 1.6,
+      "gfAvg": 1.6,
+      "gaAvg": 1.05,
+      "homePpg": 1.8,
+      "awayPpg": 1.4,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "id": "degerfors-if",
+      "name": "Degerfors IF",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 3,
+      "d": 2,
+      "l": 15,
+      "gf": 11,
+      "ga": 34,
+      "pts": 11,
+      "ppg": 0.55,
+      "gfAvg": 0.55,
+      "gaAvg": 1.7,
+      "homePpg": 0.67,
+      "awayPpg": 0.45,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "id": "djurgarden",
+      "name": "Djurgården",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 21,
+      "w": 13,
+      "d": 3,
+      "l": 5,
+      "gf": 38,
+      "ga": 15,
+      "pts": 42,
+      "ppg": 2.0,
+      "gfAvg": 1.81,
+      "gaAvg": 0.71,
+      "homePpg": 2.11,
+      "awayPpg": 1.92,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "id": "gais",
+      "name": "GAIS",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 19,
+      "w": 8,
+      "d": 5,
+      "l": 6,
+      "gf": 24,
+      "ga": 19,
+      "pts": 29,
+      "ppg": 1.53,
+      "gfAvg": 1.26,
+      "gaAvg": 1.0,
+      "homePpg": 1.67,
+      "awayPpg": 1.4,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "id": "halmstads-bk",
+      "name": "Halmstads BK",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 6,
+      "d": 2,
+      "l": 12,
+      "gf": 16,
+      "ga": 33,
+      "pts": 20,
+      "ppg": 1.0,
+      "gfAvg": 0.8,
+      "gaAvg": 1.65,
+      "homePpg": 1.2,
+      "awayPpg": 0.8,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "id": "hammarby-if",
+      "name": "Hammarby IF",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 19,
+      "w": 14,
+      "d": 2,
+      "l": 3,
+      "gf": 39,
+      "ga": 12,
+      "pts": 44,
+      "ppg": 2.32,
+      "gfAvg": 2.05,
+      "gaAvg": 0.63,
+      "homePpg": 2.67,
+      "awayPpg": 2.0,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "id": "if-brommapojkarna",
+      "name": "IF Brommapojkarna",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 5,
+      "d": 6,
+      "l": 9,
+      "gf": 25,
+      "ga": 32,
+      "pts": 21,
+      "ppg": 1.05,
+      "gfAvg": 1.25,
+      "gaAvg": 1.6,
+      "homePpg": 1.08,
+      "awayPpg": 1.0,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "id": "if-elfsborg",
+      "name": "IF Elfsborg",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 19,
+      "w": 8,
+      "d": 5,
+      "l": 6,
+      "gf": 28,
+      "ga": 23,
+      "pts": 29,
+      "ppg": 1.53,
+      "gfAvg": 1.47,
+      "gaAvg": 1.21,
+      "homePpg": 1.89,
+      "awayPpg": 1.2,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "id": "ifk-goteborg",
+      "name": "IFK Göteborg",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 8,
+      "d": 5,
+      "l": 7,
+      "gf": 24,
+      "ga": 28,
+      "pts": 29,
+      "ppg": 1.45,
+      "gfAvg": 1.2,
+      "gaAvg": 1.4,
+      "homePpg": 1.91,
+      "awayPpg": 0.89,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "id": "ik-sirius",
+      "name": "IK Sirius",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 11,
+      "d": 3,
+      "l": 6,
+      "gf": 33,
+      "ga": 25,
+      "pts": 36,
+      "ppg": 1.8,
+      "gfAvg": 1.65,
+      "gaAvg": 1.25,
+      "homePpg": 1.5,
+      "awayPpg": 2.1,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "id": "kalmar-ff",
+      "name": "Kalmar FF",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 5,
+      "d": 4,
+      "l": 11,
+      "gf": 20,
+      "ga": 30,
+      "pts": 19,
+      "ppg": 0.95,
+      "gfAvg": 1.0,
+      "gaAvg": 1.5,
+      "homePpg": 1.3,
+      "awayPpg": 0.6,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "id": "malmo-ff",
+      "name": "Malmö FF",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 8,
+      "d": 6,
+      "l": 6,
+      "gf": 24,
+      "ga": 18,
+      "pts": 30,
+      "ppg": 1.5,
+      "gfAvg": 1.2,
+      "gaAvg": 0.9,
+      "homePpg": 1.1,
+      "awayPpg": 1.9,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": "mjallby-aif",
+      "name": "Mjällby AIF",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 2,
+      "d": 8,
+      "l": 10,
+      "gf": 18,
+      "ga": 35,
+      "pts": 14,
+      "ppg": 0.7,
+      "gfAvg": 0.9,
+      "gaAvg": 1.75,
+      "homePpg": 0.64,
+      "awayPpg": 0.78,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "id": "vasteras-sk",
+      "name": "Västerås SK",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 11,
+      "d": 3,
+      "l": 6,
+      "gf": 25,
+      "ga": 19,
+      "pts": 36,
+      "ppg": 1.8,
+      "gfAvg": 1.25,
+      "gaAvg": 0.95,
+      "homePpg": 2.2,
+      "awayPpg": 1.4,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "id": "orgryte-is",
+      "name": "Örgryte IS",
+      "league": "swe.1",
+      "leagueName": "Allsvenskan",
+      "division": "D1",
+      "mp": 20,
+      "w": 5,
+      "d": 5,
+      "l": 10,
+      "gf": 28,
+      "ga": 37,
+      "pts": 20,
+      "ppg": 1.0,
+      "gfAvg": 1.4,
+      "gaAvg": 1.85,
+      "homePpg": 1.3,
+      "awayPpg": 0.7,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "W"
+      ]
+    },
     {
       "id": "1-fc-koln",
       "name": "1. FC Köln",
@@ -4360,24 +4782,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 14,
+      "mp": 15,
       "w": 6,
       "d": 3,
-      "l": 5,
-      "gf": 18,
-      "ga": 19,
+      "l": 6,
+      "gf": 20,
+      "ga": 22,
       "pts": 21,
-      "ppg": 1.5,
-      "gfAvg": 1.29,
-      "gaAvg": 1.36,
+      "ppg": 1.4,
+      "gfAvg": 1.33,
+      "gaAvg": 1.47,
       "homePpg": 1.43,
-      "awayPpg": 1.57,
+      "awayPpg": 1.38,
       "form": [
-        "W",
         "L",
         "L",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -4438,24 +4860,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 13,
+      "mp": 14,
       "w": 1,
       "d": 3,
-      "l": 9,
-      "gf": 8,
-      "ga": 23,
+      "l": 10,
+      "gf": 9,
+      "ga": 26,
       "pts": 6,
-      "ppg": 0.46,
-      "gfAvg": 0.62,
-      "gaAvg": 1.77,
+      "ppg": 0.43,
+      "gfAvg": 0.64,
+      "gaAvg": 1.86,
       "homePpg": 0.86,
       "awayPpg": 0.0,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -4698,24 +5120,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 14,
-      "w": 6,
+      "mp": 15,
+      "w": 7,
       "d": 3,
       "l": 5,
-      "gf": 19,
-      "ga": 17,
-      "pts": 21,
-      "ppg": 1.5,
-      "gfAvg": 1.36,
-      "gaAvg": 1.21,
-      "homePpg": 2.0,
+      "gf": 22,
+      "ga": 19,
+      "pts": 24,
+      "ppg": 1.6,
+      "gfAvg": 1.47,
+      "gaAvg": 1.27,
+      "homePpg": 2.14,
       "awayPpg": 1.12,
       "form": [
         "W",
-        "W",
         "D",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -4776,22 +5198,22 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 14,
-      "w": 9,
+      "mp": 15,
+      "w": 10,
       "d": 3,
       "l": 2,
-      "gf": 31,
-      "ga": 15,
-      "pts": 30,
-      "ppg": 2.14,
-      "gfAvg": 2.21,
+      "gf": 34,
+      "ga": 16,
+      "pts": 33,
+      "ppg": 2.2,
+      "gfAvg": 2.27,
       "gaAvg": 1.07,
-      "homePpg": 2.29,
+      "homePpg": 2.38,
       "awayPpg": 2.0,
       "form": [
         "W",
-        "W",
         "L",
+        "W",
         "W",
         "W"
       ]
@@ -7425,97 +7847,7 @@
   ],
   "matches": [
     {
-      "id": "fx-0-sc-bra-academ",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-22",
-      "home": "SC Braga",
-      "away": "Académico",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.61,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "W",
-          "D",
-          "W",
-          "L"
-        ],
-        "ppg": 1.5,
-        "gfAvg": 1.36,
-        "gaAvg": 1.21
-      },
-      "awayForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 1.5,
-        "gfAvg": 1.29,
-        "gaAvg": 1.36
-      }
-    },
-    {
-      "id": "fx-1-sporti-estori",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-22",
-      "home": "Sporting CP",
-      "away": "Estoril Praia",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.83,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "ppg": 2.14,
-        "gfAvg": 2.21,
-        "gaAvg": 1.07
-      },
-      "awayForm": {
-        "mp": 13,
-        "form": [
-          "L",
-          "L",
-          "L",
-          "D",
-          "W"
-        ],
-        "ppg": 0.46,
-        "gfAvg": 0.62,
-        "gaAvg": 1.77
-      }
-    },
-    {
-      "id": "fx-2-olympi-aek-at",
+      "id": "fx-0-olympi-aek-at",
       "league": "Super League (Grèce)",
       "leagueSlug": "gre.1",
       "division": "D1",
@@ -7560,7 +7892,7 @@
       }
     },
     {
-      "id": "fx-3-aston--leeds",
+      "id": "fx-1-aston--leeds",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7605,7 +7937,7 @@
       }
     },
     {
-      "id": "fx-4-club-b-royal-",
+      "id": "fx-2-club-b-royal-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -7650,7 +7982,7 @@
       }
     },
     {
-      "id": "fx-5-everto-sunder",
+      "id": "fx-3-everto-sunder",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7695,7 +8027,7 @@
       }
     },
     {
-      "id": "fx-6-fulham-bright",
+      "id": "fx-4-fulham-bright",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7740,7 +8072,7 @@
       }
     },
     {
-      "id": "fx-7-ipswic-brentf",
+      "id": "fx-5-ipswic-brentf",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7785,7 +8117,7 @@
       }
     },
     {
-      "id": "fx-8-spurs-bourne",
+      "id": "fx-6-spurs-bourne",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7830,7 +8162,7 @@
       }
     },
     {
-      "id": "fx-9-kv-kor-cercle",
+      "id": "fx-7-kv-kor-cercle",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -7875,7 +8207,7 @@
       }
     },
     {
-      "id": "fx-10-oh-leu-kvc-we",
+      "id": "fx-8-oh-leu-kvc-we",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -7920,7 +8252,7 @@
       }
     },
     {
-      "id": "fx-11-hull-liverp",
+      "id": "fx-9-hull-liverp",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7965,7 +8297,7 @@
       }
     },
     {
-      "id": "fx-12-raal-l-waasla",
+      "id": "fx-10-raal-l-waasla",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8010,7 +8342,7 @@
       }
     },
     {
-      "id": "fx-13-standa-union-",
+      "id": "fx-11-standa-union-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8055,7 +8387,7 @@
       }
     },
     {
-      "id": "fx-15-anderl-sint-t",
+      "id": "fx-13-anderl-sint-t",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8100,7 +8432,7 @@
       }
     },
     {
-      "id": "fx-16-covent-chelse",
+      "id": "fx-14-covent-chelse",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8145,7 +8477,7 @@
       }
     },
     {
-      "id": "fx-17-racing-lommel",
+      "id": "fx-15-racing-lommel",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8190,7 +8522,7 @@
       }
     },
     {
-      "id": "fx-18-santa--estrel",
+      "id": "fx-16-santa--estrel",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8235,7 +8567,7 @@
       }
     },
     {
-      "id": "fx-19-man-ut-nott-m",
+      "id": "fx-17-man-ut-nott-m",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8280,7 +8612,7 @@
       }
     },
     {
-      "id": "fx-20-kaa-ge-antwer",
+      "id": "fx-18-kaa-ge-antwer",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8325,7 +8657,7 @@
       }
     },
     {
-      "id": "fx-21-kv-mec-zulte-",
+      "id": "fx-19-kv-mec-zulte-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8370,7 +8702,7 @@
       }
     },
     {
-      "id": "fx-22-crysta-arsena",
+      "id": "fx-20-crysta-arsena",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8415,7 +8747,7 @@
       }
     },
     {
-      "id": "fx-23-mariti-sc-bra",
+      "id": "fx-21-mariti-sc-bra",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8428,7 +8760,7 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.82,
+        "avgGoals": 2.91,
         "bttsPct": 0.0,
         "history": []
       },
@@ -8446,17 +8778,107 @@
         "gaAvg": 2.07
       },
       "awayForm": {
-        "mp": 14,
+        "mp": 15,
+        "form": [
+          "W",
+          "D",
+          "W",
+          "L",
+          "W"
+        ],
+        "ppg": 1.6,
+        "gfAvg": 1.47,
+        "gaAvg": 1.27
+      }
+    },
+    {
+      "id": "fx-22-gil-vi-fc-aro",
+      "league": "Primeira Liga",
+      "leagueSlug": "por.1",
+      "division": "D1",
+      "kickoff": "2026-12-28",
+      "home": "Gil Vicente FC",
+      "away": "FC Arouca",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 1.97,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 15,
+        "form": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "ppg": 1.6,
+        "gfAvg": 1.0,
+        "gaAvg": 0.93
+      },
+      "awayForm": {
+        "mp": 15,
+        "form": [
+          "L",
+          "D",
+          "L",
+          "D",
+          "D"
+        ],
+        "ppg": 1.53,
+        "gfAvg": 1.13,
+        "gaAvg": 0.87
+      }
+    },
+    {
+      "id": "fx-23-fc-por-cd-nac",
+      "league": "Primeira Liga",
+      "leagueSlug": "por.1",
+      "division": "D1",
+      "kickoff": "2026-12-28",
+      "home": "FC Porto",
+      "away": "CD Nacional",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 3.0,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 15,
         "form": [
           "W",
           "W",
           "D",
           "W",
-          "L"
+          "W"
         ],
-        "ppg": 1.5,
-        "gfAvg": 1.36,
-        "gaAvg": 1.21
+        "ppg": 2.87,
+        "gfAvg": 2.53,
+        "gaAvg": 0.8
+      },
+      "awayForm": {
+        "mp": 15,
+        "form": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "D"
+        ],
+        "ppg": 1.13,
+        "gfAvg": 1.0,
+        "gaAvg": 1.67
       }
     },
     {
