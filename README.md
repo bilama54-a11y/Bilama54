@@ -104,8 +104,24 @@ Méthode, seuils exacts et limites : **[`docs/goalradar.md`](docs/goalradar.md)*
 ```sh
 python3 scripts/update_goalradar_data.py
 python3 scripts/build_goalradar_fallback.py
-node --test tests/goalradar-engine.test.mjs     # 19 tests
+node --test tests/goalradar-engine.test.mjs     # 22 tests
 python3 -m http.server 8000                     # puis http://localhost:8000/goalradar/
+```
+
+## GoalDuel — duel Over/Under manuel (version duo)
+
+**https://bilama54-a11y.github.io/Bilama54/goalduel/** — application PWA dans **[`goalduel/`](goalduel/)**,
+la **version analyse manuelle** de GoalRadar : tu choisis le championnat puis les **deux équipes**
+(A reçoit, B visite) et tu touches **« Analyser »** → même verdict (OVER 1,5 / UNDER 1,5 / NO BET),
+mêmes critères (moteur copié à l'identique, parité vérifiée par tests), mêmes 20 championnats et
+**mêmes données** (`data/goalradar-europe.json`, collecte 6 h partagée). Nouveau logo **duel**
+(deux arcs cyan ↔ violet), stockage local distinct (`gd_*`), onglets Signaux / Matchs / Ligues /
+Journal / Install conservés. Doc : **[`docs/goalduel.md`](docs/goalduel.md)**.
+
+```sh
+python3 scripts/build_goalduel_fallback.py
+node --test tests/goalduel-engine.test.mjs      # parité des verdicts + règles
+python3 -m http.server 8000                     # puis http://localhost:8000/goalduel/
 ```
 
 ## Apps en ligne (Android / PWA)
@@ -188,7 +204,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
 | Top 10 Europe (16 championnats) + Orientation (15 D1) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) + [`scripts/build_orientation_fallback.py`](scripts/build_orientation_fallback.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
-| GoalRadar (20 championnats D1 + D2) | [`scripts/update_goalradar_data.py`](scripts/update_goalradar_data.py) + [`scripts/build_goalradar_fallback.py`](scripts/build_goalradar_fallback.py) | [`update-goalradar-data.yml`](.github/workflows/update-goalradar-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
+| GoalRadar + GoalDuel (20 championnats D1 + D2, données partagées) | [`scripts/update_goalradar_data.py`](scripts/update_goalradar_data.py) + [`scripts/build_goalradar_fallback.py`](scripts/build_goalradar_fallback.py) + [`scripts/build_goalduel_fallback.py`](scripts/build_goalduel_fallback.py) | [`update-goalradar-data.yml`](.github/workflows/update-goalradar-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),
 commite sur `main`
@@ -220,6 +236,14 @@ même temps.
   (`workflow_dispatch` ou push sur `main`) : APK debug signé `GoalRadar-20championnats-2026-27.apk`,
   publié comme **artifact** (`apk-goalradar`), en **Release** (`apk-goalradar-v1.0.0`)
   et sur la branche `apk-dist-goalradar` (`git show apk-dist-goalradar:GoalRadar-20championnats-2026-27.apk`).
+
+**[`android-goalduel/`](android-goalduel)** — coquille WebView qui empaquette **GoalDuel** (`com.bilama54.goalduel`) :
+
+- charge `https://bilama54-a11y.github.io/Bilama54/goalduel/` à chaque lancement →
+  **mise à jour automatique dès connexion**, repli hors-ligne embarqué (20 ligues) ;
+- construit par [`build-apk-goalduel.yml`](.github/workflows/build-apk-goalduel.yml) :
+  APK debug signé `GoalDuel-duel-manuel-2026-27.apk`, artifact `apk-goalduel`,
+  Release `apk-goalduel-v1.0.0`, branche `apk-dist-goalduel`.
 
 **[`android/`](android)** — coquille WebView qui empaquette la PWA **PL Paliers & Cages** :
 
