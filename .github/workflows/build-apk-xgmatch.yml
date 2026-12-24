@@ -98,8 +98,8 @@ jobs:
               --notes "APK Android (debug signé) de la PWA XGMatch — conditions buts attendus, saison 2026-27.
 
           - 📡 21 championnats : 15 grands D1 européens + Championship, 2. Bundesliga, Liga 2, Ligue 2, Serie B, Eerste Divisie
-          - 🎯 OVER 1,5 : MA (moyenne de buts attendus du match) > moyenne du championnat ET ΣBM(A+B) > MA
-          - 🛡 UNDER 3,5 : MA < moyenne du championnat ET ΣBE(A+B) < MA
+          - 🎯 OVER 1,5 : C > D (moyenne du championnat) ET MA + MB > C
+          - 🛡 UNDER 3,5 : C < D ET EA + EB < 2,4
           - ⏸ AUCUN PARI : aucune condition réunie
           - 📅 Détection automatique des affiches sur 14 jours + sélection manuelle championnat → équipes A/B
           - Mises à jour automatiques dès connexion (données régénérées toutes les 6 h) ; repli hors-ligne embarqué (21 ligues)

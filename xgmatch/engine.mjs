@@ -1,23 +1,24 @@
-/* XGMatch — moteur des conditions « moyenne de buts attendus ».
+/* XGMatch — moteur des conditions, selon les formules de l'utilisateur.
  *
- * Définitions (saison en cours, par équipe et par match) :
- *   BM = buts marqués par match   = GF / MJ
- *   BE = buts encaissés par match = GA / MJ
- *   E  = moyenne de buts attendus d'une équipe = (BM + BE) / 2
+ * Pour chaque équipe (par match) :
+ *   MA = moyenne de buts marqués par A      = GF_A / MJ_A
+ *   EA = moyenne de buts encaissés par A    = GA_A / MJ_A
+ *   MB = moyenne de buts marqués par B      = GF_B / MJ_B
+ *   EB = moyenne de buts encaissés par B    = GA_B / MJ_B
  *
- * Moyenne du championnat :
- *   μ_champ = moyenne des E de toutes les équipes du championnat
+ * Moyenne de buts attendus du match :
+ *   C = (MA + EB)/2 + (MB + EA)/2
  *
- * Moyenne de buts attendus du match (A contre B) :
- *   MA = (E_A + E_B) / 2
+ * Moyenne de buts du championnat :
+ *   D = buts marqués dans le championnat ÷ nombre de matchs joués (≈ 2,8 buts/match)
  *
- * Règle OVER 1,5 :  MA > μ_champ   ET   (BM_A + BM_B) > MA
- * Règle UNDER 3,5 : MA < μ_champ   ET   (BE_A + BE_B) < MA
- *
- * Si les deux conditions d'OVER sont réunies → on joue OVER 1,5.
- * Les branches OVER et UNDER s'excluent (MA ne peut être à la fois > et < μ_champ).
- * Sinon → AUCUN PARI.
+ * Règles :
+ *   OVER 1,5  si  C > D  et  (MA + MB) > C
+ *   UNDER 3,5 si  C < D  et  (EA + EB) < 2,4
+ *   sinon     AUCUN PARI
  */
+
+export const UNDER_SUM_MAX = 2.4;  // seuil fixe de la règle UNDER 3,5 : EA + EB < 2,4
 
 export const LEAGUES = [
   { slug: 'eng.1', name: 'Premier League', country: 'Angleterre', tier: 'D1' },
@@ -48,11 +49,9 @@ const EPS = 1e-9;
 
 const allTeams = (data) => (Array.isArray(data.teams) ? data.teams : Object.values(data.teams || {}));
 
-/* Profil d'une équipe : BM, BE et E = (BM + BE) / 2 (MJ > 0 requis). */
+/* Profil d'une équipe : MA (buts marqués/match) et EA (buts encaissés/match). */
 export function teamProfile(team) {
   if (!team || !(team.mp > 0)) return null;
-  const bm = team.gf / team.mp;
-  const be = team.ga / team.mp;
   return {
     id: team.id,
     name: team.name,
@@ -60,45 +59,46 @@ export function teamProfile(team) {
     mp: team.mp,
     gf: team.gf,
     ga: team.ga,
-    bm,
-    be,
-    e: (bm + be) / 2,
+    bm: team.gf / team.mp,   // MA / MB
+    be: team.ga / team.mp,   // EA / EB
   };
 }
 
-/* Statistiques d'un championnat : μ_champ = moyenne des E des équipes. */
+/* Statistiques d'un championnat : D = buts par match du championnat. */
 export function leagueStats(data, slug) {
   const meta = LEAGUES.find(l => l.slug === slug);
   const pool = allTeams(data).filter(t => t.league === slug && t.mp > 0);
   if (!meta || pool.length === 0) return null;
-  const profiles = pool.map(teamProfile);
-  const mu = profiles.reduce((s, p) => s + p.e, 0) / profiles.length;
+  const totalGF = pool.reduce((s, t) => s + t.gf, 0);
+  const totalMP = pool.reduce((s, t) => s + t.mp, 0);
+  const matches = totalMP / 2;               // chaque match compte pour 2 équipes
   return {
     ...meta,
     teams: pool.length,
-    totalGF: pool.reduce((s, t) => s + t.gf, 0),
-    totalMP: pool.reduce((s, t) => s + t.mp, 0),
-    mu,
+    totalGF,
+    totalMP,
+    matches,
+    goalsPerMatch: totalGF / matches,        // D
   };
 }
 
-/* Moyenne de buts attendus du match : MA = (E_A + E_B) / 2. */
-export function matchAverage(a, b) {
-  return (a.e + b.e) / 2;
+/* C = (MA + EB)/2 + (MB + EA)/2 */
+export function expectedAverage(a, b) {
+  return (a.bm + b.be) / 2 + (b.bm + a.be) / 2;
 }
 
 /* Verdict d'un match A (domicile) contre B (extérieur) dans un championnat donné. */
 export function matchVerdict(a, b, lg) {
   if (!a || !b || !lg) return null;
-  const ma = matchAverage(a, b);
-  const ref = lg.mu;
-  const sumBM = a.bm + b.bm;
-  const sumBE = a.be + b.be;
+  const C = expectedAverage(a, b);
+  const D = lg.goalsPerMatch;
+  const sumMF = a.bm + b.bm;          // MA + MB
+  const sumEC = a.be + b.be;          // EA + EB
 
-  const overA = ma > ref + EPS;          // MA > μ_champ
-  const overB = sumBM > ma + EPS;        // BM_A + BM_B > MA
-  const underA = ma < ref - EPS;         // MA < μ_champ
-  const underB = sumBE < ma - EPS;       // BE_A + BE_B < MA
+  const overA = C > D + EPS;          // C > D
+  const overB = sumMF > C + EPS;      // MA + MB > C
+  const underA = C < D - EPS;         // C < D
+  const underB = sumEC < UNDER_SUM_MAX - EPS;  // EA + EB < 2,4
 
   let verdict = 'AUCUN PARI';
   let market = null;
@@ -108,19 +108,18 @@ export function matchVerdict(a, b, lg) {
   return {
     verdict,
     market,
-    ma,
-    ref,
-    mu: lg.mu,
-    sumBM,
-    sumBE,
+    C,
+    D,
+    sumMF,
+    sumEC,
     conditions: {
       over: [
-        { label: 'MA > moyenne du championnat', ok: overA, left: ma, right: ref },
-        { label: 'ΣBM (A+B) > MA', ok: overB, left: sumBM, right: ma },
+        { label: 'C > D (moyenne du championnat)', ok: overA, left: C, right: D },
+        { label: 'MA + MB > C', ok: overB, left: sumMF, right: C },
       ],
       under: [
-        { label: 'MA < moyenne du championnat', ok: underA, left: ma, right: ref },
-        { label: 'ΣBE (A+B) < MA', ok: underB, left: sumBE, right: ma },
+        { label: 'C < D (moyenne du championnat)', ok: underA, left: C, right: D },
+        { label: 'EA + EB < 2,4', ok: underB, left: sumEC, right: UNDER_SUM_MAX },
       ],
     },
   };

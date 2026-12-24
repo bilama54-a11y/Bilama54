@@ -18,31 +18,32 @@ et permet de **choisir manuellement** un match (championnat → équipe A → é
 
 ## Les règles
 
-Notations (par équipe, par match) : **BM** = buts marqués (GF/MJ), **BE** = buts encaissés (GA/MJ),
-**E** = (BM + BE) / 2.
+Pour chaque équipe, par match :
 
-- **Moyenne du championnat** : `μ_champ` = moyenne des E de toutes les équipes du championnat
-  (égale à Σ buts marqués ÷ Σ matchs joués).
-- **Moyenne de buts attendus du match** : `MA = (E_A + E_B) / 2`
+- **MA** = buts marqués par A ; **EA** = buts encaissés par A
+- **MB** = buts marqués par B ; **EB** = buts encaissés par B
+
+Calculs :
+
+- **C** (moyenne de buts attendus du match) = `(MA + EB)/2 + (MB + EA)/2`
+- **D** (moyenne de buts du championnat) = total des buts marqués ÷ nombre de matchs joués (≈ 2,8)
 
 | Verdict | Conditions (les deux doivent être vraies) |
 |---|---|
-| **OVER 1,5** | `MA > μ_champ` **et** `BM_A + BM_B > MA` |
-| **UNDER 3,5** | `MA < μ_champ` **et** `BE_A + BE_B < MA` |
+| **OVER 1,5** | `C > D` **et** `MA + MB > C` |
+| **UNDER 3,5** | `C < D` **et** `EA + EB < 2,4` |
 | **AUCUN PARI** | sinon |
 
-Si les deux conditions OVER sont réunies, on joue OVER 1,5. Les comparaisons sont strictes
-(égalité = condition non remplie).
+Les comparaisons sont strictes (égalité = condition non remplie). Le seuil 2,4 de la règle UNDER est
+fixe, comme indiqué dans la demande.
 
-### Point d'attention : échelle
+### Hypothèses de lecture
 
-`MA` et `μ_champ` sont des moyennes **par équipe** (≈ 1,44 buts). Les sommes `BM_A + BM_B` et
-`BE_A + BE_B` sont des totaux **à deux équipes** (≈ 2,88 buts). Comparées telles quelles, la condition
-OVER est presque toujours vraie et la condition UNDER presque jamais.
+- La formule de C est lue comme `(MA+EB)/2 + (MB+EA)/2`, moyenne des deux croisements. La parenthèse
+  de la demande était ambiguë ; la lecture littérale `MA+EB + (MB+EA)/2` ne serait pas symétrique.
+- D est exprimée en buts **par match** (≈ 2,8), donc sur la même échelle que C (somme de deux demi-termes).
 
-Sur les 165 affiches de la saison 2026-27 : **78 OVER 1,5 et 0 UNDER 3,5** avec la règle telle quelle.
-Si l'on compare la demi-somme `(BM_A + BM_B)/2` et `(BE_A + BE_B)/2` à `MA`, on obtient 38 OVER 1,5
-et 40 UNDER 3,5. Cette variante n'est pas encore implémentée : elle attend la décision de l'utilisateur.
+Sur les 165 affiches de la saison 2026-27 : **65 signaux, dont 38 OVER 1,5 et 27 UNDER 3,5**.
 
 ## Données et mise à jour
 
