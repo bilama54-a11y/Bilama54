@@ -16,6 +16,29 @@
 
   const el = (id) => document.getElementById(id);
 
+  function normTeam(name) {
+    return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function lookupH2HFromIndex(slug, homeName, awayName) {
+    const idx = appData && appData.h2hIndex;
+    if (!idx || !slug) return null;
+    const na = normTeam(homeName);
+    const nb = normTeam(awayName);
+    if (!na || !nb || na === nb) return null;
+    const [first, second, swapped] = na < nb ? [na, nb, false] : [nb, na, true];
+    const row = idx[`${slug}|${first}|${second}`];
+    if (!row || !Array.isArray(row) || row.length < 5 || !row[4]) return null;
+    const [wA, draws, wB, totalGoals, matches] = row;
+    return {
+      total: matches,
+      homeWins: swapped ? wB : wA,
+      draws,
+      awayWins: swapped ? wA : wB,
+      avgGoals: matches ? totalGoals / matches : 2.55,
+    };
+  }
+
   function buildSelectors() {
     if (!appData) return;
     teamMap = new Map();
@@ -36,6 +59,7 @@
         if (t.name) {
           teamMap.set(t.name, {
             league: lName,
+            leagueSlug: t.league || '',
             division: t.division || 'D1',
             form: {
               mp: t.mp || 0,
@@ -109,11 +133,16 @@
     let h2h;
     let h2hNote;
     let odds = null;
-    if (direct && direct.home === selectedHome) {
+    const indexed = lookupH2HFromIndex(homeEntry.leagueSlug, selectedHome, selectedAway);
+    if (indexed) {
+      h2h = indexed;
+      if (direct && direct.odds) odds = direct.odds;
+      h2hNote = `H2H réel football-data.co.uk (${h2h.total} matchs : ${h2h.homeWins}V / ${h2h.draws}N / ${h2h.awayWins}D)`;
+    } else if (direct && direct.home === selectedHome && direct.h2h && direct.h2h.total > 0) {
       h2h = direct.h2h;
       odds = direct.odds || null;
       h2hNote = `H2H direct chargé (${h2h.total} matchs)`;
-    } else if (direct && direct.home === selectedAway) {
+    } else if (direct && direct.home === selectedAway && direct.h2h && direct.h2h.total > 0) {
       h2h = {
         total: direct.h2h.total,
         homeWins: direct.h2h.awayWins,
@@ -124,7 +153,7 @@
       h2hNote = `H2H direct inversé (${h2h.total} matchs)`;
     } else {
       h2h = { total: 0, homeWins: 0, draws: 0, awayWins: 0, avgGoals: 2.55 };
-      h2hNote = 'Pas de H2H direct dans la base — lissage neutre appliqué';
+      h2hNote = 'Pas de H2H direct dans la base — lissage neutre (33/33/33) appliqué';
     }
 
     const res = computeWeightedModel(h2h, homeEntry.form, awayEntry.form, odds, wH2h);
