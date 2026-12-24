@@ -85,6 +85,19 @@ public class MainActivity extends Activity {
                     view.loadUrl(FALLBACK_URL);
                 }
             }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request,
+                                            WebResourceResponse errorResponse) {
+                // Page absente (404) ou serveur en erreur : ne pas afficher la page
+                // d'erreur du site, mais l'app embarquée (données incluses).
+                String current = view.getUrl();
+                if (request.isForMainFrame() && !usedFallback
+                        && (current == null || !current.startsWith("file:"))) {
+                    usedFallback = true;
+                    view.loadUrl(FALLBACK_URL);
+                }
+            }
         });
 
         // Service Worker (le SW de la PWA sert le cache hors-ligne)
