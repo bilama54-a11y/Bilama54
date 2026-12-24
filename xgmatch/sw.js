@@ -1,0 +1,49 @@
+/* Service Worker XGMatch — données réseau d'abord (repli cache), assets cache-first rafraîchis en arrière-plan. */
+const VERSION = 'xgmatch-v1';
+const ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.mjs',
+  './engine.mjs',
+  './fallback.js',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
+];
+const DATA_RE = /data\.json$/;
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+
+  if (DATA_RE.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request)
+        .then(r => { caches.open(VERSION).then(c => c.put(e.request, r.clone())); return r; })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(e.request).then(hit => {
+      const network = fetch(e.request).then(r => {
+        if (r && r.ok) caches.open(VERSION).then(c => c.put(e.request, r.clone()));
+        return r;
+      }).catch(() => hit || new Response('', { status: 504 }));
+      return hit || network;
+    })
+  );
+});
