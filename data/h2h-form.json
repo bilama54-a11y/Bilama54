@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:14:54Z",
+  "updatedAt": "2026-12-24T06:23:41Z",
   "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB",
   "weighting": {
     "h2hDefault": 0.65,
@@ -6238,23 +6238,23 @@
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
-      "mp": 14,
+      "mp": 15,
       "w": 10,
-      "d": 3,
+      "d": 4,
       "l": 1,
-      "gf": 34,
-      "ga": 8,
-      "pts": 33,
-      "ppg": 2.36,
-      "gfAvg": 2.43,
-      "gaAvg": 0.57,
+      "gf": 35,
+      "ga": 9,
+      "pts": 34,
+      "ppg": 2.27,
+      "gfAvg": 2.33,
+      "gaAvg": 0.6,
       "homePpg": 3.0,
-      "awayPpg": 1.71,
+      "awayPpg": 1.62,
       "form": [
         "W",
         "W",
         "W",
-        "W",
+        "D",
         "D"
       ]
     },
@@ -6472,24 +6472,24 @@
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
-      "mp": 14,
+      "mp": 15,
       "w": 11,
-      "d": 2,
+      "d": 3,
       "l": 1,
-      "gf": 30,
-      "ga": 8,
-      "pts": 35,
-      "ppg": 2.5,
-      "gfAvg": 2.14,
-      "gaAvg": 0.57,
-      "homePpg": 2.29,
+      "gf": 31,
+      "ga": 9,
+      "pts": 36,
+      "ppg": 2.4,
+      "gfAvg": 2.07,
+      "gaAvg": 0.6,
+      "homePpg": 2.12,
       "awayPpg": 2.71,
       "form": [
-        "D",
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -7847,52 +7847,7 @@
   ],
   "matches": [
     {
-      "id": "fx-0-olympi-aek-at",
-      "league": "Super League (Grèce)",
-      "leagueSlug": "gre.1",
-      "division": "D1",
-      "kickoff": "2026-12-23",
-      "home": "Olympiacos",
-      "away": "AEK Athens",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.86,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "D",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "ppg": 2.5,
-        "gfAvg": 2.14,
-        "gaAvg": 0.57
-      },
-      "awayForm": {
-        "mp": 14,
-        "form": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "D"
-        ],
-        "ppg": 2.36,
-        "gfAvg": 2.43,
-        "gaAvg": 0.57
-      }
-    },
-    {
-      "id": "fx-1-aston--leeds",
+      "id": "fx-0-aston--leeds",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -7937,7 +7892,7 @@
       }
     },
     {
-      "id": "fx-2-club-b-royal-",
+      "id": "fx-1-club-b-royal-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -7982,7 +7937,7 @@
       }
     },
     {
-      "id": "fx-3-everto-sunder",
+      "id": "fx-2-everto-sunder",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8027,7 +7982,7 @@
       }
     },
     {
-      "id": "fx-4-fulham-bright",
+      "id": "fx-3-fulham-bright",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8072,7 +8027,7 @@
       }
     },
     {
-      "id": "fx-5-ipswic-brentf",
+      "id": "fx-4-ipswic-brentf",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8117,7 +8072,7 @@
       }
     },
     {
-      "id": "fx-6-spurs-bourne",
+      "id": "fx-5-spurs-bourne",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8162,7 +8117,7 @@
       }
     },
     {
-      "id": "fx-7-kv-kor-cercle",
+      "id": "fx-6-kv-kor-cercle",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8207,7 +8162,7 @@
       }
     },
     {
-      "id": "fx-8-oh-leu-kvc-we",
+      "id": "fx-7-oh-leu-kvc-we",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8252,7 +8207,7 @@
       }
     },
     {
-      "id": "fx-9-hull-liverp",
+      "id": "fx-8-hull-liverp",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8297,7 +8252,7 @@
       }
     },
     {
-      "id": "fx-10-raal-l-waasla",
+      "id": "fx-9-raal-l-waasla",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8342,7 +8297,7 @@
       }
     },
     {
-      "id": "fx-11-standa-union-",
+      "id": "fx-10-standa-union-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8387,7 +8342,7 @@
       }
     },
     {
-      "id": "fx-13-anderl-sint-t",
+      "id": "fx-12-anderl-sint-t",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8432,7 +8387,7 @@
       }
     },
     {
-      "id": "fx-14-covent-chelse",
+      "id": "fx-13-covent-chelse",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8477,7 +8432,7 @@
       }
     },
     {
-      "id": "fx-15-racing-lommel",
+      "id": "fx-14-racing-lommel",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8522,7 +8477,7 @@
       }
     },
     {
-      "id": "fx-16-santa--estrel",
+      "id": "fx-15-santa--estrel",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8567,7 +8522,7 @@
       }
     },
     {
-      "id": "fx-17-man-ut-nott-m",
+      "id": "fx-16-man-ut-nott-m",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8612,7 +8567,7 @@
       }
     },
     {
-      "id": "fx-18-kaa-ge-antwer",
+      "id": "fx-17-kaa-ge-antwer",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8657,7 +8612,7 @@
       }
     },
     {
-      "id": "fx-19-kv-mec-zulte-",
+      "id": "fx-18-kv-mec-zulte-",
       "league": "Pro League",
       "leagueSlug": "bel.1",
       "division": "D1",
@@ -8702,7 +8657,7 @@
       }
     },
     {
-      "id": "fx-20-crysta-arsena",
+      "id": "fx-19-crysta-arsena",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -8747,7 +8702,7 @@
       }
     },
     {
-      "id": "fx-21-mariti-sc-bra",
+      "id": "fx-20-mariti-sc-bra",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8792,7 +8747,7 @@
       }
     },
     {
-      "id": "fx-22-gil-vi-fc-aro",
+      "id": "fx-21-gil-vi-fc-aro",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8837,7 +8792,7 @@
       }
     },
     {
-      "id": "fx-23-fc-por-cd-nac",
+      "id": "fx-22-fc-por-cd-nac",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -8878,6 +8833,51 @@
         ],
         "ppg": 1.13,
         "gfAvg": 1.0,
+        "gaAvg": 1.67
+      }
+    },
+    {
+      "id": "fx-23-casa-p-fc-fam",
+      "league": "Primeira Liga",
+      "leagueSlug": "por.1",
+      "division": "D1",
+      "kickoff": "2026-12-29",
+      "home": "Casa Pia AC",
+      "away": "FC Famalicão",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.77,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 15,
+        "form": [
+          "D",
+          "D",
+          "D",
+          "L",
+          "D"
+        ],
+        "ppg": 0.73,
+        "gfAvg": 0.67,
+        "gaAvg": 1.67
+      },
+      "awayForm": {
+        "mp": 15,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "ppg": 1.13,
+        "gfAvg": 1.53,
         "gaAvg": 1.67
       }
     },
