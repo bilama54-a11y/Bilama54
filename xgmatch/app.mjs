@@ -112,8 +112,8 @@ function renderManualVerdict() {
   const v = matchVerdict(pa, pb, lg);
   if (!v) { out.innerHTML = '<p class="empty">Données insuffisantes pour ces équipes.</p>'; return; }
   const msg = v.market === 'over'
-    ? 'Les deux conditions OVER sont réunies : on joue <strong>OVER 1,5</strong>.'
-    : v.market === 'under' ? 'Les conditions UNDER sont réunies : on joue <strong>UNDER 3,5</strong>.'
+    ? 'Toutes les conditions OVER 1,5 (V2) sont réunies : on joue <strong>OVER 1,5</strong>.'
+    : v.market === 'under' ? 'Toutes les conditions UNDER 3,5 (V2) sont réunies : on joue <strong>UNDER 3,5</strong>.'
     : 'Aucune condition réunie : <strong>aucun pari</strong>.';
   out.innerHTML = `<article class="card verdict-card ${v.market === 'over' ? 'sig-over' : v.market === 'under' ? 'sig-under' : 'signal'}">
     <div class="sig-head">${verdictChip(v)}<span class="sig-when">${esc(lg.name)} · ${esc(lg.country)}</span></div>
