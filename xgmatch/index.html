@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="description" content="XGMatch — détection automatique des matchs qui respectent les conditions buts attendus (OVER 1,5 / UNDER 3,5).">
+  <title>XGMatch — conditions buts attendus</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <div class="brand-text">
+        <h1>XGMatch</h1>
+        <p>Matchs qui respectent les conditions buts attendus · 21 championnats</p>
+      </div>
+    </div>
+    <button id="installBtn" class="ghost-btn" type="button" hidden>Installer</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="signaux" role="tab" aria-selected="true">Signaux</button>
+    <button class="tab" data-tab="manuel" role="tab" aria-selected="false">Sélection manuelle</button>
+    <button class="tab" data-tab="ligues" role="tab" aria-selected="false">Championnats</button>
+  </nav>
+
+  <main>
+    <!-- ============ SIGNAUX AUTOMATIQUES ============ -->
+    <section id="tab-signaux" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Championnat
+          <select id="sigLeague"><option value="">Tous les championnats</option></select>
+        </label>
+      </div>
+      <div id="sigSummary" class="summary"></div>
+      <div id="sigList" class="cards"></div>
+    </section>
+
+    <!-- ============ SÉLECTION MANUELLE ============ -->
+    <section id="tab-manuel" class="panel" role="tabpanel">
+      <div class="controls">
+        <label>1. Championnat
+          <select id="manLeague"><option value="">— Choisir un championnat —</option></select>
+        </label>
+        <label>2. Équipe A (domicile)
+          <select id="manA" disabled><option value="">— Équipe A (domicile) —</option></select>
+        </label>
+        <label>3. Équipe B (extérieur)
+          <select id="manB" disabled><option value="">— Équipe B (extérieur) —</option></select>
+        </label>
+        <button id="manReset" class="ghost-btn" type="button">Réinitialiser</button>
+      </div>
+      <div id="manResult"></div>
+    </section>
+
+    <!-- ============ CHAMPIONNATS (μ) ============ -->
+    <section id="tab-ligues" class="panel" role="tabpanel">
+      <p class="hint">D = buts par match du championnat (total des buts ÷ nombre de matchs). C = (MA + EB)/2 + (MB + EA)/2, moyenne de buts attendus du match. Règles : OVER 1,5 si C &gt; D et MA + MB &gt; C · UNDER 3,5 si C &lt; D et EA + EB &lt; 2,4.</p>
+      <div id="leaguesList" class="cards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="foot"><span id="footStatus">Chargement…</span></footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+name: XGMatch — 21 championnats + publication PWA (MAJ auto)
+
+on:
+  # Toutes les 6 h, décalé des autres workflows pour ne pas publier en même temps
+  schedule:
+    - cron: '50 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'xgmatch/**'
+      - 'scripts/update_xgmatch_data.py'
+      - 'scripts/build_xgmatch_fallback.py'
+      - 'tests/xgmatch-engine.test.mjs'
+      - '.github/workflows/update-xgmatch-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Groupe dédié : les workflows publient en parallèle sans s'annuler
+  group: deploy-xgmatch
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collecter les 21 championnats D1 + D2 (cascade open-matchday → football-data)
+        run: python3 scripts/update_xgmatch_data.py
+
+      - name: Régénérer l'instantané hors-ligne de /xgmatch/ (21 ligues)
+        run: python3 scripts/build_xgmatch_fallback.py
+
+      - name: Vérifier le JSON produit (21 ligues, règles exploitables)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/xgmatch-europe.json').read_text(encoding='utf-8'))
+          ids = [t['id'] for t in d['teams']]
+          assert len(set(ids)) == len(ids), "identifiants d'équipes dupliqués"
+          assert len(d['leagues']) == 21, f"{len(d['leagues'])} championnats au lieu de 21"
+          for k in ('eng.1','esp.1','ita.1','ger.1','fra.1','ned.1','por.1','bel.1','tur.1',
+                    'cze.1','gre.1','aut.1','pol.1','rus.1','sui.1',
+                    'eng.2','ger.2','esp.2','fra.2','ita.2','ned.2'):
+              assert k in d['leagues'], f"championnat manquant : {k}"
+          assert len(d['teams']) >= 320, f"{len(d['teams'])} équipes (attendu ≥ 320)"
+          for lg in d['leagues'].values():
+              assert lg['matchesPlayed'] >= 40, f"championnat creux : {lg['name']}"
+              assert lg['teamsCount'] >= 10, f"trop peu de clubs : {lg['name']}"
+              assert lg['totalGoals'] > 0, f"aucun but : {lg['name']}"
+              assert 0.5 < lg['mu'] < 3.0, f"μ aberrante : {lg['name']} ({lg['mu']})"
+          known = set(ids)
+          for f in d['fixtures']:
+              assert f['homeId'] in known and f['awayId'] in known, f"affiche inconnue : {f['home']} - {f['away']}"
+          assert len(d['fixtures']) >= 10, f"seulement {len(d['fixtures'])} affiches à venir"
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches à venir (14 jours)")
+          PY
+
+      - name: Vérifier les tests du moteur
+        run: |
+          node --test tests/xgmatch-engine.test.mjs
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/xgmatch-europe.json xgmatch/fallback.js xgmatch/data.json; then
+            git add data/xgmatch-europe.json xgmatch/fallback.js xgmatch/data.json
+            git commit -m "chore(data): MAJ auto XGMatch 21 championnats [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Statistiques déjà à jour — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier l'app sur /xgmatch/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p xgmatch
+          cp ../xgmatch/index.html ../xgmatch/app.mjs ../xgmatch/engine.mjs \
+             ../xgmatch/fallback.js ../xgmatch/manifest.webmanifest ../xgmatch/sw.js \
+             ../xgmatch/style.css \
+             ../xgmatch/icon-192.png ../xgmatch/icon-512.png \
+             ../xgmatch/apple-touch-icon.png xgmatch/
+          cp ../data/xgmatch-europe.json xgmatch/data.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(xgmatch): PWA XGMatch $(date -u +%Y-%m-%dT%H:%MZ)"
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/xgmatch-europe.json').read_text(encoding='utf-8'))
+          print(f"### XGMatch — {d['season']} · {len(d['leagues'])} championnats")
+          print(f"Source : {d['source']}")
+          for lg in d['leagues'].values():
+              print(f"- {lg['name']} : μ {lg['mu']:.4f} buts/équipe/match ({lg['teamsCount']} clubs)")
+          print(f"- {len(d['fixtures'])} affiches à venir (14 jours)")
+          print("Publié sur https://bilama54-a11y.github.io/Bilama54/xgmatch/")
+          PY

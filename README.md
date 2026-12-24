@@ -261,3 +261,13 @@ même temps.
 > signature différente peut demander une désinstallation/réinstallation.
 
 > Le site publié conserve l'ancien dashboard NBA sous `/dashboard-nba.html` et l'app foot 20 ligues sous `/foot.html`.
+
+## XGMatch — conditions « buts attendus » (21 championnats, 2026-27)
+
+**https://bilama54-a11y.github.io/Bilama54/xgmatch/** — PWA dans **[`xgmatch/`](xgmatch/)** et coquille
+Android dans **[`android-xgmatch/`](android-xgmatch/)**. Détection automatique des affiches à venir
+(OVER 1,5 / UNDER 3,5) et sélection manuelle championnat → équipe A → équipe B.
+
+- Collecteur : `python3 scripts/update_xgmatch_data.py` puis `python3 scripts/build_xgmatch_fallback.py`
+- Tests : `node --test tests/xgmatch-engine.test.mjs`
+- Règles, couverture et limites : **[`docs/xgmatch.md`](docs/xgmatch.md)**

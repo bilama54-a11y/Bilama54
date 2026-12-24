@@ -1,0 +1,125 @@
+name: APK — XGMatch 21 championnats (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'xgmatch/**'
+      - 'android-xgmatch/**'
+      - 'data/xgmatch-europe.json'
+      - 'tests/xgmatch-engine.test.mjs'
+      - '.github/workflows/build-apk-xgmatch.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-xgmatch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur de règles (21 ligues)
+        run: node --test tests/xgmatch-engine.test.mjs
+
+      - name: Préparer les assets embarqués (repli hors-ligne 21 ligues)
+        run: |
+          mkdir -p android-xgmatch/app/src/main/assets/www/data
+          cp xgmatch/index.html xgmatch/app.mjs xgmatch/engine.mjs \
+             xgmatch/fallback.js xgmatch/manifest.webmanifest xgmatch/sw.js \
+             xgmatch/style.css \
+             xgmatch/icon-192.png xgmatch/icon-512.png \
+             xgmatch/apple-touch-icon.png android-xgmatch/app/src/main/assets/www/
+          cp data/xgmatch-europe.json android-xgmatch/app/src/main/assets/www/data/
+          ls -la android-xgmatch/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (21 championnats)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-xgmatch/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
+                       'style.css', 'manifest.webmanifest', 'data/xgmatch-europe.json'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/xgmatch-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) == 21, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['teams']) >= 320, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches embarquées + instantané hors-ligne")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-xgmatch assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-xgmatch/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/XGMatch-21championnats-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-xgmatch
+          path: dist/XGMatch-21championnats-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-xgmatch-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-xgmatch-v1.0.0 "dist/XGMatch-21championnats-2026-27.apk" --clobber
+          } || {
+            gh release create apk-xgmatch-v1.0.0 "dist/XGMatch-21championnats-2026-27.apk" \
+              --title "XGMatch — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA XGMatch — conditions buts attendus, saison 2026-27.
+
+          - 📡 21 championnats : 15 grands D1 européens + Championship, 2. Bundesliga, Liga 2, Ligue 2, Serie B, Eerste Divisie
+          - 🎯 OVER 1,5 : C > D (moyenne du championnat) ET MA + MB > C
+          - 🛡 UNDER 3,5 : C < D ET EA + EB < 2,4
+          - ⏸ AUCUN PARI : aucune condition réunie
+          - 📅 Détection automatique des affiches sur 14 jours + sélection manuelle championnat → équipes A/B
+          - Mises à jour automatiques dès connexion (données régénérées toutes les 6 h) ; repli hors-ligne embarqué (21 ligues)
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-xgmatch (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/XGMatch-21championnats-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-xgmatch
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/XGMatch-21championnats-2026-27.apk .
+          git add XGMatch-21championnats-2026-27.apk
+          git commit -m "apk(xgmatch): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-xgmatch
