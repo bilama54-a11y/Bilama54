@@ -13,8 +13,8 @@
  *   D = buts marqués dans le championnat ÷ nombre de matchs joués (≈ 2,8 buts/match)
  *
  * Règles :
- *   OVER 1,5  si  C > D  et  (MA + MB) > C
- *   UNDER 3,5 si  C < D  et  (EA + EB) < 2,4
+ *   OVER 1,5  si  C > D, (MA + MB) > C, MA > C/2, MB > C/2 et (EA > C/2 ou EB > C/2)
+ *   UNDER 3,5 si  C < D, (EA + EB) < 2,4, EA < 1,3, EB < 1,3 et (MA < 1,3 ou MB < 1,3)
  *   sinon     AUCUN PARI
  */
 
@@ -87,23 +87,42 @@ export function expectedAverage(a, b) {
   return (a.bm + b.be) / 2 + (b.bm + a.be) / 2;
 }
 
-/* Verdict d'un match A (domicile) contre B (extérieur) dans un championnat donné. */
+/* Seuil individuel de la V2 pour l'UNDER : EA, EB et (MA ou MB) < 1,3. */
+export const UNDER_TEAM_MAX = 1.3;
+
+/* Verdict d'un match A (domicile) contre B (extérieur) dans un championnat donné.
+ * V2 : chaque règle V1 ET chaque condition V2 doivent être vraies. */
 export function matchVerdict(a, b, lg) {
   if (!a || !b || !lg) return null;
   const C = expectedAverage(a, b);
   const D = lg.goalsPerMatch;
+  const half = C / 2;
   const sumMF = a.bm + b.bm;          // MA + MB
   const sumEC = a.be + b.be;          // EA + EB
 
-  const overA = C > D + EPS;          // C > D
-  const overB = sumMF > C + EPS;      // MA + MB > C
-  const underA = C < D - EPS;         // C < D
-  const underB = sumEC < UNDER_SUM_MAX - EPS;  // EA + EB < 2,4
+  // OVER 1,5 — V1 (conservée)
+  const overA = C > D + EPS;                      // C > D
+  const overB = sumMF > C + EPS;                  // MA + MB > C
+  // OVER 1,5 — V2
+  const ov2MA = a.bm > half + EPS;                // MA > C/2
+  const ov2MB = b.bm > half + EPS;                // MB > C/2
+  const ov2E = a.be > half + EPS || b.be > half + EPS;  // EA > C/2 ou EB > C/2
+
+  // UNDER 3,5 — V1 (conservée)
+  const underA = C < D - EPS;                     // C < D
+  const underB = sumEC < UNDER_SUM_MAX - EPS;     // EA + EB < 2,4
+  // UNDER 3,5 — V2
+  const un2EA = a.be < UNDER_TEAM_MAX - EPS;      // EA < 1,3
+  const un2EB = b.be < UNDER_TEAM_MAX - EPS;      // EB < 1,3
+  const un2M = a.bm < UNDER_TEAM_MAX - EPS || b.bm < UNDER_TEAM_MAX - EPS;  // MA ou MB < 1,3
+
+  const overOk = overA && overB && ov2MA && ov2MB && ov2E;
+  const underOk = underA && underB && un2EA && un2EB && un2M;
 
   let verdict = 'AUCUN PARI';
   let market = null;
-  if (overA && overB) { verdict = 'OVER 1.5'; market = 'over'; }
-  else if (underA && underB) { verdict = 'UNDER 3.5'; market = 'under'; }
+  if (overOk) { verdict = 'OVER 1.5'; market = 'over'; }
+  else if (underOk) { verdict = 'UNDER 3.5'; market = 'under'; }
 
   return {
     verdict,
@@ -116,10 +135,16 @@ export function matchVerdict(a, b, lg) {
       over: [
         { label: 'C > D (moyenne du championnat)', ok: overA, left: C, right: D },
         { label: 'MA + MB > C', ok: overB, left: sumMF, right: C },
+        { label: 'MA > C/2', ok: ov2MA, left: a.bm, right: half },
+        { label: 'MB > C/2', ok: ov2MB, left: b.bm, right: half },
+        { label: 'EA > C/2 ou EB > C/2', ok: ov2E, left: Math.max(a.be, b.be), right: half },
       ],
       under: [
         { label: 'C < D (moyenne du championnat)', ok: underA, left: C, right: D },
         { label: 'EA + EB < 2,4', ok: underB, left: sumEC, right: UNDER_SUM_MAX },
+        { label: 'EA < 1,3', ok: un2EA, left: a.be, right: UNDER_TEAM_MAX },
+        { label: 'EB < 1,3', ok: un2EB, left: b.be, right: UNDER_TEAM_MAX },
+        { label: 'MA < 1,3 ou MB < 1,3', ok: un2M, left: Math.min(a.bm, b.bm), right: UNDER_TEAM_MAX },
       ],
     },
   };
