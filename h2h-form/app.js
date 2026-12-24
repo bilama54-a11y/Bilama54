@@ -181,6 +181,15 @@
     }
   }
 
+  function form5Ppg(teamForm) {
+    const seq = Array.isArray(teamForm && teamForm.form) ? teamForm.form.slice(-5) : [];
+    if (seq.length) {
+      const pts = seq.reduce((acc, s) => acc + (s === 'W' ? 3 : s === 'D' ? 1 : 0), 0);
+      return pts / seq.length;
+    }
+    return Number(teamForm && teamForm.ppg) || 0;
+  }
+
   function computeWeightedModel(h2h, homeForm, awayForm, odds = null, weightH2h = wH2h) {
     const wForm = 1 - weightH2h;
     const alpha = 0.5;
@@ -197,11 +206,11 @@
       away: (aw + alpha) / denom,
     };
 
-    // 2. Performance récente (forme 5 derniers matchs + léger avantage domicile)
-    const hPpg = Number(homeForm.ppg) || 0;
-    const aPpg = Number(awayForm.ppg) || 0;
-    const hScore = Math.max(0.25, hPpg + 0.35); // bonus domicile
-    const aScore = Math.max(0.25, aPpg);
+    // 2. Performance récente (STRICTEMENT sur les 5 derniers matchs : V=3, N=1, D=0)
+    const hPpg = form5Ppg(homeForm);
+    const aPpg = form5Ppg(awayForm);
+    const hScore = Math.max(0.20, hPpg + 0.15); // léger bonus domicile
+    const aScore = Math.max(0.20, aPpg);
     const balance = 1 - Math.min(1, Math.abs(hScore - aScore) / 3.0);
     const pDrawForm = 0.18 + 0.14 * balance;
     const rem = 1 - pDrawForm;
