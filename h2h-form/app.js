@@ -17,26 +17,77 @@
   const el = (id) => document.getElementById(id);
 
   function normTeam(name) {
-    return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return String(name || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
   }
 
-  function lookupH2HFromIndex(slug, homeName, awayName) {
+  function matchIndexKey(keyPart, teamName) {
+    const clean = normTeam(teamName);
+    if (!keyPart || !clean) return false;
+    if (keyPart === clean) return true;
+    const stripped = String(teamName || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\b(fc|cf|ca|cd|ud|rc|rcd|sc|sco|ac|as|aj|losc|osc|estac|fsv|sv|vfl|vfb|tsg|rb|bsc|1\.|athletic|club|deportivo|real|borussia|olympique|stade|de|la|el|le|les|sporting|united|city|hotspur)\b/g, ' ')
+      .replace(/[^a-z0-9]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 4);
+    for (const w of stripped) {
+      if (keyPart === w || keyPart.includes(w) || (keyPart.length >= 4 && w.includes(keyPart))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function lookupH2HFromIndex(slug, homeName, awayName, homeCsv = '', awayCsv = '') {
     const idx = appData && appData.h2hIndex;
     if (!idx || !slug) return null;
-    const na = normTeam(homeName);
-    const nb = normTeam(awayName);
-    if (!na || !nb || na === nb) return null;
-    const [first, second, swapped] = na < nb ? [na, nb, false] : [nb, na, true];
-    const row = idx[`${slug}|${first}|${second}`];
-    if (!row || !Array.isArray(row) || row.length < 5 || !row[4]) return null;
-    const [wA, draws, wB, totalGoals, matches] = row;
-    return {
-      total: matches,
-      homeWins: swapped ? wB : wA,
-      draws,
-      awayWins: swapped ? wA : wB,
-      avgGoals: matches ? totalGoals / matches : 2.55,
-    };
+    const hCandidates = Array.from(new Set([normTeam(homeCsv), normTeam(homeName)].filter(Boolean)));
+    const aCandidates = Array.from(new Set([normTeam(awayCsv), normTeam(awayName)].filter(Boolean)));
+    // 1. Correspondance exacte rapide
+    for (const na of hCandidates) {
+      for (const nb of aCandidates) {
+        if (na === nb) continue;
+        const [first, second, swapped] = na < nb ? [na, nb, false] : [nb, na, true];
+        const row = idx[`${slug}|${first}|${second}`];
+        if (row && Array.isArray(row) && row.length >= 5 && row[4]) {
+          const [wA, draws, wB, totalGoals, matches] = row;
+          return {
+            total: matches,
+            homeWins: swapped ? wB : wA,
+            draws,
+            awayWins: swapped ? wA : wB,
+            avgGoals: matches ? totalGoals / matches : 2.55,
+          };
+        }
+      }
+    }
+    // 2. Correspondance souple (accents + préfixes FC/CF/AS/etc. retirés)
+    const prefix = `${slug}|`;
+    for (const k of Object.keys(idx)) {
+      if (!k.startsWith(prefix)) continue;
+      const parts = k.split('|');
+      if (parts.length !== 3) continue;
+      const [, ka, kb] = parts;
+      const row = idx[k];
+      if (!row || !row[4]) continue;
+      const hMatchesA = matchIndexKey(ka, homeCsv) || matchIndexKey(ka, homeName);
+      const aMatchesB = matchIndexKey(kb, awayCsv) || matchIndexKey(kb, awayName);
+      if (hMatchesA && aMatchesB) {
+        return { total: row[4], homeWins: row[0], draws: row[1], awayWins: row[2], avgGoals: row[3] / row[4] };
+      }
+      const hMatchesB = matchIndexKey(kb, homeCsv) || matchIndexKey(kb, homeName);
+      const aMatchesA = matchIndexKey(ka, awayCsv) || matchIndexKey(ka, awayName);
+      if (hMatchesB && aMatchesA) {
+        return { total: row[4], homeWins: row[2], draws: row[1], awayWins: row[0], avgGoals: row[3] / row[4] };
+      }
+    }
+    return null;
   }
 
   function buildSelectors() {
@@ -60,6 +111,7 @@
           teamMap.set(t.name, {
             league: lName,
             leagueSlug: t.league || '',
+            csvName: t.csvName || t.name,
             division: t.division || 'D1',
             form: {
               mp: t.mp || 0,
@@ -133,7 +185,7 @@
     let h2h;
     let h2hNote;
     let odds = null;
-    const indexed = lookupH2HFromIndex(homeEntry.leagueSlug, selectedHome, selectedAway);
+    const indexed = lookupH2HFromIndex(homeEntry.leagueSlug, selectedHome, selectedAway, homeEntry.csvName, awayEntry.csvName);
     if (indexed) {
       h2h = indexed;
       if (direct && direct.odds) odds = direct.odds;
