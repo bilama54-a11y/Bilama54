@@ -188,6 +188,7 @@ def load_top10_d1() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[di
         entry = {
             "id": t.get("id") or f"{slug}-{name.lower().replace(' ', '-')}",
             "name": name,
+            "csvName": (t.get("csvName") or name),
             "league": slug,
             "leagueName": league_names.get(slug, slug),
             "division": "D1",
