@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:43:37Z",
+  "updatedAt": "2026-12-24T23:58:52Z",
   "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB · 2642 paires H2H (40 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
@@ -114,6 +114,7 @@
     {
       "id": "aik",
       "name": "AIK",
+      "csvName": "AIK",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -140,6 +141,7 @@
     {
       "id": "bk-hacken",
       "name": "BK Häcken",
+      "csvName": "BK Häcken",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -166,6 +168,7 @@
     {
       "id": "degerfors-if",
       "name": "Degerfors IF",
+      "csvName": "Degerfors IF",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -192,6 +195,7 @@
     {
       "id": "djurgarden",
       "name": "Djurgården",
+      "csvName": "Djurgården",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -218,6 +222,7 @@
     {
       "id": "gais",
       "name": "GAIS",
+      "csvName": "GAIS",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -244,6 +249,7 @@
     {
       "id": "halmstads-bk",
       "name": "Halmstads BK",
+      "csvName": "Halmstads BK",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -270,6 +276,7 @@
     {
       "id": "hammarby-if",
       "name": "Hammarby IF",
+      "csvName": "Hammarby IF",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -296,6 +303,7 @@
     {
       "id": "if-brommapojkarna",
       "name": "IF Brommapojkarna",
+      "csvName": "IF Brommapojkarna",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -322,6 +330,7 @@
     {
       "id": "if-elfsborg",
       "name": "IF Elfsborg",
+      "csvName": "IF Elfsborg",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -348,6 +357,7 @@
     {
       "id": "ifk-goteborg",
       "name": "IFK Göteborg",
+      "csvName": "IFK Göteborg",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -374,6 +384,7 @@
     {
       "id": "ik-sirius",
       "name": "IK Sirius",
+      "csvName": "IK Sirius",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -400,6 +411,7 @@
     {
       "id": "kalmar-ff",
       "name": "Kalmar FF",
+      "csvName": "Kalmar FF",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -426,6 +438,7 @@
     {
       "id": "malmo-ff",
       "name": "Malmö FF",
+      "csvName": "Malmö FF",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -452,6 +465,7 @@
     {
       "id": "mjallby-aif",
       "name": "Mjällby AIF",
+      "csvName": "Mjällby AIF",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -478,6 +492,7 @@
     {
       "id": "vasteras-sk",
       "name": "Västerås SK",
+      "csvName": "Västerås SK",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -504,6 +519,7 @@
     {
       "id": "orgryte-is",
       "name": "Örgryte IS",
+      "csvName": "Örgryte IS",
       "league": "swe.1",
       "leagueName": "Allsvenskan",
       "division": "D1",
@@ -530,6 +546,7 @@
     {
       "id": "1-fc-koln",
       "name": "1. FC Köln",
+      "csvName": "1. FC Köln",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -556,6 +573,7 @@
     {
       "id": "1-fc-union-berlin",
       "name": "1. FC Union Berlin",
+      "csvName": "1. FC Union Berlin",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -582,6 +600,7 @@
     {
       "id": "1-fsv-mainz-05",
       "name": "1. FSV Mainz 05",
+      "csvName": "1. FSV Mainz 05",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -608,6 +627,7 @@
     {
       "id": "bayer-leverkusen",
       "name": "Bayer Leverkusen",
+      "csvName": "Bayer 04 Leverkusen",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -634,6 +654,7 @@
     {
       "id": "bayern-munich",
       "name": "Bayern Munich",
+      "csvName": "FC Bayern München",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -660,6 +681,7 @@
     {
       "id": "borussia-dortmund",
       "name": "Borussia Dortmund",
+      "csvName": "Borussia Dortmund",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -686,6 +708,7 @@
     {
       "id": "borussia-monchengladbach",
       "name": "Borussia Mönchengladbach",
+      "csvName": "Borussia Mönchengladbach",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -712,6 +735,7 @@
     {
       "id": "eintracht-frankfurt",
       "name": "Eintracht Frankfurt",
+      "csvName": "Eintracht Frankfurt",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -738,6 +762,7 @@
     {
       "id": "fc-augsburg",
       "name": "FC Augsburg",
+      "csvName": "FC Augsburg",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -764,6 +789,7 @@
     {
       "id": "fc-schalke-04",
       "name": "FC Schalke 04",
+      "csvName": "FC Schalke 04",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -790,6 +816,7 @@
     {
       "id": "hamburger-sv",
       "name": "Hamburger SV",
+      "csvName": "Hamburger SV",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -816,6 +843,7 @@
     {
       "id": "rb-leipzig",
       "name": "RB Leipzig",
+      "csvName": "RB Leipzig",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -842,6 +870,7 @@
     {
       "id": "sc-freiburg",
       "name": "SC Freiburg",
+      "csvName": "SC Freiburg",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -868,6 +897,7 @@
     {
       "id": "sc-paderborn-07",
       "name": "SC Paderborn 07",
+      "csvName": "SC Paderborn 07",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -894,6 +924,7 @@
     {
       "id": "sv-07-elversberg",
       "name": "SV 07 Elversberg",
+      "csvName": "SV 07 Elversberg",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -920,6 +951,7 @@
     {
       "id": "sv-werder-bremen",
       "name": "SV Werder Bremen",
+      "csvName": "SV Werder Bremen",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -946,6 +978,7 @@
     {
       "id": "tsg-hoffenheim",
       "name": "TSG Hoffenheim",
+      "csvName": "TSG Hoffenheim",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -972,6 +1005,7 @@
     {
       "id": "vfb-stuttgart",
       "name": "VfB Stuttgart",
+      "csvName": "VfB Stuttgart",
       "league": "ger.1",
       "leagueName": "Bundesliga",
       "division": "D1",
@@ -998,6 +1032,7 @@
     {
       "id": "austria-lustenau",
       "name": "Austria Lustenau",
+      "csvName": "Austria Lustenau",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1024,6 +1059,7 @@
     {
       "id": "austria-vienna",
       "name": "Austria Vienna",
+      "csvName": "Austria Vienna",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1050,6 +1086,7 @@
     {
       "id": "grazer-ak",
       "name": "Grazer AK",
+      "csvName": "Grazer AK",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1076,6 +1113,7 @@
     {
       "id": "lask",
       "name": "LASK",
+      "csvName": "LASK",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1098,6 +1136,7 @@
     {
       "id": "lask-linz",
       "name": "LASK Linz",
+      "csvName": "LASK Linz",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1124,6 +1163,7 @@
     {
       "id": "rb-salzburg",
       "name": "RB Salzburg",
+      "csvName": "RB Salzburg",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1150,6 +1190,7 @@
     {
       "id": "rapid-vienna",
       "name": "Rapid Vienna",
+      "csvName": "Rapid Vienna",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1176,6 +1217,7 @@
     {
       "id": "sc-rheindorf-altach",
       "name": "SC Rheindorf Altach",
+      "csvName": "SC Rheindorf Altach",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1202,6 +1244,7 @@
     {
       "id": "sk-sturm-graz",
       "name": "SK Sturm Graz",
+      "csvName": "SK Sturm Graz",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1228,6 +1271,7 @@
     {
       "id": "sv-josko-ried",
       "name": "SV Josko Ried",
+      "csvName": "SV Josko Ried",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1254,6 +1298,7 @@
     {
       "id": "tsv-hartberg",
       "name": "TSV Hartberg",
+      "csvName": "TSV Hartberg",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1280,6 +1325,7 @@
     {
       "id": "wsg-swarovski-tirol",
       "name": "WSG Swarovski Tirol",
+      "csvName": "WSG Swarovski Tirol",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1306,6 +1352,7 @@
     {
       "id": "wolfsberger",
       "name": "Wolfsberger",
+      "csvName": "Wolfsberger",
       "league": "aut.1",
       "leagueName": "Bundesliga (Autriche)",
       "division": "D1",
@@ -1332,6 +1379,7 @@
     {
       "id": "artis-brno",
       "name": "Artis Brno",
+      "csvName": "Artis Brno",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1358,6 +1406,7 @@
     {
       "id": "bohemians",
       "name": "Bohemians",
+      "csvName": "Bohemians",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1384,6 +1433,7 @@
     {
       "id": "fk-pardubice",
       "name": "FK Pardubice",
+      "csvName": "FK Pardubice",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1410,6 +1460,7 @@
     {
       "id": "hradec-kralove",
       "name": "Hradec Kralove",
+      "csvName": "Hradec Kralove",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1436,6 +1487,7 @@
     {
       "id": "jablonec",
       "name": "Jablonec",
+      "csvName": "Jablonec",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1462,6 +1514,7 @@
     {
       "id": "liberec",
       "name": "Liberec",
+      "csvName": "Liberec",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1488,6 +1541,7 @@
     {
       "id": "mlada-boleslav",
       "name": "Mlada Boleslav",
+      "csvName": "Mlada Boleslav",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1514,6 +1568,7 @@
     {
       "id": "ostrava",
       "name": "Ostrava",
+      "csvName": "Ostrava",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1540,6 +1595,7 @@
     {
       "id": "plzen",
       "name": "Plzen",
+      "csvName": "Plzen",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1566,6 +1622,7 @@
     {
       "id": "sigma-olomouc",
       "name": "Sigma Olomouc",
+      "csvName": "Sigma Olomouc",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1592,6 +1649,7 @@
     {
       "id": "slavia-prague",
       "name": "Slavia Prague",
+      "csvName": "Slavia Prague",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1618,6 +1676,7 @@
     {
       "id": "slovacko",
       "name": "Slovacko",
+      "csvName": "Slovacko",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1644,6 +1703,7 @@
     {
       "id": "sparta-prague",
       "name": "Sparta Prague",
+      "csvName": "Sparta Prague",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1670,6 +1730,7 @@
     {
       "id": "teplice",
       "name": "Teplice",
+      "csvName": "Teplice",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1696,6 +1757,7 @@
     {
       "id": "zbrojovka-brno",
       "name": "Zbrojovka Brno",
+      "csvName": "Zbrojovka Brno",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1722,6 +1784,7 @@
     {
       "id": "zlin",
       "name": "Zlin",
+      "csvName": "Zlin",
       "league": "cze.1",
       "leagueName": "Chance Liga",
       "division": "D1",
@@ -1748,6 +1811,7 @@
     {
       "id": "cracovia",
       "name": "Cracovia",
+      "csvName": "Cracovia",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1774,6 +1838,7 @@
     {
       "id": "gks-katowice",
       "name": "GKS Katowice",
+      "csvName": "GKS Katowice",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1800,6 +1865,7 @@
     {
       "id": "gornik-zabrze",
       "name": "Gornik Zabrze",
+      "csvName": "Gornik Zabrze",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1826,6 +1892,7 @@
     {
       "id": "jagiellonia",
       "name": "Jagiellonia",
+      "csvName": "Jagiellonia",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1852,6 +1919,7 @@
     {
       "id": "korona-kielce",
       "name": "Korona Kielce",
+      "csvName": "Korona Kielce",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1878,6 +1946,7 @@
     {
       "id": "lech-poznan",
       "name": "Lech Poznan",
+      "csvName": "Lech Poznan",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1904,6 +1973,7 @@
     {
       "id": "legia",
       "name": "Legia",
+      "csvName": "Legia",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1930,6 +2000,7 @@
     {
       "id": "motor-lublin",
       "name": "Motor Lublin",
+      "csvName": "Motor Lublin",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1956,6 +2027,7 @@
     {
       "id": "piast-gliwice",
       "name": "Piast Gliwice",
+      "csvName": "Piast Gliwice",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -1982,6 +2054,7 @@
     {
       "id": "pogon-szczecin",
       "name": "Pogon Szczecin",
+      "csvName": "Pogon Szczecin",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2008,6 +2081,7 @@
     {
       "id": "radomiak-radom",
       "name": "Radomiak Radom",
+      "csvName": "Radomiak Radom",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2034,6 +2108,7 @@
     {
       "id": "rakow",
       "name": "Rakow",
+      "csvName": "Rakow",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2060,6 +2135,7 @@
     {
       "id": "slask-wroclaw",
       "name": "Slask Wroclaw",
+      "csvName": "Slask Wroclaw",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2086,6 +2162,7 @@
     {
       "id": "widzew-lodz",
       "name": "Widzew Lodz",
+      "csvName": "Widzew Lodz",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2112,6 +2189,7 @@
     {
       "id": "wieczysta-krakow",
       "name": "Wieczysta Krakow",
+      "csvName": "Wieczysta Krakow",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2138,6 +2216,7 @@
     {
       "id": "wisla",
       "name": "Wisla",
+      "csvName": "Wisla",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2164,6 +2243,7 @@
     {
       "id": "wisla-plock",
       "name": "Wisla Plock",
+      "csvName": "Wisla Plock",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2190,6 +2270,7 @@
     {
       "id": "zaglebie",
       "name": "Zaglebie",
+      "csvName": "Zaglebie",
       "league": "pol.1",
       "leagueName": "Ekstraklasa",
       "division": "D1",
@@ -2216,6 +2297,7 @@
     {
       "id": "ado-den-haag",
       "name": "ADO Den Haag",
+      "csvName": "ADO Den Haag",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2242,6 +2324,7 @@
     {
       "id": "az",
       "name": "AZ",
+      "csvName": "AZ",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2268,6 +2351,7 @@
     {
       "id": "ajax",
       "name": "Ajax",
+      "csvName": "Ajax",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2294,6 +2378,7 @@
     {
       "id": "excelsior-rotterdam",
       "name": "Excelsior Rotterdam",
+      "csvName": "Excelsior Rotterdam",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2320,6 +2405,7 @@
     {
       "id": "fc-groningen",
       "name": "FC Groningen",
+      "csvName": "FC Groningen",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2346,6 +2432,7 @@
     {
       "id": "fc-twente",
       "name": "FC Twente",
+      "csvName": "FC Twente",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2372,6 +2459,7 @@
     {
       "id": "fc-utrecht",
       "name": "FC Utrecht",
+      "csvName": "FC Utrecht",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2398,6 +2486,7 @@
     {
       "id": "feyenoord",
       "name": "Feyenoord",
+      "csvName": "Feyenoord",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2424,6 +2513,7 @@
     {
       "id": "fortuna-sittard",
       "name": "Fortuna Sittard",
+      "csvName": "Fortuna Sittard",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2450,6 +2540,7 @@
     {
       "id": "go-ahead-eagles",
       "name": "Go Ahead Eagles",
+      "csvName": "Go Ahead Eagles",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2476,6 +2567,7 @@
     {
       "id": "n-e-c-nijmegen",
       "name": "N.E.C. Nijmegen",
+      "csvName": "N.E.C. Nijmegen",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2502,6 +2594,7 @@
     {
       "id": "pec-zwolle",
       "name": "PEC Zwolle",
+      "csvName": "PEC Zwolle",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2528,6 +2621,7 @@
     {
       "id": "psv",
       "name": "PSV",
+      "csvName": "PSV",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2554,6 +2648,7 @@
     {
       "id": "sc-cambuur",
       "name": "SC Cambuur",
+      "csvName": "SC Cambuur",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2580,6 +2675,7 @@
     {
       "id": "sparta-rotterdam",
       "name": "Sparta Rotterdam",
+      "csvName": "Sparta Rotterdam",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2606,6 +2702,7 @@
     {
       "id": "telstar",
       "name": "Telstar",
+      "csvName": "Telstar",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2632,6 +2729,7 @@
     {
       "id": "willem-ii",
       "name": "Willem II",
+      "csvName": "Willem II",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2658,6 +2756,7 @@
     {
       "id": "sc-heerenveen",
       "name": "sc Heerenveen",
+      "csvName": "sc Heerenveen",
       "league": "ned.1",
       "leagueName": "Eredivisie",
       "division": "D1",
@@ -2684,6 +2783,7 @@
     {
       "id": "athletic-club",
       "name": "Athletic Club",
+      "csvName": "Athletic Club",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2710,6 +2810,7 @@
     {
       "id": "atletico-madrid",
       "name": "Atlético Madrid",
+      "csvName": "Atlético de Madrid",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2736,6 +2837,7 @@
     {
       "id": "barcelona",
       "name": "Barcelona",
+      "csvName": "FC Barcelona",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2762,6 +2864,7 @@
     {
       "id": "ca-osasuna",
       "name": "CA Osasuna",
+      "csvName": "CA Osasuna",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2788,6 +2891,7 @@
     {
       "id": "celta",
       "name": "Celta",
+      "csvName": "Celta",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2814,6 +2918,7 @@
     {
       "id": "deportivo-alaves",
       "name": "Deportivo Alavés",
+      "csvName": "Deportivo Alavés",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2840,6 +2945,7 @@
     {
       "id": "elche-cf",
       "name": "Elche CF",
+      "csvName": "Elche CF",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2866,6 +2972,7 @@
     {
       "id": "getafe-cf",
       "name": "Getafe CF",
+      "csvName": "Getafe CF",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2892,6 +2999,7 @@
     {
       "id": "levante-ud",
       "name": "Levante UD",
+      "csvName": "Levante UD",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2918,6 +3026,7 @@
     {
       "id": "malaga-cf",
       "name": "Málaga CF",
+      "csvName": "Málaga CF",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2944,6 +3053,7 @@
     {
       "id": "r-racing-club",
       "name": "R. Racing Club",
+      "csvName": "R. Racing Club",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2970,6 +3080,7 @@
     {
       "id": "rc-deportivo",
       "name": "RC Deportivo",
+      "csvName": "RC Deportivo",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -2996,6 +3107,7 @@
     {
       "id": "rcd-espanyol-de-barcelona",
       "name": "RCD Espanyol de Barcelona",
+      "csvName": "RCD Espanyol de Barcelona",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3022,6 +3134,7 @@
     {
       "id": "rayo-vallecano",
       "name": "Rayo Vallecano",
+      "csvName": "Rayo Vallecano",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3048,6 +3161,7 @@
     {
       "id": "real-betis",
       "name": "Real Betis",
+      "csvName": "Real Betis",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3074,6 +3188,7 @@
     {
       "id": "real-madrid",
       "name": "Real Madrid",
+      "csvName": "Real Madrid",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3100,6 +3215,7 @@
     {
       "id": "real-sociedad",
       "name": "Real Sociedad",
+      "csvName": "Real Sociedad",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3126,6 +3242,7 @@
     {
       "id": "sevilla-fc",
       "name": "Sevilla FC",
+      "csvName": "Sevilla FC",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3152,6 +3269,7 @@
     {
       "id": "valencia-cf",
       "name": "Valencia CF",
+      "csvName": "Valencia CF",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3178,6 +3296,7 @@
     {
       "id": "villarreal-cf",
       "name": "Villarreal CF",
+      "csvName": "Villarreal CF",
       "league": "esp.1",
       "leagueName": "LaLiga",
       "division": "D1",
@@ -3204,6 +3323,7 @@
     {
       "id": "aj-auxerre",
       "name": "AJ Auxerre",
+      "csvName": "AJ Auxerre",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3230,6 +3350,7 @@
     {
       "id": "as-monaco",
       "name": "AS Monaco",
+      "csvName": "AS Monaco",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3256,6 +3377,7 @@
     {
       "id": "angers-sco",
       "name": "Angers SCO",
+      "csvName": "Angers SCO",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3282,6 +3404,7 @@
     {
       "id": "estac-troyes",
       "name": "ESTAC Troyes",
+      "csvName": "ESTAC Troyes",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3308,6 +3431,7 @@
     {
       "id": "fc-lorient",
       "name": "FC Lorient",
+      "csvName": "FC Lorient",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3334,6 +3458,7 @@
     {
       "id": "havre-athletic-club",
       "name": "Havre Athletic Club",
+      "csvName": "Havre Athletic Club",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3360,6 +3485,7 @@
     {
       "id": "losc-lille",
       "name": "LOSC Lille",
+      "csvName": "LOSC Lille",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3386,6 +3512,7 @@
     {
       "id": "le-mans-fc",
       "name": "Le Mans FC",
+      "csvName": "Le Mans FC",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3412,6 +3539,7 @@
     {
       "id": "ogc-nice",
       "name": "OGC Nice",
+      "csvName": "OGC Nice",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3438,6 +3566,7 @@
     {
       "id": "olympique-lyonnais",
       "name": "Olympique Lyonnais",
+      "csvName": "Olympique Lyonnais",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3464,6 +3593,7 @@
     {
       "id": "olympique-de-marseille",
       "name": "Olympique de Marseille",
+      "csvName": "Olympique de Marseille",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3490,6 +3620,7 @@
     {
       "id": "paris-fc",
       "name": "Paris FC",
+      "csvName": "Paris FC",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3516,6 +3647,7 @@
     {
       "id": "paris-saint-germain",
       "name": "Paris Saint-Germain",
+      "csvName": "Paris Saint-Germain",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3542,6 +3674,7 @@
     {
       "id": "rc-lens",
       "name": "RC Lens",
+      "csvName": "RC Lens",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3568,6 +3701,7 @@
     {
       "id": "rc-strasbourg-alsace",
       "name": "RC Strasbourg Alsace",
+      "csvName": "RC Strasbourg Alsace",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3594,6 +3728,7 @@
     {
       "id": "stade-brestois-29",
       "name": "Stade Brestois 29",
+      "csvName": "Stade Brestois 29",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3620,6 +3755,7 @@
     {
       "id": "stade-rennais-fc",
       "name": "Stade Rennais FC",
+      "csvName": "Stade Rennais FC",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3646,6 +3782,7 @@
     {
       "id": "toulouse-fc",
       "name": "Toulouse FC",
+      "csvName": "Toulouse FC",
       "league": "fra.1",
       "leagueName": "Ligue 1",
       "division": "D1",
@@ -3672,6 +3809,7 @@
     {
       "id": "arsenal",
       "name": "Arsenal",
+      "csvName": "Arsenal",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3698,6 +3836,7 @@
     {
       "id": "aston-villa",
       "name": "Aston Villa",
+      "csvName": "Aston Villa",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3724,6 +3863,7 @@
     {
       "id": "bournemouth",
       "name": "Bournemouth",
+      "csvName": "Bournemouth",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3750,6 +3890,7 @@
     {
       "id": "brentford",
       "name": "Brentford",
+      "csvName": "Brentford",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3776,6 +3917,7 @@
     {
       "id": "brighton",
       "name": "Brighton",
+      "csvName": "Brighton",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3802,6 +3944,7 @@
     {
       "id": "chelsea",
       "name": "Chelsea",
+      "csvName": "Chelsea",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3828,6 +3971,7 @@
     {
       "id": "coventry",
       "name": "Coventry",
+      "csvName": "Coventry",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3854,6 +3998,7 @@
     {
       "id": "crystal-palace",
       "name": "Crystal Palace",
+      "csvName": "Crystal Palace",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3880,6 +4025,7 @@
     {
       "id": "everton",
       "name": "Everton",
+      "csvName": "Everton",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3906,6 +4052,7 @@
     {
       "id": "fulham",
       "name": "Fulham",
+      "csvName": "Fulham",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3932,6 +4079,7 @@
     {
       "id": "hull",
       "name": "Hull",
+      "csvName": "Hull",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3958,6 +4106,7 @@
     {
       "id": "ipswich",
       "name": "Ipswich",
+      "csvName": "Ipswich",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -3984,6 +4133,7 @@
     {
       "id": "leeds",
       "name": "Leeds",
+      "csvName": "Leeds",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4010,6 +4160,7 @@
     {
       "id": "liverpool",
       "name": "Liverpool",
+      "csvName": "Liverpool",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4036,6 +4187,7 @@
     {
       "id": "man-utd",
       "name": "Man Utd",
+      "csvName": "Man Utd",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4062,6 +4214,7 @@
     {
       "id": "manchester-city",
       "name": "Manchester City",
+      "csvName": "Man City",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4088,6 +4241,7 @@
     {
       "id": "newcastle",
       "name": "Newcastle",
+      "csvName": "Newcastle",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4114,6 +4268,7 @@
     {
       "id": "nott-m-forest",
       "name": "Nott'm Forest",
+      "csvName": "Nott'm Forest",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4140,6 +4295,7 @@
     {
       "id": "spurs",
       "name": "Spurs",
+      "csvName": "Spurs",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4166,6 +4322,7 @@
     {
       "id": "sunderland",
       "name": "Sunderland",
+      "csvName": "Sunderland",
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
@@ -4192,6 +4349,7 @@
     {
       "id": "akhmat-grozny",
       "name": "Akhmat Grozny",
+      "csvName": "Akhmat Grozny",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4218,6 +4376,7 @@
     {
       "id": "akron-togliatti",
       "name": "Akron Togliatti",
+      "csvName": "Akron Togliatti",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4244,6 +4403,7 @@
     {
       "id": "akron-tolyatti",
       "name": "Akron Tolyatti",
+      "csvName": "Akron Tolyatti",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4270,6 +4430,7 @@
     {
       "id": "baltika",
       "name": "Baltika",
+      "csvName": "Baltika",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4292,6 +4453,7 @@
     {
       "id": "cska-moscow",
       "name": "CSKA Moscow",
+      "csvName": "CSKA Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4318,6 +4480,7 @@
     {
       "id": "dinamo-moscow",
       "name": "Dinamo Moscow",
+      "csvName": "Dinamo Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4344,6 +4507,7 @@
     {
       "id": "dynamo-makhachkala",
       "name": "Dynamo Makhachkala",
+      "csvName": "Dynamo Makhachkala",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4370,6 +4534,7 @@
     {
       "id": "dynamo-moscow",
       "name": "Dynamo Moscow",
+      "csvName": "Dynamo Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4396,6 +4561,7 @@
     {
       "id": "fc-baltika-kaliningrad",
       "name": "FC Baltika Kaliningrad",
+      "csvName": "FC Baltika Kaliningrad",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4422,6 +4588,7 @@
     {
       "id": "fk-rostov",
       "name": "FK Rostov",
+      "csvName": "FK Rostov",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4446,6 +4613,7 @@
     {
       "id": "fakel-voronezh",
       "name": "Fakel Voronezh",
+      "csvName": "Fakel Voronezh",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4472,6 +4640,7 @@
     {
       "id": "gazovik-orenburg",
       "name": "Gazovik Orenburg",
+      "csvName": "Gazovik Orenburg",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4498,6 +4667,7 @@
     {
       "id": "krasnodar",
       "name": "Krasnodar",
+      "csvName": "Krasnodar",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4524,6 +4694,7 @@
     {
       "id": "krylia-sovetov",
       "name": "Krylia Sovetov",
+      "csvName": "Krylia Sovetov",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4550,6 +4721,7 @@
     {
       "id": "krylya-sovetov",
       "name": "Krylya Sovetov",
+      "csvName": "Krylya Sovetov",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4576,6 +4748,7 @@
     {
       "id": "lokomotiv-moscow",
       "name": "Lokomotiv Moscow",
+      "csvName": "Lokomotiv Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4602,6 +4775,7 @@
     {
       "id": "orenburg",
       "name": "Orenburg",
+      "csvName": "Orenburg",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4627,6 +4801,7 @@
     {
       "id": "rodina-moscow",
       "name": "Rodina Moscow",
+      "csvName": "Rodina Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4653,6 +4828,7 @@
     {
       "id": "rostov",
       "name": "Rostov",
+      "csvName": "Rostov",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4679,6 +4855,7 @@
     {
       "id": "rubin-kazan",
       "name": "Rubin Kazan",
+      "csvName": "Rubin Kazan",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4705,6 +4882,7 @@
     {
       "id": "spartak-moscow",
       "name": "Spartak Moscow",
+      "csvName": "Spartak Moscow",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4731,6 +4909,7 @@
     {
       "id": "zenit",
       "name": "Zenit",
+      "csvName": "Zenit",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4753,6 +4932,7 @@
     {
       "id": "zenit-st-petersburg",
       "name": "Zenit St Petersburg",
+      "csvName": "Zenit St Petersburg",
       "league": "rus.1",
       "leagueName": "Premier Liga",
       "division": "D1",
@@ -4779,6 +4959,7 @@
     {
       "id": "academico",
       "name": "Académico",
+      "csvName": "Académico",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4805,6 +4986,7 @@
     {
       "id": "cd-nacional",
       "name": "CD Nacional",
+      "csvName": "CD Nacional",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4831,6 +5013,7 @@
     {
       "id": "casa-pia-ac",
       "name": "Casa Pia AC",
+      "csvName": "Casa Pia AC",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4857,6 +5040,7 @@
     {
       "id": "estoril-praia",
       "name": "Estoril Praia",
+      "csvName": "Estoril Praia",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4883,6 +5067,7 @@
     {
       "id": "estrela-amadora",
       "name": "Estrela Amadora",
+      "csvName": "Estrela Amadora",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4909,6 +5094,7 @@
     {
       "id": "fc-alverca",
       "name": "FC Alverca",
+      "csvName": "FC Alverca",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4935,6 +5121,7 @@
     {
       "id": "fc-arouca",
       "name": "FC Arouca",
+      "csvName": "FC Arouca",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4961,6 +5148,7 @@
     {
       "id": "fc-famalicao",
       "name": "FC Famalicão",
+      "csvName": "FC Famalicão",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -4987,6 +5175,7 @@
     {
       "id": "fc-porto",
       "name": "FC Porto",
+      "csvName": "FC Porto",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5013,6 +5202,7 @@
     {
       "id": "gil-vicente-fc",
       "name": "Gil Vicente FC",
+      "csvName": "Gil Vicente FC",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5039,6 +5229,7 @@
     {
       "id": "maritimo-m",
       "name": "Marítimo M.",
+      "csvName": "Marítimo M.",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5065,6 +5256,7 @@
     {
       "id": "moreirense-fc",
       "name": "Moreirense FC",
+      "csvName": "Moreirense FC",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5091,6 +5283,7 @@
     {
       "id": "rio-ave-fc",
       "name": "Rio Ave FC",
+      "csvName": "Rio Ave FC",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5117,6 +5310,7 @@
     {
       "id": "sc-braga",
       "name": "SC Braga",
+      "csvName": "SC Braga",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5143,6 +5337,7 @@
     {
       "id": "sl-benfica",
       "name": "SL Benfica",
+      "csvName": "SL Benfica",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5169,6 +5364,7 @@
     {
       "id": "santa-clara",
       "name": "Santa Clara",
+      "csvName": "Santa Clara",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5195,6 +5391,7 @@
     {
       "id": "sporting-cp",
       "name": "Sporting CP",
+      "csvName": "Sporting CP",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5221,6 +5418,7 @@
     {
       "id": "vitoria-sc",
       "name": "Vitória SC",
+      "csvName": "Vitória SC",
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
@@ -5247,6 +5445,7 @@
     {
       "id": "anderlecht",
       "name": "Anderlecht",
+      "csvName": "Anderlecht",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5273,6 +5472,7 @@
     {
       "id": "antwerp",
       "name": "Antwerp",
+      "csvName": "Antwerp",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5299,6 +5499,7 @@
     {
       "id": "cercle-brugge-ksv",
       "name": "Cercle Brugge KSV",
+      "csvName": "Cercle Brugge KSV",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5325,6 +5526,7 @@
     {
       "id": "club-brugge",
       "name": "Club Brugge",
+      "csvName": "Club Brugge",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5351,6 +5553,7 @@
     {
       "id": "kaa-gent",
       "name": "KAA Gent",
+      "csvName": "KAA Gent",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5377,6 +5580,7 @@
     {
       "id": "kv-kortrijk",
       "name": "KV Kortrijk",
+      "csvName": "KV Kortrijk",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5403,6 +5607,7 @@
     {
       "id": "kv-mechelen",
       "name": "KV Mechelen",
+      "csvName": "KV Mechelen",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5429,6 +5634,7 @@
     {
       "id": "kvc-westerlo",
       "name": "KVC Westerlo",
+      "csvName": "KVC Westerlo",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5455,6 +5661,7 @@
     {
       "id": "lommel-sk",
       "name": "Lommel SK",
+      "csvName": "Lommel SK",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5481,6 +5688,7 @@
     {
       "id": "oh-leuven",
       "name": "OH Leuven",
+      "csvName": "OH Leuven",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5507,6 +5715,7 @@
     {
       "id": "raal-la-louviere",
       "name": "RAAL La Louvière",
+      "csvName": "RAAL La Louvière",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5533,6 +5742,7 @@
     {
       "id": "racing-genk",
       "name": "Racing Genk",
+      "csvName": "Racing Genk",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5559,6 +5769,7 @@
     {
       "id": "royal-charleroi-sc",
       "name": "Royal Charleroi SC",
+      "csvName": "Royal Charleroi SC",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5585,6 +5796,7 @@
     {
       "id": "sint-truidense",
       "name": "Sint-Truidense",
+      "csvName": "Sint-Truidense",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5611,6 +5823,7 @@
     {
       "id": "standard-liege",
       "name": "Standard Liege",
+      "csvName": "Standard Liege",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5637,6 +5850,7 @@
     {
       "id": "union-st-gilloise",
       "name": "Union St.-Gilloise",
+      "csvName": "Union St.-Gilloise",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5663,6 +5877,7 @@
     {
       "id": "waasland-beveren",
       "name": "Waasland-Beveren",
+      "csvName": "Waasland-Beveren",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5689,6 +5904,7 @@
     {
       "id": "zulte-waregem",
       "name": "Zulte-Waregem",
+      "csvName": "Zulte-Waregem",
       "league": "bel.1",
       "leagueName": "Pro League",
       "division": "D1",
@@ -5715,6 +5931,7 @@
     {
       "id": "atalanta",
       "name": "Atalanta",
+      "csvName": "Atalanta",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5741,6 +5958,7 @@
     {
       "id": "bologna",
       "name": "Bologna",
+      "csvName": "Bologna",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5767,6 +5985,7 @@
     {
       "id": "cagliari",
       "name": "Cagliari",
+      "csvName": "Cagliari",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5793,6 +6012,7 @@
     {
       "id": "como",
       "name": "Como",
+      "csvName": "Como",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5819,6 +6039,7 @@
     {
       "id": "fiorentina",
       "name": "Fiorentina",
+      "csvName": "Fiorentina",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5845,6 +6066,7 @@
     {
       "id": "frosinone",
       "name": "Frosinone",
+      "csvName": "Frosinone",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5871,6 +6093,7 @@
     {
       "id": "genoa",
       "name": "Genoa",
+      "csvName": "Genoa",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5897,6 +6120,7 @@
     {
       "id": "inter-milan",
       "name": "Inter Milan",
+      "csvName": "Internazionale",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5923,6 +6147,7 @@
     {
       "id": "juventus",
       "name": "Juventus",
+      "csvName": "Juventus",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5949,6 +6174,7 @@
     {
       "id": "lazio",
       "name": "Lazio",
+      "csvName": "Lazio",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -5975,6 +6201,7 @@
     {
       "id": "lecce",
       "name": "Lecce",
+      "csvName": "Lecce",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6001,6 +6228,7 @@
     {
       "id": "milan",
       "name": "Milan",
+      "csvName": "Milan",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6027,6 +6255,7 @@
     {
       "id": "monza",
       "name": "Monza",
+      "csvName": "Monza",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6053,6 +6282,7 @@
     {
       "id": "napoli",
       "name": "Napoli",
+      "csvName": "Napoli",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6079,6 +6309,7 @@
     {
       "id": "parma",
       "name": "Parma",
+      "csvName": "Parma",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6105,6 +6336,7 @@
     {
       "id": "roma",
       "name": "Roma",
+      "csvName": "Roma",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6131,6 +6363,7 @@
     {
       "id": "sassuolo",
       "name": "Sassuolo",
+      "csvName": "Sassuolo",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6157,6 +6390,7 @@
     {
       "id": "torino",
       "name": "Torino",
+      "csvName": "Torino",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6183,6 +6417,7 @@
     {
       "id": "udinese",
       "name": "Udinese",
+      "csvName": "Udinese",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6209,6 +6444,7 @@
     {
       "id": "venezia",
       "name": "Venezia",
+      "csvName": "Venezia",
       "league": "ita.1",
       "leagueName": "Serie A",
       "division": "D1",
@@ -6235,6 +6471,7 @@
     {
       "id": "aek-athens",
       "name": "AEK Athens",
+      "csvName": "AEK Athens",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6261,6 +6498,7 @@
     {
       "id": "aris",
       "name": "Aris",
+      "csvName": "Aris",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6287,6 +6525,7 @@
     {
       "id": "asteras-tripoli",
       "name": "Asteras Tripoli",
+      "csvName": "Asteras Tripoli",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6313,6 +6552,7 @@
     {
       "id": "atromitos",
       "name": "Atromitos",
+      "csvName": "Atromitos",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6339,6 +6579,7 @@
     {
       "id": "iraklis",
       "name": "Iraklis",
+      "csvName": "Iraklis",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6365,6 +6606,7 @@
     {
       "id": "kalamata",
       "name": "Kalamata",
+      "csvName": "Kalamata",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6391,6 +6633,7 @@
     {
       "id": "kifisia",
       "name": "Kifisia",
+      "csvName": "Kifisia",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6417,6 +6660,7 @@
     {
       "id": "levadiakos",
       "name": "Levadiakos",
+      "csvName": "Levadiakos",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6443,6 +6687,7 @@
     {
       "id": "ofi-crete",
       "name": "OFI Crete",
+      "csvName": "OFI Crete",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6469,6 +6714,7 @@
     {
       "id": "olympiacos",
       "name": "Olympiacos",
+      "csvName": "Olympiacos",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6495,6 +6741,7 @@
     {
       "id": "paok",
       "name": "PAOK",
+      "csvName": "PAOK",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6521,6 +6768,7 @@
     {
       "id": "panathinaikos",
       "name": "Panathinaikos",
+      "csvName": "Panathinaikos",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6547,6 +6795,7 @@
     {
       "id": "panetolikos",
       "name": "Panetolikos",
+      "csvName": "Panetolikos",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6573,6 +6822,7 @@
     {
       "id": "volos-nfc",
       "name": "Volos NFC",
+      "csvName": "Volos NFC",
       "league": "gre.1",
       "leagueName": "Super League (Grèce)",
       "division": "D1",
@@ -6599,6 +6849,7 @@
     {
       "id": "basel",
       "name": "Basel",
+      "csvName": "Basel",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6625,6 +6876,7 @@
     {
       "id": "grasshoppers",
       "name": "Grasshoppers",
+      "csvName": "Grasshoppers",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6651,6 +6903,7 @@
     {
       "id": "lausanne",
       "name": "Lausanne",
+      "csvName": "Lausanne",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6677,6 +6930,7 @@
     {
       "id": "lugano",
       "name": "Lugano",
+      "csvName": "Lugano",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6703,6 +6957,7 @@
     {
       "id": "luzern",
       "name": "Luzern",
+      "csvName": "Luzern",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6729,6 +6984,7 @@
     {
       "id": "servette",
       "name": "Servette",
+      "csvName": "Servette",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6755,6 +7011,7 @@
     {
       "id": "sion",
       "name": "Sion",
+      "csvName": "Sion",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6781,6 +7038,7 @@
     {
       "id": "st-gallen",
       "name": "St. Gallen",
+      "csvName": "St. Gallen",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6807,6 +7065,7 @@
     {
       "id": "thun",
       "name": "Thun",
+      "csvName": "Thun",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6833,6 +7092,7 @@
     {
       "id": "vaduz",
       "name": "Vaduz",
+      "csvName": "Vaduz",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6859,6 +7119,7 @@
     {
       "id": "young-boys",
       "name": "Young Boys",
+      "csvName": "Young Boys",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6885,6 +7146,7 @@
     {
       "id": "zurich",
       "name": "Zurich",
+      "csvName": "Zurich",
       "league": "sui.1",
       "leagueName": "Super League (Suisse)",
       "division": "D1",
@@ -6911,6 +7173,7 @@
     {
       "id": "alanyaspor",
       "name": "Alanyaspor",
+      "csvName": "Alanyaspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -6937,6 +7200,7 @@
     {
       "id": "amedspor",
       "name": "Amedspor",
+      "csvName": "Amedspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -6963,6 +7227,7 @@
     {
       "id": "besiktas",
       "name": "Besiktas",
+      "csvName": "Besiktas",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -6989,6 +7254,7 @@
     {
       "id": "erzurumspor",
       "name": "Erzurumspor",
+      "csvName": "Erzurumspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7015,6 +7281,7 @@
     {
       "id": "eyupspor",
       "name": "Eyüpspor",
+      "csvName": "Eyüpspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7041,6 +7308,7 @@
     {
       "id": "fenerbahce",
       "name": "Fenerbahçe",
+      "csvName": "Fenerbahçe",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7067,6 +7335,7 @@
     {
       "id": "galatasaray",
       "name": "Galatasaray",
+      "csvName": "Galatasaray",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7093,6 +7362,7 @@
     {
       "id": "gaziantep",
       "name": "Gaziantep",
+      "csvName": "Gaziantep",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7119,6 +7389,7 @@
     {
       "id": "genclerbirligi",
       "name": "Gençlerbirligi",
+      "csvName": "Gençlerbirligi",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7145,6 +7416,7 @@
     {
       "id": "goztepe",
       "name": "Göztepe",
+      "csvName": "Göztepe",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7171,6 +7443,7 @@
     {
       "id": "istanbul-basaksehir",
       "name": "Istanbul Basaksehir",
+      "csvName": "Istanbul Basaksehir",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7197,6 +7470,7 @@
     {
       "id": "kasimpasa",
       "name": "Kasimpasa",
+      "csvName": "Kasimpasa",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7223,6 +7497,7 @@
     {
       "id": "kocaelispor",
       "name": "Kocaelispor",
+      "csvName": "Kocaelispor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7249,6 +7524,7 @@
     {
       "id": "konyaspor",
       "name": "Konyaspor",
+      "csvName": "Konyaspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7275,6 +7551,7 @@
     {
       "id": "samsunspor",
       "name": "Samsunspor",
+      "csvName": "Samsunspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7301,6 +7578,7 @@
     {
       "id": "trabzonspor",
       "name": "Trabzonspor",
+      "csvName": "Trabzonspor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7327,6 +7605,7 @@
     {
       "id": "caykur-rizespor",
       "name": "Çaykur Rizespor",
+      "csvName": "Çaykur Rizespor",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
@@ -7353,6 +7632,7 @@
     {
       "id": "corum",
       "name": "Çorum",
+      "csvName": "Çorum",
       "league": "tur.1",
       "leagueName": "Süper Lig",
       "division": "D1",
