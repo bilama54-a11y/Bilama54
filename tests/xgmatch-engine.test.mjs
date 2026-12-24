@@ -44,8 +44,8 @@ test('D = buts par match du championnat = ΣBM ÷ (ΣMJ/2)', () => {
 const lg = { goalsPerMatch: 2.8 };
 const T = (bm, be) => ({ bm, be });
 
-test('OVER 1,5 : C > D, MA + MB > C, MA > C/2, MB > C/2, (EA > C/2 ou EB > C/2)', () => {
-  // A: MA 3, EA 3 ; B: MB 3, EB 1 → C = (3+1)/2 + (3+3)/2 = 5 ; C/2 = 2.5
+test('OVER 1,5 : C > D, MA + MB > C, MA > D/2, MB > D/2, (EA > D/2 ou EB > D/2)', () => {
+  // A: MA 3, EA 3 ; B: MB 3, EB 1 → C = (3+1)/2 + (3+3)/2 = 5 ; D/2 = 1.4 (D = 2.8)
   // C > D (5 > 2.8) ; MA+MB = 6 > 5 ; MA 3 > 2.5 ; MB 3 > 2.5 ; EA 3 > 2.5
   const v = matchVerdict(T(3, 3), T(3, 1), lg);
   assert.equal(v.verdict, 'OVER 1.5');
@@ -83,13 +83,13 @@ test('pas d’UNDER si EA + EB ≥ 2,4 (égalité incluse)', () => {
   assert.notEqual(v.verdict, 'UNDER 3.5');
 });
 
-test('V2 OVER refusé si MB ≤ C/2 (même si les autres conditions sont vraies)', () => {
-  // A: MA 3, EA 3 ; B: MB 1, EB 1 → C = (3+1)/2 + (1+3)/2 = 4 ; C/2 = 2 ; MB 1 ≤ 2 → pas OVER
+test('V2 OVER refusé si MB ≤ D/2 (même si les autres conditions sont vraies)', () => {
+  // A: MA 3, EA 3 ; B: MB 1, EB 1 → C = (3+1)/2 + (1+3)/2 = 4 ; D/2 = 1.4 ; MB 1 ≤ 1.4 → pas OVER
   assert.notEqual(matchVerdict(T(3, 3), T(1, 1), lg).verdict, 'OVER 1.5');
 });
 
-test('V2 OVER refusé si EA ≤ C/2 et EB ≤ C/2', () => {
-  // A: MA 3, EA 1 ; B: MB 3, EB 1 → C = 2 + 2 = 4 ; C/2 = 2 ; EA 1, EB 1 ≤ 2 → pas OVER
+test('V2 OVER refusé si EA ≤ D/2 et EB ≤ D/2', () => {
+  // A: MA 3, EA 1 ; B: MB 3, EB 1 → C = 2 + 2 = 4 ; D/2 = 1.4 ; EA 1, EB 1 ≤ 1.4 → pas OVER
   assert.notEqual(matchVerdict(T(3, 1), T(3, 1), lg).verdict, 'OVER 1.5');
 });
 

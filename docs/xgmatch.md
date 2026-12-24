@@ -30,14 +30,14 @@ Calculs :
 
 | Verdict | Conditions (toutes doivent être vraies) |
 |---|---|
-| **OVER 1,5** | `C > D` · `MA + MB > C` · `MA > C/2` · `MB > C/2` · (`EA > C/2` **ou** `EB > C/2`) |
+| **OVER 1,5** | `C > D` · `MA + MB > C` · `MA > D/2` · `MB > D/2` · (`EA > D/2` **ou** `EB > D/2`) |
 | **UNDER 3,5** | `C < D` · `EA + EB < 2,4` · `EA < 1,3` · `EB < 1,3` · (`MA < 1,3` **ou** `MB < 1,3`) |
 | **AUCUN PARI** | sinon |
 
 Les comparaisons sont strictes (égalité = condition non remplie).
 
 Les conditions V1 (`C > D`, `MA + MB > C`, `C < D`, `EA + EB < 2,4`) ont été conservées ; les
-conditions V2 (`C/2`, `1,3`) s'y ajoutent. Les deux doivent être vraies.
+conditions V2 (`D/2`, `1,3`) s'y ajoutent. Les deux doivent être vraies.
 
 ### Hypothèses de lecture
 

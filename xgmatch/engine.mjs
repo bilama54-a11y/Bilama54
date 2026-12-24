@@ -13,7 +13,7 @@
  *   D = buts marqués dans le championnat ÷ nombre de matchs joués (≈ 2,8 buts/match)
  *
  * Règles :
- *   OVER 1,5  si  C > D, (MA + MB) > C, MA > C/2, MB > C/2 et (EA > C/2 ou EB > C/2)
+ *   OVER 1,5  si  C > D, (MA + MB) > C, MA > D/2, MB > D/2 et (EA > D/2 ou EB > D/2)
  *   UNDER 3,5 si  C < D, (EA + EB) < 2,4, EA < 1,3, EB < 1,3 et (MA < 1,3 ou MB < 1,3)
  *   sinon     AUCUN PARI
  */
@@ -96,7 +96,7 @@ export function matchVerdict(a, b, lg) {
   if (!a || !b || !lg) return null;
   const C = expectedAverage(a, b);
   const D = lg.goalsPerMatch;
-  const half = C / 2;
+  const half = D / 2;               // seuil V2 : moyenne du championnat ÷ 2
   const sumMF = a.bm + b.bm;          // MA + MB
   const sumEC = a.be + b.be;          // EA + EB
 
@@ -104,9 +104,9 @@ export function matchVerdict(a, b, lg) {
   const overA = C > D + EPS;                      // C > D
   const overB = sumMF > C + EPS;                  // MA + MB > C
   // OVER 1,5 — V2
-  const ov2MA = a.bm > half + EPS;                // MA > C/2
-  const ov2MB = b.bm > half + EPS;                // MB > C/2
-  const ov2E = a.be > half + EPS || b.be > half + EPS;  // EA > C/2 ou EB > C/2
+  const ov2MA = a.bm > half + EPS;                // MA > D/2
+  const ov2MB = b.bm > half + EPS;                // MB > D/2
+  const ov2E = a.be > half + EPS || b.be > half + EPS;  // EA > D/2 ou EB > D/2
 
   // UNDER 3,5 — V1 (conservée)
   const underA = C < D - EPS;                     // C < D
@@ -135,9 +135,9 @@ export function matchVerdict(a, b, lg) {
       over: [
         { label: 'C > D (moyenne du championnat)', ok: overA, left: C, right: D },
         { label: 'MA + MB > C', ok: overB, left: sumMF, right: C },
-        { label: 'MA > C/2', ok: ov2MA, left: a.bm, right: half },
-        { label: 'MB > C/2', ok: ov2MB, left: b.bm, right: half },
-        { label: 'EA > C/2 ou EB > C/2', ok: ov2E, left: Math.max(a.be, b.be), right: half },
+        { label: 'MA > D/2', ok: ov2MA, left: a.bm, right: half },
+        { label: 'MB > D/2', ok: ov2MB, left: b.bm, right: half },
+        { label: 'EA > D/2 ou EB > D/2', ok: ov2E, left: Math.max(a.be, b.be), right: half },
       ],
       under: [
         { label: 'C < D (moyenne du championnat)', ok: underA, left: C, right: D },
