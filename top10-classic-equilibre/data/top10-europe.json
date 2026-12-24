@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-23T05:57:45Z",
+  "updatedAt": "2026-12-24T05:59:59Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -99,9 +99,9 @@
       "name": "Super League (Grèce)",
       "country": "Grèce",
       "teamsCount": 14,
-      "matchesPlayed": 104,
+      "matchesPlayed": 105,
       "totalCleanSheets": 59,
-      "csPerMatch": 0.5673,
+      "csPerMatch": 0.5619,
       "source": "open-matchday"
     },
     "swe.1": {
@@ -4600,13 +4600,13 @@
       "name": "AEK Athens",
       "csvName": "AEK Athens",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 10,
-      "d": 3,
+      "d": 4,
       "l": 1,
-      "gf": 34,
-      "ga": 8,
-      "pts": 33,
+      "gf": 35,
+      "ga": 9,
+      "pts": 34,
       "cs": 8,
       "home": {
         "mp": 7,
@@ -4619,52 +4619,16 @@
         "cs": 5
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 3,
-        "d": 3,
+        "d": 4,
         "l": 1,
-        "gf": 8,
-        "ga": 5,
+        "gf": 9,
+        "ga": 6,
         "pts": 0,
         "cs": 3
       },
-      "form": "WWWWD"
-    },
-    {
-      "id": "olympiacos",
-      "league": "gre.1",
-      "name": "Olympiacos",
-      "csvName": "Olympiacos",
-      "rank": null,
-      "mp": 14,
-      "w": 11,
-      "d": 2,
-      "l": 1,
-      "gf": 30,
-      "ga": 8,
-      "pts": 35,
-      "cs": 8,
-      "home": {
-        "mp": 7,
-        "w": 5,
-        "d": 1,
-        "l": 1,
-        "gf": 18,
-        "ga": 4,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 7,
-        "w": 6,
-        "d": 1,
-        "l": 0,
-        "gf": 12,
-        "ga": 4,
-        "pts": 0,
-        "cs": 4
-      },
-      "form": "DWWWW"
+      "form": "WWWDD"
     },
     {
       "id": "ofi-crete",
@@ -4701,6 +4665,42 @@
         "cs": 2
       },
       "form": "LWWDW"
+    },
+    {
+      "id": "olympiacos",
+      "league": "gre.1",
+      "name": "Olympiacos",
+      "csvName": "Olympiacos",
+      "rank": null,
+      "mp": 15,
+      "w": 11,
+      "d": 3,
+      "l": 1,
+      "gf": 31,
+      "ga": 9,
+      "pts": 36,
+      "cs": 8,
+      "home": {
+        "mp": 8,
+        "w": 5,
+        "d": 2,
+        "l": 1,
+        "gf": 19,
+        "ga": 5,
+        "pts": 0,
+        "cs": 4
+      },
+      "away": {
+        "mp": 7,
+        "w": 6,
+        "d": 1,
+        "l": 0,
+        "gf": 12,
+        "ga": 4,
+        "pts": 0,
+        "cs": 4
+      },
+      "form": "WWWWD"
     },
     {
       "id": "panathinaikos",
@@ -10249,17 +10249,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-23",
-      "time": "19:00",
-      "round": "J16",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "Olympiacos",
-      "away": "AEK Athens",
-      "homeId": "olympiacos",
-      "awayId": "aek-athens"
-    },
-    {
       "date": "2026-12-26",
       "time": "13:30",
       "round": "J17",
@@ -11314,6 +11303,39 @@
       "away": "Man City",
       "homeId": "leeds",
       "awayId": "manchester-city"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "18:30",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Sassuolo",
+      "away": "Udinese",
+      "homeId": "sassuolo",
+      "awayId": "udinese"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:45",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Napoli",
+      "away": "Cagliari",
+      "homeId": "napoli",
+      "awayId": "cagliari"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "21:00",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Man Utd",
+      "away": "Newcastle",
+      "homeId": "man-utd",
+      "awayId": "newcastle"
     }
   ]
 }
