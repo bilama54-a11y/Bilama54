@@ -16,7 +16,7 @@ et permet de **choisir manuellement** un match (championnat → équipe A → é
 | D1 (15) | Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Pro League, Süper Lig, Chance Liga, Super League (Grèce), Bundesliga (Autriche), Ekstraklasa, Premier Liga (Russie), Super League (Suisse) |
 | D2 (6) | Championship (Angleterre), 2. Bundesliga (Allemagne), Liga 2 (Espagne), Ligue 2 (France), Serie B (Italie), **Eerste Divisie (Pays-Bas)** |
 
-## Les règles
+## Les règles (V2)
 
 Pour chaque équipe, par match :
 
@@ -28,22 +28,23 @@ Calculs :
 - **C** (moyenne de buts attendus du match) = `(MA + EB)/2 + (MB + EA)/2`
 - **D** (moyenne de buts du championnat) = total des buts marqués ÷ nombre de matchs joués (≈ 2,8)
 
-| Verdict | Conditions (les deux doivent être vraies) |
+| Verdict | Conditions (toutes doivent être vraies) |
 |---|---|
-| **OVER 1,5** | `C > D` **et** `MA + MB > C` |
-| **UNDER 3,5** | `C < D` **et** `EA + EB < 2,4` |
+| **OVER 1,5** | `C > D` · `MA + MB > C` · `MA > C/2` · `MB > C/2` · (`EA > C/2` **ou** `EB > C/2`) |
+| **UNDER 3,5** | `C < D` · `EA + EB < 2,4` · `EA < 1,3` · `EB < 1,3` · (`MA < 1,3` **ou** `MB < 1,3`) |
 | **AUCUN PARI** | sinon |
 
-Les comparaisons sont strictes (égalité = condition non remplie). Le seuil 2,4 de la règle UNDER est
-fixe, comme indiqué dans la demande.
+Les comparaisons sont strictes (égalité = condition non remplie).
+
+Les conditions V1 (`C > D`, `MA + MB > C`, `C < D`, `EA + EB < 2,4`) ont été conservées ; les
+conditions V2 (`C/2`, `1,3`) s'y ajoutent. Les deux doivent être vraies.
 
 ### Hypothèses de lecture
 
-- La formule de C est lue comme `(MA+EB)/2 + (MB+EA)/2`, moyenne des deux croisements. La parenthèse
-  de la demande était ambiguë ; la lecture littérale `MA+EB + (MB+EA)/2` ne serait pas symétrique.
-- D est exprimée en buts **par match** (≈ 2,8), donc sur la même échelle que C (somme de deux demi-termes).
+- La formule de C est lue comme `(MA+EB)/2 + (MB+EA)/2`, moyenne des deux croisements.
+- D est exprimée en buts **par match** (≈ 2,8), sur la même échelle que C.
 
-Sur les 165 affiches de la saison 2026-27 : **65 signaux, dont 38 OVER 1,5 et 27 UNDER 3,5**.
+Sur les 165 affiches de la saison 2026-27 : **12 signaux, dont 5 OVER 1,5 et 7 UNDER 3,5** (V2).
 
 ## Données et mise à jour
 

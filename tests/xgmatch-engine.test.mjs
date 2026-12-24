@@ -44,9 +44,10 @@ test('D = buts par match du championnat = ΣBM ÷ (ΣMJ/2)', () => {
 const lg = { goalsPerMatch: 2.8 };
 const T = (bm, be) => ({ bm, be });
 
-test('OVER 1,5 : C > D ET MA + MB > C', () => {
-  // C = (3+1)/2 + (3+1)/2 = 4 > 2.8 ; MA+MB = 6 > 4 → OVER
-  const v = matchVerdict(T(3, 1), T(3, 1), lg);
+test('OVER 1,5 : C > D, MA + MB > C, MA > C/2, MB > C/2, (EA > C/2 ou EB > C/2)', () => {
+  // A: MA 3, EA 3 ; B: MB 3, EB 1 → C = (3+1)/2 + (3+3)/2 = 5 ; C/2 = 2.5
+  // C > D (5 > 2.8) ; MA+MB = 6 > 5 ; MA 3 > 2.5 ; MB 3 > 2.5 ; EA 3 > 2.5
+  const v = matchVerdict(T(3, 3), T(3, 1), lg);
   assert.equal(v.verdict, 'OVER 1.5');
   assert.equal(v.market, 'over');
 });
@@ -66,10 +67,11 @@ test('pas d’OVER si MA + MB ≤ C', () => {
   assert.notEqual(v.verdict, 'OVER 1.5');
 });
 
-test('UNDER 3,5 : C < D ET EA + EB < 2,4', () => {
+test('UNDER 3,5 : C < D, EA + EB < 2,4, EA < 1,3, EB < 1,3, (MA < 1,3 ou MB < 1,3)', () => {
   assert.equal(UNDER_SUM_MAX, 2.4);
-  // A: MA 1.5, EA 0.8 ; B: MB 1.5, EB 0.8 → C = (1.5+0.8)/2*2 = 2.3 < 2.8 ; EA+EB = 1.6 < 2.4 → UNDER
-  const v = matchVerdict(T(1.5, 0.8), T(1.5, 0.8), lg);
+  // A: MA 1.0, EA 0.8 ; B: MB 1.2, EB 0.9 → C = 0.95 + 1.0 = 1.95 < 2.8 ; EA+EB = 1.7 < 2.4 ;
+  // EA 0.8 < 1.3 ; EB 0.9 < 1.3 ; MA 1.0 < 1.3
+  const v = matchVerdict(T(1.0, 0.8), T(1.2, 0.9), lg);
   assert.equal(v.verdict, 'UNDER 3.5');
   assert.equal(v.market, 'under');
 });
@@ -79,6 +81,26 @@ test('pas d’UNDER si EA + EB ≥ 2,4 (égalité incluse)', () => {
   const v = matchVerdict(T(1, 1.2), T(1, 1.2), lg);
   assert.equal(v.conditions.under[1].ok, false);
   assert.notEqual(v.verdict, 'UNDER 3.5');
+});
+
+test('V2 OVER refusé si MB ≤ C/2 (même si les autres conditions sont vraies)', () => {
+  // A: MA 3, EA 3 ; B: MB 1, EB 1 → C = (3+1)/2 + (1+3)/2 = 4 ; C/2 = 2 ; MB 1 ≤ 2 → pas OVER
+  assert.notEqual(matchVerdict(T(3, 3), T(1, 1), lg).verdict, 'OVER 1.5');
+});
+
+test('V2 OVER refusé si EA ≤ C/2 et EB ≤ C/2', () => {
+  // A: MA 3, EA 1 ; B: MB 3, EB 1 → C = 2 + 2 = 4 ; C/2 = 2 ; EA 1, EB 1 ≤ 2 → pas OVER
+  assert.notEqual(matchVerdict(T(3, 1), T(3, 1), lg).verdict, 'OVER 1.5');
+});
+
+test('V2 UNDER refusé si EA ≥ 1,3', () => {
+  // A: MA 1.0, EA 1.4 ; B: MB 1.0, EB 0.5 → C = (1+0.5)/2 + (1+1.4)/2 = 1.95 < 2.8 ; EA+EB = 1.9 < 2.4 ; EA 1.4 ≥ 1.3 → pas UNDER
+  assert.notEqual(matchVerdict(T(1.0, 1.4), T(1.0, 0.5), lg).verdict, 'UNDER 3.5');
+});
+
+test('V2 UNDER refusé si MA ≥ 1,3 et MB ≥ 1,3', () => {
+  // A: MA 1.5, EA 0.5 ; B: MB 1.5, EB 0.5 → C = 1.0 + 1.0 = 2.0 < 2.8 ; EA+EB = 1.0 ; EA, EB < 1.3 ; MA, MB ≥ 1.3 → pas UNDER
+  assert.notEqual(matchVerdict(T(1.5, 0.5), T(1.5, 0.5), lg).verdict, 'UNDER 3.5');
 });
 
 test('OVER et UNDER ne sont jamais vrais ensemble', () => {
