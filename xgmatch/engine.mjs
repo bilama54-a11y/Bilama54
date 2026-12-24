@@ -1,21 +1,21 @@
-/* XGMatch — moteur des conditions « buts attendus ».
+/* XGMatch — moteur des conditions « moyenne de buts attendus ».
  *
- * Définitions (saison en cours, par équipe) :
+ * Définitions (saison en cours, par équipe et par match) :
  *   BM = buts marqués par match   = GF / MJ
  *   BE = buts encaissés par match = GA / MJ
+ *   E  = moyenne de buts attendus d'une équipe = (BM + BE) / 2
  *
- * Référence du championnat :
- *   μ_équipe  = Σ GF ÷ Σ MJ            (buts par équipe et par match)
- *   μ_champ   = 2 × μ_équipe            (buts attendus par match dans le championnat)
+ * Moyenne du championnat :
+ *   μ_champ = moyenne des E de toutes les équipes du championnat
  *
- * Buts attendus du match (A contre B) :
- *   λ = (BM_A + BE_B)/2 + (BM_B + BE_A)/2
+ * Moyenne de buts attendus du match (A contre B) :
+ *   MA = (E_A + E_B) / 2
  *
- * Règle OVER 1,5 :  λ > μ_champ   ET   (BM_A + BM_B) > λ
- * Règle UNDER 3,5 : λ < μ_champ   ET   (BE_A + BE_B) < λ
+ * Règle OVER 1,5 :  MA > μ_champ   ET   (BM_A + BM_B) > MA
+ * Règle UNDER 3,5 : MA < μ_champ   ET   (BE_A + BE_B) < MA
  *
  * Si les deux conditions d'OVER sont réunies → on joue OVER 1,5.
- * Les deux branches s'excluent mutuellement (λ ne peut être à la fois > et < μ_champ).
+ * Les branches OVER et UNDER s'excluent (MA ne peut être à la fois > et < μ_champ).
  * Sinon → AUCUN PARI.
  */
 
@@ -46,28 +46,13 @@ export const LEAGUES = [
 export const LEAGUE_SLUGS = new Set(LEAGUES.map(l => l.slug));
 const EPS = 1e-9;
 
-/* Statistiques d'un championnat : μ_équipe et μ_champ (buts par match). */
-export function leagueStats(data, slug) {
-  const meta = LEAGUES.find(l => l.slug === slug);
-  const teams = Array.isArray(data.teams) ? data.teams : Object.values(data.teams || {});
-  const pool = teams.filter(t => t.league === slug && t.mp > 0);
-  if (!meta || pool.length === 0) return null;
-  const totalGF = pool.reduce((s, t) => s + t.gf, 0);
-  const totalMP = pool.reduce((s, t) => s + t.mp, 0);
-  const mu = totalGF / totalMP;                 // buts / équipe / match
-  return {
-    ...meta,
-    teams: pool.length,
-    totalGF,
-    totalMP,
-    mu,
-    matchAvg: 2 * mu,                           // buts attendus par match (référence μ_champ)
-  };
-}
+const allTeams = (data) => (Array.isArray(data.teams) ? data.teams : Object.values(data.teams || {}));
 
-/* Profil d'une équipe : BM, BE par match (MJ > 0 requis). */
+/* Profil d'une équipe : BM, BE et E = (BM + BE) / 2 (MJ > 0 requis). */
 export function teamProfile(team) {
   if (!team || !(team.mp > 0)) return null;
+  const bm = team.gf / team.mp;
+  const be = team.ga / team.mp;
   return {
     id: team.id,
     name: team.name,
@@ -75,28 +60,45 @@ export function teamProfile(team) {
     mp: team.mp,
     gf: team.gf,
     ga: team.ga,
-    bm: team.gf / team.mp,
-    be: team.ga / team.mp,
+    bm,
+    be,
+    e: (bm + be) / 2,
   };
 }
 
-/* Buts attendus du match λ à partir des deux profils. */
-export function expectedGoals(a, b) {
-  return (a.bm + b.be) / 2 + (b.bm + a.be) / 2;
+/* Statistiques d'un championnat : μ_champ = moyenne des E des équipes. */
+export function leagueStats(data, slug) {
+  const meta = LEAGUES.find(l => l.slug === slug);
+  const pool = allTeams(data).filter(t => t.league === slug && t.mp > 0);
+  if (!meta || pool.length === 0) return null;
+  const profiles = pool.map(teamProfile);
+  const mu = profiles.reduce((s, p) => s + p.e, 0) / profiles.length;
+  return {
+    ...meta,
+    teams: pool.length,
+    totalGF: pool.reduce((s, t) => s + t.gf, 0),
+    totalMP: pool.reduce((s, t) => s + t.mp, 0),
+    mu,
+  };
+}
+
+/* Moyenne de buts attendus du match : MA = (E_A + E_B) / 2. */
+export function matchAverage(a, b) {
+  return (a.e + b.e) / 2;
 }
 
 /* Verdict d'un match A (domicile) contre B (extérieur) dans un championnat donné. */
 export function matchVerdict(a, b, lg) {
   if (!a || !b || !lg) return null;
-  const lambda = expectedGoals(a, b);
-  const ref = lg.matchAvg;
+  const ma = matchAverage(a, b);
+  const ref = lg.mu;
   const sumBM = a.bm + b.bm;
   const sumBE = a.be + b.be;
 
-  const overA = lambda > ref + EPS;                 // λ > μ_champ
-  const overB = sumBM > lambda + EPS;               // Σ BM > λ
-  const underA = lambda < ref - EPS;                // λ < μ_champ
-  const underB = sumBE < lambda - EPS;              // Σ BE < λ
+  const overA = ma > ref + EPS;          // MA > μ_champ
+  const overB = sumBM > ma + EPS;        // BM_A + BM_B > MA
+  const underA = ma < ref - EPS;         // MA < μ_champ
+  const underB = sumBE < ma - EPS;       // BE_A + BE_B < MA
 
   let verdict = 'AUCUN PARI';
   let market = null;
@@ -105,20 +107,20 @@ export function matchVerdict(a, b, lg) {
 
   return {
     verdict,
-    market,                                          // 'over' | 'under' | null
-    lambda,
-    matchAvg: ref,
+    market,
+    ma,
+    ref,
     mu: lg.mu,
     sumBM,
     sumBE,
     conditions: {
       over: [
-        { label: 'λ > moyenne du championnat', ok: overA, left: lambda, right: ref },
-        { label: 'BM(A) + BM(B) > λ', ok: overB, left: sumBM, right: lambda },
+        { label: 'MA > moyenne du championnat', ok: overA, left: ma, right: ref },
+        { label: 'ΣBM (A+B) > MA', ok: overB, left: sumBM, right: ma },
       ],
       under: [
-        { label: 'λ < moyenne du championnat', ok: underA, left: lambda, right: ref },
-        { label: 'BE(A) + BE(B) < λ', ok: underB, left: sumBE, right: lambda },
+        { label: 'MA < moyenne du championnat', ok: underA, left: ma, right: ref },
+        { label: 'ΣBE (A+B) < MA', ok: underB, left: sumBE, right: ma },
       ],
     },
   };
@@ -126,17 +128,13 @@ export function matchVerdict(a, b, lg) {
 
 /* Liste des équipes d'un championnat, triées par nom. */
 export function teamsOf(data, slug) {
-  const teams = Array.isArray(data.teams) ? data.teams : Object.values(data.teams || {});
-  return teams.filter(t => t.league === slug && t.mp > 0)
+  return allTeams(data).filter(t => t.league === slug && t.mp > 0)
     .sort((x, y) => x.name.localeCompare(y.name, 'fr'));
 }
 
 /* Détection automatique : toutes les affiches à venir qui respectent une règle. */
 export function detectMatches(data, { league = '' } = {}) {
-  const teamsById = {};
-  for (const t of (Array.isArray(data.teams) ? data.teams : Object.values(data.teams || {}))) {
-    teamsById[t.id] = t;
-  }
+  const teamsById = Object.fromEntries(allTeams(data).map(t => [t.id, t]));
   const lgCache = {};
   const out = [];
   for (const f of data.fixtures || []) {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LEAGUES, LEAGUE_SLUGS, leagueStats, teamProfile, expectedGoals, matchVerdict, detectMatches } from '../xgmatch/engine.mjs';
+import { LEAGUES, LEAGUE_SLUGS, leagueStats, teamProfile, matchAverage, matchVerdict, detectMatches } from '../xgmatch/engine.mjs';
 import { FALLBACK_DATA } from '../xgmatch/fallback.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/xgmatch-europe.json', import.meta.url), 'utf8'));
@@ -24,69 +24,74 @@ test('l’instantané hors-ligne couvre les 21 championnats', () => {
   assert.ok(FALLBACK_DATA.fixtures.length > 0);
 });
 
-/* ---------- μ du championnat ---------- */
-test('μ = ΣBM ÷ ΣMJ et référence de match = 2μ', () => {
-  const lg = leagueStats(data, 'eng.1');
-  assert.ok(Math.abs(lg.mu - lg.totalGF / lg.totalMP) < 1e-12);
-  assert.ok(Math.abs(lg.matchAvg - 2 * lg.mu) < 1e-12);
-  assert.ok(lg.mu > 1 && lg.mu < 2.5, `μ plausible : ${lg.mu}`);
+/* ---------- profils et moyenne de buts attendus ---------- */
+test('profil : BM, BE par match et E = (BM + BE) / 2', () => {
+  const p = teamProfile({ id: 'x', name: 'X', league: 'eng.1', mp: 10, gf: 15, ga: 11 });
+  assert.equal(p.bm, 1.5);
+  assert.equal(p.be, 1.1);
+  assert.ok(Math.abs(p.e - 1.3) < 1e-12);
+  assert.equal(teamProfile({ mp: 0, gf: 0, ga: 0 }), null);
 });
 
-/* ---------- λ ---------- */
-test('λ = (BM_A + BE_B)/2 + (BM_B + BE_A)/2', () => {
-  const a = { bm: 2, be: 1 }, b = { bm: 1, be: 3 };
-  // (2+3)/2 + (1+1)/2 = 2.5 + 1 = 3.5
-  assert.equal(expectedGoals(a, b), 3.5);
+test('MA = (E_A + E_B) / 2 = ((BM_A+BE_A) + (BM_B+BE_B)) / 4', () => {
+  const a = { bm: 2, be: 1, e: 1.5 }, b = { bm: 1, be: 3, e: 2 };
+  assert.equal(matchAverage(a, b), 1.75);
+});
+
+test('μ_champ = moyenne des E des équipes (= ΣBM ÷ ΣMJ, car ΣBM = ΣBE)', () => {
+  const lg = leagueStats(data, 'eng.1');
+  assert.ok(Math.abs(lg.mu - lg.totalGF / lg.totalMP) < 1e-9, 'μ = ΣBM / ΣMJ');
+  assert.ok(lg.mu > 0.8 && lg.mu < 2.2, `μ plausible : ${lg.mu}`);
 });
 
 /* ---------- règle OVER 1,5 ---------- */
-const lg = { mu: 1.5, matchAvg: 3.0 };
-const T = (bm, be) => ({ bm, be });
+const lg = { mu: 1.5 };
+const T = (bm, be) => ({ bm, be, e: (bm + be) / 2 });
 
-test('OVER 1,5 : λ > μ_champ ET ΣBM > λ', () => {
-  // A: BM 2.0 BE 1.0 ; B: BM 2.0 BE 1.0 → λ = (2+1)/2*2 = 3.0 (= μ_champ, pas >)
-  assert.equal(matchVerdict(T(2, 1), T(2, 1), lg).verdict, 'AUCUN PARI');
-  // A: BM 2.4 BE 1.0 ; B: BM 2.0 BE 1.0 → λ = (2.4+1)/2 + (2+1)/2 = 1.7+1.5 = 3.2 > 3.0 ; ΣBM 4.4 > 3.2 ✔
-  const v = matchVerdict(T(2.4, 1), T(2, 1), lg);
+test('OVER 1,5 : MA > μ_champ ET ΣBM > MA', () => {
+  // E_A = 2.0, E_B = 1.5 → MA = 1.75 > 1.5 ; ΣBM = 4.4 > 1.75 → OVER
+  const v = matchVerdict(T(2.4, 1.6), T(2, 1), lg);
   assert.equal(v.verdict, 'OVER 1.5');
   assert.equal(v.market, 'over');
 });
 
-test('OVER refusé si ΣBM ≤ λ même avec λ > μ_champ', () => {
-  // A: BM 1.0 BE 2.5 ; B: BM 1.0 BE 2.5 → λ = (1+2.5)/2*2 = 3.5 > 3.0 ; ΣBM 2 ≤ 3.5 → pas OVER
-  // Vérifie aussi que l'UNDER n'est pas déclenché (λ > μ)
-  const v = matchVerdict(T(1, 2.5), T(1, 2.5), lg);
+test('pas d’OVER si MA ≤ μ_champ (égalité incluse)', () => {
+  // E_A = E_B = 1.5 → MA = 1.5 = μ : strictement non
+  const v = matchVerdict(T(2, 1), T(2, 1), lg);
+  assert.equal(v.verdict, 'AUCUN PARI');
+  assert.equal(v.conditions.over[0].ok, false);
+});
+
+test('pas d’OVER si ΣBM ≤ MA, même avec MA > μ_champ', () => {
+  // E = 2.75 chacun → MA = 2.75 > 1.5 ; ΣBM = 1 ≤ 2.75 → pas OVER ; ΣBE = 6 > 2.75 → pas UNDER
+  const v = matchVerdict(T(0.5, 5), T(0.5, 5), lg);
   assert.equal(v.verdict, 'AUCUN PARI');
   assert.equal(v.conditions.over[0].ok, true);
   assert.equal(v.conditions.over[1].ok, false);
 });
 
 /* ---------- règle UNDER 3,5 ---------- */
-test('UNDER 3,5 : λ < μ_champ ET ΣBE < λ', () => {
-  // A: BM 1.0 BE 1.0 ; B: BM 1.0 BE 1.0 → λ = 2.0 < 3.0 ; ΣBE 2.0 < 2.0 ? non (égalité)
-  assert.equal(matchVerdict(T(1, 1), T(1, 1), lg).verdict, 'AUCUN PARI');
-  // A: BM 1.0 BE 0.8 ; B: BM 1.2 BE 0.9 → λ = (1+0.9)/2 + (1.2+0.8)/2 = 0.95+1.0 = 1.95 < 3.0 ; ΣBE 1.7 < 1.95 ✔
-  const v = matchVerdict(T(1, 0.8), T(1.2, 0.9), lg);
+test('UNDER 3,5 : MA < μ_champ ET ΣBE < MA', () => {
+  // E_A = E_B = 1.1 → MA = 1.1 < 1.5 ; ΣBE = 0.4 < 1.1 → UNDER
+  const v = matchVerdict(T(2, 0.2), T(2, 0.2), lg);
   assert.equal(v.verdict, 'UNDER 3.5');
   assert.equal(v.market, 'under');
 });
 
-test('OVER et UNDER ne peuvent pas être vrais en même temps', () => {
-  for (const [a, b] of [[T(3, 0.5), T(3, 0.5)], [T(0.2, 3), T(0.2, 3)], [T(1.5, 1.5), T(1.5, 1.5)]]) {
+test('pas d’UNDER si ΣBE ≥ MA', () => {
+  // E = 1.0 chacun → MA = 1.0 < 1.5 ; ΣBE = 1.0 ≥ 1.0 → pas UNDER
+  assert.equal(matchVerdict(T(1, 1), T(1, 1), lg).verdict, 'AUCUN PARI');
+});
+
+test('OVER et UNDER ne sont jamais vrais ensemble', () => {
+  for (const [a, b] of [[T(3, 0.5), T(3, 0.5)], [T(0.2, 3), T(0.2, 3)], [T(1.5, 1.5), T(1.5, 1.5)], [T(2, 0.2), T(2, 0.2)]]) {
     const v = matchVerdict(a, b, lg);
     assert.ok(!(v.conditions.over.every(c => c.ok) && v.conditions.under.every(c => c.ok)));
   }
 });
 
-test('profils : BM/BE = buts par match ; équipe sans match → null', () => {
-  const p = teamProfile({ id: 'x', name: 'X', league: 'eng.1', mp: 10, gf: 15, ga: 12 });
-  assert.equal(p.bm, 1.5);
-  assert.equal(p.be, 1.2);
-  assert.equal(teamProfile({ mp: 0, gf: 0, ga: 0 }), null);
-});
-
 /* ---------- détection automatique sur les vraies données ---------- */
-test('détection automatique : chaque signal respecte la règle et tous les championnats sont traités', () => {
+test('détection automatique : chaque signal respecte la règle et chaque affiche est identifiée', () => {
   const sig = detectMatches(data);
   for (const m of sig) {
     assert.ok(m.market === 'over' || m.market === 'under');
@@ -94,7 +99,6 @@ test('détection automatique : chaque signal respecte la règle et tous les cham
     if (m.market === 'under') assert.equal(m.verdict, 'UNDER 3.5');
     assert.ok(LEAGUE_SLUGS.has(m.fixture.league));
   }
-  // chaque affiche doit pouvoir être évaluée (ses équipes existent)
   const teamIds = new Set(data.teams.map(t => t.id));
   const missing = data.fixtures.filter(f => !teamIds.has(f.homeId) || !teamIds.has(f.awayId));
   assert.equal(missing.length, 0, 'affiches sans équipe identifiée');

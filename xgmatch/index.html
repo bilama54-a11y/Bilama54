@@ -17,7 +17,7 @@
       <span class="brand-mark" aria-hidden="true">◎</span>
       <div class="brand-text">
         <h1>XGMatch</h1>
-        <p>Matchs qui respectent les conditions buts attendus · 21 championnats</p>
+        <p>Matchs qui respectent les conditions moyenne de buts attendus · 21 championnats</p>
       </div>
     </div>
     <button id="installBtn" class="ghost-btn" type="button" hidden>Installer</button>
@@ -60,7 +60,7 @@
 
     <!-- ============ CHAMPIONNATS (μ) ============ -->
     <section id="tab-ligues" class="panel" role="tabpanel">
-      <p class="hint">μ = Σ buts marqués ÷ Σ matchs joués (buts par équipe et par match). Les buts attendus par match du championnat valent 2 × μ : c'est la référence μ_champ utilisée par les deux règles.</p>
+      <p class="hint">μ_champ = moyenne, sur toutes les équipes du championnat, de (BM + BE) ÷ 2 — BM = buts marqués par match, BE = buts encaissés par match. C'est la référence utilisée par les deux règles.</p>
       <div id="leaguesList" class="cards"></div>
     </section>
   </main>

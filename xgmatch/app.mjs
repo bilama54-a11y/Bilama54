@@ -67,8 +67,8 @@ function matchCard(m) {
     <h3>${esc(f.home)} <span class="vs">vs</span> ${esc(f.away)}</h3>
     <div class="sig-league">${esc(f.leagueName || m.league.name)} · ${esc(m.league.country)}</div>
     <div class="stats">
-      <div><span class="stat-v">${f2(m.lambda)}</span><span class="stat-l">λ buts attendus</span></div>
-      <div><span class="stat-v">${f2(m.matchAvg)}</span><span class="stat-l">moy. championnat</span></div>
+      <div><span class="stat-v">${f2(m.ma)}</span><span class="stat-l">MA buts attendus du match</span></div>
+      <div><span class="stat-v">${f2(m.ref)}</span><span class="stat-l">μ moy. championnat</span></div>
       <div><span class="stat-v">${f2(m.sumBM)}</span><span class="stat-l">ΣBM (A+B)</span></div>
       <div><span class="stat-v">${f2(m.sumBE)}</span><span class="stat-l">ΣBE (A+B)</span></div>
     </div>
@@ -120,13 +120,13 @@ function renderManualVerdict() {
     <h3>${esc(pa.name)} <span class="vs">vs</span> ${esc(pb.name)}</h3>
     <p class="prob">${msg}</p>
     <div class="stats">
-      <div><span class="stat-v">${f2(v.lambda)}</span><span class="stat-l">λ buts attendus du match</span></div>
-      <div><span class="stat-v">${f2(v.matchAvg)}</span><span class="stat-l">moy. buts/match championnat</span></div>
+      <div><span class="stat-v">${f2(v.ma)}</span><span class="stat-l">MA buts attendus du match</span></div>
+      <div><span class="stat-v">${f2(v.ref)}</span><span class="stat-l">μ moy. championnat</span></div>
       <div><span class="stat-v">${f2(pa.bm)} / ${f2(pa.be)}</span><span class="stat-l">${esc(pa.name)} BM / BE</span></div>
       <div><span class="stat-v">${f2(pb.bm)} / ${f2(pb.be)}</span><span class="stat-l">${esc(pb.name)} BM / BE</span></div>
     </div>
     ${condHtml(v)}
-    <p class="muted">λ = (BM_A + BE_B)/2 + (BM_B + BE_A)/2 · BM/BE = buts marqués/encaissés par match.</p>
+    <p class="muted">E = (BM + BE)/2 par équipe · MA = (E_A + E_B)/2 · BM/BE = buts marqués/encaissés par match.</p>
   </article>`;
 }
 
@@ -139,8 +139,7 @@ function renderLeagues() {
       <div class="sig-head"><h3>${esc(l.name)}</h3><span class="chip ${l.tier === 'D1' ? 'd1' : 'd2'}">${l.tier}</span></div>
       <div class="sig-league">${esc(l.country)} · ${s.teams} équipes</div>
       <div class="stats">
-        <div><span class="stat-v">${f2(s.mu)}</span><span class="stat-l">μ buts / équipe / match</span></div>
-        <div><span class="stat-v">${f2(s.matchAvg)}</span><span class="stat-l">buts attendus / match</span></div>
+        <div><span class="stat-v">${f2(s.mu)}</span><span class="stat-l">μ = moy. (BM+BE)/2</span></div>
         <div><span class="stat-v">${s.totalGF}</span><span class="stat-l">buts marqués</span></div>
       </div></article>`;
   }).join('');

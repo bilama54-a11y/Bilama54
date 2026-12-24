@@ -7,7 +7,7 @@ et permet de **choisir manuellement** un match (championnat → équipe A → é
 - APK Android : Release `apk-xgmatch-v1.0.0` et branche `apk-dist-xgmatch`
 - Code : [`xgmatch/`](../xgmatch) (interface + moteur), [`android-xgmatch/`](../android-xgmatch)
   (coquille WebView), [`scripts/update_xgmatch_data.py`](../scripts/update_xgmatch_data.py) (collecteur),
-  [`tests/xgmatch-engine.test.mjs`](../tests/xgmatch-engine.test.mjs) (10 tests)
+  [`tests/xgmatch-engine.test.mjs`](../tests/xgmatch-engine.test.mjs) (12 tests)
 
 ## Couverture : 21 championnats
 
@@ -18,26 +18,31 @@ et permet de **choisir manuellement** un match (championnat → équipe A → é
 
 ## Les règles
 
-Notations : **BM** = buts marqués par match, **BE** = buts encaissés par match (GF/MJ et GA/MJ).
+Notations (par équipe, par match) : **BM** = buts marqués (GF/MJ), **BE** = buts encaissés (GA/MJ),
+**E** = (BM + BE) / 2.
 
-- **Buts attendus du match** : `λ = (BM_A + BE_B)/2 + (BM_B + BE_A)/2`
-- **Moyenne du championnat** : `μ_champ = 2 × μ`, avec `μ = Σ buts marqués ÷ Σ matchs joués` (par équipe et par match)
+- **Moyenne du championnat** : `μ_champ` = moyenne des E de toutes les équipes du championnat
+  (égale à Σ buts marqués ÷ Σ matchs joués).
+- **Moyenne de buts attendus du match** : `MA = (E_A + E_B) / 2`
 
 | Verdict | Conditions (les deux doivent être vraies) |
 |---|---|
-| **OVER 1,5** | `λ > μ_champ` **et** `BM_A + BM_B > λ` |
-| **UNDER 3,5** | `λ < μ_champ` **et** `BE_A + BE_B < λ` |
+| **OVER 1,5** | `MA > μ_champ` **et** `BM_A + BM_B > MA` |
+| **UNDER 3,5** | `MA < μ_champ` **et** `BE_A + BE_B < MA` |
 | **AUCUN PARI** | sinon |
 
-Si les deux conditions OVER sont réunies, on joue OVER 1,5. Les deux branches sont mutuellement
-exclusives. Les comparaisons sont strictes (égalité = condition non remplie).
+Si les deux conditions OVER sont réunies, on joue OVER 1,5. Les comparaisons sont strictes
+(égalité = condition non remplie).
 
-### Point d'interprétation
+### Point d'attention : échelle
 
-`λ` est un nombre de buts **par match** (≈ 2,8 dans ce jeu de données), alors que `μ` est un nombre de buts
-**par équipe** (≈ 1,4). Comparer `λ` directement à `μ` rendrait la règle quasi toujours vraie. La référence
-retenue est donc la moyenne de buts **par match** du championnat, `2μ`. Cette correspondance est à valider
-avant usage réel.
+`MA` et `μ_champ` sont des moyennes **par équipe** (≈ 1,44 buts). Les sommes `BM_A + BM_B` et
+`BE_A + BE_B` sont des totaux **à deux équipes** (≈ 2,88 buts). Comparées telles quelles, la condition
+OVER est presque toujours vraie et la condition UNDER presque jamais.
+
+Sur les 165 affiches de la saison 2026-27 : **78 OVER 1,5 et 0 UNDER 3,5** avec la règle telle quelle.
+Si l'on compare la demi-somme `(BM_A + BM_B)/2` et `(BE_A + BE_B)/2` à `MA`, on obtient 38 OVER 1,5
+et 40 UNDER 3,5. Cette variante n'est pas encore implémentée : elle attend la décision de l'utilisateur.
 
 ## Données et mise à jour
 
