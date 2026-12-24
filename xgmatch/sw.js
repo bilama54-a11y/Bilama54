@@ -1,5 +1,5 @@
 /* Service Worker XGMatch — données réseau d'abord (repli cache), assets cache-first rafraîchis en arrière-plan. */
-const VERSION = 'xgmatch-v1';
+const VERSION = 'xgmatch-v2';
 const ASSETS = [
   './',
   './index.html',
