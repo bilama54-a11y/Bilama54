@@ -17,6 +17,8 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import sys
 import urllib.error
@@ -25,12 +27,106 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "Bilama54-H2HForm/2.0 (+https://github.com/bilama54-a11y/Bilama54)"
+USER_AGENT = "Bilama54-H2HForm/2.1 (+https://github.com/bilama54-a11y/Bilama54)"
 TIMEOUT = 15
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TOP10_PATH = REPO_ROOT / "data" / "top10-europe.json"
 DEFAULT_OUT = REPO_ROOT / "data" / "h2h-form.json"
+
+# Mapping football-data.co.uk (gratuit sans clé) → slug interne
+FD_LEAGUE_CODES = [
+    ("eng.1", "E0"),
+    ("esp.1", "SP1"),
+    ("ita.1", "I1"),
+    ("ger.1", "D1"),
+    ("fra.1", "F1"),
+    ("ned.1", "N1"),
+    ("por.1", "P1"),
+    ("bel.1", "B1"),
+    ("tur.1", "T1"),
+    ("gre.1", "G1"),
+]
+
+
+def fd_season_codes(count: int = 4) -> list[str]:
+    """Retourne les N dernières saisons au format football-data.co.uk (ex. '2627', '2526')."""
+    now = datetime.now(timezone.utc)
+    start_year = now.year if now.month >= 7 else now.year - 1
+    codes = []
+    for i in range(count):
+        y1 = (start_year - i) % 100
+        y2 = (start_year - i + 1) % 100
+        codes.append(f"{y1:02d}{y2:02d}")
+    return codes
+
+
+def fetch_text(url: str) -> str | None:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            raw = resp.read()
+            return raw.decode("utf-8-sig", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return None
+
+
+def norm_team(name: str) -> str:
+    return "".join(ch for ch in (name or "").lower() if ch.isalnum())
+
+
+def build_h2h_index_from_fd() -> tuple[dict[str, list[Any]], int]:
+    """Construit un index H2H compact depuis football-data.co.uk (4 saisons, sans clé).
+
+    Format de chaque entrée : "slug|normA|normB": [winsA, draws, winsB, totalGoals, matches]
+    avec normA <= normB (ordre alphabétique pour diviser la taille par 2).
+    """
+    h2h_index: dict[str, list[Any]] = {}
+    csv_files_ok = 0
+    for season in fd_season_codes(4):
+        for slug, code in FD_LEAGUE_CODES:
+            url = f"https://www.football-data.co.uk/mmz4281/{season}/{code}.csv"
+            text = fetch_text(url)
+            if not text:
+                continue
+            csv_files_ok += 1
+            reader = csv.DictReader(io.StringIO(text))
+            for row in reader:
+                ht = (row.get("HomeTeam") or "").strip()
+                at = (row.get("AwayTeam") or "").strip()
+                hg_s = (row.get("FTHG") or "").strip()
+                ag_s = (row.get("FTAG") or "").strip()
+                if not ht or not at or not hg_s or not ag_s:
+                    continue
+                try:
+                    hg = int(float(hg_s))
+                    ag = int(float(ag_s))
+                except ValueError:
+                    continue
+                na, nb = norm_team(ht), norm_team(at)
+                if not na or not nb or na == nb:
+                    continue
+                if na < nb:
+                    key = f"{slug}|{na}|{nb}"
+                    entry = h2h_index.setdefault(key, [0, 0, 0, 0, 0])
+                    if hg > ag:
+                        entry[0] += 1
+                    elif hg == ag:
+                        entry[1] += 1
+                    else:
+                        entry[2] += 1
+                else:
+                    key = f"{slug}|{nb}|{na}"
+                    entry = h2h_index.setdefault(key, [0, 0, 0, 0, 0])
+                    if ag > hg:
+                        entry[0] += 1
+                    elif hg == ag:
+                        entry[1] += 1
+                    else:
+                        entry[2] += 1
+                entry[3] += hg + ag
+                entry[4] += 1
+    return h2h_index, csv_files_ok
 
 # Catalogue D2 (extensible par OpenLigaDB / sources gratuites sans clé dans GitHub Actions)
 OPENLIGADB_D2_LEAGUES = [
@@ -302,9 +398,18 @@ def main() -> int:
     else:
         source = f"{len(leagues)} championnats D1 ({len(teams)} équipes réelles) — top10-europe.json"
 
+    h2h_index, fd_files = build_h2h_index_from_fd()
+    if fd_files == 0 and args.out.exists():
+        # Conserve le dernier h2hIndex connu si hors-ligne
+        try:
+            old_data = json.loads(args.out.read_text(encoding="utf-8"))
+            h2h_index = old_data.get("h2hIndex") or {}
+        except (json.JSONDecodeError, OSError):
+            h2h_index = {}
+
     payload = {
         "updatedAt": utc_now_iso(),
-        "source": source,
+        "source": source + (f" · {len(h2h_index)} paires H2H ({fd_files} CSV football-data)" if fd_files else (f" · {len(h2h_index)} paires H2H (cache)" if h2h_index else "")),
         "weighting": {
             "h2hDefault": 0.65,
             "formDefault": 0.35,
@@ -312,6 +417,7 @@ def main() -> int:
         },
         "leagues": leagues,
         "teams": teams,
+        "h2hIndex": h2h_index,
         "matches": matches,
     }
 
