@@ -51,6 +51,7 @@ Sur les 165 affiches de la saison 2026-27 : **12 signaux, dont 5 OVER 1,5 et 7 U
 - `data/xgmatch-europe.json` : championnats, équipes (GF, GA, MJ) et affiches à venir (14 jours).
 - Régénéré toutes les 6 h par `.github/workflows/update-xgmatch-data.yml`, qui publie aussi `/xgmatch/` sur gh-pages.
 - Hors-ligne : `xgmatch/fallback.js` (instantané embarqué) et le service worker.
+- Mise à jour automatique : le service worker prend toujours la version en ligne quand il y a du réseau (réseau d'abord, cache seulement hors connexion). La page se recharge une fois quand une nouvelle version est activée.
 - Les fixtures n'ont pas d'horaire de coup d'envoi à la seconde ni de cotes ; l'application n'utilise que
   date, heure et journée.
 
