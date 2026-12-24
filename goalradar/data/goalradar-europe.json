@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-23T08:52:36Z",
+  "updatedAt": "2026-12-24T06:43:23Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -140,11 +140,11 @@
       "country": "Grèce",
       "tier": "D1",
       "teamsCount": 14,
-      "matchesPlayed": 104,
-      "totalGoals": 288,
+      "matchesPlayed": 105,
+      "totalGoals": 290,
       "totalCleanSheets": 59,
-      "csPerMatch": 0.5673,
-      "mu": 1.3846,
+      "csPerMatch": 0.5619,
+      "mu": 1.381,
       "source": "open-matchday"
     },
     "aut.1": {
@@ -7652,13 +7652,13 @@
       "name": "AEK Athens",
       "csvName": "AEK Athens",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 10,
-      "d": 3,
+      "d": 4,
       "l": 1,
-      "gf": 34,
-      "ga": 8,
-      "pts": 33,
+      "gf": 35,
+      "ga": 9,
+      "pts": 34,
       "cs": 8,
       "home": {
         "mp": 7,
@@ -7671,16 +7671,16 @@
         "cs": 5
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 3,
-        "d": 3,
+        "d": 4,
         "l": 1,
-        "gf": 8,
-        "ga": 5,
+        "gf": 9,
+        "ga": 6,
         "pts": 0,
         "cs": 3
       },
-      "form": "WWWWD"
+      "form": "WWWDD"
     },
     {
       "id": "panathinaikos",
@@ -7724,21 +7724,21 @@
       "name": "Olympiacos",
       "csvName": "Olympiacos",
       "rank": null,
-      "mp": 14,
+      "mp": 15,
       "w": 11,
-      "d": 2,
+      "d": 3,
       "l": 1,
-      "gf": 30,
-      "ga": 8,
-      "pts": 35,
+      "gf": 31,
+      "ga": 9,
+      "pts": 36,
       "cs": 8,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 5,
-        "d": 1,
+        "d": 2,
         "l": 1,
-        "gf": 18,
-        "ga": 4,
+        "gf": 19,
+        "ga": 5,
         "pts": 0,
         "cs": 4
       },
@@ -7752,7 +7752,7 @@
         "pts": 0,
         "cs": 4
       },
-      "form": "DWWWW"
+      "form": "WWWWD"
     },
     {
       "id": "paok",
@@ -13445,17 +13445,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-23",
-      "time": "19:00",
-      "round": "J16",
-      "league": "gre.1",
-      "leagueName": "Super League (Grèce)",
-      "home": "Olympiacos",
-      "away": "AEK Athens",
-      "homeId": "olympiacos",
-      "awayId": "aek-athens"
-    },
-    {
       "date": "2026-12-26",
       "time": "13:30",
       "round": "J23",
@@ -15236,6 +15225,39 @@
       "away": "Man City",
       "homeId": "leeds",
       "awayId": "man-city"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "18:30",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Sassuolo",
+      "away": "Udinese",
+      "homeId": "sassuolo",
+      "awayId": "udinese"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "20:45",
+      "round": "J18",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Napoli",
+      "away": "Cagliari",
+      "homeId": "napoli",
+      "awayId": "cagliari"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "21:00",
+      "round": "J20",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Man Utd",
+      "away": "Newcastle",
+      "homeId": "man-utd",
+      "awayId": "newcastle"
     }
   ]
 }
