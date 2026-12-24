@@ -193,8 +193,26 @@ $('installBtn').addEventListener('click', async () => {
   deferredPrompt = null; $('installBtn').hidden = true;
 });
 
+/* Mise à jour automatique : le service worker vérifie une nouvelle version à chaque
+ * ouverture et à chaque retour au premier plan. Quand une nouvelle version prend le
+ * contrôle, la page se recharge une seule fois pour afficher les nouvelles règles. */
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;   // première installation : pas de rechargement
+    reloading = true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'xgmatch-updated') toast('Application mise à jour');
+  });
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+  }).catch(() => {});
 }
 
 renderAll();
