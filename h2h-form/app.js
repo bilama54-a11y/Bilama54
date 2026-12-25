@@ -272,9 +272,12 @@
             <tr class="final-row"><td>Pondéré</td><td>${pct(res.pFinal.home)}</td><td>${pct(res.pFinal.draw)}</td><td>${pct(res.pFinal.away)}</td></tr>
           </tbody>
         </table>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.82rem;">
-          <span>Buts proj. <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouSignal}</span>
-          <span class="signal-tag tag-info">Issue dominante : ${res.pick} (${pct(res.pickProb)})</span>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.82rem; align-items:center;">
+          <span>Buts proj. <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouBest.label} (${pct(res.ouBest.prob)})</span>
+          <span class="signal-tag tag-info">Issue H2H pondérée : ${res.pick} (${pct(res.pickProb)})</span>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <span class="signal-tag tag-value">★ Issue dominante : ${res.dominantOutcome.label} (${pct(res.dominantOutcome.prob)})</span>
         </div>
       </div>
     `;
@@ -385,9 +388,21 @@
       if (candidates[0].edge > 0.03) valueInfo = candidates[0];
     }
 
+    const ouBest = (() => {
+      const l = Math.max(0.1, Number(projGoals) || 2.5);
+      const pUnder = Math.exp(-l) * (1 + l + (l * l) / 2);
+      const pOver = Math.max(0, 1 - pUnder);
+      return pOver >= pUnder
+        ? { label: 'Over 2.5', prob: pOver, pOver, pUnder }
+        : { label: 'Under 2.5', prob: pUnder, pOver, pUnder };
+    })();
+    const dominantOutcome = ouBest.prob >= pickProb
+      ? { label: ouBest.label, prob: ouBest.prob, kind: 'goals' }
+      : { label: `Issue H2H ${pick}`, prob: pickProb, kind: 'h2h' };
+
     const confidence = n >= 8 ? 'Élevée' : n >= 5 ? 'Moyenne' : 'Faible';
 
-    return { pH2h, pForm, pFinal, projGoals, ouSignal, pick, pickProb, valueInfo, confidence };
+    return { pH2h, pForm, pFinal, projGoals, ouSignal, ouBest, dominantOutcome, pick, pickProb, valueInfo, confidence };
   }
 
   function pct(x) {
