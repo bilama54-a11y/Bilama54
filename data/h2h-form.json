@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T11:23:39Z",
-  "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB · 2632 paires H2H (39 CSV football-data)",
+  "updatedAt": "2026-12-25T13:49:45Z",
+  "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB · 2642 paires H2H (40 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
     "formDefault": 0.35,
@@ -16270,37 +16270,37 @@
     "tur.1|kasimpasa|trabzonspor": [
       1,
       3,
-      1,
-      19,
-      5
+      3,
+      23,
+      7
     ],
     "tur.1|konyaspor|rizespor": [
       1,
-      2,
-      2,
-      9,
-      5
+      3,
+      3,
+      16,
+      7
     ],
     "tur.1|alanyaspor|gaziantep": [
       3,
+      3,
       1,
-      1,
-      12,
-      5
+      14,
+      7
     ],
     "tur.1|fenerbahce|genclerbirligi": [
-      0,
+      2,
       0,
       1,
-      3,
-      1
+      11,
+      3
     ],
     "tur.1|buyuksehyr|kocaelispor": [
+      2,
       1,
       0,
-      0,
-      2,
-      1
+      3,
+      3
     ],
     "tur.1|amedspor|erzurumspor": [
       1,
@@ -16310,18 +16310,18 @@
       1
     ],
     "tur.1|besiktas|eyupspor": [
-      3,
+      4,
+      1,
       0,
-      0,
-      8,
-      3
+      15,
+      5
     ],
     "tur.1|goztep|samsunspor": [
-      0,
-      2,
       1,
-      17,
-      3
+      2,
+      2,
+      22,
+      5
     ],
     "tur.1|erzurumspor|galatasaray": [
       0,
@@ -16338,46 +16338,46 @@
       1
     ],
     "tur.1|rizespor|samsunspor": [
-      2,
-      0,
       3,
-      12,
-      5
+      1,
+      3,
+      19,
+      7
     ],
     "tur.1|fenerbahce|konyaspor": [
-      4,
+      6,
       1,
       0,
-      22,
-      5
+      29,
+      7
     ],
     "tur.1|eyupspor|gaziantep": [
-      1,
+      3,
       0,
       2,
-      10,
-      3
+      16,
+      5
     ],
     "tur.1|buyuksehyr|trabzonspor": [
       0,
-      1,
-      4,
-      10,
-      5
+      2,
+      5,
+      19,
+      7
     ],
     "tur.1|alanyaspor|besiktas": [
-      2,
       3,
+      4,
       0,
-      11,
-      5
+      17,
+      7
     ],
     "tur.1|genclerbirligi|goztep": [
       1,
       0,
-      0,
-      1,
-      1
+      2,
+      4,
+      3
     ],
     "tur.1|amedspor|kocaelispor": [
       0,
@@ -16394,46 +16394,46 @@
       1
     ],
     "tur.1|kocaelispor|konyaspor": [
+      2,
+      0,
       1,
-      0,
-      0,
-      3,
-      1
+      11,
+      3
     ],
     "tur.1|galatasaray|goztep": [
-      3,
+      5,
       0,
       0,
-      10,
-      3
+      18,
+      5
     ],
     "tur.1|gaziantep|rizespor": [
       2,
-      0,
-      3,
-      12,
-      5
+      1,
+      4,
+      19,
+      7
     ],
     "tur.1|alanyaspor|eyupspor": [
       0,
       1,
-      2,
-      8,
-      3
+      4,
+      15,
+      5
     ],
     "tur.1|buyuksehyr|kasimpasa": [
-      3,
+      5,
       2,
       0,
-      19,
-      5
+      27,
+      7
     ],
     "tur.1|fenerbahce|samsunspor": [
-      2,
       3,
+      4,
       0,
-      10,
-      5
+      15,
+      7
     ],
     "tur.1|amedspor|trabzonspor": [
       1,
@@ -16452,9 +16452,9 @@
     "tur.1|buyuksehyr|galatasaray": [
       0,
       0,
-      5,
-      15,
-      5
+      7,
+      21,
+      7
     ],
     "tur.1|erzurumspor|konyaspor": [
       1,
@@ -16466,9 +16466,9 @@
     "tur.1|besiktas|fenerbahce": [
       3,
       0,
-      2,
-      12,
-      5
+      4,
+      18,
+      7
     ],
     "tur.1|corum|eyupspor": [
       1,
@@ -16486,31 +16486,31 @@
     ],
     "tur.1|kocaelispor|samsunspor": [
       1,
-      0,
-      0,
       1,
-      1
+      1,
+      2,
+      3
     ],
     "tur.1|genclerbirligi|trabzonspor": [
-      0,
+      2,
       0,
       1,
-      5,
-      1
+      15,
+      3
     ],
     "tur.1|gaziantep|goztep": [
       2,
       1,
-      0,
-      11,
-      3
+      2,
+      15,
+      5
     ],
     "tur.1|alanyaspor|rizespor": [
       3,
+      3,
       1,
-      1,
-      9,
-      5
+      11,
+      7
     ],
     "tur.1|besiktas|erzurumspor": [
       1,
@@ -16520,11 +16520,11 @@
       1
     ],
     "tur.1|eyupspor|rizespor": [
+      1,
       0,
-      0,
-      3,
-      6,
-      3
+      4,
+      13,
+      5
     ],
     "tur.1|corum|samsunspor": [
       1,
@@ -16534,25 +16534,25 @@
       1
     ],
     "tur.1|alanyaspor|goztep": [
-      1,
       2,
-      0,
-      7,
-      3
-    ],
-    "tur.1|konyaspor|trabzonspor": [
-      2,
-      0,
       3,
-      14,
+      0,
+      12,
       5
     ],
-    "tur.1|genclerbirligi|kasimpasa": [
-      0,
-      0,
-      1,
+    "tur.1|konyaspor|trabzonspor": [
       3,
-      1
+      0,
+      4,
+      21,
+      7
+    ],
+    "tur.1|genclerbirligi|kasimpasa": [
+      1,
+      1,
+      1,
+      8,
+      3
     ],
     "tur.1|amedspor|buyuksehyr": [
       1,
@@ -16563,24 +16563,24 @@
     ],
     "tur.1|galatasaray|kocaelispor": [
       1,
-      0,
-      0,
       1,
-      1
+      1,
+      4,
+      3
     ],
     "tur.1|fenerbahce|gaziantep": [
-      4,
+      6,
       1,
       0,
-      12,
-      5
+      21,
+      7
     ],
     "tur.1|kasimpasa|konyaspor": [
       0,
-      2,
+      4,
       3,
-      15,
-      5
+      19,
+      7
     ],
     "tur.1|alanyaspor|corum": [
       1,
@@ -16590,25 +16590,25 @@
       1
     ],
     "tur.1|gaziantep|kocaelispor": [
-      0,
-      0,
       1,
+      0,
       2,
-      1
+      7,
+      3
     ],
     "tur.1|buyuksehyr|genclerbirligi": [
+      2,
+      0,
       1,
-      0,
-      0,
-      4,
-      1
+      10,
+      3
     ],
     "tur.1|galatasaray|trabzonspor": [
       4,
-      0,
       1,
-      21,
-      5
+      2,
+      24,
+      7
     ],
     "tur.1|erzurumspor|samsunspor": [
       1,
@@ -16619,10 +16619,10 @@
     ],
     "tur.1|eyupspor|fenerbahce": [
       0,
-      1,
       2,
-      13,
-      3
+      3,
+      22,
+      5
     ],
     "tur.1|amedspor|besiktas": [
       1,
@@ -16632,18 +16632,18 @@
       1
     ],
     "tur.1|goztep|rizespor": [
+      3,
       1,
       1,
-      1,
-      16,
-      3
+      23,
+      5
     ],
     "tur.1|galatasaray|kasimpasa": [
-      3,
+      4,
       2,
-      0,
-      26,
-      5
+      1,
+      30,
+      7
     ],
     "tur.1|amedspor|genclerbirligi": [
       0,
@@ -16661,24 +16661,24 @@
     ],
     "tur.1|samsunspor|trabzonspor": [
       2,
-      1,
       2,
-      17,
-      5
+      3,
+      22,
+      7
     ],
     "tur.1|fenerbahce|rizespor": [
-      5,
+      6,
+      1,
       0,
-      0,
-      22,
-      5
+      33,
+      7
     ],
     "tur.1|buyuksehyr|konyaspor": [
-      2,
+      3,
       1,
-      2,
-      12,
-      5
+      3,
+      17,
+      7
     ],
     "tur.1|corum|gaziantep": [
       1,
@@ -16688,18 +16688,18 @@
       1
     ],
     "tur.1|besiktas|kocaelispor": [
-      1,
-      0,
-      0,
       3,
-      1
+      0,
+      0,
+      8,
+      3
     ],
     "tur.1|eyupspor|goztep": [
       1,
-      1,
+      3,
       1,
       7,
-      3
+      5
     ],
     "tur.1|corum|rizespor": [
       1,
@@ -16723,60 +16723,60 @@
       1
     ],
     "tur.1|galatasaray|genclerbirligi": [
-      1,
+      3,
       0,
       0,
-      1,
-      1
+      9,
+      3
     ],
     "tur.1|alanyaspor|fenerbahce": [
       0,
-      1,
-      4,
-      13,
-      5
+      2,
+      5,
+      22,
+      7
     ],
     "tur.1|kasimpasa|samsunspor": [
       3,
-      0,
-      2,
-      19,
-      5
+      1,
+      3,
+      20,
+      7
     ],
     "tur.1|goztep|kocaelispor": [
       1,
+      2,
       0,
-      0,
-      3,
-      1
+      5,
+      3
     ],
     "tur.1|buyuksehyr|gaziantep": [
-      4,
+      6,
       0,
       1,
-      13,
-      5
+      22,
+      7
     ],
     "tur.1|besiktas|trabzonspor": [
       2,
-      1,
       2,
-      12,
-      5
+      3,
+      21,
+      7
     ],
     "tur.1|alanyaspor|kocaelispor": [
-      0,
-      0,
       1,
-      3,
-      1
+      0,
+      2,
+      10,
+      3
     ],
     "tur.1|eyupspor|kasimpasa": [
+      1,
       0,
-      0,
-      3,
-      6,
-      3
+      4,
+      9,
+      5
     ],
     "tur.1|erzurumspor|gaziantep": [
       1,
@@ -16795,9 +16795,9 @@
     "tur.1|genclerbirligi|konyaspor": [
       0,
       0,
-      1,
-      2,
-      1
+      3,
+      6,
+      3
     ],
     "tur.1|corum|goztep": [
       0,
@@ -16807,32 +16807,32 @@
       1
     ],
     "tur.1|besiktas|buyuksehyr": [
-      2,
+      4,
       2,
       1,
-      7,
-      5
+      15,
+      7
     ],
     "tur.1|rizespor|trabzonspor": [
       3,
       0,
-      2,
-      19,
-      5
+      4,
+      23,
+      7
     ],
     "tur.1|fenerbahce|galatasaray": [
       1,
-      2,
-      2,
-      8,
-      5
+      3,
+      3,
+      13,
+      7
     ],
     "tur.1|galatasaray|konyaspor": [
-      5,
+      6,
       0,
-      0,
-      15,
-      5
+      1,
+      21,
+      7
     ],
     "tur.1|corum|erzurumspor": [
       1,
@@ -16843,17 +16843,17 @@
     ],
     "tur.1|kocaelispor|rizespor": [
       0,
+      2,
       1,
-      0,
-      0,
-      1
+      4,
+      3
     ],
     "tur.1|fenerbahce|goztep": [
       1,
+      3,
       1,
-      1,
-      12,
-      3
+      14,
+      5
     ],
     "tur.1|amedspor|eyupspor": [
       1,
@@ -16863,53 +16863,53 @@
       1
     ],
     "tur.1|buyuksehyr|samsunspor": [
-      3,
+      5,
       1,
       1,
-      14,
-      5
+      19,
+      7
     ],
     "tur.1|gaziantep|trabzonspor": [
       0,
-      1,
-      4,
-      17,
-      5
+      2,
+      5,
+      22,
+      7
     ],
     "tur.1|besiktas|kasimpasa": [
-      0,
-      2,
+      1,
       3,
-      17,
-      5
+      3,
+      22,
+      7
     ],
     "tur.1|alanyaspor|genclerbirligi": [
       0,
-      0,
+      2,
       1,
-      5,
-      1
+      9,
+      3
     ],
     "tur.1|gaziantep|kasimpasa": [
-      1,
+      3,
       2,
       2,
-      18,
-      5
+      26,
+      7
     ],
     "tur.1|eyupspor|kocaelispor": [
       0,
       0,
-      1,
-      2,
-      1
+      3,
+      4,
+      3
     ],
     "tur.1|konyaspor|samsunspor": [
       2,
-      1,
       2,
-      8,
-      5
+      3,
+      16,
+      7
     ],
     "tur.1|amedspor|galatasaray": [
       0,
@@ -16919,11 +16919,11 @@
       1
     ],
     "tur.1|buyuksehyr|goztep": [
-      2,
+      3,
       0,
-      1,
-      13,
-      3
+      2,
+      17,
+      5
     ],
     "tur.1|erzurumspor|rizespor": [
       0,
@@ -16941,24 +16941,24 @@
     ],
     "tur.1|alanyaspor|trabzonspor": [
       2,
-      0,
+      2,
       3,
-      17,
-      5
+      21,
+      7
     ],
     "tur.1|besiktas|genclerbirligi": [
+      2,
+      0,
       1,
-      0,
-      0,
-      3,
-      1
+      8,
+      3
     ],
     "tur.1|gaziantep|genclerbirligi": [
-      0,
-      0,
       1,
-      1,
-      1
+      0,
+      2,
+      7,
+      3
     ],
     "tur.1|amedspor|rizespor": [
       0,
@@ -16968,18 +16968,18 @@
       1
     ],
     "tur.1|galatasaray|samsunspor": [
-      5,
-      0,
-      0,
-      18,
-      5
-    ],
-    "tur.1|fenerbahce|kocaelispor": [
+      6,
       0,
       1,
+      28,
+      7
+    ],
+    "tur.1|fenerbahce|kocaelispor": [
+      2,
+      1,
       0,
-      4,
-      1
+      10,
+      3
     ],
     "tur.1|erzurumspor|goztep": [
       0,
@@ -16991,23 +16991,23 @@
     "tur.1|alanyaspor|kasimpasa": [
       0,
       1,
-      4,
-      18,
-      5
+      6,
+      22,
+      7
     ],
     "tur.1|besiktas|konyaspor": [
-      4,
+      6,
       0,
       1,
-      13,
-      5
+      18,
+      7
     ],
     "tur.1|eyupspor|trabzonspor": [
       0,
       1,
-      2,
-      2,
-      3
+      4,
+      5,
+      5
     ],
     "tur.1|buyuksehyr|corum": [
       1,
@@ -17017,25 +17017,25 @@
       1
     ],
     "tur.1|alanyaspor|konyaspor": [
-      3,
+      5,
       1,
       1,
-      15,
-      5
+      21,
+      7
     ],
     "tur.1|kasimpasa|rizespor": [
+      3,
       2,
       2,
-      1,
-      15,
-      5
+      21,
+      7
     ],
     "tur.1|genclerbirligi|samsunspor": [
       0,
-      0,
       1,
-      4,
-      1
+      2,
+      9,
+      3
     ],
     "tur.1|amedspor|gaziantep": [
       1,
@@ -17052,11 +17052,11 @@
       1
     ],
     "tur.1|buyuksehyr|eyupspor": [
+      3,
       2,
-      1,
       0,
-      12,
-      3
+      15,
+      5
     ],
     "tur.1|erzurumspor|fenerbahce": [
       0,
@@ -17067,31 +17067,31 @@
     ],
     "tur.1|goztep|trabzonspor": [
       1,
-      1,
-      1,
-      6,
-      3
+      2,
+      2,
+      11,
+      5
     ],
     "tur.1|besiktas|galatasaray": [
       1,
-      1,
-      3,
-      12,
-      5
+      2,
+      4,
+      15,
+      7
     ],
     "tur.1|galatasaray|rizespor": [
-      5,
+      7,
       0,
       0,
-      22,
-      5
+      29,
+      7
     ],
     "tur.1|gaziantep|konyaspor": [
       1,
-      1,
-      3,
-      11,
-      5
+      2,
+      4,
+      16,
+      7
     ],
     "tur.1|alanyaspor|amedspor": [
       0,
@@ -17102,10 +17102,10 @@
     ],
     "tur.1|buyuksehyr|fenerbahce": [
       0,
-      1,
-      4,
-      18,
-      5
+      2,
+      5,
+      24,
+      7
     ],
     "tur.1|erzurumspor|kocaelispor": [
       0,
@@ -17116,17 +17116,17 @@
     ],
     "tur.1|besiktas|samsunspor": [
       3,
-      2,
-      0,
-      15,
-      5
+      3,
+      1,
+      20,
+      7
     ],
     "tur.1|eyupspor|genclerbirligi": [
-      0,
       1,
-      0,
-      0,
-      1
+      1,
+      1,
+      2,
+      3
     ],
     "tur.1|corum|trabzonspor": [
       0,
@@ -17136,11 +17136,11 @@
       1
     ],
     "tur.1|goztep|kasimpasa": [
+      3,
       2,
-      1,
       0,
-      10,
-      3
+      18,
+      5
     ],
     "tur.1|amedspor|corum": [
       1,
@@ -17158,52 +17158,52 @@
     ],
     "tur.1|alanyaspor|samsunspor": [
       2,
+      3,
       2,
-      1,
-      12,
-      5
+      19,
+      7
     ],
     "tur.1|eyupspor|galatasaray": [
       0,
       1,
-      2,
-      14,
-      3
+      4,
+      22,
+      5
     ],
     "tur.1|genclerbirligi|kocaelispor": [
-      0,
-      0,
       1,
-      3,
-      1
+      0,
+      2,
+      5,
+      3
     ],
     "tur.1|goztep|konyaspor": [
       2,
-      0,
+      2,
       1,
-      7,
-      3
+      9,
+      5
     ],
     "tur.1|buyuksehyr|rizespor": [
       2,
-      1,
+      3,
       2,
-      13,
-      5
+      17,
+      7
     ],
     "tur.1|fenerbahce|trabzonspor": [
-      4,
+      6,
       0,
       1,
-      24,
-      5
+      30,
+      7
     ],
     "tur.1|besiktas|gaziantep": [
+      3,
       2,
-      1,
       2,
-      13,
-      5
+      19,
+      7
     ],
     "tur.1|amedspor|goztep": [
       1,
@@ -17214,17 +17214,17 @@
     ],
     "tur.1|fenerbahce|kasimpasa": [
       4,
-      1,
+      3,
       0,
-      11,
-      5
+      15,
+      7
     ],
     "tur.1|eyupspor|konyaspor": [
       1,
-      0,
-      2,
-      7,
-      3
+      1,
+      3,
+      14,
+      5
     ],
     "tur.1|buyuksehyr|erzurumspor": [
       0,
@@ -17236,9 +17236,9 @@
     "tur.1|alanyaspor|galatasaray": [
       0,
       1,
-      4,
-      14,
-      5
+      6,
+      19,
+      7
     ],
     "tur.1|corum|genclerbirligi": [
       0,
@@ -17249,24 +17249,24 @@
     ],
     "tur.1|gaziantep|samsunspor": [
       1,
+      4,
       2,
-      2,
-      11,
-      5
+      15,
+      7
     ],
     "tur.1|besiktas|rizespor": [
-      3,
+      4,
+      2,
       1,
-      1,
-      17,
-      5
+      22,
+      7
     ],
     "tur.1|kocaelispor|trabzonspor": [
       1,
       0,
-      0,
-      1,
-      1
+      2,
+      5,
+      3
     ],
     "gre.1|aek|iraklis": [
       1,
@@ -21139,6 +21139,384 @@
       10,
       4
     ],
+    "tur.1|galatasaray|gaziantep": [
+      5,
+      1,
+      0,
+      16,
+      6
+    ],
+    "tur.1|antalyaspor|kasimpasa": [
+      2,
+      3,
+      1,
+      10,
+      6
+    ],
+    "tur.1|galatasaray|karagumruk": [
+      4,
+      0,
+      0,
+      13,
+      4
+    ],
+    "tur.1|antalyaspor|genclerbirligi": [
+      2,
+      0,
+      0,
+      4,
+      2
+    ],
+    "tur.1|buyuksehyr|kayserispor": [
+      1,
+      3,
+      2,
+      16,
+      6
+    ],
+    "tur.1|goztep|karagumruk": [
+      2,
+      0,
+      0,
+      5,
+      2
+    ],
+    "tur.1|antalyaspor|trabzonspor": [
+      0,
+      2,
+      4,
+      13,
+      6
+    ],
+    "tur.1|galatasaray|kayserispor": [
+      5,
+      1,
+      0,
+      20,
+      6
+    ],
+    "tur.1|kayserispor|kocaelispor": [
+      0,
+      1,
+      1,
+      5,
+      2
+    ],
+    "tur.1|antalyaspor|karagumruk": [
+      1,
+      0,
+      3,
+      12,
+      4
+    ],
+    "tur.1|karagumruk|kasimpasa": [
+      0,
+      1,
+      3,
+      13,
+      4
+    ],
+    "tur.1|antalyaspor|samsunspor": [
+      4,
+      0,
+      2,
+      16,
+      6
+    ],
+    "tur.1|goztep|kayserispor": [
+      1,
+      2,
+      1,
+      6,
+      4
+    ],
+    "tur.1|genclerbirligi|rizespor": [
+      0,
+      1,
+      1,
+      5,
+      2
+    ],
+    "tur.1|buyuksehyr|karagumruk": [
+      2,
+      1,
+      1,
+      9,
+      4
+    ],
+    "tur.1|besiktas|goztep": [
+      1,
+      1,
+      2,
+      15,
+      4
+    ],
+    "tur.1|antalyaspor|kayserispor": [
+      1,
+      3,
+      2,
+      13,
+      6
+    ],
+    "tur.1|alanyaspor|buyuksehyr": [
+      2,
+      1,
+      3,
+      27,
+      6
+    ],
+    "tur.1|karagumruk|samsunspor": [
+      1,
+      1,
+      2,
+      10,
+      4
+    ],
+    "tur.1|besiktas|kayserispor": [
+      5,
+      1,
+      0,
+      13,
+      6
+    ],
+    "tur.1|karagumruk|trabzonspor": [
+      0,
+      1,
+      3,
+      17,
+      4
+    ],
+    "tur.1|antalyaspor|fenerbahce": [
+      0,
+      1,
+      5,
+      18,
+      6
+    ],
+    "tur.1|genclerbirligi|kayserispor": [
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "tur.1|antalyaspor|rizespor": [
+      1,
+      1,
+      4,
+      17,
+      6
+    ],
+    "tur.1|kayserispor|trabzonspor": [
+      1,
+      2,
+      3,
+      16,
+      6
+    ],
+    "tur.1|gaziantep|karagumruk": [
+      3,
+      1,
+      0,
+      11,
+      4
+    ],
+    "tur.1|kayserispor|samsunspor": [
+      1,
+      0,
+      5,
+      16,
+      6
+    ],
+    "tur.1|antalyaspor|gaziantep": [
+      1,
+      1,
+      4,
+      14,
+      6
+    ],
+    "tur.1|fenerbahce|karagumruk": [
+      3,
+      0,
+      1,
+      11,
+      4
+    ],
+    "tur.1|karagumruk|kayserispor": [
+      1,
+      2,
+      1,
+      14,
+      4
+    ],
+    "tur.1|antalyaspor|buyuksehyr": [
+      1,
+      2,
+      3,
+      13,
+      6
+    ],
+    "tur.1|kasimpasa|kayserispor": [
+      2,
+      0,
+      4,
+      20,
+      6
+    ],
+    "tur.1|antalyaspor|eyupspor": [
+      2,
+      0,
+      2,
+      12,
+      4
+    ],
+    "tur.1|karagumruk|rizespor": [
+      2,
+      0,
+      2,
+      9,
+      4
+    ],
+    "tur.1|antalyaspor|besiktas": [
+      2,
+      1,
+      3,
+      26,
+      6
+    ],
+    "tur.1|karagumruk|konyaspor": [
+      1,
+      2,
+      1,
+      9,
+      4
+    ],
+    "tur.1|fenerbahce|kayserispor": [
+      5,
+      1,
+      0,
+      34,
+      6
+    ],
+    "tur.1|eyupspor|samsunspor": [
+      1,
+      0,
+      3,
+      10,
+      4
+    ],
+    "tur.1|gaziantep|kayserispor": [
+      3,
+      2,
+      1,
+      15,
+      6
+    ],
+    "tur.1|eyupspor|karagumruk": [
+      1,
+      1,
+      0,
+      5,
+      2
+    ],
+    "tur.1|antalyaspor|konyaspor": [
+      1,
+      4,
+      1,
+      9,
+      6
+    ],
+    "tur.1|kayserispor|rizespor": [
+      4,
+      0,
+      2,
+      14,
+      6
+    ],
+    "tur.1|antalyaspor|goztep": [
+      0,
+      1,
+      3,
+      6,
+      4
+    ],
+    "tur.1|besiktas|karagumruk": [
+      3,
+      1,
+      0,
+      6,
+      4
+    ],
+    "tur.1|eyupspor|kayserispor": [
+      0,
+      4,
+      0,
+      10,
+      4
+    ],
+    "tur.1|genclerbirligi|karagumruk": [
+      1,
+      0,
+      1,
+      4,
+      2
+    ],
+    "tur.1|kasimpasa|kocaelispor": [
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "tur.1|alanyaspor|antalyaspor": [
+      0,
+      4,
+      2,
+      8,
+      6
+    ],
+    "tur.1|alanyaspor|kayserispor": [
+      2,
+      2,
+      2,
+      10,
+      6
+    ],
+    "tur.1|antalyaspor|galatasaray": [
+      0,
+      0,
+      6,
+      23,
+      6
+    ],
+    "tur.1|karagumruk|kocaelispor": [
+      1,
+      1,
+      0,
+      3,
+      2
+    ],
+    "tur.1|antalyaspor|kocaelispor": [
+      1,
+      0,
+      1,
+      4,
+      2
+    ],
+    "tur.1|kayserispor|konyaspor": [
+      2,
+      3,
+      1,
+      16,
+      6
+    ],
+    "tur.1|alanyaspor|karagumruk": [
+      2,
+      1,
+      1,
+      10,
+      4
+    ],
     "gre.1|aek|panserraikos": [
       3,
       2,
@@ -23344,13 +23722,6 @@
       9,
       4
     ],
-    "tur.1|antalyaspor|goztep": [
-      0,
-      1,
-      1,
-      1,
-      2
-    ],
     "tur.1|addemirspor|fenerbahce": [
       0,
       1,
@@ -23384,20 +23755,6 @@
       0,
       3,
       12,
-      4
-    ],
-    "tur.1|alanyaspor|buyuksehyr": [
-      2,
-      0,
-      2,
-      22,
-      4
-    ],
-    "tur.1|antalyaspor|besiktas": [
-      2,
-      1,
-      1,
-      16,
       4
     ],
     "tur.1|bodrumspor|eyupspor": [
@@ -23442,13 +23799,6 @@
       19,
       4
     ],
-    "tur.1|kayserispor|konyaspor": [
-      1,
-      2,
-      1,
-      11,
-      4
-    ],
     "tur.1|addemirspor|galatasaray": [
       0,
       0,
@@ -23462,13 +23812,6 @@
       1,
       2,
       2
-    ],
-    "tur.1|antalyaspor|buyuksehyr": [
-      1,
-      1,
-      2,
-      9,
-      4
     ],
     "tur.1|besiktas|sivasspor": [
       3,
@@ -23498,13 +23841,6 @@
       2,
       2
     ],
-    "tur.1|eyupspor|kayserispor": [
-      0,
-      2,
-      0,
-      6,
-      2
-    ],
     "tur.1|alanyaspor|hatayspor": [
       0,
       3,
@@ -23517,20 +23853,6 @@
       1,
       2,
       11,
-      4
-    ],
-    "tur.1|galatasaray|gaziantep": [
-      4,
-      0,
-      0,
-      11,
-      4
-    ],
-    "tur.1|kayserispor|trabzonspor": [
-      1,
-      2,
-      1,
-      8,
       4
     ],
     "tur.1|bodrumspor|hatayspor": [
@@ -23547,26 +23869,12 @@
       4,
       4
     ],
-    "tur.1|antalyaspor|kasimpasa": [
-      1,
-      2,
-      1,
-      7,
-      4
-    ],
     "tur.1|addemirspor|alanyaspor": [
       1,
       1,
       2,
       17,
       4
-    ],
-    "tur.1|goztep|kayserispor": [
-      1,
-      0,
-      1,
-      4,
-      2
     ],
     "tur.1|buyuksehyr|sivasspor": [
       4,
@@ -23575,33 +23883,12 @@
       9,
       4
     ],
-    "tur.1|antalyaspor|fenerbahce": [
-      0,
-      0,
-      4,
-      12,
-      4
-    ],
     "tur.1|addemirspor|bodrumspor": [
       0,
       1,
       1,
       4,
       2
-    ],
-    "tur.1|besiktas|kayserispor": [
-      3,
-      1,
-      0,
-      8,
-      4
-    ],
-    "tur.1|antalyaspor|rizespor": [
-      1,
-      1,
-      2,
-      9,
-      4
     ],
     "tur.1|bodrumspor|kasimpasa": [
       1,
@@ -23617,13 +23904,6 @@
       9,
       2
     ],
-    "tur.1|buyuksehyr|kayserispor": [
-      0,
-      2,
-      2,
-      11,
-      4
-    ],
     "tur.1|hatayspor|trabzonspor": [
       2,
       1,
@@ -23636,20 +23916,6 @@
       1,
       3,
       16,
-      4
-    ],
-    "tur.1|gaziantep|kayserispor": [
-      1,
-      2,
-      1,
-      9,
-      4
-    ],
-    "tur.1|antalyaspor|galatasaray": [
-      0,
-      0,
-      4,
-      12,
       4
     ],
     "tur.1|hatayspor|sivasspor": [
@@ -23678,13 +23944,6 @@
       1,
       3,
       11,
-      4
-    ],
-    "tur.1|alanyaspor|antalyaspor": [
-      0,
-      2,
-      2,
-      8,
       4
     ],
     "tur.1|bodrumspor|fenerbahce": [
@@ -23722,20 +23981,6 @@
       3,
       2
     ],
-    "tur.1|antalyaspor|samsunspor": [
-      2,
-      0,
-      2,
-      9,
-      4
-    ],
-    "tur.1|kasimpasa|kayserispor": [
-      1,
-      0,
-      3,
-      13,
-      4
-    ],
     "tur.1|antalyaspor|bodrumspor": [
       1,
       1,
@@ -23764,13 +24009,6 @@
       17,
       4
     ],
-    "tur.1|fenerbahce|kayserispor": [
-      3,
-      1,
-      0,
-      24,
-      4
-    ],
     "tur.1|bodrumspor|galatasaray": [
       0,
       0,
@@ -23791,13 +24029,6 @@
       2,
       13,
       4
-    ],
-    "tur.1|besiktas|goztep": [
-      0,
-      1,
-      1,
-      8,
-      2
     ],
     "tur.1|addemirspor|trabzonspor": [
       1,
@@ -23827,25 +24058,11 @@
       12,
       4
     ],
-    "tur.1|kayserispor|rizespor": [
-      2,
-      0,
-      2,
-      11,
-      4
-    ],
     "tur.1|besiktas|hatayspor": [
       2,
       2,
       0,
       15,
-      4
-    ],
-    "tur.1|antalyaspor|konyaspor": [
-      1,
-      3,
-      0,
-      7,
       4
     ],
     "tur.1|addemirspor|goztep": [
@@ -23854,20 +24071,6 @@
       2,
       7,
       2
-    ],
-    "tur.1|eyupspor|samsunspor": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "tur.1|alanyaspor|kayserispor": [
-      1,
-      1,
-      2,
-      6,
-      4
     ],
     "tur.1|galatasaray|sivasspor": [
       3,
@@ -23897,13 +24100,6 @@
       4,
       2
     ],
-    "tur.1|antalyaspor|kayserispor": [
-      1,
-      2,
-      1,
-      10,
-      4
-    ],
     "tur.1|addemirspor|besiktas": [
       2,
       1,
@@ -23916,20 +24112,6 @@
       2,
       0,
       5,
-      4
-    ],
-    "tur.1|antalyaspor|gaziantep": [
-      1,
-      1,
-      2,
-      4,
-      4
-    ],
-    "tur.1|galatasaray|kayserispor": [
-      3,
-      1,
-      0,
-      12,
       4
     ],
     "tur.1|bodrumspor|trabzonspor": [
@@ -23953,13 +24135,6 @@
       14,
       4
     ],
-    "tur.1|antalyaspor|eyupspor": [
-      0,
-      0,
-      2,
-      8,
-      2
-    ],
     "tur.1|bodrumspor|kayserispor": [
       0,
       2,
@@ -23972,13 +24147,6 @@
       0,
       1,
       17,
-      4
-    ],
-    "tur.1|kayserispor|samsunspor": [
-      1,
-      0,
-      3,
-      9,
       4
     ],
     "tur.1|hatayspor|rizespor": [
@@ -23999,13 +24167,6 @@
       2,
       1,
       1,
-      10,
-      4
-    ],
-    "tur.1|antalyaspor|trabzonspor": [
-      0,
-      1,
-      3,
       10,
       4
     ],
@@ -25983,25 +26144,11 @@
       8,
       2
     ],
-    "tur.1|besiktas|karagumruk": [
-      2,
-      0,
-      0,
-      4,
-      2
-    ],
     "tur.1|istanbulspor|kayserispor": [
       1,
       1,
       0,
       3,
-      2
-    ],
-    "tur.1|buyuksehyr|karagumruk": [
-      0,
-      1,
-      1,
-      4,
       2
     ],
     "tur.1|besiktas|pendikspor": [
@@ -26030,13 +26177,6 @@
       1,
       0,
       4,
-      2
-    ],
-    "tur.1|karagumruk|rizespor": [
-      1,
-      0,
-      1,
-      5,
       2
     ],
     "tur.1|alanyaspor|pendikspor": [
@@ -26130,20 +26270,6 @@
       6,
       2
     ],
-    "tur.1|karagumruk|kasimpasa": [
-      0,
-      1,
-      1,
-      7,
-      2
-    ],
-    "tur.1|alanyaspor|karagumruk": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
     "tur.1|pendikspor|sivasspor": [
       0,
       0,
@@ -26193,13 +26319,6 @@
       7,
       2
     ],
-    "tur.1|karagumruk|trabzonspor": [
-      0,
-      1,
-      1,
-      6,
-      2
-    ],
     "tur.1|ankaragucu|samsunspor": [
       1,
       0,
@@ -26226,13 +26345,6 @@
       1,
       0,
       9,
-      2
-    ],
-    "tur.1|karagumruk|konyaspor": [
-      0,
-      2,
-      0,
-      4,
       2
     ],
     "tur.1|istanbulspor|samsunspor": [
@@ -26284,13 +26396,6 @@
       5,
       2
     ],
-    "tur.1|fenerbahce|karagumruk": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
     "tur.1|buyuksehyr|pendikspor": [
       2,
       0,
@@ -26317,13 +26422,6 @@
       1,
       1,
       4,
-      2
-    ],
-    "tur.1|antalyaspor|karagumruk": [
-      1,
-      0,
-      1,
-      8,
       2
     ],
     "tur.1|alanyaspor|istanbulspor": [
@@ -26354,13 +26452,6 @@
       6,
       2
     ],
-    "tur.1|galatasaray|karagumruk": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
     "tur.1|pendikspor|rizespor": [
       1,
       0,
@@ -26380,13 +26471,6 @@
       0,
       2,
       5,
-      2
-    ],
-    "tur.1|gaziantep|karagumruk": [
-      2,
-      0,
-      0,
-      7,
       2
     ],
     "tur.1|ankaragucu|pendikspor": [
@@ -26410,13 +26494,6 @@
       7,
       2
     ],
-    "tur.1|karagumruk|samsunspor": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
     "tur.1|fenerbahce|istanbulspor": [
       2,
       0,
@@ -26436,13 +26513,6 @@
       0,
       1,
       4,
-      2
-    ],
-    "tur.1|karagumruk|kayserispor": [
-      1,
-      1,
-      0,
-      9,
       2
     ],
     "tur.1|addemirspor|istanbulspor": [
