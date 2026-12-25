@@ -1,6 +1,6 @@
 /* Service Worker HoopRadar — mise à jour auto à chaque ouverture :
    données réseau d'abord (repli cache), assets en cache-first rafraîchis en arrière-plan. */
-const VERSION = 'hoopradar-v1';
+const VERSION = 'hoopradar-v2';
 const ASSETS = [
   './',
   './index.html',
