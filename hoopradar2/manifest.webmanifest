@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/hoopradar2/",
+  "name": "HoopRadar 2 — Analyse NBA (rang de l'utilisateur)",
+  "short_name": "HoopRadar 2",
+  "description": "Verdicts NBA version 2, fondée sur le rang de vocation de l'utilisateur : OVER si les deux totaux dépassent la moyenne NBA et rangs < 16 ; VICTOIRE (plus petit total ET plus petit rang, concordants) si les deux totaux sont sous la moyenne ; VICTOIRE (plus grand total) en cas mixte si rang ≤ 12 ; sinon NON JOUABLE. Affiches à venir, classements et duel manuel.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#17110b",
+  "theme_color": "#17110b",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

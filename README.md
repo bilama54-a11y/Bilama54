@@ -144,6 +144,22 @@ node --test tests/hoopradar-engine.test.mjs     # 19 tests (dont les trois captu
 python3 -m http.server 8000                     # puis http://localhost:8000/hoopradar/
 ```
 
+## HoopRadar 2 — même NBA, rang de l'utilisateur
+
+**https://bilama54-a11y.github.io/Bilama54/hoopradar2/** — version comparée de HoopRadar, dans **[`hoopradar2/`](hoopradar2/)**
+(+ APK [`android-hoopradar2/`](android-hoopradar2/)), qui applique votre définition du **rang** : le rang d'une équipe est son
+**rang de vocation** (attaque si offensive, défense si défensive), celui annoté à côté des totaux sur vos captures.
+Différence unique avec la V1 : dans le cas défensif, la victoire n'est jouable que si **plus petit total ET plus petit rang**
+désignent la **même équipe** (sinon NON JOUABLE) — la V1 joue le plus petit total dans tous les cas. Over (< 16) et cas mixte
+(plus grand total si rang ≤ 12) sont identiques. Mêmes données (`data/nba-hoopradar.json`, collecte 6 h partagée).
+Doc : **[`docs/hoopradar2.md`](docs/hoopradar2.md)**.
+
+```sh
+python3 scripts/build_hoopradar2_fallback.py
+node --test tests/hoopradar2-engine.test.mjs    # tests V2 (dont l'exemple discordant Knicks/Spurs)
+python3 -m http.server 8000                     # puis http://localhost:8000/hoopradar2/
+```
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅

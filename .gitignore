@@ -19,6 +19,11 @@ android-hoopradar/build/
 android-hoopradar/app/build/
 android-hoopradar/local.properties
 android-hoopradar/app/src/main/assets/www/
+android-hoopradar2/.gradle/
+android-hoopradar2/build/
+android-hoopradar2/app/build/
+android-hoopradar2/local.properties
+android-hoopradar2/app/src/main/assets/www/
 
 # Configuration privée et cache du collecteur MatchLab
 .env

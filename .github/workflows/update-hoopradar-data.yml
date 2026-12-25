@@ -9,8 +9,10 @@ on:
     branches: [main]
     paths:
       - 'hoopradar/**'
+      - 'hoopradar2/**'
       - 'scripts/update_hoopradar_data.py'
       - 'scripts/build_hoopradar_fallback.py'
+      - 'scripts/build_hoopradar2_fallback.py'
       - '.github/workflows/update-hoopradar-data.yml'
 
 permissions:
@@ -39,6 +41,9 @@ jobs:
       - name: Régénérer l'instantané hors-ligne de /hoopradar/ (30 équipes)
         run: python3 scripts/build_hoopradar_fallback.py
 
+      - name: Régénérer l'instantané hors-ligne de /hoopradar2/ (30 équipes, mêmes données)
+        run: python3 scripts/build_hoopradar2_fallback.py
+
       - name: Vérifier le JSON produit (30 équipes, règles exploitables)
         run: |
           python3 - <<'PY'
@@ -66,15 +71,20 @@ jobs:
       - name: Vérifier les tests du moteur de règles
         run: node --test tests/hoopradar-engine.test.mjs
 
-      - name: Vérifier l'instantané hors-ligne (/hoopradar/)
-        run: python3 scripts/build_hoopradar_fallback.py --check
+      - name: Vérifier les tests du moteur V2 (rang utilisateur)
+        run: node --test tests/hoopradar2-engine.test.mjs
+
+      - name: Vérifier les instantanés hors-ligne (/hoopradar/ et /hoopradar2/)
+        run: |
+          python3 scripts/build_hoopradar_fallback.py --check
+          python3 scripts/build_hoopradar2_fallback.py --check
 
       - name: Commit de l'instantané sur main
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/nba-hoopradar.json hoopradar/fallback.js; then
-            git add data/nba-hoopradar.json hoopradar/fallback.js
+          if ! git diff --quiet -- data/nba-hoopradar.json hoopradar/fallback.js hoopradar2/fallback.js; then
+            git add data/nba-hoopradar.json hoopradar/fallback.js hoopradar2/fallback.js
             git commit -m "chore(data): MAJ auto HoopRadar NBA [skip ci]"
             git push origin HEAD:main
           else
@@ -98,6 +108,14 @@ jobs:
              ../hoopradar/icon-192.png ../hoopradar/icon-512.png \
              ../hoopradar/apple-touch-icon.png hoopradar/
           cp ../data/nba-hoopradar.json hoopradar/data/nba-hoopradar.json
+          # HoopRadar 2 : même moteur de données, définition du rang de l'utilisateur
+          mkdir -p hoopradar2/data
+          cp ../hoopradar2/index.html ../hoopradar2/app.mjs ../hoopradar2/engine.mjs \
+             ../hoopradar2/fallback.js ../hoopradar2/manifest.webmanifest ../hoopradar2/sw.js \
+             ../hoopradar2/style.css \
+             ../hoopradar2/icon-192.png ../hoopradar2/icon-512.png \
+             ../hoopradar2/apple-touch-icon.png hoopradar2/
+          cp ../data/nba-hoopradar.json hoopradar2/data/nba-hoopradar.json
           # données aussi à la racine : repli ../data/ de la PWA + autres clients
           mkdir -p data
           cp ../data/nba-hoopradar.json data/nba-hoopradar.json
