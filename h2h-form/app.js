@@ -24,15 +24,58 @@
       .replace(/[^a-z0-9]/g, '');
   }
 
+  const H2H_ALIASES = {
+    athleticclub: 'athbilbao',
+    atleticomadrid: 'athmadrid',
+    realmadrid: 'realmadrid',
+    realbetis: 'betis',
+    realsociedad: 'sociedad',
+    rcdespanyol: 'espanol',
+    rayovallecano: 'vallecano',
+    celtavigo: 'celta',
+    deportivoalaves: 'alaves',
+    valenciacf: 'valencia',
+    getafecf: 'getafe',
+    elchecf: 'elche',
+    caosasuna: 'osasuna',
+    manchestercity: 'mancity',
+    manchesterunited: 'manunited',
+    nottinghamforest: 'nottmforest',
+    tottenhamhotspur: 'tottenham',
+    wolverhamptonwanderers: 'wolves',
+    westhamunited: 'westham',
+    newcastleunited: 'newcastle',
+    brightonhovealbion: 'brighton',
+    borussiadortmund: 'dortmund',
+    borussiamonchengladbach: 'mgladbach',
+    eintrachtfrankfurt: 'einfrankfurt',
+    bayerleverkusen: 'leverkusen',
+    rbleipzig: 'rbleipzig',
+    bayernmunich: 'bayernmunich',
+    parissaintgermain: 'parissg',
+    asmonaco: 'monaco',
+    losclille: 'lille',
+    olympiquelyonnais: 'lyon',
+    olympiquedemarseille: 'marseille',
+    havreathleticclub: 'lehavre',
+    staderennais: 'rennes',
+    ogcnice: 'nice',
+    rcstrasbourgalsace: 'strasbourg',
+    fclorient: 'lorient',
+    angerssco: 'angers',
+    ajauxerre: 'auxerre',
+  };
+
   function matchIndexKey(keyPart, teamName) {
     const clean = normTeam(teamName);
     if (!keyPart || !clean) return false;
     if (keyPart === clean) return true;
+    if (H2H_ALIASES[clean] && H2H_ALIASES[clean] === keyPart) return true;
     const stripped = String(teamName || '')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
-      .replace(/\b(fc|cf|ca|cd|ud|rc|rcd|sc|sco|ac|as|aj|losc|osc|estac|fsv|sv|vfl|vfb|tsg|rb|bsc|1\.|athletic|club|deportivo|real|borussia|olympique|stade|de|la|el|le|les|sporting|united|city|hotspur)\b/g, ' ')
+      .replace(/\b(fc|cf|ca|cd|ud|rc|rcd|sc|sco|ac|as|aj|losc|osc|estac|fsv|sv|vfl|vfb|tsg|rb|bsc|1\.|deportivo|borussia|olympique|stade|de|la|el|le|les|sporting|united|city|hotspur)\b/g, ' ')
       .replace(/[^a-z0-9]/g, ' ')
       .split(/\s+/)
       .filter((w) => w.length >= 4);
