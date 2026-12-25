@@ -396,9 +396,12 @@
         ? { label: 'Over 2.5', prob: pOver, pOver, pUnder }
         : { label: 'Under 2.5', prob: pUnder, pOver, pUnder };
     })();
-    const dominantOutcome = ouBest.prob >= pickProb
-      ? { label: ouBest.label, prob: ouBest.prob, kind: 'goals' }
-      : { label: `Issue H2H ${pick}`, prob: pickProb, kind: 'h2h' };
+    // Comparaison équilibrée 2-way (O/U 2.5, neutre 50%) vs 3-way (1X2, neutre 33.3%)
+    const ouEdge = ouBest.prob - 0.50;
+    const h2hEdge = pickProb - (1 / 3);
+    const dominantOutcome = ouEdge > h2hEdge && ouBest.prob >= 0.58
+      ? { label: ouBest.label, prob: ouBest.prob, kind: 'goals', edge: ouEdge }
+      : { label: `Issue H2H ${pick}`, prob: pickProb, kind: 'h2h', edge: h2hEdge };
 
     const confidence = n >= 8 ? 'Élevée' : n >= 5 ? 'Moyenne' : 'Faible';
 
