@@ -101,7 +101,9 @@ python3 -m http.server 8000                    # puis http://localhost:8000/hoop
 ```
 
 - **PWA** : `https://bilama54-a11y.github.io/Bilama54/hoopradar/` (après merge sur `main`,
-  le workflow `update-hoopradar-data.yml` publie toutes les 6 h sur GitHub Pages).
+  le workflow `update-hoopradar-data.yml` publie toutes les 6 h sur `gh-pages`, et le workflow
+  central « Site permanent » — qui reconstruit l'artefact GitHub Pages — est déclenché par
+  le push sur `hoopradar/**` et après chaque collecte HoopRadar réussie).
 - **APK** : workflow `build-apk-hoopradar.yml` → artifact du run, release
   `apk-hoopradar-v1.0.0` et branche `apk-dist-hoopradar` (téléchargement direct).
   Debug signé, comme les autres APK du dépôt.
