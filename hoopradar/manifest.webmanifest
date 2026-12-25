@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/hoopradar/",
+  "name": "HoopRadar — Analyse NBA (P, PE, P+PE)",
+  "short_name": "HoopRadar",
+  "description": "Verdicts NBA selon la configuration P / PE / P+PE : OVER jouable si les deux totaux dépassent la moyenne NBA et les rangs d'attaque sont < 16 ; VICTOIRE jouable (plus petit total) si les deux totaux sont sous la moyenne NBA ; sinon NON JOUABLE. Affiches à venir, classements offensif/défensif et duel manuel.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#17110b",
+  "theme_color": "#17110b",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

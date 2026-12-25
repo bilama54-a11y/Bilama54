@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17110b" />
+  <meta name="description" content="HoopRadar — analyse NBA selon la configuration P / PE / P+PE : verdict JOUABLE Over (les deux totaux au-dessus de la moyenne NBA et rangs d'attaque < 16), JOUABLE Victoire (deux totaux sous la moyenne, plus petit total), sinon NON JOUABLE. Affiches à venir, classements offensif/défensif et duel manuel." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HoopRadar — Analyse NBA (P, PE, P+PE)</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🏀</span>
+      <div class="brand-text">
+        <h1>HoopRadar</h1>
+        <p id="dataStatus">Chargement…</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="ghost-btn" type="button" title="Recharger les données">⟳</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="signaux" role="tab">Signaux</button>
+    <button class="tab" data-tab="matchs" role="tab">Matchs</button>
+    <button class="tab" data-tab="classements" role="tab">Classements</button>
+    <button class="tab" data-tab="duel" role="tab">Duel</button>
+    <button class="tab" data-tab="journal" role="tab">Journal</button>
+    <button class="tab" data-tab="install" role="tab">Install</button>
+  </nav>
+
+  <main>
+    <!-- ============ SIGNAUX (matchs jouables) ============ -->
+    <section id="tab-signaux" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Filtre
+          <select id="signalFilter">
+            <option value="signals" selected>Signaux (jouables)</option>
+            <option value="OVER">OVER (vs ligne bookmaker)</option>
+            <option value="WIN">VICTOIRE (plus petit total)</option>
+            <option value="all">Tous les matchs (NON JOUABLE inclus)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="signalStrongOnly" />
+          Échantillons solides (≥ 8 matchs)
+        </label>
+      </div>
+      <div id="signalsSummary" class="summary"></div>
+      <div id="signalsList" class="cards"></div>
+    </section>
+
+    <!-- ============ MATCHS (affiches à venir) ============ -->
+    <section id="tab-matchs" class="panel" role="tabpanel">
+      <div class="controls">
+        <label>Fenêtre
+          <select id="fixtureWindow">
+            <option value="7">7 jours</option>
+            <option value="14" selected>14 jours</option>
+          </select>
+        </label>
+      </div>
+      <div id="fixturesSummary" class="summary"></div>
+      <div id="fixturesList" class="cards"></div>
+    </section>
+
+    <!-- ============ CLASSEMENTS (offensive / défensive) ============ -->
+    <section id="tab-classements" class="panel" role="tabpanel">
+      <p class="hint">Pour chaque équipe : <strong>P</strong> = points marqués/match, <strong>PE</strong> = points encaissés/match, <strong>T = P+PE</strong>. Les rangs sont ceux des captures : <strong>(x+)</strong> attaque (1 = meilleure), <strong>(x-)</strong> défense (1 = moins de points encaissés) et total (1- = plus petit T). Vocation offensive si T &gt; moyenne NBA, défensive si T &lt; moyenne NBA.</p>
+      <div class="controls">
+        <label>Trier par
+          <select id="rankSort">
+            <option value="att" selected>Attaque (P)</option>
+            <option value="def">Défense (PE)</option>
+            <option value="tot">Total (P+PE)</option>
+            <option value="name">Nom</option>
+          </select>
+        </label>
+      </div>
+      <div id="rankingsCard" class="card"></div>
+    </section>
+
+    <!-- ============ DUEL (sélection manuelle) ============ -->
+    <section id="tab-duel" class="panel" role="tabpanel">
+      <p class="hint">Choisis les <strong>deux équipes</strong> à analyser et touche <strong>Analyser</strong> : mêmes critères que les affiches automatiques. <strong>OVER</strong> si les deux totaux P+PE dépassent la moyenne NBA et que les deux rangs d'attaque sont &lt; 16 ; <strong>VICTOIRE</strong> pour l'équipe au plus petit total si les deux totaux sont sous la moyenne NBA ; sinon <strong>NON JOUABLE</strong>.</p>
+      <div class="controls">
+        <label>Équipe A (reçoit)
+          <select id="duelHome">
+            <option value="">— choisir —</option>
+          </select>
+        </label>
+        <label>Équipe B (visite)
+          <select id="duelAway">
+            <option value="">— choisir —</option>
+          </select>
+        </label>
+        <button id="duelBtn" class="primary-btn" type="button" disabled>🔍 Analyser</button>
+      </div>
+      <div id="duelResult" class="cards"></div>
+    </section>
+
+    <!-- ============ JOURNAL ============ -->
+    <section id="tab-journal" class="panel" role="tabpanel">
+      <div class="controls">
+        <button id="journalExportJson" class="ghost-btn" type="button">Exporter JSON</button>
+        <button id="journalExportCsv" class="ghost-btn" type="button">Exporter CSV</button>
+        <button id="journalClear" class="ghost-btn danger" type="button">Vider</button>
+      </div>
+      <div id="journalList" class="cards"></div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section id="tab-install" class="panel" role="tabpanel">
+      <div class="cards">
+        <article class="card">
+          <h2>Installer HoopRadar</h2>
+          <p>Android : via le menu du navigateur → <strong>« Installer l'app »</strong> (ou le bandeau proposé). L'app s'ouvre en plein écran et se met à jour automatiquement à chaque connexion (données régénérées toutes les 6 h). Une version <strong>APK</strong> Android existe aussi (voir le README du projet).</p>
+          <p>iPhone/iPad : Partager → <strong>Ajouter à l'écran d'accueil</strong>.</p>
+          <button id="installBtn" class="primary-btn" type="button" hidden>Installer maintenant</button>
+        </article>
+        <article class="card">
+          <h2>La configuration (les deux captures)</h2>
+          <ul class="rules">
+            <li><strong>P</strong> = points marqués/match · <strong>PE</strong> = points encaissés/match · <strong>T = P+PE</strong> · <strong>moyenne NBA</strong> = moyenne des T des 30 équipes. Rangs : <strong>(x+)</strong> attaque, <strong>(x-)</strong> défense.</li>
+            <li><strong>OVER jouable</strong> : les deux équipes ont <strong>T &gt; moyenne NBA</strong> et un <strong>rang d'attaque &lt; 16</strong> → on joue l'Over par rapport à la ligne du bookmaker. Exemple : Bulls/Heat.</li>
+            <li><strong>VICTOIRE jouable</strong> : les deux équipes ont <strong>T &lt; moyenne NBA</strong> (vocation défensive) → on joue la victoire de l'équipe au <strong>plus petit total</strong> (et au plus petit rang). Exemple : Spurs/Nets → Spurs (221,3).</li>
+            <li>Sinon : <strong>NON JOUABLE</strong> — le match ne respecte pas la configuration, rien à jouer.</li>
+          </ul>
+          <p class="muted">Modèle descriptif fondé sur les moyennes de saison. Aucune garantie de gain — jouez responsable.</p>
+        </article>
+        <article class="card">
+          <h2>Couverture</h2>
+          <p>Les 30 équipes NBA, saison en cours. Affiches à venir détectées automatiquement (fenêtre 7/14 jours), classements offensif/défensif et duel manuel.</p>
+          <p class="muted" id="installSource"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="footStatus"></span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
