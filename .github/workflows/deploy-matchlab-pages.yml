@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'matchlab/**'
-      - 'h2h-form/**'
       - 'orientation/**'
       - 'top10/**'
       - 'top10-classic/**'
@@ -13,7 +12,6 @@ on:
       - 'goalradar/**'
       - 'goalduel/**'
       - 'xgmatch/**'
-      - 'data/h2h-form.json'
       - 'data/top10-europe.json'
       - 'data/goalradar-europe.json'
       - 'data/xgmatch-europe.json'
