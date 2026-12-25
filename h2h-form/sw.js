@@ -1,9 +1,9 @@
-const CACHE_NAME = 'h2h-form-v10';
+const CACHE_NAME = 'h2h-form-v11';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './app.js?v=10',
+  './app.js?v=11',
   './manifest.webmanifest',
   './icon.svg'
 ];
