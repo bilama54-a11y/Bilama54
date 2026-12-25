@@ -1,9 +1,9 @@
-const CACHE_NAME = 'h2h-form-v7';
+const CACHE_NAME = 'h2h-form-v8';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './app.js',
+  './app.js?v=8',
   './manifest.webmanifest',
   './icon.svg'
 ];
@@ -26,13 +26,21 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Stratégie network-first pour les données JSON afin d'avoir toujours la dernière mise à jour
-  if (req.url.includes('h2h-form.json')) {
+  // Stratégie network-first pour les données et le code afin d'avoir toujours la dernière mise à jour
+  if (
+    req.url.includes('h2h-form.json') ||
+    req.url.includes('app.js') ||
+    req.url.includes('style.css') ||
+    req.url.includes('index.html') ||
+    req.mode === 'navigate'
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
           return res;
         })
         .catch(() => caches.match(req))
