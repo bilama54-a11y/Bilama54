@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'matchlab/**'
+      - 'h2h-form/**'
       - 'orientation/**'
       - 'top10/**'
       - 'top10-classic/**'
@@ -90,6 +91,16 @@ jobs:
         run: gh api "repos/${GITHUB_REPOSITORY}/tarball/gh-pages" > "$RUNNER_TEMP/published-site.tar.gz"
       - name: Préserver les applications existantes et ajouter MatchLab
         run: python3 scripts/build_matchlab_pages.py "$RUNNER_TEMP/published-site.tar.gz" "$RUNNER_TEMP/public-site" --free-data .cache/matchlab-free/free.json --goals-data .cache/matchlab-goals/goals.json
+      - name: Copier h2h-form à jour directement depuis main
+        run: |
+          if [ -d h2h-form ]; then
+            rm -rf "$RUNNER_TEMP/public-site/h2h-form"
+            cp -r h2h-form "$RUNNER_TEMP/public-site/h2h-form"
+          fi
+          if [ -f data/h2h-form.json ]; then
+            mkdir -p "$RUNNER_TEMP/public-site/data"
+            cp data/h2h-form.json "$RUNNER_TEMP/public-site/data/h2h-form.json"
+          fi
       - name: Vérifier la source Pages sans modifier les réglages du dépôt
         id: settings
         env:
