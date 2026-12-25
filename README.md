@@ -131,7 +131,7 @@ python3 -m http.server 8000                     # puis http://localhost:8000/goa
 **Spurs/Nets** et **Bulls/Heat** aux 30 équipes NBA : **P** = points marqués/match, **PE** = points encaissés/match,
 **T = P+PE**, moyenne NBA = moyenne des T. 🟢 **OVER jouable** si les deux totaux dépassent la moyenne NBA
 **et** les rangs d'attaque sont < 16 (vs ligne du bookmaker) ; 🔵 **VICTOIRE jouable** si les deux totaux sont
-sous la moyenne NBA → victoire de l'équipe au plus petit total ; sinon **NON JOUABLE**. Affiches à venir
+sous la moyenne NBA → victoire de l'équipe au plus petit total ; 🔵 cas mixte (une offensive, une défensive) → victoire du **plus grand total si son rang ≤ 12** (sinon non jouable, capture Rockets/76ers) ; sinon **NON JOUABLE**. Affiches à venir
 détectées automatiquement (7/14 jours, heures UTC), classements offensif/défensif, **duel manuel**
 (sélection des deux équipes), journal local exportable, mise à jour **automatique dès connexion**
 (données régénérées toutes les 6 h depuis le site officiel NBA — `stats.nba.com`/CDN, replis
@@ -140,7 +140,7 @@ Basketball-Reference/ESPN). Méthode, exemples chiffrés des captures et limites
 ```sh
 python3 scripts/update_hoopradar_data.py
 python3 scripts/build_hoopradar_fallback.py
-node --test tests/hoopradar-engine.test.mjs     # 15 tests (dont les deux captures)
+node --test tests/hoopradar-engine.test.mjs     # 19 tests (dont les trois captures)
 python3 -m http.server 8000                     # puis http://localhost:8000/hoopradar/
 ```
 

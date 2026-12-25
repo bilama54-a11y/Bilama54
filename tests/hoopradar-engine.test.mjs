@@ -1,21 +1,24 @@
-/* Tests du moteur HoopRadar — configuration des deux captures (Spurs/Nets, Bulls/Heat). */
+/* Tests du moteur HoopRadar — configuration des trois captures (Spurs/Nets, Bulls/Heat, Rockets/76ers). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ATTACK_RANK_LIMIT, leagueStats, prepare, matchVerdict } from '../hoopradar/engine.mjs';
+import { ATTACK_RANK_LIMIT, MIXED_RANK_LIMIT, vocationRank, leagueStats, prepare, matchVerdict } from '../hoopradar/engine.mjs';
 
 /* Ligue fictive dont la moyenne des totaux vaut exactement 225,2 :
    (101340 + 101340) / 900 = 225,2. Seuil sur 30 matchs : pf+pa = 6756. */
 const LG = { totalGP: 900, totalPF: 101340, totalPA: 101340, muTotal: 225.2, name: 'NBA' };
 
-function prof(id, gp, pf, pa, rankAtt) {
+function prof(id, gp, pf, pa, rankAtt, rankDef = 15) {
   const totalNum = pf + pa;
   const cmp = totalNum * LG.totalGP - (LG.totalPF + LG.totalPA) * gp;
+  const aboveMu = cmp > 0, belowMu = cmp < 0;
   return {
     id, name: id, abbr: id, gp, pf, pa,
     p: pf / gp, pe: pa / gp, total: totalNum / gp,
-    aboveMu: cmp > 0, belowMu: cmp < 0,
-    vocation: cmp > 0 ? 'offensive' : cmp < 0 ? 'défensive' : 'neutre',
-    rankAtt, rankDef: 15, rankTot: 15, lowSample: gp < 8,
+    aboveMu, belowMu,
+    vocation: aboveMu ? 'offensive' : belowMu ? 'défensive' : 'neutre',
+    rankAtt, rankDef, rankTot: 15,
+    rankVocation: aboveMu ? rankAtt : belowMu ? rankDef : null,
+    lowSample: gp < 8,
   };
 }
 
@@ -37,10 +40,48 @@ test('OVER refusé si un rang d\'attaque vaut 16 (borne stricte < 16)', () => {
   assert.equal(matchVerdict(a, b, LG).verdict, 'NONE');
 });
 
-test('NON JOUABLE : totaux de part et d\'autre de la moyenne', () => {
-  const a = prof('A', 30, 3600, 3400, 3);   // au-dessus
-  const b = prof('B', 30, 3100, 3200, 2);   // T = 210 < moyenne
-  assert.equal(matchVerdict(a, b, LG).verdict, 'NONE');
+test('cas mixte : plus grand total avec rang ≤ 12 -> VICTOIRE de l\'offensive', () => {
+  const a = prof('A', 30, 3600, 3400, 3);   // au-dessus, rang de vocation 3
+  const b = prof('B', 30, 3100, 3200, 2, 14); // T = 210 < moyenne, défensive
+  const v = matchVerdict(a, b, LG);
+  assert.equal(v.verdict, 'WIN');
+  assert.equal(v.winner.id, 'A');
+  assert.equal(v.winReason, 'largest');
+  assert.equal(v.mixedOk, true);
+  assert.equal(v.mixedPlayable, true);
+  assert.equal(matchVerdict(b, a, LG).winner.id, 'A'); // ordre domicile/extérieur indifférent
+});
+
+test('constante + rang de vocation : ≤ 12 (capture Rockets/76ers)', () => {
+  assert.equal(MIXED_RANK_LIMIT, 12);
+  const off = prof('OFF', 30, 3600, 3400, 2, 9);   // offensive : rang d'attaque
+  const def = prof('DEF', 30, 3100, 3200, 22, 14); // défensive : rang de défense
+  const eq = prof('EQ', 30, 3400, 3356, 5, 6);     // total = moyenne : neutre
+  assert.equal(vocationRank(off), 2);
+  assert.equal(vocationRank(def), 14);
+  assert.equal(vocationRank(eq), null);
+  assert.equal(off.rankVocation, 2);
+  assert.equal(def.rankVocation, 14);
+});
+
+test('cas mixte : rang exactement 12 (borne incluse) -> jouable', () => {
+  const a = prof('A', 30, 3600, 3400, 12);  // offensive, rang 12
+  const b = prof('B', 30, 3100, 3200, 2, 14);
+  const v = matchVerdict(a, b, LG);
+  assert.equal(v.verdict, 'WIN');
+  assert.equal(v.winner.id, 'A');
+  assert.equal(v.largestRank, 12);
+});
+
+test('cas mixte NON JOUABLE : rang du plus grand total > 12 (confirmé par l\'utilisateur)', () => {
+  const a = prof('A', 30, 3600, 3400, 13);  // offensive, rang 13 > 12
+  const b = prof('B', 30, 3100, 3200, 2, 14);
+  const v = matchVerdict(a, b, LG);
+  assert.equal(v.verdict, 'NONE');
+  assert.equal(v.winner, null);
+  assert.equal(v.mixedOk, true);
+  assert.equal(v.mixedPlayable, false);
+  assert.equal(v.largestRank, 13);
 });
 
 test('VICTOIRE : deux totaux < moyenne, plus petit total gagne (des deux côtés)', () => {
@@ -108,11 +149,17 @@ test('prepare : rangs, vocation et moyenne sur mini-ligue', () => {
   assert.equal(prep.teamsById.A.rankTot, 2); // égalité à 220 : rang 2 partagé
   assert.equal(prep.teamsById.D.vocation, 'défensive');
   assert.equal(prep.teamsById.A.vocation, 'offensive');
+  assert.equal(prep.teamsById.A.rankVocation, 1); // offensive : rang d'attaque
+  assert.equal(prep.teamsById.D.rankVocation, 1); // défensive : rang de défense
   assert.equal(prep.fixtures.length, 1);
   assert.equal(prep.fixtures[0].home, 'A');
   const v = matchVerdict(prep.teamsById.A, prep.teamsById.B, prep.lg);
   assert.equal(v.verdict, 'OVER'); // deux totaux 220 > 210, rangs 1 et 2
-  assert.equal(matchVerdict(prep.teamsById.D, prep.teamsById.A, prep.lg).verdict, 'NONE');
+  // Cas mixte (niveau 3) : D défensive (T180) contre A offensive (T220, rang 1 ≤ 12)
+  const mixte = matchVerdict(prep.teamsById.D, prep.teamsById.A, prep.lg);
+  assert.equal(mixte.verdict, 'WIN');
+  assert.equal(mixte.winner.id, 'A');
+  assert.equal(mixte.winReason, 'largest');
 });
 
 test('leagueStats : ignore les équipes sans match', () => {
@@ -157,6 +204,7 @@ test('capture 1 (Spurs/Nets) : verdict Victoire pour les Spurs (plus petit total
   const t = realPrep.teamsById;
   const v = matchVerdict(t.SAS, t.BKN, realPrep.lg);
   assert.equal(v.verdict, 'WIN');
+  assert.equal(v.winReason, 'smallest');
   assert.equal(v.winner.id, 'SAS');
   assert.equal(matchVerdict(t.BKN, t.SAS, realPrep.lg).winner.id, 'SAS');
 });
@@ -172,4 +220,22 @@ test('capture 2 (Bulls/Heat) : rangs annotés et verdict Over', () => {
   const v = matchVerdict(t.CHI, t.MIA, realPrep.lg);
   assert.equal(v.verdict, 'OVER');
   assert.equal(matchVerdict(t.MIA, t.CHI, realPrep.lg).verdict, 'OVER');
+});
+
+test('capture 3 (Rockets/76ers) : cas mixte, plus grand total avec rang ≤ 12 -> Victoire Rockets', () => {
+  const t = realPrep.teamsById;
+  assert.equal(t.HOU.rankAtt, 2);   // P = 118,2 (2+)
+  assert.equal(t.HOU.rankDef, 8);   // PE = 109,0 (8-)
+  assert.equal(t.HOU.aboveMu, true);  // T = 227,2 > moyenne NBA -> offensive
+  assert.equal(t.PHI.rankAtt, 22);  // P = 110,3 (22+)
+  assert.equal(t.PHI.rankDef, 14);  // PE = 112,4 (14-)
+  assert.equal(t.PHI.belowMu, true);  // T = 222,7 < moyenne NBA -> défensive
+  assert.equal(vocationRank(t.HOU), 2);  // annoté « Rocket = 227,2 (2+) »
+  assert.equal(vocationRank(t.PHI), 14); // annoté « 76ers = 222,7 (14-) »
+  const v = matchVerdict(t.HOU, t.PHI, realPrep.lg);
+  assert.equal(v.verdict, 'WIN');
+  assert.equal(v.winReason, 'largest');
+  assert.equal(v.winner.id, 'HOU');
+  assert.equal(v.largestRank, 2);
+  assert.equal(matchVerdict(t.PHI, t.HOU, realPrep.lg).winner.id, 'HOU');
 });

@@ -1,4 +1,4 @@
-import { ATTACK_RANK_LIMIT, prepare, matchVerdict } from './engine.mjs';
+import { ATTACK_RANK_LIMIT, MIXED_RANK_LIMIT, vocationRank, prepare, matchVerdict } from './engine.mjs';
 import { FALLBACK_DATA } from './fallback.js';
 
 'use strict';
@@ -127,7 +127,9 @@ async function loadData(force) {
 
 /* ----------------------- rendu commun des verdicts ----------------------- */
 function teamLine(t, lg) {
-  return `<b>${esc(t.name)}</b> — P <b>${fmt1(t.p)}</b> (${t.rankAtt}+) · PE <b>${fmt1(t.pe)}</b> (${t.rankDef}-) · T <b>${fmt1(t.total)}</b> (${t.rankTot}-) · ${esc(t.vocation)} ${t.aboveMu ? '&gt;' : t.belowMu ? '&lt;' : '='} moyenne ${ok(t.aboveMu || t.belowMu)}`;
+  const vr = vocationRank(t);
+  const vrTxt = vr != null ? ` · rang de vocation <b>${vr}${t.aboveMu ? '+' : '-'}</b>` : '';
+  return `<b>${esc(t.name)}</b> — P <b>${fmt1(t.p)}</b> (${t.rankAtt}+) · PE <b>${fmt1(t.pe)}</b> (${t.rankDef}-) · T <b>${fmt1(t.total)}</b> (${t.rankTot}-) · ${esc(t.vocation)} ${t.aboveMu ? '&gt;' : t.belowMu ? '&lt;' : '='} moyenne ${ok(t.aboveMu || t.belowMu)}${vrTxt}`;
 }
 function conditionsHtml(v) {
   const { home, away, lg } = v;
@@ -136,11 +138,18 @@ function conditionsHtml(v) {
   if (v.verdict === 'OVER') {
     bits.push(`Totaux &gt; moyenne : ${ok(home.aboveMu && away.aboveMu)} · Rangs d'attaque &lt; ${ATTACK_RANK_LIMIT} : ${esc(home.name)} <b>${home.rankAtt}</b> ${ok(home.rankAtt < ATTACK_RANK_LIMIT)} · ${esc(away.name)} <b>${away.rankAtt}</b> ${ok(away.rankAtt < ATTACK_RANK_LIMIT)}`);
     bits.push(`<b>À jouer : OVER</b> par rapport à la ligne du bookmaker (total projeté indicatif ≈ <b>${fmt1(v.projectedTotal)}</b>).`);
+  } else if (v.verdict === 'WIN' && v.winReason === 'largest') {
+    const other = v.winner === home ? away : home;
+    bits.push(`Cas mixte : une offensive contre une défensive ${ok(v.mixedOk)}`);
+    bits.push(`Plus grand total : <b>${esc(v.winner.name)}</b> (<b>${fmt1(v.winner.total)}</b>) contre ${esc(other.name)} (${fmt1(other.total)}) — rang de vocation de ${esc(v.winner.name)} : <b>${v.largestRank}</b> ≤ ${MIXED_RANK_LIMIT} ${ok(v.largestRank <= MIXED_RANK_LIMIT)}`);
+    bits.push(`<b>À jouer : victoire de ${esc(v.winner.name)}</b> — plus grand total (cas mixte, niveau 3).`);
   } else if (v.verdict === 'WIN') {
     bits.push(`Totaux &lt; moyenne (vocation défensive des deux) : ${ok(home.belowMu && away.belowMu)}`);
     bits.push(`<b>À jouer : victoire de ${esc(v.winner.name)}</b> — plus petit total (<b>${fmt1(v.winner.total)}</b>, rang ${v.winner.rankTot}- contre ${fmt1((v.winner === home ? away : home).total)}, rang ${(v.winner === home ? away : home).rankTot}-).`);
   } else {
-    if (home.aboveMu !== away.aboveMu) {
+    if (v.mixedOk && v.largest) {
+      bits.push(`Cas mixte : plus grand total = <b>${esc(v.largest.name)}</b> (${fmt1(v.largest.total)}), rang de vocation <b>${v.largestRank}</b> &gt; ${MIXED_RANK_LIMIT} — au-delà de 12, match non jouable ${ok(false)}`);
+    } else if (home.aboveMu !== away.aboveMu) {
       bits.push(`Totaux de part et d'autre de la moyenne — configuration non respectée ${ok(false)}`);
     } else if (home.aboveMu && away.aboveMu) {
       bits.push(`Les deux totaux dépassent la moyenne, mais au moins un rang d'attaque est ≥ ${ATTACK_RANK_LIMIT} ${ok(false)}`);
@@ -232,8 +241,8 @@ function renderRankings() {
       : key === 'def' ? a.rankDef - b.rankDef || a.pe - b.pe
         : key === 'tot' ? a.rankTot - b.rankTot || a.total - b.total
           : a.name.localeCompare(b.name));
-  const vocChip = v => v === 'offensive' ? '<span class="chip off">offensive</span>'
-    : v === 'défensive' ? '<span class="chip def">défensive</span>' : '<span class="chip n">neutre</span>';
+  const vocChip = t => t.vocation === 'offensive' ? `<span class="chip off">offensive (${t.rankAtt}+)</span>`
+    : t.vocation === 'défensive' ? `<span class="chip def">défensive (${t.rankDef}-)</span>` : '<span class="chip n">neutre</span>';
   el.innerHTML = `
     <div class="sig-head">
       <h3>NBA — moyenne des totaux ${fmt1(prep.lg.muTotal)}</h3>
@@ -246,7 +255,7 @@ function renderRankings() {
         <td>${fmt1(t.p)}</td><td class="rk-plus">(${t.rankAtt}+)</td>
         <td>${fmt1(t.pe)}</td><td class="rk-minus">(${t.rankDef}-)</td>
         <td>${fmt1(t.total)}</td><td>(${t.rankTot}-)</td>
-        <td>${vocChip(t.vocation)}</td>
+        <td>${vocChip(t)}</td>
       </tr>`).join('')}</tbody>
     </table>
     <p class="muted">P = points marqués/match · PE = points encaissés/match · MJ = matchs joués. Source : ${esc(prep.source || '')}</p>`;
@@ -291,6 +300,8 @@ function addJournal(f, v, manual) {
     home: f.home, away: f.away,
     verdict: v.verdict,
     winner: v.winner ? v.winner.name : '',
+    winReason: v.winReason || '',
+    largestRank: v.largestRank ?? '',
     muTotal: v.lg.muTotal,
     homeTotal: v.home.total, awayTotal: v.away.total,
     homeRankAtt: v.home.rankAtt, awayRankAtt: v.away.rankAtt,
@@ -348,7 +359,7 @@ function renderJournal() {
       </div>
       <h3>${esc(j.home)} <span class="vs">–</span> ${esc(j.away)}</h3>
       <p class="sig-league">Moyenne NBA des totaux : ${fmt1(j.muTotal)} · T domicile ${fmt1(j.homeTotal)} · T visiteur ${fmt1(j.awayTotal)}</p>
-      <p class="prob">${j.verdict === 'OVER' ? `Over vs ligne bookmaker (total projeté ≈ ${fmt1(j.projectedTotal)})` : `Victoire : ${esc(j.winner)} — plus petit total`}</p>
+      <p class="prob">${j.verdict === 'OVER' ? `Over vs ligne bookmaker (total projeté ≈ ${fmt1(j.projectedTotal)})` : `Victoire : ${esc(j.winner)} — ${j.winReason === 'largest' ? `plus grand total (cas mixte, rang ≤ 12)` : 'plus petit total'}`}</p>
       <p class="muted">Noté le ${new Date(j.ts).toLocaleString('fr-FR')}</p>
     </article>`).join('');
   $$('#journalList [data-del]').forEach(b => {
@@ -371,7 +382,7 @@ function exportJson() {
     'application/json');
 }
 function exportCsv() {
-  const cols = ['date', 'time', 'home', 'away', 'verdict', 'winner', 'muTotal', 'homeTotal', 'awayTotal', 'projectedTotal', 'lowSample'];
+  const cols = ['date', 'time', 'home', 'away', 'verdict', 'winner', 'winReason', 'largestRank', 'muTotal', 'homeTotal', 'awayTotal', 'projectedTotal', 'lowSample'];
   const q = s => `"${String(s == null ? '' : s).replace(/"/g, '""')}"`;
   const rows = [cols.join(';'), ...state.journal.map(j => cols.map(c => q(j[c])).join(';'))];
   download(`hoopradar-journal-${new Date().toISOString().slice(0, 10)}.csv`,

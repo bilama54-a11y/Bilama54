@@ -11,19 +11,27 @@
    1+ = meilleure attaque), (x-) = rang de défense (PE croissant,
    1- = meilleure défense). Le rang de total est croissant (1- = plus petit T).
 
-   Règles (les deux captures) :
+   Règles (les trois captures) :
    - OVER : les deux équipes ont T > moyenne NBA ET un rang d'attaque < 16
      (« si les 2 équipes ont une somme P+PE > moyenne NBA et un rang < 16,
      alors on joue Over par rapport à la ligne du bookmaker » — Bulls/Heat).
-   - VICTOIRE : les deux équipes ont T < moyenne NBA (vocation défensive) :
-     on joue la victoire de l'équipe ayant le plus petit total (et donc le
-     plus petit rang de total) — Spurs/Nets.
+   - VICTOIRE (plus petit total) : les deux équipes ont T < moyenne NBA
+     (vocation défensive) : on joue la victoire de l'équipe ayant le plus
+     petit total (et donc le plus petit rang de total) — Spurs/Nets.
+   - VICTOIRE (cas mixte) : une équipe offensive (T > moyenne) contre une
+     défensive (T < moyenne) : on joue la victoire de l'équipe au PLUS GRAND
+     total, uniquement si son rang de vocation est ≤ 12 ; si son rang
+     dépasse 12, le match est NON JOUABLE — Rockets/76ers (confirmé).
    - Sinon : NON JOUABLE. Tout match hors configuration est déclaré non jouable.
+
+   Le « rang » annoté sur les captures est le rang de vocation de l'équipe :
+   rang d'attaque (x+) si offensive, rang de défense (x-) si défensive.
 
    Comparaisons exactes sur les compteurs entiers (produits croisés), comme
    dans GoalRadar : aucun arrondi des moyennes dans les décisions. */
 
 export const ATTACK_RANK_LIMIT = 16; // rang d'attaque < 16 (capture Bulls/Heat)
+export const MIXED_RANK_LIMIT = 12;  // cas mixte : rang de vocation ≤ 12 (capture Rockets/76ers)
 export const SAMPLE_OK = 8;          // ≥ 8 matchs : échantillon « solide » (indicatif)
 
 const cmpFrac = (an, ad, bn, bd) => {
@@ -63,7 +71,7 @@ export function teamProfile(team, lg) {
     p: team.pf / gp, pe: team.pa / gp, total: totalNum / gp,
     aboveMu, belowMu,
     vocation: aboveMu ? 'offensive' : belowMu ? 'défensive' : 'neutre',
-    rankAtt: null, rankDef: null, rankTot: null, // remplis par prepare()
+    rankAtt: null, rankDef: null, rankTot: null, rankVocation: null, // remplis par prepare()
     lowSample: gp < SAMPLE_OK,
   };
 }
@@ -81,7 +89,20 @@ function assignRanks(profiles) {
     t.rankAtt = att;
     t.rankDef = def;
     t.rankTot = tot;
+    t.rankVocation = t.aboveMu ? att : t.belowMu ? def : null;
   }
+}
+
+/**
+ * Rang de vocation d'une équipe (celui annoté sur les captures) :
+ * rang d'attaque si offensive (T > moyenne), rang de défense si défensive
+ * (T < moyenne), null si le total est exactement égal à la moyenne.
+ */
+export function vocationRank(team) {
+  if (!team) return null;
+  if (team.aboveMu) return team.rankAtt ?? null;
+  if (team.belowMu) return team.rankDef ?? null;
+  return null;
 }
 
 /**
@@ -96,16 +117,29 @@ export function matchVerdict(home, away, lg) {
   const overOk = home.aboveMu && away.aboveMu
     && home.rankAtt < ATTACK_RANK_LIMIT && away.rankAtt < ATTACK_RANK_LIMIT;
   const defOk = home.belowMu && away.belowMu;
+  // Cas mixte (niveau 3) : une offensive contre une défensive.
+  const mixedOk = (home.aboveMu && away.belowMu) || (away.aboveMu && home.belowMu);
+  // Dans un cas mixte, l'équipe offensive a nécessairement le plus grand total
+  // (son T > moyenne > T de l'adversaire) ; on la détermine par comparaison exacte.
+  const cmpTot = cmpFrac(home.pf + home.pa, home.gp, away.pf + away.pa, away.gp);
+  const largest = cmpTot > 0 ? home : cmpTot < 0 ? away : null;
+  const largestRank = largest ? vocationRank(largest) : null;
+  const mixedPlayable = mixedOk && largestRank != null && largestRank <= MIXED_RANK_LIMIT;
 
   let verdict = 'NONE';
   let winner = null;
+  let winReason = null; // 'smallest' (finales défensives) | 'largest' (cas mixte) | null
   if (overOk) {
     verdict = 'OVER';
   } else if (defOk) {
     // Plus petit total T (comparaison exacte des fractions) ; égalité parfaite -> NON JOUABLE.
-    const c = cmpFrac(home.pf + home.pa, home.gp, away.pf + away.pa, away.gp);
-    if (c < 0) { verdict = 'WIN'; winner = home; }
-    else if (c > 0) { verdict = 'WIN'; winner = away; }
+    if (cmpTot < 0) { verdict = 'WIN'; winner = home; winReason = 'smallest'; }
+    else if (cmpTot > 0) { verdict = 'WIN'; winner = away; winReason = 'smallest'; }
+  } else if (mixedPlayable) {
+    // Plus grand total du cas mixte, rang de vocation ≤ 12 (confirmé : au-delà -> NON JOUABLE).
+    verdict = 'WIN';
+    winner = largest;
+    winReason = 'largest';
   }
 
   // Total projeté indicatif : moyenne des attaques/défenses croisées.
@@ -116,7 +150,12 @@ export function matchVerdict(home, away, lg) {
     home, away, lg,
     verdict,               // 'OVER' | 'WIN' | 'NONE'
     winner,                // profil gagnant si verdict 'WIN', sinon null
+    winReason,             // 'smallest' | 'largest' | null (si verdict 'WIN')
     overOk, defOk,
+    mixedOk,               // cas mixte (une offensive, une défensive)
+    mixedPlayable,         // cas mixte jouable : plus grand total avec rang ≤ 12
+    largest,               // équipe au plus grand total (cas mixte)
+    largestRank,           // son rang de vocation
     projectedTotal,
     lowSample: home.lowSample || away.lowSample,
   };
