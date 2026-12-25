@@ -444,16 +444,21 @@
     }
 
     grid.innerHTML = filtered.map((m) => {
-      const res = computeWeightedModel(m.h2h, m.homeForm, m.awayForm, m.odds, wH2h);
+      let h2h = m.h2h || { total: 0, homeWins: 0, draws: 0, awayWins: 0, avgGoals: 2.55 };
+      if (!h2h.total && m.leagueSlug) {
+        const indexed = lookupH2HFromIndex(m.leagueSlug, m.home, m.away);
+        if (indexed) h2h = indexed;
+      }
+      const res = computeWeightedModel(h2h, m.homeForm, m.awayForm, m.odds, wH2h);
       const valTag = res.valueInfo
         ? `<span class="signal-tag tag-value">Value ${res.valueInfo.label} @${res.valueInfo.odd.toFixed(2)} (+${(res.valueInfo.edge * 100).toFixed(1)} pts)</span>`
-        : `<span class="signal-tag tag-info">Base ${res.pick} (${pct(res.pickProb)})</span>`;
+        : `<span class="signal-tag tag-info">Issue H2H pondérée : ${res.pick} (${pct(res.pickProb)})</span>`;
 
       return `
         <article class="match-card">
           <div class="match-head">
             <span class="badge-league">${m.league}</span>
-            <span>${formatDate(m.kickoff)} · H2H: ${m.h2h.total} m. (${res.confidence})</span>
+            <span>${formatDate(m.kickoff)} · H2H: ${h2h.total} m. (${res.confidence})</span>
           </div>
           <div class="teams">
             <span>${m.home}</span>
@@ -494,9 +499,14 @@
             <div class="pb-x" style="width:${(res.pFinal.draw * 100).toFixed(1)}%"></div>
             <div class="pb-2" style="width:${(res.pFinal.away * 100).toFixed(1)}%"></div>
           </div>
-          <div class="signal-box">
-            <span>Buts proj. <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouSignal}</span>
-            ${valTag}
+          <div class="signal-box" style="flex-direction:column; align-items:stretch; gap:6px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span>Buts proj. <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouBest.label} (${pct(res.ouBest.prob)})</span>
+              ${valTag}
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <span class="signal-tag tag-value">★ Issue dominante : ${res.dominantOutcome.label} (${pct(res.dominantOutcome.prob)})</span>
+            </div>
           </div>
           <button class="btn" data-save="${m.id}">+ Enregistrer au journal</button>
         </article>
