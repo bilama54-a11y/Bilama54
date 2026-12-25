@@ -1,0 +1,141 @@
+/* Moteur « HoopRadar » — verdicts NBA selon la configuration des captures.
+   Modèle descriptif, non calibré : aucune garantie de gain.
+
+   Pour chaque équipe (saison en cours) :
+   - P  = points marqués par match        (PF / GP)
+   - PE = points encaissés par match      (PA / GP)
+   - T  = P + PE                          (total par match)
+   - moyenne NBA = moyenne des T des 30 équipes = (ΣPF + ΣPA) / ΣGP
+
+   Les rangs sont ceux des captures : (x+) = rang d'attaque (P décroissant,
+   1+ = meilleure attaque), (x-) = rang de défense (PE croissant,
+   1- = meilleure défense). Le rang de total est croissant (1- = plus petit T).
+
+   Règles (les deux captures) :
+   - OVER : les deux équipes ont T > moyenne NBA ET un rang d'attaque < 16
+     (« si les 2 équipes ont une somme P+PE > moyenne NBA et un rang < 16,
+     alors on joue Over par rapport à la ligne du bookmaker » — Bulls/Heat).
+   - VICTOIRE : les deux équipes ont T < moyenne NBA (vocation défensive) :
+     on joue la victoire de l'équipe ayant le plus petit total (et donc le
+     plus petit rang de total) — Spurs/Nets.
+   - Sinon : NON JOUABLE. Tout match hors configuration est déclaré non jouable.
+
+   Comparaisons exactes sur les compteurs entiers (produits croisés), comme
+   dans GoalRadar : aucun arrondi des moyennes dans les décisions. */
+
+export const ATTACK_RANK_LIMIT = 16; // rang d'attaque < 16 (capture Bulls/Heat)
+export const SAMPLE_OK = 8;          // ≥ 8 matchs : échantillon « solide » (indicatif)
+
+const cmpFrac = (an, ad, bn, bd) => {
+  const l = an * bd, r = bn * ad;
+  return l > r ? 1 : l < r ? -1 : 0;
+};
+
+/** Statistiques de la ligue (NBA, 30 équipes) calculées sur les compteurs bruts. */
+export function leagueStats(data) {
+  const teams = (data?.teams || []).filter(t => t.gp > 0 && t.pf != null && t.pa != null);
+  if (teams.length < 2) return null;
+  const totalGP = teams.reduce((s, t) => s + t.gp, 0);
+  const totalPF = teams.reduce((s, t) => s + t.pf, 0);
+  const totalPA = teams.reduce((s, t) => s + t.pa, 0);
+  return {
+    name: 'NBA',
+    teamsCount: teams.length,
+    totalGP, totalPF, totalPA,
+    muP: totalPF / totalGP,              // moyenne des P
+    muPE: totalPA / totalGP,             // moyenne des PE
+    muTotal: (totalPF + totalPA) / totalGP, // moyenne NBA des totaux T = P+PE
+    source: data?.source || '',
+  };
+}
+
+/** Profil d'une équipe + comparaison exacte de son total T à la moyenne NBA. */
+export function teamProfile(team, lg) {
+  const gp = team.gp || 0;
+  if (!gp || !lg) return null;
+  const totalNum = team.pf + team.pa;                       // T = totalNum / gp
+  const cmpMu = cmpFrac(totalNum, gp, lg.totalPF + lg.totalPA, lg.totalGP);
+  const aboveMu = cmpMu > 0;
+  const belowMu = cmpMu < 0;
+  return {
+    id: team.id, name: team.name, abbr: team.abbr || team.id, city: team.city || '',
+    gp, pf: team.pf, pa: team.pa, w: team.w ?? null, l: team.l ?? null,
+    p: team.pf / gp, pe: team.pa / gp, total: totalNum / gp,
+    aboveMu, belowMu,
+    vocation: aboveMu ? 'offensive' : belowMu ? 'défensive' : 'neutre',
+    rankAtt: null, rankDef: null, rankTot: null, // remplis par prepare()
+    lowSample: gp < SAMPLE_OK,
+  };
+}
+
+/** Rang de compétition (« 1224 ») : 1 + nombre d'équipes strictement meilleures. */
+function assignRanks(profiles) {
+  for (const t of profiles) {
+    let att = 1, def = 1, tot = 1;
+    for (const o of profiles) {
+      if (o === t) continue;
+      if (cmpFrac(o.pf, o.gp, t.pf, t.gp) > 0) att++;                    // P plus élevé
+      if (cmpFrac(o.pa, o.gp, t.pa, t.gp) < 0) def++;                    // PE plus bas
+      if (cmpFrac(o.pf + o.pa, o.gp, t.pf + t.pa, t.gp) < 0) tot++;      // total plus petit
+    }
+    t.rankAtt = att;
+    t.rankDef = def;
+    t.rankTot = tot;
+  }
+}
+
+/**
+ * Verdict HoopRadar pour une affiche (domicile/extérieur indifférents pour les règles).
+ * 'OVER' = jouable Over (vs ligne du bookmaker) · 'WIN' = jouable victoire de `winner`
+ * · 'NONE' = NON JOUABLE (hors configuration). Retourne null si données insuffisantes.
+ */
+export function matchVerdict(home, away, lg) {
+  if (!home || !away || !lg || home.id === away.id) return null;
+  if (!home.gp || !away.gp || home.rankAtt == null || away.rankAtt == null) return null;
+
+  const overOk = home.aboveMu && away.aboveMu
+    && home.rankAtt < ATTACK_RANK_LIMIT && away.rankAtt < ATTACK_RANK_LIMIT;
+  const defOk = home.belowMu && away.belowMu;
+
+  let verdict = 'NONE';
+  let winner = null;
+  if (overOk) {
+    verdict = 'OVER';
+  } else if (defOk) {
+    // Plus petit total T (comparaison exacte des fractions) ; égalité parfaite -> NON JOUABLE.
+    const c = cmpFrac(home.pf + home.pa, home.gp, away.pf + away.pa, away.gp);
+    if (c < 0) { verdict = 'WIN'; winner = home; }
+    else if (c > 0) { verdict = 'WIN'; winner = away; }
+  }
+
+  // Total projeté indicatif : moyenne des attaques/défenses croisées.
+  // Sert à comparer à la ligne du bookmaker pour le verdict OVER (ne décide rien).
+  const projectedTotal = (home.p + away.pe + away.p + home.pe) / 2;
+
+  return {
+    home, away, lg,
+    verdict,               // 'OVER' | 'WIN' | 'NONE'
+    winner,                // profil gagnant si verdict 'WIN', sinon null
+    overOk, defOk,
+    projectedTotal,
+    lowSample: home.lowSample || away.lowSample,
+  };
+}
+
+/** Prépare ligue + profils classés + affiches pour l'interface. */
+export function prepare(data) {
+  const lg = leagueStats(data);
+  if (!lg) return { lg: null, teamsById: {}, teams: [], fixtures: [], updatedAt: data?.updatedAt || null, source: data?.source || '' };
+  const teams = (data.teams || []).filter(t => t.gp > 0).map(t => teamProfile(t, lg)).filter(Boolean);
+  assignRanks(teams);
+  const teamsById = Object.fromEntries(teams.map(t => [t.id, t]));
+  const fixtures = (data?.fixtures || [])
+    .filter(f => teamsById[f.homeId] && teamsById[f.awayId])
+    .map(f => ({
+      ...f,
+      home: teamsById[f.homeId].name,
+      away: teamsById[f.awayId].name,
+    }))
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  return { lg, teamsById, teams, fixtures, updatedAt: data?.updatedAt || null, source: data?.source || '' };
+}

@@ -1,0 +1,135 @@
+name: HoopRadar — NBA + publication PWA (MAJ auto)
+
+on:
+  # Toutes les 6 h, décalé des autres workflows pour ne pas publier en même temps
+  schedule:
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hoopradar/**'
+      - 'scripts/update_hoopradar_data.py'
+      - 'scripts/build_hoopradar_fallback.py'
+      - '.github/workflows/update-hoopradar-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Groupe dédié : les workflows publient en parallèle sans s'annuler
+  group: deploy-hoopradar
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collecter NBA (officiel stats.nba.com/CDN, replis BRef/ESPN)
+        run: python3 scripts/update_hoopradar_data.py
+
+      - name: Régénérer l'instantané hors-ligne de /hoopradar/ (30 équipes)
+        run: python3 scripts/build_hoopradar_fallback.py
+
+      - name: Vérifier le JSON produit (30 équipes, règles exploitables)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/nba-hoopradar.json').read_text(encoding='utf-8'))
+          ids = [t['id'] for t in d['teams']]
+          assert len(ids) == 30, f"{len(ids)} équipes au lieu de 30"
+          assert len(set(ids)) == 30, "identifiants d'équipes dupliqués"
+          total_gp = sum(t['gp'] for t in d['teams'])
+          total_pf = sum(t['pf'] for t in d['teams'])
+          total_pa = sum(t['pa'] for t in d['teams'])
+          assert total_gp > 0, "aucun match joué"
+          mu_total = (total_pf + total_pa) / total_gp
+          assert 180 < mu_total < 280, f"moyenne des totaux aberrante : {mu_total}"
+          for t in d['teams']:
+              assert t['gp'] > 0, f"aucun match : {t['name']}"
+              assert t['pf'] > 0 and t['pa'] > 0, f"points nuls : {t['name']}"
+          known = set(ids)
+          for f in d['fixtures']:
+              assert f['homeId'] in known and f['awayId'] in known, f"affiche inconnue : {f['home']} - {f['away']}"
+          assert len(d['fixtures']) >= 10, f"seulement {len(d['fixtures'])} affiches à venir"
+          print(f"OK — saison {d['season']} · 30 équipes · {len(d['fixtures'])} affiches · moyenne NBA des totaux {mu_total:.2f}")
+          PY
+
+      - name: Vérifier les tests du moteur de règles
+        run: node --test tests/hoopradar-engine.test.mjs
+
+      - name: Vérifier l'instantané hors-ligne (/hoopradar/)
+        run: python3 scripts/build_hoopradar_fallback.py --check
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/nba-hoopradar.json hoopradar/fallback.js; then
+            git add data/nba-hoopradar.json hoopradar/fallback.js
+            git commit -m "chore(data): MAJ auto HoopRadar NBA [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Statistiques déjà à jour — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier l'app sur /hoopradar/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p hoopradar/data
+          cp ../hoopradar/index.html ../hoopradar/app.mjs ../hoopradar/engine.mjs \
+             ../hoopradar/fallback.js ../hoopradar/manifest.webmanifest ../hoopradar/sw.js \
+             ../hoopradar/style.css \
+             ../hoopradar/icon-192.png ../hoopradar/icon-512.png \
+             ../hoopradar/apple-touch-icon.png hoopradar/
+          cp ../data/nba-hoopradar.json hoopradar/data/nba-hoopradar.json
+          # données aussi à la racine : repli ../data/ de la PWA + autres clients
+          mkdir -p data
+          cp ../data/nba-hoopradar.json data/nba-hoopradar.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(hoopradar): PWA HoopRadar $(date -u +%Y-%m-%dT%H:%MZ)"
+            # un autre workflow peut publier en même temps : rebase + nouvelle tentative
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/nba-hoopradar.json').read_text(encoding='utf-8'))
+          total_gp = sum(t['gp'] for t in d['teams'])
+          mu_total = (sum(t['pf'] for t in d['teams']) + sum(t['pa'] for t in d['teams'])) / total_gp
+          print(f"### HoopRadar — NBA {d['season']} · 30 équipes")
+          print(f"Source : {d['source']}")
+          print(f"Moyenne NBA des totaux (P+PE) : {mu_total:.2f}")
+          print(f"- {len(d['fixtures'])} affiches à venir (14 jours)")
+          print("Publié sur https://bilama54-a11y.github.io/Bilama54/hoopradar/")
+          PY
