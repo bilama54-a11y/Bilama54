@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-24T05:59:59Z",
+  "updatedAt": "2026-12-25T05:57:19Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -11336,6 +11336,39 @@
       "away": "Newcastle",
       "homeId": "man-utd",
       "awayId": "newcastle"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "20:00",
+      "round": "J18",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "FC Twente",
+      "away": "Fortuna Sittard",
+      "homeId": "fc-twente",
+      "awayId": "fortuna-sittard"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "20:30",
+      "round": "J15",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05",
+      "homeId": "borussia-dortmund",
+      "awayId": "1-fsv-mainz-05"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "21:00",
+      "round": "J19",
+      "league": "esp.1",
+      "leagueName": "LaLiga",
+      "home": "Elche CF",
+      "away": "Getafe CF",
+      "homeId": "elche-cf",
+      "awayId": "getafe-cf"
     }
   ]
 }
