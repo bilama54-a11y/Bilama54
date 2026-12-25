@@ -587,11 +587,14 @@
           <tr class="final-row"><td>Final pondéré</td><td>${pct(res.pFinal.home)}</td><td>${pct(res.pFinal.draw)}</td><td>${pct(res.pFinal.away)}</td></tr>
         </tbody>
       </table>
-      <div class="signal-box" style="margin-top:12px;">
-        <span>Buts projetés : <strong>${res.projGoals.toFixed(2)}</strong> (${res.ouSignal})</span>
+      <div class="signal-box" style="margin-top:12px; flex-wrap:wrap;">
+        <span>Buts projetés : <strong>${res.projGoals.toFixed(2)}</strong> · ${res.ouBest.label} (${pct(res.ouBest.prob)})</span>
         ${res.valueInfo
           ? `<span class="signal-tag tag-value">Value ${res.valueInfo.label} (+${(res.valueInfo.edge * 100).toFixed(1)} pts) · Kelly ¼: ${(res.valueInfo.kelly * 100).toFixed(1)}%</span>`
-          : `<span class="signal-tag tag-info">Issue dominante : ${res.pick} (${pct(res.pickProb)})</span>`}
+          : `<span class="signal-tag tag-info">Issue H2H pondérée : ${res.pick} (${pct(res.pickProb)})</span>`}
+      </div>
+      <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+        <span class="signal-tag tag-value">★ Issue dominante : ${res.dominantOutcome.label} (${pct(res.dominantOutcome.prob)})</span>
       </div>
     `;
   }
