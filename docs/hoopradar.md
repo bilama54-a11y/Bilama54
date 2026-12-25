@@ -3,7 +3,7 @@
 **https://bilama54-a11y.github.io/Bilama54/hoopradar/** — application PWA dans
 [`hoopradar/`](../hoopradar/), avec son **APK Android** ([`android-hoopradar/`](../android-hoopradar/),
 wrapper WebView comme les autres apps du dépôt). Elle applique la configuration
-des deux captures manuscrites (Spurs/Nets et Bulls/Heat) aux 30 équipes NBA :
+des trois captures manuscrites (Spurs/Nets, Bulls/Heat et Rockets/76ers) aux 30 équipes NBA :
 détection automatique des affiches à venir, classements offensif/défensif,
 sélection manuelle de deux équipes (« Duel »), journal local exportable, et
 **mise à jour automatique dès la connexion** (service worker réseau d'abord +
@@ -35,6 +35,15 @@ Pour chaque équipe, sur la saison en cours :
 > « si les 2 équipes ont une somme P+PE > moyenne NBA et un **rang < 16**,
 > alors on joue **Over** par rapport à la ligne du bookmaker ».
 
+### Capture 3 — cas mixte (Rockets / 76ers), ajoutée ensuite et confirmée
+
+> Rockets : P = 118,2 (2+), PE = 109,0 (8-), T = 227,2 > moyenne NBA → offensive ·
+> 76ers : P = 110,3 (22+), PE = 112,4 (14-), T = 222,7 < moyenne NBA → défensive ·
+> « dans ce type de configuration on joue la **Victoire de l'équipe avec le plus
+> grand total et avec un rang ≤ 12** » → ici les **Rockets** (227,2, rang 2).
+> Si le rang de l'équipe au plus grand total dépasse 12, le match est
+> **non jouable** (confirmé par l'auteur de la méthode).
+
 ### Règles implémentées (`hoopradar/engine.mjs`)
 
 - 🟢 **OVER jouable** : les deux équipes ont **T > moyenne NBA** **et** un
@@ -44,23 +53,30 @@ Pour chaque équipe, sur la saison en cours :
 - 🔵 **VICTOIRE jouable** : les deux équipes ont **T < moyenne NBA**
   (vocation défensive) → victoire de l'équipe au **plus petit total**
   (comparaison exacte des fractions PF+PA/GP ; égalité parfaite → non jouable).
-- ⏸ **NON JOUABLE** : tout le reste (totaux mixtes, total égal à la moyenne,
-  rang d'attaque ≥ 16 dans le cas Over, égalité des totaux). *Tout match qui ne
-  respecte pas cette configuration est déclaré non jouable.*
+- 🔵 **VICTOIRE jouable (cas mixte, niveau 3)** : une équipe offensive contre
+  une défensive → victoire de l'équipe au **plus grand total**, uniquement si
+  son **rang de vocation ≤ 12** (constante `MIXED_RANK_LIMIT = 12`) ; au-delà
+  de 12, le match est **non jouable**.
+- ⏸ **NON JOUABLE** : tout le reste (total égal à la moyenne, rang d'attaque
+  ≥ 16 dans le cas Over, rang > 12 dans le cas mixte, égalité des totaux).
+  *Tout match qui ne respecte pas cette configuration est déclaré non jouable.*
 
 Les comparaisons sont faites sur les **compteurs entiers** (Σ points / matchs
-joués, produits croisés), sans arrondi — même exigence que GoalRadar. Les deux
+joués, produits croisés), sans arrondi — même exigence que GoalRadar. Les trois
 exemples des captures sont verrouillés par des tests
-(`tests/hoopradar-engine.test.mjs`, 15 tests) : rangs annotés reproduits à
-l'identique (Spurs 6+/2-, Nets 23+/20-, Bulls 5+/29-, Heat 1+/24-) et verdicts
-correspondants.
+(`tests/hoopradar-engine.test.mjs`, 19 tests) : rangs annotés reproduits à
+l'identique (Spurs 6+/2-, Nets 23+/20-, Bulls 5+/29-, Heat 1+/24-,
+Rockets 2+/8-, 76ers 22+/14-) et verdicts correspondants, borne ≤ 12 incluse
+et rang 13 → non jouable.
 
-> **Interprétation du « rang < 16 »** : dans la capture Bulls/Heat, les annotations
-> « (5+) < 16 » et « (1+) < 16 » désignent les **rangs d'attaque**, c'est donc le
-> rang d'attaque qui doit être < 16. La « vocation » affichée (offensive/défensive)
-> est déduite du total T comparé à la moyenne NBA. Si une autre lecture est
-> souhaitée, il suffit d'ajuster `ATTACK_RANK_LIMIT` / les conditions dans
-> `engine.mjs` — les tests des captures protègent les deux exemples.
+> **Interprétation du « rang »** : sur les captures, chaque équipe est annotée
+> avec un seul rang — son **rang de vocation** : rang d'attaque (x+) si son total
+> dépasse la moyenne NBA (Bulls « (5+) », Heat « (1+) », Rockets « (2+) »), rang de
+> défense (x-) si son total est sous la moyenne (Spurs « (2-) », Nets « (20-) »,
+> 76ers « (14-) »). C'est ce rang qui est comparé aux seuils (< 16 pour l'Over,
+> ≤ 12 pour le cas mixte) ; les deux seuils sont des constantes uniques
+> (`ATTACK_RANK_LIMIT`, `MIXED_RANK_LIMIT`) dans `engine.mjs`, protégées par les
+> tests des trois captures.
 
 ## Données
 
@@ -96,7 +112,7 @@ l'app embarquée hors ligne.
 ```sh
 python3 scripts/update_hoopradar_data.py       # collecte réelle (réseau nécessaire)
 python3 scripts/build_hoopradar_fallback.py    # instantané hors-ligne
-node --test tests/hoopradar-engine.test.mjs    # 15 tests (dont les captures)
+node --test tests/hoopradar-engine.test.mjs    # 19 tests (dont les trois captures)
 python3 -m http.server 8000                    # puis http://localhost:8000/hoopradar/
 ```
 
@@ -105,8 +121,9 @@ python3 -m http.server 8000                    # puis http://localhost:8000/hoop
   central « Site permanent » — qui reconstruit l'artefact GitHub Pages — est déclenché par
   le push sur `hoopradar/**` et après chaque collecte HoopRadar réussie).
 - **APK** : workflow `build-apk-hoopradar.yml` → artifact du run, release
-  `apk-hoopradar-v1.0.0` et branche `apk-dist-hoopradar` (téléchargement direct).
-  Debug signé, comme les autres APK du dépôt.
+  `apk-hoopradar-v1.0.0` (assemblage v1.1.0 depuis le niveau 3) et branche
+  `apk-dist-hoopradar` (téléchargement direct). Debug signé, comme les autres
+  APK du dépôt.
 
 ## Limites
 

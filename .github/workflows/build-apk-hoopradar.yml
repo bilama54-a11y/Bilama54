@@ -97,6 +97,7 @@ jobs:
           - 🏀 Les 30 équipes NBA, moyennes de saison P (marqués) et PE (encaissés)
           - 🟢 OVER jouable : les deux totaux P+PE au-dessus de la moyenne NBA ET rangs d'attaque < 16 (vs ligne du bookmaker)
           - 🔵 VICTOIRE jouable : les deux totaux sous la moyenne NBA -> victoire de l'équipe au plus petit total
+          - 🔵 VICTOIRE jouable (cas mixte, niveau 3) : une offensive contre une défensive -> victoire du plus grand total si son rang ≤ 12, sinon non jouable
           - ⏸ NON JOUABLE : configuration non respectée -> rien à jouer
           - 📅 Affiches à venir détectées automatiquement + classement offensif/défensif + duel manuel
           - 📒 Journal local, export CSV/JSON
