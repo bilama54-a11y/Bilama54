@@ -33,6 +33,7 @@ on:
       - 'GoalRadar — 20 championnats + publication PWA (MAJ auto)'
       - 'H2H Scanner — cotes FootyStats + publication PWA'
       - 'H2H × Forme Récente — collecte + publication PWA'
+      - 'HoopRadar — NBA + publication PWA (MAJ auto)'
     types: [completed]
     branches: [main]
 
