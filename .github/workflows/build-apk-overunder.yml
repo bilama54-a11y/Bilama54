@@ -1,0 +1,69 @@
+name: APK — Over/Under NBA & Euroligue (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/cffaf2a9-bilama54]
+    paths:
+      - 'overunder/**'
+      - 'android-overunder/**'
+      - 'tests/overunder-*.test.mjs'
+      - '.github/workflows/build-apk-overunder.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-overunder
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur et de la collecte
+        run: node --test tests/overunder-engine.test.mjs tests/overunder-data.test.mjs
+
+      - name: Préparer les assets embarqués
+        run: |
+          mkdir -p android-overunder/app/src/main/assets/www
+          cp overunder/index.html overunder/app.mjs overunder/engine.mjs \
+             overunder/data.mjs overunder/style.css \
+             android-overunder/app/src/main/assets/www/
+          ls -la android-overunder/app/src/main/assets/www
+
+      - name: Construire l'APK (debug)
+        run: /opt/gradle-8.9/bin/gradle -p android-overunder assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer et publier l'artifact
+        run: |
+          mkdir -p dist
+          cp android-overunder/app/build/outputs/apk/debug/app-debug.apk dist/OverUnder-NBA-Euro.apk
+          ls -la dist
+
+      - name: Artifact téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-overunder
+          path: dist/OverUnder-NBA-Euro.apk
+          if-no-files-found: error
