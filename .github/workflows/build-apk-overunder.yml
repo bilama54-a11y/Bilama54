@@ -11,7 +11,7 @@ on:
       - '.github/workflows/build-apk-overunder.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-apk-overunder
@@ -67,3 +67,17 @@ jobs:
           name: apk-overunder
           path: dist/OverUnder-NBA-Euro.apk
           if-no-files-found: error
+
+      - name: Publier en pré-version (lien de téléchargement direct)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=apk-overunder-preview
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/OverUnder-NBA-Euro.apk --clobber
+          else
+            gh release create "$tag" dist/OverUnder-NBA-Euro.apk --prerelease \
+              --target "$GITHUB_SHA" \
+              --title "Over/Under NBA & Euroligue — APK (pré-version)" \
+              --notes "APK Android (debug) de l'application Over/Under. Installation : télécharger, autoriser « Installer des applis inconnues », installer. Données ESPN et Euroligue téléchargées au lancement."
+          fi
