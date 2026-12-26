@@ -2,11 +2,11 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-12-22T00:27:39Z",
-  "matchday": 16,
-  "source": "Fantasy Premier League officiel (J16)",
-  "matchesPlayed": 160,
-  "totalCleanSheets": 86,
+  "updatedAt": "2026-12-26T21:43:24Z",
+  "matchday": 17,
+  "source": "Fantasy Premier League officiel (J17)",
+  "matchesPlayed": 166,
+  "totalCleanSheets": 92,
   "teams": [
     {
       "id": "arsenal",
@@ -44,10 +44,45 @@
       "form": "DDDWW"
     },
     {
+      "id": "brighton",
+      "name": "Brighton & Hove Albion",
+      "short": "BHA",
+      "pos": 2,
+      "mp": 17,
+      "w": 10,
+      "d": 3,
+      "l": 4,
+      "gf": 36,
+      "ga": 11,
+      "pts": 33,
+      "cs": 11,
+      "home": {
+        "mp": 8,
+        "w": 6,
+        "d": 1,
+        "l": 1,
+        "gf": 21,
+        "ga": 3,
+        "pts": 19,
+        "cs": 5
+      },
+      "away": {
+        "mp": 9,
+        "w": 4,
+        "d": 2,
+        "l": 3,
+        "gf": 15,
+        "ga": 8,
+        "pts": 14,
+        "cs": 6
+      },
+      "form": "DDWWW"
+    },
+    {
       "id": "man-city",
       "name": "Manchester City",
       "short": "MCI",
-      "pos": 2,
+      "pos": 3,
       "mp": 16,
       "w": 9,
       "d": 4,
@@ -79,52 +114,17 @@
       "form": "DWDDW"
     },
     {
-      "id": "brighton",
-      "name": "Brighton & Hove Albion",
-      "short": "BHA",
-      "pos": 3,
-      "mp": 16,
-      "w": 9,
-      "d": 3,
-      "l": 4,
-      "gf": 32,
-      "ga": 11,
-      "pts": 30,
-      "cs": 10,
-      "home": {
-        "mp": 8,
-        "w": 6,
-        "d": 1,
-        "l": 1,
-        "gf": 21,
-        "ga": 3,
-        "pts": 19,
-        "cs": 5
-      },
-      "away": {
-        "mp": 8,
-        "w": 3,
-        "d": 2,
-        "l": 3,
-        "gf": 11,
-        "ga": 8,
-        "pts": 11,
-        "cs": 5
-      },
-      "form": "LDDWW"
-    },
-    {
       "id": "liverpool",
       "name": "Liverpool",
       "short": "LIV",
       "pos": 4,
-      "mp": 16,
+      "mp": 17,
       "w": 8,
-      "d": 5,
+      "d": 6,
       "l": 3,
-      "gf": 23,
-      "ga": 16,
-      "pts": 29,
+      "gf": 24,
+      "ga": 17,
+      "pts": 30,
       "cs": 6,
       "home": {
         "mp": 9,
@@ -137,28 +137,63 @@
         "cs": 4
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 4,
-        "d": 2,
+        "d": 3,
         "l": 1,
-        "gf": 11,
-        "ga": 8,
-        "pts": 14,
+        "gf": 12,
+        "ga": 9,
+        "pts": 15,
         "cs": 2
       },
-      "form": "DWLDW"
+      "form": "WLDWD"
+    },
+    {
+      "id": "aston-villa",
+      "name": "Aston Villa",
+      "short": "AVL",
+      "pos": 5,
+      "mp": 17,
+      "w": 7,
+      "d": 7,
+      "l": 3,
+      "gf": 31,
+      "ga": 23,
+      "pts": 28,
+      "cs": 6,
+      "home": {
+        "mp": 9,
+        "w": 3,
+        "d": 4,
+        "l": 2,
+        "gf": 13,
+        "ga": 11,
+        "pts": 13,
+        "cs": 2
+      },
+      "away": {
+        "mp": 8,
+        "w": 4,
+        "d": 3,
+        "l": 1,
+        "gf": 18,
+        "ga": 12,
+        "pts": 15,
+        "cs": 4
+      },
+      "form": "WDWWW"
     },
     {
       "id": "leeds",
       "name": "Leeds United",
       "short": "LEE",
-      "pos": 5,
-      "mp": 16,
+      "pos": 6,
+      "mp": 17,
       "w": 7,
       "d": 6,
-      "l": 3,
+      "l": 4,
       "gf": 22,
-      "ga": 12,
+      "ga": 14,
       "pts": 27,
       "cs": 7,
       "home": {
@@ -172,30 +207,30 @@
         "cs": 4
       },
       "away": {
-        "mp": 8,
+        "mp": 9,
         "w": 2,
         "d": 3,
-        "l": 3,
+        "l": 4,
         "gf": 7,
-        "ga": 8,
+        "ga": 10,
         "pts": 9,
         "cs": 3
       },
-      "form": "WLWDW"
+      "form": "LWDWL"
     },
     {
       "id": "brentford",
       "name": "Brentford",
       "short": "BRE",
-      "pos": 6,
-      "mp": 16,
+      "pos": 7,
+      "mp": 17,
       "w": 6,
-      "d": 7,
+      "d": 8,
       "l": 3,
       "gf": 29,
       "ga": 17,
-      "pts": 25,
-      "cs": 6,
+      "pts": 26,
+      "cs": 7,
       "home": {
         "mp": 9,
         "w": 4,
@@ -207,57 +242,57 @@
         "cs": 4
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 2,
-        "d": 4,
+        "d": 5,
         "l": 1,
         "gf": 12,
         "ga": 8,
-        "pts": 10,
-        "cs": 2
+        "pts": 11,
+        "cs": 3
       },
-      "form": "WDDWL"
+      "form": "DDWLD"
     },
     {
-      "id": "aston-villa",
-      "name": "Aston Villa",
-      "short": "AVL",
-      "pos": 7,
-      "mp": 16,
+      "id": "hull",
+      "name": "Hull City",
+      "short": "HUL",
+      "pos": 8,
+      "mp": 17,
       "w": 6,
       "d": 7,
-      "l": 3,
-      "gf": 29,
-      "ga": 23,
+      "l": 4,
+      "gf": 23,
+      "ga": 17,
       "pts": 25,
-      "cs": 5,
+      "cs": 6,
       "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 4,
-        "l": 2,
-        "gf": 11,
-        "ga": 11,
-        "pts": 10,
-        "cs": 1
-      },
-      "away": {
-        "mp": 8,
-        "w": 4,
-        "d": 3,
-        "l": 1,
-        "gf": 18,
-        "ga": 12,
+        "mp": 9,
+        "w": 3,
+        "d": 6,
+        "l": 0,
+        "gf": 13,
+        "ga": 7,
         "pts": 15,
         "cs": 4
       },
-      "form": "DWDWW"
+      "away": {
+        "mp": 8,
+        "w": 3,
+        "d": 1,
+        "l": 4,
+        "gf": 10,
+        "ga": 10,
+        "pts": 10,
+        "cs": 2
+      },
+      "form": "DWWLD"
     },
     {
       "id": "newcastle",
       "name": "Newcastle United",
       "short": "NEW",
-      "pos": 8,
+      "pos": 9,
       "mp": 16,
       "w": 7,
       "d": 4,
@@ -287,41 +322,6 @@
         "cs": 4
       },
       "form": "WWLWW"
-    },
-    {
-      "id": "hull",
-      "name": "Hull City",
-      "short": "HUL",
-      "pos": 9,
-      "mp": 16,
-      "w": 6,
-      "d": 6,
-      "l": 4,
-      "gf": 22,
-      "ga": 16,
-      "pts": 24,
-      "cs": 6,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 5,
-        "l": 0,
-        "gf": 12,
-        "ga": 6,
-        "pts": 14,
-        "cs": 4
-      },
-      "away": {
-        "mp": 8,
-        "w": 3,
-        "d": 1,
-        "l": 4,
-        "gf": 10,
-        "ga": 10,
-        "pts": 10,
-        "cs": 2
-      },
-      "form": "WDWWL"
     },
     {
       "id": "chelsea",
@@ -359,16 +359,51 @@
       "form": "LWWDL"
     },
     {
+      "id": "tottenham",
+      "name": "Tottenham Hotspur",
+      "short": "TOT",
+      "pos": 11,
+      "mp": 17,
+      "w": 6,
+      "d": 5,
+      "l": 6,
+      "gf": 18,
+      "ga": 17,
+      "pts": 23,
+      "cs": 7,
+      "home": {
+        "mp": 9,
+        "w": 4,
+        "d": 3,
+        "l": 2,
+        "gf": 12,
+        "ga": 8,
+        "pts": 15,
+        "cs": 4
+      },
+      "away": {
+        "mp": 8,
+        "w": 2,
+        "d": 2,
+        "l": 4,
+        "gf": 6,
+        "ga": 9,
+        "pts": 8,
+        "cs": 3
+      },
+      "form": "DDLLW"
+    },
+    {
       "id": "bournemouth",
       "name": "AFC Bournemouth",
       "short": "BOU",
-      "pos": 11,
-      "mp": 16,
+      "pos": 12,
+      "mp": 17,
       "w": 6,
       "d": 5,
-      "l": 5,
+      "l": 6,
       "gf": 22,
-      "ga": 22,
+      "ga": 23,
       "pts": 23,
       "cs": 5,
       "home": {
@@ -382,51 +417,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 3,
         "d": 1,
-        "l": 3,
+        "l": 4,
         "gf": 12,
-        "ga": 15,
+        "ga": 16,
         "pts": 10,
         "cs": 1
       },
-      "form": "WDLLD"
-    },
-    {
-      "id": "tottenham",
-      "name": "Tottenham Hotspur",
-      "short": "TOT",
-      "pos": 12,
-      "mp": 16,
-      "w": 5,
-      "d": 5,
-      "l": 6,
-      "gf": 17,
-      "ga": 17,
-      "pts": 20,
-      "cs": 6,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 3,
-        "l": 2,
-        "gf": 11,
-        "ga": 8,
-        "pts": 12,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 2,
-        "d": 2,
-        "l": 4,
-        "gf": 6,
-        "ga": 9,
-        "pts": 8,
-        "cs": 3
-      },
-      "form": "WDDLL"
+      "form": "DLLDL"
     },
     {
       "id": "nottm-forest",
@@ -468,21 +468,21 @@
       "name": "Everton",
       "short": "EVE",
       "pos": 14,
-      "mp": 16,
+      "mp": 17,
       "w": 4,
       "d": 6,
-      "l": 6,
+      "l": 7,
       "gf": 18,
-      "ga": 23,
+      "ga": 25,
       "pts": 18,
       "cs": 4,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 3,
         "d": 3,
-        "l": 1,
+        "l": 2,
         "gf": 11,
-        "ga": 8,
+        "ga": 10,
         "pts": 12,
         "cs": 2
       },
@@ -496,13 +496,48 @@
         "pts": 6,
         "cs": 2
       },
-      "form": "DLDLL"
+      "form": "LDLLL"
+    },
+    {
+      "id": "sunderland",
+      "name": "Sunderland",
+      "short": "SUN",
+      "pos": 15,
+      "mp": 17,
+      "w": 4,
+      "d": 5,
+      "l": 8,
+      "gf": 16,
+      "ga": 25,
+      "pts": 17,
+      "cs": 6,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 6,
+        "ga": 10,
+        "pts": 9,
+        "cs": 3
+      },
+      "away": {
+        "mp": 9,
+        "w": 2,
+        "d": 2,
+        "l": 5,
+        "gf": 10,
+        "ga": 15,
+        "pts": 8,
+        "cs": 3
+      },
+      "form": "LWDDW"
     },
     {
       "id": "coventry",
       "name": "Coventry City",
       "short": "COV",
-      "pos": 15,
+      "pos": 16,
       "mp": 16,
       "w": 5,
       "d": 1,
@@ -534,60 +569,25 @@
       "form": "LWLLD"
     },
     {
-      "id": "sunderland",
-      "name": "Sunderland",
-      "short": "SUN",
-      "pos": 16,
-      "mp": 16,
-      "w": 3,
-      "d": 5,
+      "id": "fulham",
+      "name": "Fulham",
+      "short": "FUL",
+      "pos": 17,
+      "mp": 17,
+      "w": 2,
+      "d": 7,
       "l": 8,
-      "gf": 14,
-      "ga": 25,
-      "pts": 14,
-      "cs": 5,
+      "gf": 15,
+      "ga": 27,
+      "pts": 13,
+      "cs": 3,
       "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 6,
-        "ga": 10,
-        "pts": 9,
-        "cs": 3
-      },
-      "away": {
         "mp": 8,
         "w": 1,
         "d": 2,
         "l": 5,
         "gf": 8,
-        "ga": 15,
-        "pts": 5,
-        "cs": 2
-      },
-      "form": "LLWDD"
-    },
-    {
-      "id": "fulham",
-      "name": "Fulham",
-      "short": "FUL",
-      "pos": 17,
-      "mp": 16,
-      "w": 2,
-      "d": 7,
-      "l": 7,
-      "gf": 15,
-      "ga": 23,
-      "pts": 13,
-      "cs": 3,
-      "home": {
-        "mp": 7,
-        "w": 1,
-        "d": 2,
-        "l": 4,
-        "gf": 8,
-        "ga": 12,
+        "ga": 16,
         "pts": 5,
         "cs": 1
       },
@@ -601,13 +601,48 @@
         "pts": 8,
         "cs": 2
       },
-      "form": "LDDLL"
+      "form": "DDLLL"
+    },
+    {
+      "id": "ipswich",
+      "name": "Ipswich Town",
+      "short": "IPS",
+      "pos": 18,
+      "mp": 17,
+      "w": 3,
+      "d": 4,
+      "l": 10,
+      "gf": 18,
+      "ga": 35,
+      "pts": 13,
+      "cs": 1,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 8,
+        "ga": 12,
+        "pts": 9,
+        "cs": 1
+      },
+      "away": {
+        "mp": 9,
+        "w": 1,
+        "d": 1,
+        "l": 7,
+        "gf": 10,
+        "ga": 23,
+        "pts": 4,
+        "cs": 0
+      },
+      "form": "LLLLD"
     },
     {
       "id": "crystal-palace",
       "name": "Crystal Palace",
       "short": "CRY",
-      "pos": 18,
+      "pos": 19,
       "mp": 16,
       "w": 3,
       "d": 3,
@@ -637,41 +672,6 @@
         "cs": 1
       },
       "form": "LLDWD"
-    },
-    {
-      "id": "ipswich",
-      "name": "Ipswich Town",
-      "short": "IPS",
-      "pos": 19,
-      "mp": 16,
-      "w": 3,
-      "d": 3,
-      "l": 10,
-      "gf": 18,
-      "ga": 35,
-      "pts": 12,
-      "cs": 0,
-      "home": {
-        "mp": 7,
-        "w": 2,
-        "d": 2,
-        "l": 3,
-        "gf": 8,
-        "ga": 12,
-        "pts": 8,
-        "cs": 0
-      },
-      "away": {
-        "mp": 9,
-        "w": 1,
-        "d": 1,
-        "l": 7,
-        "gf": 10,
-        "ga": 23,
-        "pts": 4,
-        "cs": 0
-      },
-      "form": "DLLLL"
     },
     {
       "id": "man-utd",
@@ -710,48 +710,6 @@
     }
   ],
   "fixtures": [
-    {
-      "date": "2026-12-26",
-      "time": "12:30",
-      "round": "J17",
-      "home": "Aston Villa",
-      "away": "Leeds United"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "15:00",
-      "round": "J17",
-      "home": "Everton",
-      "away": "Sunderland"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "15:00",
-      "round": "J17",
-      "home": "Fulham",
-      "away": "Brighton & Hove Albion"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "15:00",
-      "round": "J17",
-      "home": "Ipswich Town",
-      "away": "Brentford"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "15:00",
-      "round": "J17",
-      "home": "Tottenham Hotspur",
-      "away": "AFC Bournemouth"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "17:30",
-      "round": "J17",
-      "home": "Hull City",
-      "away": "Liverpool"
-    },
     {
       "date": "2026-12-26",
       "time": "20:00",
@@ -849,6 +807,48 @@
       "round": "J18",
       "home": "Ipswich Town",
       "away": "Chelsea"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "20:00",
+      "round": "J19",
+      "home": "Leeds United",
+      "away": "Everton"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:30",
+      "round": "J19",
+      "home": "Brighton & Hove Albion",
+      "away": "Manchester United"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "round": "J19",
+      "home": "Arsenal",
+      "away": "Ipswich Town"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "round": "J19",
+      "home": "Brentford",
+      "away": "Crystal Palace"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "round": "J19",
+      "home": "Liverpool",
+      "away": "Coventry City"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "round": "J19",
+      "home": "Nott'm Forest",
+      "away": "Fulham"
     }
   ]
 }
