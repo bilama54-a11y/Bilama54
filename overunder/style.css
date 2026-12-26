@@ -30,3 +30,15 @@ table.detail td { text-align: right; font-variant-numeric: tabular-nums; }
   table.detail th, table.detail td, .checks li { border-color: #30363d; }
   .intro, .note { color: #8b949e; }
 }
+.data { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.data .row { display: flex; gap: 10px; align-items: end; }
+.data label { flex: 1; }
+button.ghost { background: transparent; color: #1f6feb; border: 1px solid #1f6feb; padding: 8px 12px; width: auto; }
+.status { font-size: .85rem; margin: 8px 0 0; color: #55616d; }
+.status.ok { color: #1a7f37; }
+.status.warn { color: #9a6700; }
+.status.err { color: #cf222e; }
+fieldset.wide, .wide { grid-column: 1 / -1; }
+#notes p { margin: 4px 0; font-size: .85rem; }
+#notes .warn { color: #9a6700; }
+@media (prefers-color-scheme: dark) { .data { background: #161b22; border-color: #30363d; } }
