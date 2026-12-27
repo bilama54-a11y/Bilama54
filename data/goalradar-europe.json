@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-26T06:38:59Z",
+  "updatedAt": "2026-12-27T06:33:06Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -10,11 +10,11 @@
       "country": "Angleterre",
       "tier": "D1",
       "teamsCount": 20,
-      "matchesPlayed": 160,
-      "totalGoals": 453,
-      "totalCleanSheets": 86,
-      "csPerMatch": 0.5375,
-      "mu": 1.4156,
+      "matchesPlayed": 167,
+      "totalGoals": 467,
+      "totalCleanSheets": 92,
+      "csPerMatch": 0.5509,
+      "mu": 1.3982,
       "source": "open-matchday"
     },
     "esp.1": {
@@ -101,11 +101,11 @@
       "country": "Belgique",
       "tier": "D1",
       "teamsCount": 18,
-      "matchesPlayed": 135,
-      "totalGoals": 434,
-      "totalCleanSheets": 70,
-      "csPerMatch": 0.5185,
-      "mu": 1.6074,
+      "matchesPlayed": 140,
+      "totalGoals": 443,
+      "totalCleanSheets": 75,
+      "csPerMatch": 0.5357,
+      "mu": 1.5821,
       "source": "open-matchday"
     },
     "tur.1": {
@@ -205,11 +205,11 @@
       "country": "Angleterre",
       "tier": "D2",
       "teamsCount": 24,
-      "matchesPlayed": 264,
-      "totalGoals": 751,
-      "totalCleanSheets": 119,
-      "csPerMatch": 0.4508,
-      "mu": 1.4223,
+      "matchesPlayed": 276,
+      "totalGoals": 782,
+      "totalCleanSheets": 124,
+      "csPerMatch": 0.4493,
+      "mu": 1.4167,
       "source": "open-matchday"
     },
     "ger.2": {
@@ -257,11 +257,11 @@
       "country": "Italie",
       "tier": "D2",
       "teamsCount": 20,
-      "matchesPlayed": 180,
-      "totalGoals": 484,
-      "totalCleanSheets": 80,
-      "csPerMatch": 0.4444,
-      "mu": 1.3444,
+      "matchesPlayed": 181,
+      "totalGoals": 490,
+      "totalCleanSheets": 81,
+      "csPerMatch": 0.4475,
+      "mu": 1.3536,
       "source": "open-matchday"
     }
   },
@@ -740,14 +740,14 @@
       "name": "Union St.-Gilloise",
       "csvName": "Union St.-Gilloise",
       "rank": null,
-      "mp": 15,
-      "w": 12,
+      "mp": 16,
+      "w": 13,
       "d": 3,
       "l": 0,
-      "gf": 40,
+      "gf": 43,
       "ga": 10,
-      "pts": 39,
-      "cs": 8,
+      "pts": 42,
+      "cs": 9,
       "home": {
         "mp": 8,
         "w": 5,
@@ -759,16 +759,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 7,
-        "w": 7,
+        "mp": 8,
+        "w": 8,
         "d": 0,
         "l": 0,
-        "gf": 20,
+        "gf": 23,
         "ga": 4,
         "pts": 0,
-        "cs": 4
+        "cs": 5
       },
-      "form": "WWWWD"
+      "form": "WWWDW"
     },
     {
       "id": "club-brugge",
@@ -776,21 +776,21 @@
       "name": "Club Brugge",
       "csvName": "Club Brugge",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 11,
-      "d": 2,
+      "d": 3,
       "l": 2,
-      "gf": 37,
-      "ga": 16,
-      "pts": 35,
+      "gf": 39,
+      "ga": 18,
+      "pts": 36,
       "cs": 5,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 6,
-        "d": 1,
+        "d": 2,
         "l": 0,
-        "gf": 16,
-        "ga": 5,
+        "gf": 18,
+        "ga": 7,
         "pts": 0,
         "cs": 3
       },
@@ -804,7 +804,7 @@
         "pts": 0,
         "cs": 2
       },
-      "form": "DWLWD"
+      "form": "WLWDD"
     },
     {
       "id": "sint-truidense",
@@ -843,54 +843,18 @@
       "form": "WDDDW"
     },
     {
-      "id": "kvc-westerlo",
-      "league": "bel.1",
-      "name": "KVC Westerlo",
-      "csvName": "KVC Westerlo",
-      "rank": null,
-      "mp": 15,
-      "w": 5,
-      "d": 2,
-      "l": 8,
-      "gf": 30,
-      "ga": 37,
-      "pts": 17,
-      "cs": 2,
-      "home": {
-        "mp": 8,
-        "w": 3,
-        "d": 2,
-        "l": 3,
-        "gf": 20,
-        "ga": 23,
-        "pts": 0,
-        "cs": 0
-      },
-      "away": {
-        "mp": 7,
-        "w": 2,
-        "d": 0,
-        "l": 5,
-        "gf": 10,
-        "ga": 14,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LLLLW"
-    },
-    {
       "id": "royal-charleroi-sc",
       "league": "bel.1",
       "name": "Royal Charleroi SC",
       "csvName": "Royal Charleroi SC",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 9,
-      "d": 2,
+      "d": 3,
       "l": 4,
-      "gf": 30,
-      "ga": 21,
-      "pts": 29,
+      "gf": 32,
+      "ga": 23,
+      "pts": 30,
       "cs": 5,
       "home": {
         "mp": 8,
@@ -903,16 +867,52 @@
         "cs": 2
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 5,
-        "d": 0,
+        "d": 1,
         "l": 2,
-        "gf": 11,
-        "ga": 8,
+        "gf": 13,
+        "ga": 10,
         "pts": 0,
         "cs": 3
       },
-      "form": "WDDLL"
+      "form": "DDLLD"
+    },
+    {
+      "id": "kvc-westerlo",
+      "league": "bel.1",
+      "name": "KVC Westerlo",
+      "csvName": "KVC Westerlo",
+      "rank": null,
+      "mp": 16,
+      "w": 5,
+      "d": 3,
+      "l": 8,
+      "gf": 30,
+      "ga": 37,
+      "pts": 18,
+      "cs": 3,
+      "home": {
+        "mp": 8,
+        "w": 3,
+        "d": 2,
+        "l": 3,
+        "gf": 20,
+        "ga": 23,
+        "pts": 0,
+        "cs": 0
+      },
+      "away": {
+        "mp": 8,
+        "w": 2,
+        "d": 1,
+        "l": 5,
+        "gf": 10,
+        "ga": 14,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "LLLWD"
     },
     {
       "id": "racing-genk",
@@ -992,21 +992,21 @@
       "name": "Standard Liege",
       "csvName": "Standard Liege",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 6,
       "d": 3,
-      "l": 6,
+      "l": 7,
       "gf": 25,
-      "ga": 24,
+      "ga": 27,
       "pts": 21,
       "cs": 3,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 4,
         "d": 2,
-        "l": 2,
+        "l": 3,
         "gf": 12,
-        "ga": 7,
+        "ga": 10,
         "pts": 0,
         "cs": 3
       },
@@ -1020,7 +1020,7 @@
         "pts": 0,
         "cs": 0
       },
-      "form": "WWWLL"
+      "form": "WWLLL"
     },
     {
       "id": "antwerp",
@@ -1136,14 +1136,14 @@
       "name": "Cercle Brugge KSV",
       "csvName": "Cercle Brugge KSV",
       "rank": null,
-      "mp": 15,
-      "w": 4,
+      "mp": 16,
+      "w": 5,
       "d": 4,
       "l": 7,
-      "gf": 21,
+      "gf": 22,
       "ga": 29,
-      "pts": 16,
-      "cs": 2,
+      "pts": 19,
+      "cs": 3,
       "home": {
         "mp": 8,
         "w": 3,
@@ -1155,16 +1155,16 @@
         "cs": 1
       },
       "away": {
-        "mp": 7,
-        "w": 1,
+        "mp": 8,
+        "w": 2,
         "d": 2,
         "l": 4,
-        "gf": 8,
+        "gf": 9,
         "ga": 15,
         "pts": 0,
-        "cs": 1
+        "cs": 2
       },
-      "form": "WWWLD"
+      "form": "WWLDW"
     },
     {
       "id": "lommel-sk",
@@ -1208,21 +1208,21 @@
       "name": "RAAL La Louvière",
       "csvName": "RAAL La Louvière",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 3,
       "d": 3,
-      "l": 9,
+      "l": 10,
       "gf": 20,
-      "ga": 32,
+      "ga": 33,
       "pts": 12,
       "cs": 3,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 2,
         "d": 2,
-        "l": 3,
+        "l": 4,
         "gf": 12,
-        "ga": 11,
+        "ga": 12,
         "pts": 0,
         "cs": 2
       },
@@ -1236,7 +1236,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LLWDD"
+      "form": "LWDDL"
     },
     {
       "id": "waasland-beveren",
@@ -1244,14 +1244,14 @@
       "name": "Waasland-Beveren",
       "csvName": "Waasland-Beveren",
       "rank": null,
-      "mp": 15,
-      "w": 5,
+      "mp": 16,
+      "w": 6,
       "d": 3,
       "l": 7,
-      "gf": 18,
+      "gf": 19,
       "ga": 24,
-      "pts": 18,
-      "cs": 6,
+      "pts": 21,
+      "cs": 7,
       "home": {
         "mp": 8,
         "w": 5,
@@ -1263,16 +1263,16 @@
         "cs": 5
       },
       "away": {
-        "mp": 7,
-        "w": 0,
+        "mp": 8,
+        "w": 1,
         "d": 2,
         "l": 5,
-        "gf": 5,
+        "gf": 6,
         "ga": 18,
         "pts": 0,
-        "cs": 1
+        "cs": 2
       },
-      "form": "LWDWD"
+      "form": "WDWDW"
     },
     {
       "id": "kv-mechelen",
@@ -1316,23 +1316,23 @@
       "name": "OH Leuven",
       "csvName": "OH Leuven",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 4,
-      "d": 4,
+      "d": 5,
       "l": 7,
       "gf": 16,
       "ga": 21,
-      "pts": 16,
-      "cs": 3,
+      "pts": 17,
+      "cs": 4,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 2,
-        "d": 3,
+        "d": 4,
         "l": 2,
         "gf": 10,
         "ga": 10,
         "pts": 0,
-        "cs": 2
+        "cs": 3
       },
       "away": {
         "mp": 8,
@@ -1344,7 +1344,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "WLDWL"
+      "form": "LDWLD"
     },
     {
       "id": "kv-kortrijk",
@@ -1352,21 +1352,21 @@
       "name": "KV Kortrijk",
       "csvName": "KV Kortrijk",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 1,
       "d": 3,
-      "l": 11,
+      "l": 12,
       "gf": 8,
-      "ga": 32,
+      "ga": 33,
       "pts": 6,
       "cs": 1,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 1,
         "d": 1,
-        "l": 5,
+        "l": 6,
         "gf": 4,
-        "ga": 13,
+        "ga": 14,
         "pts": 0,
         "cs": 1
       },
@@ -1380,7 +1380,7 @@
         "pts": 0,
         "cs": 0
       },
-      "form": "LLDDL"
+      "form": "LDDLL"
     },
     {
       "id": "slavia-prague",
@@ -1964,14 +1964,14 @@
       "name": "Brighton",
       "csvName": "Brighton",
       "rank": null,
-      "mp": 16,
-      "w": 9,
+      "mp": 17,
+      "w": 10,
       "d": 3,
       "l": 4,
-      "gf": 32,
+      "gf": 36,
       "ga": 11,
-      "pts": 30,
-      "cs": 10,
+      "pts": 33,
+      "cs": 11,
       "home": {
         "mp": 8,
         "w": 6,
@@ -1983,16 +1983,16 @@
         "cs": 5
       },
       "away": {
-        "mp": 8,
-        "w": 3,
+        "mp": 9,
+        "w": 4,
         "d": 2,
         "l": 3,
-        "gf": 11,
+        "gf": 15,
         "ga": 8,
         "pts": 0,
-        "cs": 5
+        "cs": 6
       },
-      "form": "LDDWW"
+      "form": "DDWWW"
     },
     {
       "id": "man-city",
@@ -2000,13 +2000,13 @@
       "name": "Man City",
       "csvName": "Man City",
       "rank": null,
-      "mp": 16,
-      "w": 9,
+      "mp": 17,
+      "w": 10,
       "d": 4,
       "l": 3,
-      "gf": 32,
-      "ga": 21,
-      "pts": 31,
+      "gf": 34,
+      "ga": 22,
+      "pts": 34,
       "cs": 4,
       "home": {
         "mp": 9,
@@ -2019,16 +2019,16 @@
         "cs": 2
       },
       "away": {
-        "mp": 7,
-        "w": 3,
+        "mp": 8,
+        "w": 4,
         "d": 2,
         "l": 2,
-        "gf": 13,
-        "ga": 9,
+        "gf": 15,
+        "ga": 10,
         "pts": 0,
         "cs": 2
       },
-      "form": "DWDDW"
+      "form": "WDDWW"
     },
     {
       "id": "chelsea",
@@ -2072,23 +2072,23 @@
       "name": "Aston Villa",
       "csvName": "Aston Villa",
       "rank": null,
-      "mp": 16,
-      "w": 6,
+      "mp": 17,
+      "w": 7,
       "d": 7,
       "l": 3,
-      "gf": 29,
+      "gf": 31,
       "ga": 23,
-      "pts": 25,
-      "cs": 5,
+      "pts": 28,
+      "cs": 6,
       "home": {
-        "mp": 8,
-        "w": 2,
+        "mp": 9,
+        "w": 3,
         "d": 4,
         "l": 2,
-        "gf": 11,
+        "gf": 13,
         "ga": 11,
         "pts": 0,
-        "cs": 1
+        "cs": 2
       },
       "away": {
         "mp": 8,
@@ -2100,43 +2100,7 @@
         "pts": 0,
         "cs": 4
       },
-      "form": "DWDWW"
-    },
-    {
-      "id": "brentford",
-      "league": "eng.1",
-      "name": "Brentford",
-      "csvName": "Brentford",
-      "rank": null,
-      "mp": 16,
-      "w": 6,
-      "d": 7,
-      "l": 3,
-      "gf": 29,
-      "ga": 17,
-      "pts": 25,
-      "cs": 6,
-      "home": {
-        "mp": 9,
-        "w": 4,
-        "d": 3,
-        "l": 2,
-        "gf": 17,
-        "ga": 9,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 7,
-        "w": 2,
-        "d": 4,
-        "l": 1,
-        "gf": 12,
-        "ga": 8,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WDDWL"
+      "form": "WDWWW"
     },
     {
       "id": "arsenal",
@@ -2175,26 +2139,62 @@
       "form": "DDDWW"
     },
     {
+      "id": "brentford",
+      "league": "eng.1",
+      "name": "Brentford",
+      "csvName": "Brentford",
+      "rank": null,
+      "mp": 17,
+      "w": 6,
+      "d": 8,
+      "l": 3,
+      "gf": 29,
+      "ga": 17,
+      "pts": 26,
+      "cs": 7,
+      "home": {
+        "mp": 9,
+        "w": 4,
+        "d": 3,
+        "l": 2,
+        "gf": 17,
+        "ga": 9,
+        "pts": 0,
+        "cs": 4
+      },
+      "away": {
+        "mp": 8,
+        "w": 2,
+        "d": 5,
+        "l": 1,
+        "gf": 12,
+        "ga": 8,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "DDWLD"
+    },
+    {
       "id": "newcastle",
       "league": "eng.1",
       "name": "Newcastle",
       "csvName": "Newcastle",
       "rank": null,
-      "mp": 16,
+      "mp": 17,
       "w": 7,
       "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 21,
+      "l": 6,
+      "gf": 26,
+      "ga": 23,
       "pts": 25,
       "cs": 4,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 2,
         "d": 3,
-        "l": 3,
-        "gf": 10,
-        "ga": 11,
+        "l": 4,
+        "gf": 11,
+        "ga": 13,
         "pts": 0,
         "cs": 0
       },
@@ -2208,7 +2208,7 @@
         "pts": 0,
         "cs": 4
       },
-      "form": "WWLWW"
+      "form": "WLWWL"
     },
     {
       "id": "liverpool",
@@ -2216,13 +2216,13 @@
       "name": "Liverpool",
       "csvName": "Liverpool",
       "rank": null,
-      "mp": 16,
+      "mp": 17,
       "w": 8,
-      "d": 5,
+      "d": 6,
       "l": 3,
-      "gf": 23,
-      "ga": 16,
-      "pts": 29,
+      "gf": 24,
+      "ga": 17,
+      "pts": 30,
       "cs": 6,
       "home": {
         "mp": 9,
@@ -2235,52 +2235,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 4,
-        "d": 2,
+        "d": 3,
         "l": 1,
-        "gf": 11,
-        "ga": 8,
+        "gf": 12,
+        "ga": 9,
         "pts": 0,
         "cs": 2
       },
-      "form": "DWLDW"
-    },
-    {
-      "id": "bournemouth",
-      "league": "eng.1",
-      "name": "Bournemouth",
-      "csvName": "Bournemouth",
-      "rank": null,
-      "mp": 16,
-      "w": 6,
-      "d": 5,
-      "l": 5,
-      "gf": 22,
-      "ga": 22,
-      "pts": 23,
-      "cs": 5,
-      "home": {
-        "mp": 9,
-        "w": 3,
-        "d": 4,
-        "l": 2,
-        "gf": 10,
-        "ga": 7,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 7,
-        "w": 3,
-        "d": 1,
-        "l": 3,
-        "gf": 12,
-        "ga": 15,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "WDLLD"
+      "form": "WLDWD"
     },
     {
       "id": "crystal-palace",
@@ -2324,21 +2288,21 @@
       "name": "Hull",
       "csvName": "Hull",
       "rank": null,
-      "mp": 16,
+      "mp": 17,
       "w": 6,
-      "d": 6,
+      "d": 7,
       "l": 4,
-      "gf": 22,
-      "ga": 16,
-      "pts": 24,
+      "gf": 23,
+      "ga": 17,
+      "pts": 25,
       "cs": 6,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 3,
-        "d": 5,
+        "d": 6,
         "l": 0,
-        "gf": 12,
-        "ga": 6,
+        "gf": 13,
+        "ga": 7,
         "pts": 0,
         "cs": 4
       },
@@ -2352,43 +2316,7 @@
         "pts": 0,
         "cs": 2
       },
-      "form": "WDWWL"
-    },
-    {
-      "id": "leeds",
-      "league": "eng.1",
-      "name": "Leeds",
-      "csvName": "Leeds",
-      "rank": null,
-      "mp": 16,
-      "w": 7,
-      "d": 6,
-      "l": 3,
-      "gf": 22,
-      "ga": 12,
-      "pts": 27,
-      "cs": 7,
-      "home": {
-        "mp": 8,
-        "w": 5,
-        "d": 3,
-        "l": 0,
-        "gf": 15,
-        "ga": 4,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 7,
-        "ga": 8,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "WLWDW"
+      "form": "DWWLD"
     },
     {
       "id": "man-utd",
@@ -2427,76 +2355,76 @@
       "form": "LLWLL"
     },
     {
-      "id": "everton",
+      "id": "bournemouth",
       "league": "eng.1",
-      "name": "Everton",
-      "csvName": "Everton",
+      "name": "Bournemouth",
+      "csvName": "Bournemouth",
       "rank": null,
-      "mp": 16,
-      "w": 4,
-      "d": 6,
+      "mp": 17,
+      "w": 6,
+      "d": 5,
       "l": 6,
-      "gf": 18,
+      "gf": 22,
       "ga": 23,
-      "pts": 18,
-      "cs": 4,
+      "pts": 23,
+      "cs": 5,
       "home": {
-        "mp": 7,
+        "mp": 9,
         "w": 3,
-        "d": 3,
-        "l": 1,
-        "gf": 11,
-        "ga": 8,
+        "d": 4,
+        "l": 2,
+        "gf": 10,
+        "ga": 7,
         "pts": 0,
-        "cs": 2
+        "cs": 4
       },
       "away": {
-        "mp": 9,
-        "w": 1,
-        "d": 3,
-        "l": 5,
-        "gf": 7,
-        "ga": 15,
+        "mp": 8,
+        "w": 3,
+        "d": 1,
+        "l": 4,
+        "gf": 12,
+        "ga": 16,
         "pts": 0,
-        "cs": 2
+        "cs": 1
       },
-      "form": "DLDLL"
+      "form": "DLLDL"
     },
     {
-      "id": "ipswich",
+      "id": "leeds",
       "league": "eng.1",
-      "name": "Ipswich",
-      "csvName": "Ipswich",
+      "name": "Leeds",
+      "csvName": "Leeds",
       "rank": null,
-      "mp": 16,
-      "w": 3,
-      "d": 3,
-      "l": 10,
-      "gf": 18,
-      "ga": 35,
-      "pts": 12,
-      "cs": 0,
+      "mp": 17,
+      "w": 7,
+      "d": 6,
+      "l": 4,
+      "gf": 22,
+      "ga": 14,
+      "pts": 27,
+      "cs": 7,
       "home": {
-        "mp": 7,
-        "w": 2,
-        "d": 2,
-        "l": 3,
-        "gf": 8,
-        "ga": 12,
+        "mp": 8,
+        "w": 5,
+        "d": 3,
+        "l": 0,
+        "gf": 15,
+        "ga": 4,
         "pts": 0,
-        "cs": 0
+        "cs": 4
       },
       "away": {
         "mp": 9,
-        "w": 1,
-        "d": 1,
-        "l": 7,
-        "gf": 10,
-        "ga": 23,
+        "w": 2,
+        "d": 3,
+        "l": 4,
+        "gf": 7,
+        "ga": 10,
         "pts": 0,
-        "cs": 0
+        "cs": 3
       },
-      "form": "DLLLL"
+      "form": "LWDWL"
     },
     {
       "id": "coventry",
@@ -2571,28 +2499,100 @@
       "form": "WDDDW"
     },
     {
-      "id": "spurs",
+      "id": "everton",
       "league": "eng.1",
-      "name": "Spurs",
-      "csvName": "Spurs",
+      "name": "Everton",
+      "csvName": "Everton",
       "rank": null,
-      "mp": 16,
-      "w": 5,
-      "d": 5,
-      "l": 6,
-      "gf": 17,
-      "ga": 17,
-      "pts": 20,
-      "cs": 6,
+      "mp": 17,
+      "w": 4,
+      "d": 6,
+      "l": 7,
+      "gf": 18,
+      "ga": 25,
+      "pts": 18,
+      "cs": 4,
       "home": {
         "mp": 8,
         "w": 3,
         "d": 3,
         "l": 2,
         "gf": 11,
+        "ga": 10,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 9,
+        "w": 1,
+        "d": 3,
+        "l": 5,
+        "gf": 7,
+        "ga": 15,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LDLLL"
+    },
+    {
+      "id": "ipswich",
+      "league": "eng.1",
+      "name": "Ipswich",
+      "csvName": "Ipswich",
+      "rank": null,
+      "mp": 17,
+      "w": 3,
+      "d": 4,
+      "l": 10,
+      "gf": 18,
+      "ga": 35,
+      "pts": 13,
+      "cs": 1,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 8,
+        "ga": 12,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 9,
+        "w": 1,
+        "d": 1,
+        "l": 7,
+        "gf": 10,
+        "ga": 23,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "LLLLD"
+    },
+    {
+      "id": "spurs",
+      "league": "eng.1",
+      "name": "Spurs",
+      "csvName": "Spurs",
+      "rank": null,
+      "mp": 17,
+      "w": 6,
+      "d": 5,
+      "l": 6,
+      "gf": 18,
+      "ga": 17,
+      "pts": 23,
+      "cs": 7,
+      "home": {
+        "mp": 9,
+        "w": 4,
+        "d": 3,
+        "l": 2,
+        "gf": 12,
         "ga": 8,
         "pts": 0,
-        "cs": 3
+        "cs": 4
       },
       "away": {
         "mp": 8,
@@ -2604,7 +2604,43 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WDDLL"
+      "form": "DDLLW"
+    },
+    {
+      "id": "sunderland",
+      "league": "eng.1",
+      "name": "Sunderland",
+      "csvName": "Sunderland",
+      "rank": null,
+      "mp": 17,
+      "w": 4,
+      "d": 5,
+      "l": 8,
+      "gf": 16,
+      "ga": 25,
+      "pts": 17,
+      "cs": 6,
+      "home": {
+        "mp": 8,
+        "w": 2,
+        "d": 3,
+        "l": 3,
+        "gf": 6,
+        "ga": 10,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 9,
+        "w": 2,
+        "d": 2,
+        "l": 5,
+        "gf": 10,
+        "ga": 15,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "LWDDW"
     },
     {
       "id": "fulham",
@@ -2612,21 +2648,21 @@
       "name": "Fulham",
       "csvName": "Fulham",
       "rank": null,
-      "mp": 16,
+      "mp": 17,
       "w": 2,
       "d": 7,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 23,
+      "ga": 27,
       "pts": 13,
       "cs": 3,
       "home": {
-        "mp": 7,
+        "mp": 8,
         "w": 1,
         "d": 2,
-        "l": 4,
+        "l": 5,
         "gf": 8,
-        "ga": 12,
+        "ga": 16,
         "pts": 0,
         "cs": 1
       },
@@ -2640,43 +2676,7 @@
         "pts": 0,
         "cs": 2
       },
-      "form": "LDDLL"
-    },
-    {
-      "id": "sunderland",
-      "league": "eng.1",
-      "name": "Sunderland",
-      "csvName": "Sunderland",
-      "rank": null,
-      "mp": 16,
-      "w": 3,
-      "d": 5,
-      "l": 8,
-      "gf": 14,
-      "ga": 25,
-      "pts": 14,
-      "cs": 5,
-      "home": {
-        "mp": 8,
-        "w": 2,
-        "d": 3,
-        "l": 3,
-        "gf": 6,
-        "ga": 10,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 8,
-        "w": 1,
-        "d": 2,
-        "l": 5,
-        "gf": 8,
-        "ga": 15,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LLWDD"
+      "form": "DDLLL"
     },
     {
       "id": "norwich-city",
@@ -2684,13 +2684,13 @@
       "name": "Norwich City",
       "csvName": "Norwich City",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 9,
-      "d": 5,
+      "d": 6,
       "l": 8,
-      "gf": 44,
-      "ga": 33,
-      "pts": 32,
+      "gf": 45,
+      "ga": 34,
+      "pts": 33,
       "cs": 2,
       "home": {
         "mp": 11,
@@ -2703,16 +2703,16 @@
         "cs": 0
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 4,
-        "d": 3,
+        "d": 4,
         "l": 4,
-        "gf": 24,
-        "ga": 17,
+        "gf": 25,
+        "ga": 18,
         "pts": 0,
         "cs": 2
       },
-      "form": "DDDDW"
+      "form": "DDDWD"
     },
     {
       "id": "west-ham-united",
@@ -2720,21 +2720,21 @@
       "name": "West Ham United",
       "csvName": "West Ham United",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 9,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 44,
-      "ga": 28,
-      "pts": 34,
+      "gf": 45,
+      "ga": 29,
+      "pts": 35,
       "cs": 7,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 5,
-        "d": 2,
+        "d": 3,
         "l": 4,
-        "gf": 22,
-        "ga": 14,
+        "gf": 23,
+        "ga": 15,
         "pts": 0,
         "cs": 4
       },
@@ -2748,7 +2748,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WDLWW"
+      "form": "DLWWD"
     },
     {
       "id": "middlesbrough",
@@ -2756,12 +2756,12 @@
       "name": "Middlesbrough",
       "csvName": "Middlesbrough",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 13,
       "d": 6,
-      "l": 3,
+      "l": 4,
       "gf": 41,
-      "ga": 24,
+      "ga": 25,
       "pts": 45,
       "cs": 7,
       "home": {
@@ -2775,52 +2775,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 5,
         "d": 3,
-        "l": 3,
+        "l": 4,
         "gf": 18,
-        "ga": 13,
+        "ga": 14,
         "pts": 0,
         "cs": 3
       },
-      "form": "LDWWW"
-    },
-    {
-      "id": "cardiff-city",
-      "league": "eng.2",
-      "name": "Cardiff City",
-      "csvName": "Cardiff City",
-      "rank": null,
-      "mp": 22,
-      "w": 7,
-      "d": 7,
-      "l": 8,
-      "gf": 40,
-      "ga": 41,
-      "pts": 28,
-      "cs": 1,
-      "home": {
-        "mp": 11,
-        "w": 6,
-        "d": 4,
-        "l": 1,
-        "gf": 28,
-        "ga": 20,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 11,
-        "w": 1,
-        "d": 3,
-        "l": 7,
-        "gf": 12,
-        "ga": 21,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "LWDWW"
+      "form": "DWWWL"
     },
     {
       "id": "southampton",
@@ -2828,12 +2792,12 @@
       "name": "Southampton",
       "csvName": "Southampton",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 11,
       "d": 6,
-      "l": 5,
-      "gf": 40,
-      "ga": 27,
+      "l": 6,
+      "gf": 41,
+      "ga": 29,
       "pts": 39,
       "cs": 5,
       "home": {
@@ -2847,16 +2811,52 @@
         "cs": 4
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 2,
         "d": 4,
-        "l": 5,
-        "gf": 12,
-        "ga": 19,
+        "l": 6,
+        "gf": 13,
+        "ga": 21,
         "pts": 0,
         "cs": 1
       },
-      "form": "WLDLW"
+      "form": "LDLWL"
+    },
+    {
+      "id": "cardiff-city",
+      "league": "eng.2",
+      "name": "Cardiff City",
+      "csvName": "Cardiff City",
+      "rank": null,
+      "mp": 23,
+      "w": 7,
+      "d": 7,
+      "l": 9,
+      "gf": 40,
+      "ga": 42,
+      "pts": 28,
+      "cs": 1,
+      "home": {
+        "mp": 12,
+        "w": 6,
+        "d": 4,
+        "l": 2,
+        "gf": 28,
+        "ga": 21,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 11,
+        "w": 1,
+        "d": 3,
+        "l": 7,
+        "gf": 12,
+        "ga": 21,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "WDWWL"
     },
     {
       "id": "wolverhampton-wanderers",
@@ -2864,21 +2864,21 @@
       "name": "Wolverhampton Wanderers",
       "csvName": "Wolverhampton Wanderers",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 12,
-      "d": 6,
+      "d": 7,
       "l": 4,
-      "gf": 38,
-      "ga": 24,
-      "pts": 42,
+      "gf": 40,
+      "ga": 26,
+      "pts": 43,
       "cs": 7,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 7,
-        "d": 3,
+        "d": 4,
         "l": 1,
-        "gf": 23,
-        "ga": 10,
+        "gf": 25,
+        "ga": 12,
         "pts": 0,
         "cs": 4
       },
@@ -2892,7 +2892,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "DWWDL"
+      "form": "WWDLD"
     },
     {
       "id": "birmingham-city",
@@ -2900,14 +2900,14 @@
       "name": "Birmingham City",
       "csvName": "Birmingham City",
       "rank": null,
-      "mp": 22,
-      "w": 10,
+      "mp": 23,
+      "w": 11,
       "d": 6,
       "l": 6,
-      "gf": 37,
+      "gf": 39,
       "ga": 26,
-      "pts": 36,
-      "cs": 7,
+      "pts": 39,
+      "cs": 8,
       "home": {
         "mp": 11,
         "w": 4,
@@ -2919,16 +2919,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 11,
-        "w": 6,
+        "mp": 12,
+        "w": 7,
         "d": 1,
         "l": 4,
-        "gf": 13,
+        "gf": 15,
         "ga": 9,
         "pts": 0,
-        "cs": 4
+        "cs": 5
       },
-      "form": "LLDWL"
+      "form": "LDWLW"
     },
     {
       "id": "swansea-city",
@@ -2936,13 +2936,13 @@
       "name": "Swansea City",
       "csvName": "Swansea City",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 10,
-      "d": 5,
+      "d": 6,
       "l": 7,
-      "gf": 35,
-      "ga": 28,
-      "pts": 35,
+      "gf": 37,
+      "ga": 30,
+      "pts": 36,
       "cs": 7,
       "home": {
         "mp": 11,
@@ -2955,16 +2955,16 @@
         "cs": 5
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 5,
-        "d": 1,
+        "d": 2,
         "l": 5,
-        "gf": 17,
-        "ga": 20,
+        "gf": 19,
+        "ga": 22,
         "pts": 0,
         "cs": 2
       },
-      "form": "WWLDD"
+      "form": "WLDDD"
     },
     {
       "id": "bolton-wanderers",
@@ -2972,21 +2972,21 @@
       "name": "Bolton Wanderers",
       "csvName": "Bolton Wanderers",
       "rank": null,
-      "mp": 22,
-      "w": 9,
+      "mp": 23,
+      "w": 10,
       "d": 3,
       "l": 10,
-      "gf": 34,
-      "ga": 40,
-      "pts": 30,
+      "gf": 36,
+      "ga": 41,
+      "pts": 33,
       "cs": 5,
       "home": {
-        "mp": 11,
-        "w": 4,
+        "mp": 12,
+        "w": 5,
         "d": 1,
         "l": 6,
-        "gf": 15,
-        "ga": 20,
+        "gf": 17,
+        "ga": 21,
         "pts": 0,
         "cs": 2
       },
@@ -3000,43 +3000,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WWWWL"
-    },
-    {
-      "id": "west-bromwich-albion",
-      "league": "eng.2",
-      "name": "West Bromwich Albion",
-      "csvName": "West Bromwich Albion",
-      "rank": null,
-      "mp": 22,
-      "w": 12,
-      "d": 6,
-      "l": 4,
-      "gf": 34,
-      "ga": 20,
-      "pts": 42,
-      "cs": 6,
-      "home": {
-        "mp": 11,
-        "w": 6,
-        "d": 4,
-        "l": 1,
-        "gf": 17,
-        "ga": 8,
-        "pts": 0,
-        "cs": 4
-      },
-      "away": {
-        "mp": 11,
-        "w": 6,
-        "d": 2,
-        "l": 3,
-        "gf": 17,
-        "ga": 12,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "WWDLW"
+      "form": "WWWLW"
     },
     {
       "id": "sheffield-united",
@@ -3044,23 +3008,23 @@
       "name": "Sheffield United",
       "csvName": "Sheffield United",
       "rank": null,
-      "mp": 22,
-      "w": 8,
+      "mp": 23,
+      "w": 9,
       "d": 8,
       "l": 6,
-      "gf": 33,
+      "gf": 34,
       "ga": 26,
-      "pts": 32,
-      "cs": 7,
+      "pts": 35,
+      "cs": 8,
       "home": {
-        "mp": 11,
-        "w": 5,
+        "mp": 12,
+        "w": 6,
         "d": 4,
         "l": 2,
-        "gf": 18,
+        "gf": 19,
         "ga": 9,
         "pts": 0,
-        "cs": 5
+        "cs": 6
       },
       "away": {
         "mp": 11,
@@ -3072,7 +3036,43 @@
         "pts": 0,
         "cs": 2
       },
-      "form": "DDDWL"
+      "form": "DDWLW"
+    },
+    {
+      "id": "west-bromwich-albion",
+      "league": "eng.2",
+      "name": "West Bromwich Albion",
+      "csvName": "West Bromwich Albion",
+      "rank": null,
+      "mp": 23,
+      "w": 12,
+      "d": 7,
+      "l": 4,
+      "gf": 34,
+      "ga": 20,
+      "pts": 43,
+      "cs": 7,
+      "home": {
+        "mp": 11,
+        "w": 6,
+        "d": 4,
+        "l": 1,
+        "gf": 17,
+        "ga": 8,
+        "pts": 0,
+        "cs": 4
+      },
+      "away": {
+        "mp": 12,
+        "w": 6,
+        "d": 3,
+        "l": 3,
+        "gf": 17,
+        "ga": 12,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "WDLWD"
     },
     {
       "id": "stoke-city",
@@ -3080,21 +3080,21 @@
       "name": "Stoke City",
       "csvName": "Stoke City",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 13,
       "d": 3,
-      "l": 6,
-      "gf": 32,
-      "ga": 25,
+      "l": 7,
+      "gf": 33,
+      "ga": 27,
       "pts": 42,
       "cs": 8,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 8,
         "d": 1,
-        "l": 2,
-        "gf": 17,
-        "ga": 7,
+        "l": 3,
+        "gf": 18,
+        "ga": 9,
         "pts": 0,
         "cs": 7
       },
@@ -3108,43 +3108,7 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "LWLWD"
-    },
-    {
-      "id": "blackburn-rovers",
-      "league": "eng.2",
-      "name": "Blackburn Rovers",
-      "csvName": "Blackburn Rovers",
-      "rank": null,
-      "mp": 22,
-      "w": 8,
-      "d": 5,
-      "l": 9,
-      "gf": 31,
-      "ga": 34,
-      "pts": 29,
-      "cs": 5,
-      "home": {
-        "mp": 11,
-        "w": 6,
-        "d": 1,
-        "l": 4,
-        "gf": 17,
-        "ga": 13,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 11,
-        "w": 2,
-        "d": 4,
-        "l": 5,
-        "gf": 14,
-        "ga": 21,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "WLDLL"
+      "form": "WLWDL"
     },
     {
       "id": "queens-park-rangers",
@@ -3152,21 +3116,21 @@
       "name": "Queens Park Rangers",
       "csvName": "Queens Park Rangers",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 8,
-      "d": 8,
+      "d": 9,
       "l": 6,
-      "gf": 31,
-      "ga": 26,
-      "pts": 32,
+      "gf": 32,
+      "ga": 27,
+      "pts": 33,
       "cs": 4,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 5,
-        "d": 4,
+        "d": 5,
         "l": 2,
-        "gf": 20,
-        "ga": 11,
+        "gf": 21,
+        "ga": 12,
         "pts": 0,
         "cs": 2
       },
@@ -3180,7 +3144,43 @@
         "pts": 0,
         "cs": 2
       },
-      "form": "DLLWL"
+      "form": "LLWLD"
+    },
+    {
+      "id": "blackburn-rovers",
+      "league": "eng.2",
+      "name": "Blackburn Rovers",
+      "csvName": "Blackburn Rovers",
+      "rank": null,
+      "mp": 23,
+      "w": 8,
+      "d": 5,
+      "l": 10,
+      "gf": 31,
+      "ga": 36,
+      "pts": 29,
+      "cs": 5,
+      "home": {
+        "mp": 12,
+        "w": 6,
+        "d": 1,
+        "l": 5,
+        "gf": 17,
+        "ga": 15,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 11,
+        "w": 2,
+        "d": 4,
+        "l": 5,
+        "gf": 14,
+        "ga": 21,
+        "pts": 0,
+        "cs": 3
+      },
+      "form": "LDLLL"
     },
     {
       "id": "burnley",
@@ -3188,12 +3188,12 @@
       "name": "Burnley",
       "csvName": "Burnley",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 2,
       "d": 11,
-      "l": 9,
-      "gf": 30,
-      "ga": 43,
+      "l": 10,
+      "gf": 31,
+      "ga": 45,
       "pts": 17,
       "cs": 3,
       "home": {
@@ -3207,16 +3207,16 @@
         "cs": 1
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 2,
         "d": 3,
-        "l": 6,
-        "gf": 16,
-        "ga": 25,
+        "l": 7,
+        "gf": 17,
+        "ga": 27,
         "pts": 0,
         "cs": 2
       },
-      "form": "WDDLD"
+      "form": "DDLDL"
     },
     {
       "id": "millwall",
@@ -3224,14 +3224,14 @@
       "name": "Millwall",
       "csvName": "Millwall",
       "rank": null,
-      "mp": 22,
-      "w": 6,
+      "mp": 23,
+      "w": 7,
       "d": 6,
       "l": 10,
-      "gf": 30,
+      "gf": 31,
       "ga": 36,
-      "pts": 24,
-      "cs": 4,
+      "pts": 27,
+      "cs": 5,
       "home": {
         "mp": 11,
         "w": 3,
@@ -3243,16 +3243,16 @@
         "cs": 2
       },
       "away": {
-        "mp": 11,
-        "w": 3,
+        "mp": 12,
+        "w": 4,
         "d": 2,
         "l": 6,
-        "gf": 12,
+        "gf": 13,
         "ga": 22,
         "pts": 0,
-        "cs": 2
+        "cs": 3
       },
-      "form": "LWDDD"
+      "form": "WDDDW"
     },
     {
       "id": "wrexham",
@@ -3260,13 +3260,13 @@
       "name": "Wrexham",
       "csvName": "Wrexham",
       "rank": null,
-      "mp": 22,
-      "w": 8,
+      "mp": 23,
+      "w": 9,
       "d": 8,
       "l": 6,
-      "gf": 26,
-      "ga": 24,
-      "pts": 32,
+      "gf": 28,
+      "ga": 25,
+      "pts": 35,
       "cs": 6,
       "home": {
         "mp": 11,
@@ -3279,16 +3279,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 11,
-        "w": 2,
+        "mp": 12,
+        "w": 3,
         "d": 5,
         "l": 4,
-        "gf": 8,
-        "ga": 14,
+        "gf": 10,
+        "ga": 15,
         "pts": 0,
         "cs": 3
       },
-      "form": "WDWLW"
+      "form": "DWLWW"
     },
     {
       "id": "portsmouth",
@@ -3296,21 +3296,21 @@
       "name": "Portsmouth",
       "csvName": "Portsmouth",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 8,
-      "d": 5,
+      "d": 6,
       "l": 9,
-      "gf": 23,
-      "ga": 24,
-      "pts": 29,
+      "gf": 27,
+      "ga": 28,
+      "pts": 30,
       "cs": 6,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 5,
-        "d": 1,
+        "d": 2,
         "l": 5,
-        "gf": 15,
-        "ga": 16,
+        "gf": 19,
+        "ga": 20,
         "pts": 0,
         "cs": 2
       },
@@ -3324,7 +3324,43 @@
         "pts": 0,
         "cs": 4
       },
-      "form": "LLWLL"
+      "form": "LWLLD"
+    },
+    {
+      "id": "watford",
+      "league": "eng.2",
+      "name": "Watford",
+      "csvName": "Watford",
+      "rank": null,
+      "mp": 23,
+      "w": 5,
+      "d": 6,
+      "l": 12,
+      "gf": 26,
+      "ga": 42,
+      "pts": 21,
+      "cs": 4,
+      "home": {
+        "mp": 11,
+        "w": 5,
+        "d": 2,
+        "l": 4,
+        "gf": 13,
+        "ga": 14,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 12,
+        "w": 0,
+        "d": 4,
+        "l": 8,
+        "gf": 13,
+        "ga": 28,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "LDLWD"
     },
     {
       "id": "charlton-athletic",
@@ -3332,21 +3368,21 @@
       "name": "Charlton Athletic",
       "csvName": "Charlton Athletic",
       "rank": null,
-      "mp": 22,
-      "w": 6,
+      "mp": 23,
+      "w": 7,
       "d": 7,
       "l": 9,
-      "gf": 22,
-      "ga": 31,
-      "pts": 25,
+      "gf": 24,
+      "ga": 32,
+      "pts": 28,
       "cs": 4,
       "home": {
-        "mp": 11,
-        "w": 5,
+        "mp": 12,
+        "w": 6,
         "d": 4,
         "l": 2,
-        "gf": 14,
-        "ga": 9,
+        "gf": 16,
+        "ga": 10,
         "pts": 0,
         "cs": 4
       },
@@ -3360,43 +3396,7 @@
         "pts": 0,
         "cs": 0
       },
-      "form": "LWLDD"
-    },
-    {
-      "id": "lincoln-city",
-      "league": "eng.2",
-      "name": "Lincoln City",
-      "csvName": "Lincoln City",
-      "rank": null,
-      "mp": 22,
-      "w": 5,
-      "d": 6,
-      "l": 11,
-      "gf": 22,
-      "ga": 37,
-      "pts": 21,
-      "cs": 6,
-      "home": {
-        "mp": 11,
-        "w": 2,
-        "d": 4,
-        "l": 5,
-        "gf": 12,
-        "ga": 19,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 11,
-        "w": 3,
-        "d": 2,
-        "l": 6,
-        "gf": 10,
-        "ga": 18,
-        "pts": 0,
-        "cs": 3
-      },
-      "form": "DLWDD"
+      "form": "WLDDW"
     },
     {
       "id": "preston-north-end",
@@ -3404,21 +3404,21 @@
       "name": "Preston North End",
       "csvName": "Preston North End",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 3,
-      "d": 6,
+      "d": 7,
       "l": 13,
-      "gf": 22,
-      "ga": 38,
-      "pts": 15,
+      "gf": 23,
+      "ga": 39,
+      "pts": 16,
       "cs": 2,
       "home": {
-        "mp": 11,
+        "mp": 12,
         "w": 2,
-        "d": 2,
+        "d": 3,
         "l": 7,
-        "gf": 10,
-        "ga": 18,
+        "gf": 11,
+        "ga": 19,
         "pts": 0,
         "cs": 1
       },
@@ -3432,43 +3432,43 @@
         "pts": 0,
         "cs": 1
       },
-      "form": "DDLLD"
+      "form": "DLLDD"
     },
     {
-      "id": "watford",
+      "id": "lincoln-city",
       "league": "eng.2",
-      "name": "Watford",
-      "csvName": "Watford",
+      "name": "Lincoln City",
+      "csvName": "Lincoln City",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 5,
-      "d": 5,
-      "l": 12,
+      "d": 7,
+      "l": 11,
       "gf": 22,
-      "ga": 38,
-      "pts": 20,
-      "cs": 4,
+      "ga": 37,
+      "pts": 22,
+      "cs": 7,
       "home": {
-        "mp": 11,
-        "w": 5,
-        "d": 2,
-        "l": 4,
-        "gf": 13,
-        "ga": 14,
+        "mp": 12,
+        "w": 2,
+        "d": 5,
+        "l": 5,
+        "gf": 12,
+        "ga": 19,
         "pts": 0,
-        "cs": 3
+        "cs": 4
       },
       "away": {
         "mp": 11,
-        "w": 0,
-        "d": 3,
-        "l": 8,
-        "gf": 9,
-        "ga": 24,
+        "w": 3,
+        "d": 2,
+        "l": 6,
+        "gf": 10,
+        "ga": 18,
         "pts": 0,
-        "cs": 1
+        "cs": 3
       },
-      "form": "DLDLW"
+      "form": "LWDDD"
     },
     {
       "id": "bristol-city",
@@ -3476,13 +3476,13 @@
       "name": "Bristol City",
       "csvName": "Bristol City",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 5,
-      "d": 4,
+      "d": 5,
       "l": 13,
-      "gf": 20,
-      "ga": 41,
-      "pts": 19,
+      "gf": 21,
+      "ga": 42,
+      "pts": 20,
       "cs": 2,
       "home": {
         "mp": 11,
@@ -3495,16 +3495,16 @@
         "cs": 1
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 3,
-        "d": 3,
+        "d": 4,
         "l": 5,
-        "gf": 12,
-        "ga": 19,
+        "gf": 13,
+        "ga": 20,
         "pts": 0,
         "cs": 1
       },
-      "form": "LLLLL"
+      "form": "LLLLD"
     },
     {
       "id": "derby-county",
@@ -3512,13 +3512,13 @@
       "name": "Derby County",
       "csvName": "Derby County",
       "rank": null,
-      "mp": 22,
+      "mp": 23,
       "w": 4,
-      "d": 7,
+      "d": 8,
       "l": 11,
-      "gf": 20,
-      "ga": 37,
-      "pts": 19,
+      "gf": 21,
+      "ga": 38,
+      "pts": 20,
       "cs": 4,
       "home": {
         "mp": 11,
@@ -3531,16 +3531,16 @@
         "cs": 2
       },
       "away": {
-        "mp": 11,
+        "mp": 12,
         "w": 2,
-        "d": 3,
+        "d": 4,
         "l": 6,
-        "gf": 9,
-        "ga": 21,
+        "gf": 10,
+        "ga": 22,
         "pts": 0,
         "cs": 2
       },
-      "form": "DDWWD"
+      "form": "DWWDD"
     },
     {
       "id": "fc-barcelona",
@@ -8907,6 +8907,42 @@
       "form": "WDDWW"
     },
     {
+      "id": "us-avellino",
+      "league": "ita.2",
+      "name": "US Avellino",
+      "csvName": "US Avellino",
+      "rank": null,
+      "mp": 19,
+      "w": 8,
+      "d": 6,
+      "l": 5,
+      "gf": 34,
+      "ga": 20,
+      "pts": 30,
+      "cs": 5,
+      "home": {
+        "mp": 10,
+        "w": 6,
+        "d": 2,
+        "l": 2,
+        "gf": 26,
+        "ga": 10,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 9,
+        "w": 2,
+        "d": 4,
+        "l": 3,
+        "gf": 8,
+        "ga": 10,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "DLWDW"
+    },
+    {
       "id": "modena",
       "league": "ita.2",
       "name": "Modena",
@@ -9049,42 +9085,6 @@
         "cs": 2
       },
       "form": "WDDDL"
-    },
-    {
-      "id": "us-avellino",
-      "league": "ita.2",
-      "name": "US Avellino",
-      "csvName": "US Avellino",
-      "rank": null,
-      "mp": 18,
-      "w": 7,
-      "d": 6,
-      "l": 5,
-      "gf": 28,
-      "ga": 20,
-      "pts": 27,
-      "cs": 4,
-      "home": {
-        "mp": 9,
-        "w": 5,
-        "d": 2,
-        "l": 2,
-        "gf": 20,
-        "ga": 10,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 9,
-        "w": 2,
-        "d": 4,
-        "l": 3,
-        "gf": 8,
-        "ga": 10,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "LDLWD"
     },
     {
       "id": "hellas-verona",
@@ -9231,42 +9231,6 @@
       "form": "WDDDD"
     },
     {
-      "id": "juve-stabia",
-      "league": "ita.2",
-      "name": "Juve Stabia",
-      "csvName": "Juve Stabia",
-      "rank": null,
-      "mp": 18,
-      "w": 6,
-      "d": 5,
-      "l": 7,
-      "gf": 22,
-      "ga": 26,
-      "pts": 23,
-      "cs": 3,
-      "home": {
-        "mp": 9,
-        "w": 4,
-        "d": 1,
-        "l": 4,
-        "gf": 11,
-        "ga": 12,
-        "pts": 0,
-        "cs": 2
-      },
-      "away": {
-        "mp": 9,
-        "w": 2,
-        "d": 4,
-        "l": 3,
-        "gf": 11,
-        "ga": 14,
-        "pts": 0,
-        "cs": 1
-      },
-      "form": "LWDWL"
-    },
-    {
       "id": "carrarese",
       "league": "ita.2",
       "name": "Carrarese",
@@ -9337,6 +9301,42 @@
         "cs": 1
       },
       "form": "DLLLL"
+    },
+    {
+      "id": "juve-stabia",
+      "league": "ita.2",
+      "name": "Juve Stabia",
+      "csvName": "Juve Stabia",
+      "rank": null,
+      "mp": 19,
+      "w": 6,
+      "d": 5,
+      "l": 8,
+      "gf": 22,
+      "ga": 32,
+      "pts": 23,
+      "cs": 3,
+      "home": {
+        "mp": 9,
+        "w": 4,
+        "d": 1,
+        "l": 4,
+        "gf": 11,
+        "ga": 12,
+        "pts": 0,
+        "cs": 2
+      },
+      "away": {
+        "mp": 10,
+        "w": 2,
+        "d": 4,
+        "l": 4,
+        "gf": 11,
+        "ga": 20,
+        "pts": 0,
+        "cs": 1
+      },
+      "form": "WDWLL"
     },
     {
       "id": "empoli",
@@ -13445,281 +13445,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-26",
-      "time": "13:30",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Bolton Wanderers",
-      "away": "Burnley",
-      "homeId": "bolton-wanderers",
-      "awayId": "burnley"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "13:30",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Sheffield United",
-      "away": "Middlesbrough",
-      "homeId": "sheffield-united",
-      "awayId": "middlesbrough"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "13:30",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Aston Villa",
-      "away": "Leeds",
-      "homeId": "aston-villa",
-      "awayId": "leeds"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "13:30",
-      "round": "J16",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "Club Brugge",
-      "away": "Royal Charleroi SC",
-      "homeId": "club-brugge",
-      "awayId": "royal-charleroi-sc"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Blackburn Rovers",
-      "away": "Birmingham City",
-      "homeId": "blackburn-rovers",
-      "awayId": "birmingham-city"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Cardiff City",
-      "away": "Millwall",
-      "homeId": "cardiff-city",
-      "awayId": "millwall"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Charlton Athletic",
-      "away": "Southampton",
-      "homeId": "charlton-athletic",
-      "awayId": "southampton"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Lincoln City",
-      "away": "West Bromwich Albion",
-      "homeId": "lincoln-city",
-      "awayId": "west-bromwich-albion"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Portsmouth",
-      "away": "Watford",
-      "homeId": "portsmouth",
-      "awayId": "watford"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Preston North End",
-      "away": "Derby County",
-      "homeId": "preston-north-end",
-      "awayId": "derby-county"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Queens Park Rangers",
-      "away": "Bristol City",
-      "homeId": "queens-park-rangers",
-      "awayId": "bristol-city"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Stoke City",
-      "away": "Wrexham",
-      "homeId": "stoke-city",
-      "awayId": "wrexham"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "West Ham United",
-      "away": "Norwich City",
-      "homeId": "west-ham-united",
-      "awayId": "norwich-city"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J23",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Wolverhampton Wanderers",
-      "away": "Swansea City",
-      "homeId": "wolverhampton-wanderers",
-      "awayId": "swansea-city"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Everton",
-      "away": "Sunderland",
-      "homeId": "everton",
-      "awayId": "sunderland"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Fulham",
-      "away": "Brighton",
-      "homeId": "fulham",
-      "awayId": "brighton"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Ipswich",
-      "away": "Brentford",
-      "homeId": "ipswich",
-      "awayId": "brentford"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Spurs",
-      "away": "Bournemouth",
-      "homeId": "spurs",
-      "awayId": "bournemouth"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "16:00",
-      "round": "J16",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "KV Kortrijk",
-      "away": "Cercle Brugge KSV",
-      "homeId": "kv-kortrijk",
-      "awayId": "cercle-brugge-ksv"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "17:15",
-      "round": "J16",
-      "league": "ita.2",
-      "leagueName": "Serie B",
-      "home": "US Avellino",
-      "away": "Juve Stabia",
-      "homeId": "us-avellino",
-      "awayId": "juve-stabia"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "18:15",
-      "round": "J16",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "OH Leuven",
-      "away": "KVC Westerlo",
-      "homeId": "oh-leuven",
-      "awayId": "kvc-westerlo"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "18:30",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Hull",
-      "away": "Liverpool",
-      "homeId": "hull",
-      "awayId": "liverpool"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "20:45",
-      "round": "J16",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "RAAL La Louvière",
-      "away": "Waasland-Beveren",
-      "homeId": "raal-la-louviere",
-      "awayId": "waasland-beveren"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "20:45",
-      "round": "J16",
-      "league": "bel.1",
-      "leagueName": "Pro League",
-      "home": "Standard Liege",
-      "away": "Union St.-Gilloise",
-      "homeId": "standard-liege",
-      "awayId": "union-st-gilloise"
-    },
-    {
-      "date": "2026-12-26",
-      "time": "21:00",
-      "round": "J17",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Newcastle",
-      "away": "Man City",
-      "homeId": "newcastle",
-      "awayId": "man-city"
-    },
-    {
       "date": "2026-12-27",
       "time": "12:30",
       "round": "J16",
@@ -15610,6 +15335,413 @@
       "away": "Levante UD",
       "homeId": "real-madrid",
       "awayId": "levante-ud"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "12:15",
+      "round": "J18",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "N.E.C. Nijmegen",
+      "away": "SC Cambuur",
+      "homeId": "n-e-c-nijmegen",
+      "awayId": "sc-cambuur"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "12:30",
+      "round": "J19",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Como",
+      "away": "Lazio",
+      "homeId": "como",
+      "awayId": "lazio"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "14:00",
+      "round": "J19",
+      "league": "esp.1",
+      "leagueName": "LaLiga",
+      "home": "Deportivo Alavés",
+      "away": "Real Sociedad",
+      "homeId": "deportivo-alaves",
+      "awayId": "real-sociedad"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "14:30",
+      "round": "J18",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "ADO Den Haag",
+      "away": "Telstar",
+      "homeId": "ado-den-haag",
+      "awayId": "telstar"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "14:30",
+      "round": "J18",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "Feyenoord",
+      "away": "PSV",
+      "homeId": "feyenoord",
+      "awayId": "psv"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:00",
+      "round": "J19",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Fiorentina",
+      "away": "Lecce",
+      "homeId": "fiorentina",
+      "awayId": "lecce"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:00",
+      "round": "J19",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Parma",
+      "away": "Venezia",
+      "homeId": "parma",
+      "awayId": "venezia"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:00",
+      "round": "J17",
+      "league": "ita.2",
+      "leagueName": "Serie B",
+      "home": "Ascoli",
+      "away": "Catanzaro",
+      "homeId": "ascoli",
+      "awayId": "catanzaro"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:30",
+      "round": "J15",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "SV Werder Bremen",
+      "away": "1. FC Union Berlin",
+      "homeId": "sv-werder-bremen",
+      "awayId": "1-fc-union-berlin"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:00",
+      "round": "J17",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "Asteras Tripoli",
+      "away": "Panathinaikos",
+      "homeId": "asteras-tripoli",
+      "awayId": "panathinaikos"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:15",
+      "round": "J19",
+      "league": "esp.1",
+      "leagueName": "LaLiga",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "Real Betis",
+      "homeId": "rcd-espanyol-de-barcelona",
+      "awayId": "real-betis"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:30",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "CD Nacional",
+      "away": "Gil Vicente FC",
+      "homeId": "cd-nacional",
+      "awayId": "gil-vicente-fc"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:30",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "FC Alverca",
+      "away": "Marítimo M.",
+      "homeId": "fc-alverca",
+      "awayId": "maritimo-m"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "16:45",
+      "round": "J18",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "FC Groningen",
+      "away": "Go Ahead Eagles",
+      "homeId": "fc-groningen",
+      "awayId": "go-ahead-eagles"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "17:15",
+      "round": "J17",
+      "league": "ita.2",
+      "leagueName": "Serie B",
+      "home": "Pisa",
+      "away": "US Avellino",
+      "homeId": "pisa",
+      "awayId": "us-avellino"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "17:30",
+      "round": "J15",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Hamburger SV",
+      "away": "Bayer 04 Leverkusen",
+      "homeId": "hamburger-sv",
+      "awayId": "bayer-04-leverkusen"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "18:00",
+      "round": "J19",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Torino",
+      "away": "Atalanta",
+      "homeId": "torino",
+      "awayId": "atalanta"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "18:30",
+      "round": "J19",
+      "league": "esp.1",
+      "leagueName": "LaLiga",
+      "home": "Athletic Club",
+      "away": "Villarreal CF",
+      "homeId": "athletic-club",
+      "awayId": "villarreal-cf"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "18:30",
+      "round": "J17",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "Aris",
+      "away": "PAOK",
+      "homeId": "aris",
+      "awayId": "paok"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "18:30",
+      "round": "J17",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "Panetolikos",
+      "away": "Kifisia",
+      "homeId": "panetolikos",
+      "awayId": "kifisia"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "19:00",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Académico",
+      "away": "Casa Pia AC",
+      "homeId": "academico",
+      "awayId": "casa-pia-ac"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "19:00",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "FC Arouca",
+      "away": "SL Benfica",
+      "homeId": "fc-arouca",
+      "awayId": "sl-benfica"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "19:00",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Rio Ave FC",
+      "away": "Moreirense FC",
+      "homeId": "rio-ave-fc",
+      "awayId": "moreirense-fc"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "20:45",
+      "round": "J19",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Internazionale",
+      "away": "Juventus",
+      "homeId": "internazionale",
+      "awayId": "juventus"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J19",
+      "league": "esp.1",
+      "leagueName": "LaLiga",
+      "home": "CA Osasuna",
+      "away": "FC Barcelona",
+      "homeId": "ca-osasuna",
+      "awayId": "fc-barcelona"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Albacete",
+      "away": "FC Andorra",
+      "homeId": "albacete",
+      "awayId": "fc-andorra"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Almería",
+      "away": "Las Palmas",
+      "homeId": "almeria",
+      "awayId": "las-palmas"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "CD Sabadell",
+      "away": "Real Valladolid",
+      "homeId": "cd-sabadell",
+      "awayId": "real-valladolid"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Castellón",
+      "away": "Cádiz",
+      "homeId": "castellon",
+      "awayId": "cadiz"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Ceuta",
+      "away": "Girona",
+      "homeId": "ceuta",
+      "awayId": "girona"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Leganés",
+      "away": "Eibar",
+      "homeId": "leganes",
+      "awayId": "eibar"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Mallorca",
+      "away": "Real Oviedo",
+      "homeId": "mallorca",
+      "awayId": "real-oviedo"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "RC Celta Fortuna",
+      "away": "Granada",
+      "homeId": "rc-celta-fortuna",
+      "awayId": "granada"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Real Sociedad II",
+      "away": "Eldense",
+      "homeId": "real-sociedad-ii",
+      "awayId": "eldense"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Sporting Gijón",
+      "away": "Córdoba",
+      "homeId": "sporting-gijon",
+      "awayId": "cordoba"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:00",
+      "round": "J22",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Tenerife",
+      "away": "Burgos",
+      "homeId": "tenerife",
+      "awayId": "burgos"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "21:30",
+      "round": "J17",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "SC Braga",
+      "away": "FC Porto",
+      "homeId": "sc-braga",
+      "awayId": "fc-porto"
     }
   ]
 }
