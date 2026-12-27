@@ -1,8 +1,8 @@
 {
   "id": "/Bilama54/paliers/",
-  "name": "PL Paliers & Cages 2026-27",
-  "short_name": "Paliers",
-  "description": "PL Paliers & Cages 2026-27 : modèle Over/Under par seuils absolus (BM/m ≥ 1,40 · BE/m ≤ 1,00) + stratégie cages inviolées (moyenne championnat vs somme CS/m → Under 3.5 / Over 1.5). Score global, projection de buts, EV/cote et journal de paris. Statistiques synchronisées automatiquement.",
+  "name": "Paliers & Cages Europe 15 D1 2026-27",
+  "short_name": "Paliers EU",
+  "description": "Paliers & Cages Europe 2026-27 : Over/Under par seuils absolus (BM/m ≥ 1,40 · BE/m ≤ 1,00) sur les 15 meilleures D1, stratégie cages inviolées par championnat, analyse 1X2 (équilibre + Poisson), projection et journal de paris.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

@@ -154,3 +154,18 @@ Un instantané sans champs `cs` (ancien cache) dégrade proprement : le module a
 L'app est empaquetée en APK (WebView) par `.github/workflows/build-apk.yml` — voir le README,
 section « APK Android ».
 
+
+
+---
+
+## 7. Extension aux 15 meilleures D1 et analyse 1X2 (2026-27)
+
+L'app `/paliers/` suit désormais les **mêmes 15 championnats** que l'app Over/Under racine (liste `TOP15` d'`orientation/engine.mjs`).
+
+- **Données** : `data/top10-europe.json`, rafraîchi toutes les 6 h par `update-top10-data.yml`, copié dans `paliers/data/` par ce workflow. L'ESPN live propre à la PL n'est plus utilisé.
+- **Sélecteur de championnat** (onglets Paliers et Analyse) : tous les calculs (paliers, moyenne, cages, 1X2) portent sur le championnat choisi. Le choix est mémorisé.
+- **Seuils absolus inchangés** : attaque `≥ 1,40` → `+1`, `1,00–1,39` → `0`, `< 1,00` → `−1` ; défense en miroir. Ils s'appliquent identiquement aux 15 ligues.
+- **Module cages** : moyenne = cages inviolées du championnat ÷ matchs joués, calculée **par championnat** (ex. Ligue 1 ≈ 0,48 CS/match, Eredivisie ≈ 0,37).
+- **Analyse 1X2 — équilibre + Poisson** (même règle que l'app racine et Orientation) : équipe la plus équilibrée → `1X` (si elle reçoit) ou `X2` (si elle se déplace), écart `< 0,03` → No Bet ; probabilités Poisson P(1), P(X), P(2), cotes justes, edge et Kelly ¼ sur la cote 1X/X2 saisie.
+- **Journal** : paris Paliers/Cages (`type: "OU"`) et 1X2 (`type: "1X2"`), avec le championnat dans les exports CSV/JSON (`journal_paris_eu15_2026-27`).
+- **Hors-ligne** : instantané embarqué des 15 championnats ; l'APK Android charge l'app en ligne et n'utilise son instantané `assets/www` qu'après recompilation.
