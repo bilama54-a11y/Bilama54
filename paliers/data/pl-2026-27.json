@@ -2,10 +2,10 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-12-26T21:43:24Z",
+  "updatedAt": "2026-12-27T05:35:47Z",
   "matchday": 17,
   "source": "Fantasy Premier League officiel (J17)",
-  "matchesPlayed": 166,
+  "matchesPlayed": 167,
   "totalCleanSheets": 92,
   "teams": [
     {
@@ -44,10 +44,45 @@
       "form": "DDDWW"
     },
     {
+      "id": "man-city",
+      "name": "Manchester City",
+      "short": "MCI",
+      "pos": 2,
+      "mp": 17,
+      "w": 10,
+      "d": 4,
+      "l": 3,
+      "gf": 34,
+      "ga": 22,
+      "pts": 34,
+      "cs": 4,
+      "home": {
+        "mp": 9,
+        "w": 6,
+        "d": 2,
+        "l": 1,
+        "gf": 19,
+        "ga": 12,
+        "pts": 20,
+        "cs": 2
+      },
+      "away": {
+        "mp": 8,
+        "w": 4,
+        "d": 2,
+        "l": 2,
+        "gf": 15,
+        "ga": 10,
+        "pts": 14,
+        "cs": 2
+      },
+      "form": "WDDWW"
+    },
+    {
       "id": "brighton",
       "name": "Brighton & Hove Albion",
       "short": "BHA",
-      "pos": 2,
+      "pos": 3,
       "mp": 17,
       "w": 10,
       "d": 3,
@@ -77,41 +112,6 @@
         "cs": 6
       },
       "form": "DDWWW"
-    },
-    {
-      "id": "man-city",
-      "name": "Manchester City",
-      "short": "MCI",
-      "pos": 3,
-      "mp": 16,
-      "w": 9,
-      "d": 4,
-      "l": 3,
-      "gf": 32,
-      "ga": 21,
-      "pts": 31,
-      "cs": 4,
-      "home": {
-        "mp": 9,
-        "w": 6,
-        "d": 2,
-        "l": 1,
-        "gf": 19,
-        "ga": 12,
-        "pts": 20,
-        "cs": 2
-      },
-      "away": {
-        "mp": 7,
-        "w": 3,
-        "d": 2,
-        "l": 2,
-        "gf": 13,
-        "ga": 9,
-        "pts": 11,
-        "cs": 2
-      },
-      "form": "DWDDW"
     },
     {
       "id": "liverpool",
@@ -293,21 +293,21 @@
       "name": "Newcastle United",
       "short": "NEW",
       "pos": 9,
-      "mp": 16,
+      "mp": 17,
       "w": 7,
       "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 21,
+      "l": 6,
+      "gf": 26,
+      "ga": 23,
       "pts": 25,
       "cs": 4,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 2,
         "d": 3,
-        "l": 3,
-        "gf": 10,
-        "ga": 11,
+        "l": 4,
+        "gf": 11,
+        "ga": 13,
         "pts": 9,
         "cs": 0
       },
@@ -321,7 +321,7 @@
         "pts": 16,
         "cs": 4
       },
-      "form": "WWLWW"
+      "form": "WLWWL"
     },
     {
       "id": "chelsea",
@@ -711,13 +711,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-26",
-      "time": "20:00",
-      "round": "J17",
-      "home": "Newcastle United",
-      "away": "Manchester City"
-    },
-    {
       "date": "2026-12-27",
       "time": "14:00",
       "round": "J17",
@@ -849,6 +842,13 @@
       "round": "J19",
       "home": "Nott'm Forest",
       "away": "Fulham"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "round": "J19",
+      "home": "Sunderland",
+      "away": "Hull City"
     }
   ]
 }
