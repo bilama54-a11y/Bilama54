@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   # Groupe dédié : les 3 workflows peuvent publier en parallèle sans s'annuler
@@ -117,3 +118,10 @@ jobs:
           print(f"Source : {d['source']}")
           print("Publié sur https://bilama54-a11y.github.io/Bilama54/ucl/")
           PY
+
+      - name: Relancer le déploiement du site (après publication manuelle ou push)
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-matchlab-pages.yml --ref main || echo "::warning::Déploiement Pages non relancé (permission actions: write à vérifier)"
