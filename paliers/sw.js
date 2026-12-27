@@ -1,10 +1,10 @@
-/* PL Paliers 2026-27 — Service Worker
+/* Paliers & Cages Europe 15 D1 2026-27 — Service Worker
    Stratégies :
    - data/*.json  -> network-first (jamais de données périmées quand Internet est là)
    - navigation   -> network-first + fallback cache (app shell hors-ligne)
    - assets       -> cache-first + mise à jour en tâche de fond
 */
-const CACHE = 'plpal-v3';
+const CACHE = 'plpal-eu15-v4';
 const SHELL = [
   './',
   './index.html',

@@ -12,6 +12,8 @@ on:
       - 'top10-classic/**'
       - 'top10-classic-equilibre/**'
       - 'orientation/**'
+      - 'pl/**'
+      - 'paliers/**'
       - 'scripts/update_top10_data.py'
       - 'scripts/build_orientation_fallback.py'
       - '.github/workflows/update-top10-data.yml'
@@ -120,6 +122,15 @@ jobs:
              ../top10-classic-equilibre/icon-192.png ../top10-classic-equilibre/icon-512.png \
              ../top10-classic-equilibre/apple-touch-icon.png top10-classic-equilibre/
           cp ../data/top10-europe.json top10-classic-equilibre/data/top10-europe.json
+          # app « Over/Under Europe 15 D1 » (racine du site, pl/index.html) : même fichier, MAJ auto 6 h
+          mkdir -p data
+          cp ../data/top10-europe.json data/top10-europe.json
+          # app « Paliers & Cages Europe 15 D1 » (/paliers/) : mêmes données, MAJ auto 6 h
+          mkdir -p paliers/data
+          cp ../paliers/index.html ../paliers/manifest.webmanifest ../paliers/sw.js \
+             ../paliers/icon.svg ../paliers/icon-192.png ../paliers/icon-512.png \
+             ../paliers/apple-touch-icon.png paliers/
+          cp ../data/top10-europe.json paliers/data/top10-europe.json
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

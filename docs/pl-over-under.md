@@ -1,4 +1,4 @@
-# PL Over/Under 2026-27 — mode d'emploi
+# Over/Under Europe 15 D1 2026-27 — mode d'emploi (ex-« PL Over/Under »)
 
 Application Android (PWA) qui applique le modèle Over/Under « tiers » à la **Premier League 2026-27**
 et **met à jour ses statistiques automatiquement** dès que le téléphone a Internet.
@@ -143,3 +143,21 @@ python3 -m http.server 8000        # → http://localhost:8000/pl/
 - Échantillon de 11 matchs : un tier peut basculer après une seule journée — d'où le verdict « léger » et la prudence à score 0.
 - Poisson suppose l'indépendance des buts : la cote du bookmaker reste la référence finale.
 - L'API FPL n'envoie pas d'en-tête CORS : elle est **uniquement** appelée côté serveur (Action), jamais depuis le navigateur.
+
+
+---
+
+## 9. Extension aux 15 meilleures D1 et analyse 1X2 (2026-27)
+
+L'app racine couvre désormais les **15 meilleures D1 européennes** (liste `TOP15` de `orientation/engine.mjs` : Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Pro League, Süper Lig, Chance Liga, Super League grecque, Bundesliga autrichienne, Ekstraklasa, Premier Liga russe, Super League suisse). Allsvenskan (`swe.1`) est exclue.
+
+- **Données** : `data/top10-europe.json` (rafraîchi toutes les 6 h par `update-top10-data.yml`), copié à la racine du site (`/data/top10-europe.json`) par ce workflow. L'ancien flux ESPN « live » propre à la PL n'est plus utilisé dans cette app.
+- **Sélecteur de championnat** : les équipes, tiers et fixtures sont filtrés par ligue ; on ne compare que deux équipes d'un même championnat.
+- **Tiers proportionnels** : 50 % / 30 % / 20 % des clubs de chaque championnat (PL 20 → 10/6/4 ; 18 clubs → 9/5/4 ; 12 clubs → 6/4/2). Même score −4 à +4 et mêmes verdicts Over/Under 2.5.
+- **Analyse 1X2 — équilibre + Poisson** (même règle qu'Orientation Europe) :
+  - `μ` = buts marqués ÷ matchs joués du championnat (par équipe-match) ;
+  - `rAtt = (BM/m − μ)/μ`, `rDef = (μ − BE/m)/μ`, `équilibre = min(rAtt, rDef)` ;
+  - l'équipe la plus équilibrée reçoit **1X** (si elle est à domicile) ou **X2** (si elle est à l'extérieur) ; écart < 0,03 → No Bet ;
+  - Poisson indépendant : `λ_dom = (BM_dom + BE_ext)/2`, `λ_ext = (BM_ext + BE_dom)/2` → P(1), P(X), P(2), P(1X), P(X2), cotes justes, edge et Kelly ¼ sur la cote 1X/X2 saisie.
+- **Journal** : les paris Over/Under (`type: "OU"`) et 1X2 (`type: "1X2"`) sont enregistrés dans le même `Journal_Paris`, avec la colonne championnat dans les exports CSV/JSON.
+- **Hors-ligne** : l'instantané embarqué (`FALLBACK_DATA`) contient les 15 championnats au moment de la mise à jour de l'app ; le dernier instantané réseau est mis en cache ensuite.

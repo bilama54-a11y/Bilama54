@@ -170,7 +170,7 @@ inviolées avec filtre ⭐ Top 10 UEFA (coefficients)** : moyenne League Phase (
 `Journal_Paris` (badge 📊/🥅).
 Installable sur Android, fonctionne hors-ligne. Doc : [`docs/ucl-over-under.md`](docs/ucl-over-under.md)
 
-**https://bilama54-a11y.github.io/Bilama54/paliers/** — **PL Paliers & Cages 2026-27** 📐🥅 *(fusionné)*
+**https://bilama54-a11y.github.io/Bilama54/paliers/** — **Paliers & Cages Europe 15 D1 2026-27** 📐🥅 *(15 championnats, 1X2)*
 Deux stratégies dans une seule app, avec **contrôle croisé** dans l'analyseur :
 - 📐 **Paliers** (Over/Under **à seuils absolus**) : attaque `≥ 1,40` but/match → `+1` OVER · `1,00–1,39` → `0` ·
 `< 1,00` → `−1` ; défense en miroir (`≤ 1,00` → `−1`, `≥ 1,40` → `+1`). Score global −4 à +4 → Over/Under 2.5.
@@ -220,7 +220,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   fusion de l'ancienne règle cages avec le module **⚖️ Équilibre** (μ par ligue → 1X / X2) de la dernière version d'Orientation,
   sans modifier l'ancienne version cages seules : design bordeaux/or + badge « + », stockage `t10ce_*` isolé,
   journal unifié avec colonne `Strategie`, APK séparé `com.bilama54.top10classicequilibre`.
-- **[`paliers/index.html`](paliers/index.html)** — **PL Paliers & Cages** : modèle à seuils absolus
+- **[`paliers/index.html`](paliers/index.html)** — **Paliers & Cages Europe 15 D1** (sélecteur de championnat, analyse 1X2 équilibre + Poisson) : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.
 - **[`ucl/index.html`](ucl/index.html)** — **UCL Over/Under & Cages 2026-27** (déployé sur `/ucl/`) :
@@ -228,8 +228,8 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   vs ligne/cote, module 🥅 cages inviolées (somme CS/m vs 0,411 CS/match League Phase → somme > moyenne :
   U3.5 · somme < : O1.5) avec filtre ⭐ Top 10 UEFA, `Journal_Paris` (ROI, winrate, export CSV/JSON),
   matchs à venir par journée (J6→J8).
-- **[`pl/index.html`](pl/index.html)** — **PL Over/Under 2026-27** (déployé à la racine du site) :
-  classements & tiers (50/30/20), analyseur Dom vs Ext, verdict couleur, `Journal_Paris`.
+- **[`pl/index.html`](pl/index.html)** — **Over/Under Europe 15 D1 2026-27** (déployé à la racine du site ; ex-« PL Over/Under », sélecteur de 15 championnats + analyse 1X2 équilibre + Poisson) :
+  15 D1 (sélecteur de championnat), tiers 50/30/20 par ligue, analyseur Dom vs Ext, analyse 1X2 (équilibre + Poisson), `Journal_Paris`.
 - **[`index.html`](index.html)** — PPG Lab (NBA) : calculateur de PPG (global / domicile / extérieur / last 5-6-10), heatmap 5 couleurs et filtre « PPG + cote ». Doc : [`docs/ppg-lab.md`](docs/ppg-lab.md)
 - [`analyses/`](analyses) — analyses ponctuelles produites depuis FootyStats.
 
@@ -281,7 +281,7 @@ même temps.
   APK debug signé `GoalDuel-duel-manuel-2026-27.apk`, artifact `apk-goalduel`,
   Release `apk-goalduel-v1.0.0`, branche `apk-dist-goalduel`.
 
-**[`android/`](android)** — coquille WebView qui empaquette la PWA **PL Paliers & Cages** :
+**[`android/`](android)** — coquille WebView qui empaquette la PWA **Paliers & Cages Europe 15 D1** :
 
 - charge `https://bilama54-a11y.github.io/Bilama54/paliers/` (plein écran, sans barre d'URL),
   avec service worker activé → fonctionne hors-ligne après le premier lancement ;
