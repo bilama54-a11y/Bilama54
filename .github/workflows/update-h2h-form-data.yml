@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: deploy-h2h-form
@@ -77,3 +78,10 @@ jobs:
             done
             [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
           fi
+
+      - name: Relancer le déploiement du site (après publication manuelle ou push)
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-matchlab-pages.yml --ref main || echo "::warning::Déploiement Pages non relancé (permission actions: write à vérifier)"
