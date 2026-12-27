@@ -1,10 +1,10 @@
-/* PL Over/Under 2026-27 — Service Worker
+/* Over/Under Europe 15 D1 — Service Worker
    Stratégies :
    - data/*.json  -> network-first (jamais de données périmées quand Internet est là)
    - navigation   -> network-first + fallback cache (app shell hors-ligne)
    - assets       -> cache-first + mise à jour en tâche de fond
 */
-const CACHE = 'plou-v1';
+const CACHE = 'plou-eu15-v2';
 const SHELL = [
   './',
   './index.html',

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>PL Over/Under 2026-27 — Tiers & Analyseur</title>
-<meta name="description" content="Modèle Over/Under Premier League 2026-27 : tiers offensifs/défensifs, score global -4 à +4, projection de buts et journal de paris. Données synchronisées automatiquement." />
+<title>Over/Under Europe 15 D1 2026-27 — Tiers, 1X2 & Analyseur</title>
+<meta name="description" content="Modèle Over/Under 15 meilleures D1 européennes 2026-27 : tiers offensifs/défensifs par championnat, score global -4 à +4, analyse 1X2 (équilibre + Poisson), projection de buts et journal de paris. Données synchronisées automatiquement." />
 <meta name="theme-color" content="#0b0f14" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="PL O/U" />
+<meta name="apple-mobile-web-app-title" content="EU O/U" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -191,6 +191,15 @@
   .metric{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
   .metric .k{font-size:10.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
   .metric .v{font-size:17px;font-weight:900;margin-top:1px;font-variant-numeric:tabular-nums}
+  .pbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+  .pbar i{display:block;height:100%}
+  .pbar .p1{background:#22c55e}.pbar .px{background:#eab308}.pbar .p2{background:#3b82f6}
+  .plegend{display:flex;gap:10px;font-size:11px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+  .plegend span{display:inline-flex;align-items:center;gap:5px}
+  .league-pick{margin-bottom:12px}
+  .league-pick label{display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+  .badge-league{background:#1b2a3a;border:1px solid #2a445e;color:#a9d4ff;border-radius:7px;padding:2px 7px;font-size:10.5px;font-weight:900}
+  .badge-x12{background:#2a1f3a;border:1px solid #4a2d6a;color:#d8b4fe;border-radius:7px;padding:2px 7px;font-size:10.5px;font-weight:900}
 
   /* ---------- Fixtures ---------- */
   .fx{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #16202b}
@@ -268,8 +277,8 @@
 <header class="appbar">
   <div class="appbar-in">
     <div class="brand">
-      <span class="pill">PL</span>
-      Over/Under <small>2026-27</small>
+      <span class="pill">EU</span>
+      Over/Under <small>15 D1 · 2026-27</small>
     </div>
     <div class="spacer"></div>
     <button class="sync" id="syncBtn" data-s="idle" title="Synchroniser maintenant">
@@ -289,8 +298,12 @@
   <!-- ================= ÉTAPE 1 ================= -->
   <section id="tab-tiers">
     <div class="card">
-      <h2><span class="step">1</span>Classements &amp; Tiers PL</h2>
-      <p class="sub">20 clubs · 50 % / 30 % / 20 % = 10 / 6 / 4 équipes</p>
+      <h2><span class="step">1</span>Classements &amp; Tiers — 15 D1</h2>
+      <p class="sub" id="tiersSub">50 % / 30 % / 20 % par championnat</p>
+      <div class="league-pick">
+        <label>🌍 Championnat (15 meilleures D1)</label>
+        <select id="leagueSel"></select>
+      </div>
       <div class="seg neutral" id="tiersMode">
         <button data-m="global" class="on">Global</button>
         <button data-m="home">Domicile</button>
@@ -320,9 +333,9 @@
 
     <details class="note">
       <summary>Comment sont attribués les points de tier ?</summary>
-      <p><b>Attaque</b> (buts marqués/match) : rangs 1-10 → <code>+1</code> (OVER), 11-16 → <code>0</code>, 17-20 → <code>−1</code> (UNDER).</p>
-      <p><b>Défense</b> (buts encaissés/match, #1 = meilleure défense) : rangs 1-10 → <code>−1</code> (UNDER), 11-16 → <code>0</code>, 17-20 → <code>+1</code> (OVER).</p>
-      <p>Le classement suit les moyennes par match, pas les totaux : une équipe avec un match de moins n'est pas pénalisée.</p>
+      <p><b>Attaque</b> (buts marqués/match) : premier 50 % → <code>+1</code> (OVER), 30 % du milieu → <code>0</code>, derniers 20 % → <code>−1</code> (UNDER). En Premier League (20 clubs) : rangs 1-10 → <code>+1</code>, 11-16 → <code>0</code>, 17-20 → <code>−1</code>.</p>
+      <p><b>Défense</b> (buts encaissés/match, #1 = meilleure défense) : premier 50 % → <code>−1</code> (UNDER), milieu → <code>0</code>, derniers 20 % → <code>+1</code> (OVER).</p>
+      <p>Les seuils sont <b>proportionnels</b> au nombre d'équipes du championnat (18 clubs → 9 / 5 / 4, 12 clubs → 6 / 4 / 2…). Le classement suit les moyennes par match, pas les totaux : une équipe avec un match de moins n'est pas pénalisée.</p>
     </details>
 
     <div class="card">
@@ -374,7 +387,7 @@
     </div>
 
     <div class="card">
-      <h2><span class="step">3b</span>Projection vs Ligne &amp; Cote</h2>
+      <h2><span class="step">3b</span>Projection vs Ligne &amp; Cote (Over/Under)</h2>
       <p class="sub">Buts attendus = ((BM_Dom + BE_Ext) + (BM_Ext + BE_Dom)) / 2</p>
       <div class="grid3">
         <div class="field"><label>Ligne</label><input id="inLine" type="number" step="0.25" value="2.5" /></div>
@@ -382,8 +395,21 @@
         <div class="field"><label>Mise (€)</label><input id="inStake" type="number" step="1" value="10" /></div>
       </div>
       <div class="metrics" id="betMetrics"></div>
-      <button class="btn" id="saveBet">＋ Enregistrer au Journal_Paris</button>
+      <button class="btn" id="saveBet">＋ Enregistrer Over/Under au Journal_Paris</button>
       <button class="btn ghost" id="resetBet" style="margin-top:8px">Réinitialiser la sélection</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">3c</span>Analyse 1X2 — Équilibre + Poisson</h2>
+      <p class="sub">Équipe la plus équilibrée → <b>1X</b> (si elle reçoit) / <b>X2</b> (si elle se déplace) · probabilités Poisson P(1) / P(X) / P(2)</p>
+      <div id="x12Box"></div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="field"><label>Cote 1X / X2</label><input id="inCoteDC" type="number" step="0.01" value="1.45" /></div>
+        <div class="field"><label>Mise 1X2 (€)</label><input id="inStakeX12" type="number" step="1" value="10" /></div>
+      </div>
+      <div class="metrics" id="x12Metrics"></div>
+      <button class="btn" id="saveBetX12" style="background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#1a0b2e;box-shadow:0 6px 20px -8px rgba(139,92,246,.8)">＋ Enregistrer 1X2 au Journal_Paris</button>
+      <p class="fine">Règle équilibre : <code>rAtt=(BM/m−μ)/μ</code>, <code>rDef=(μ−BE/m)/μ</code>, <code>équilibre=min(rAtt,rDef)</code> avec <code>μ</code> = moyenne du championnat. Écart &lt; 0,03 → No Bet. Poisson : <code>λ_dom=(BM_dom+BE_ext)/2</code>, <code>λ_ext=(BM_ext+BE_dom)/2</code>.</p>
     </div>
   </section>
 
@@ -391,7 +417,7 @@
   <section id="tab-journal" class="hidden">
     <div class="card">
       <h2><span class="step">4</span>Journal_Paris</h2>
-      <p class="sub">Validation finale · suivi ROI &amp; winrate</p>
+      <p class="sub">Over/Under + 1X2 · 15 D1 · suivi ROI &amp; winrate</p>
       <div class="metrics" id="journalStats"></div>
       <div class="grid2" style="margin-top:10px">
         <button class="btn ghost sm" id="expCsv" style="justify-content:center">⬇ CSV</button>
@@ -411,9 +437,10 @@
 
   <details class="note">
     <summary>ℹ️ Source des données &amp; synchronisation</summary>
-    <p>Données : API officielle <b>Fantasy Premier League</b> (splits Domicile/Extérieur exacts), rafraîchie toutes les 6 h par GitHub Actions et publiée sur le site. Fusion temps réel via l'API <b>ESPN</b> quand elle est plus à jour.</p>
-    <p>L'app se resynchronise <b>automatiquement</b> à l'ouverture, au retour au premier plan et dès que l'Android retrouve Internet. Hors-ligne, le dernier instantané est conservé.</p>
-    <p>Version <span id="buildTag">2026-27</span> · <a href="./paliers/">📐 Modèle par seuils</a> · <a href="./ucl/">🏆 Champions League</a> · <a href="./h2h/">🎯 H2H Scanner</a> · <a href="./dashboard-nba.html">ancien dashboard NBA</a></p>
+    <p><b>Premier League</b> : API officielle <b>Fantasy Premier League</b> (splits Domicile/Extérieur exacts), rafraîchie toutes les 6 h par GitHub Actions. Fusion temps réel via l'API <b>ESPN</b> quand elle est plus à jour.</p>
+    <p><b>14 autres D1</b> (LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga, Pro League, Süper Lig, Chance Liga, Grèce, Autriche, Ekstraklasa, Russie, Suisse) : <code>data/top10-europe.json</code> (open-matchday → football-data.co.uk), rafraîchi toutes les 6 h par le workflow Top 10 Europe.</p>
+    <p>L'app se resynchronise <b>automatiquement</b> à l'ouverture, au retour au premier plan et dès que l'Android retrouve Internet. Hors-ligne, le dernier instantané est conservé (Premier League embarquée pour le premier lancement).</p>
+    <p>Version <span id="buildTag">2026-27</span> · <a href="./paliers/">📐 Modèle par seuils</a> · <a href="./orientation/">⚖️ Orientation 15 D1</a> · <a href="./ucl/">🏆 Champions League</a> · <a href="./h2h/">🎯 H2H Scanner</a> · <a href="./dashboard-nba.html">ancien dashboard NBA</a></p>
   </details>
 
 </main>
@@ -430,41 +457,45 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* =====================================================================
-   PL Over/Under 2026-27 — application autonome (vanilla JS)
-   Données : data/pl-2026-27.json (GitHub Actions) + fusion ESPN live
-   ===================================================================== */
+/* ============================================================
+   Over/Under Europe — 15 meilleures D1 · tiers + analyse 1X2
+   (équilibre + Poisson). Application autonome, vanilla JS.
+   Données : data/top10-europe.json (rafraîchi toutes les 6 h).
+   ============================================================ */
 
-/* Instantané embarqué : permet le premier lancement 100 % hors-ligne. */
-const FALLBACK_DATA = {"season":"2026-27","league":"Premier League","slug":"eng.1","updatedAt":"2026-11-24T17:00:00Z","matchday":11,"source":"Snapshot PL 2026-27 (J11 — 24/11/2026)","teams":[{"id":"arsenal","name":"Arsenal","short":"ARS","pos":1,"mp":11,"w":9,"d":1,"l":1,"gf":17,"ga":7,"pts":28,"home":{"mp":5,"w":5,"d":0,"l":0,"gf":10,"ga":2,"pts":15},"away":{"mp":6,"w":4,"d":1,"l":1,"gf":7,"ga":5,"pts":13},"form":"WWWWD"},{"id":"brighton","name":"Brighton & Hove Albion","short":"BHA","pos":2,"mp":11,"w":7,"d":1,"l":3,"gf":26,"ga":9,"pts":22,"home":{"mp":5,"w":4,"d":1,"l":0,"gf":15,"ga":1,"pts":13},"away":{"mp":6,"w":3,"d":0,"l":3,"gf":11,"ga":8,"pts":9},"form":"WLWWL"},{"id":"man-city","name":"Manchester City","short":"MCI","pos":3,"mp":11,"w":7,"d":1,"l":3,"gf":22,"ga":14,"pts":22,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":12,"ga":8,"pts":13},"away":{"mp":5,"w":3,"d":0,"l":2,"gf":10,"ga":6,"pts":9},"form":"WLLLD"},{"id":"liverpool","name":"Liverpool","short":"LIV","pos":4,"mp":11,"w":6,"d":3,"l":2,"gf":18,"ga":10,"pts":21,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":8,"ga":6,"pts":8},"away":{"mp":5,"w":4,"d":1,"l":0,"gf":10,"ga":4,"pts":13},"form":"WWLWW"},{"id":"bournemouth","name":"AFC Bournemouth","short":"BOU","pos":5,"mp":11,"w":5,"d":3,"l":3,"gf":18,"ga":14,"pts":18,"home":{"mp":6,"w":3,"d":2,"l":1,"gf":9,"ga":4,"pts":11},"away":{"mp":5,"w":2,"d":1,"l":2,"gf":9,"ga":10,"pts":7},"form":"WWWWW"},{"id":"brentford","name":"Brentford","short":"BRE","pos":6,"mp":11,"w":4,"d":5,"l":2,"gf":20,"ga":11,"pts":17,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":14,"ga":3,"pts":13},"away":{"mp":5,"w":0,"d":4,"l":1,"gf":6,"ga":8,"pts":4},"form":"LDWLW"},{"id":"leeds","name":"Leeds United","short":"LEE","pos":7,"mp":11,"w":4,"d":5,"l":2,"gf":14,"ga":9,"pts":17,"home":{"mp":5,"w":2,"d":3,"l":0,"gf":7,"ga":3,"pts":9},"away":{"mp":6,"w":2,"d":2,"l":2,"gf":7,"ga":6,"pts":8},"form":"DDLWW"},{"id":"chelsea","name":"Chelsea","short":"CHE","pos":8,"mp":11,"w":5,"d":1,"l":5,"gf":20,"ga":20,"pts":16,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":14,"ga":12,"pts":10},"away":{"mp":5,"w":2,"d":0,"l":3,"gf":6,"ga":8,"pts":6},"form":"WLWLL"},{"id":"everton","name":"Everton","short":"EVE","pos":9,"mp":11,"w":4,"d":4,"l":3,"gf":12,"ga":14,"pts":16,"home":{"mp":5,"w":3,"d":1,"l":1,"gf":8,"ga":5,"pts":10},"away":{"mp":6,"w":1,"d":3,"l":2,"gf":4,"ga":9,"pts":6},"form":"LLWWL"},{"id":"tottenham","name":"Tottenham Hotspur","short":"TOT","pos":10,"mp":11,"w":4,"d":3,"l":4,"gf":12,"ga":11,"pts":15,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":9,"ga":6,"pts":10},"away":{"mp":5,"w":1,"d":2,"l":2,"gf":3,"ga":5,"pts":5},"form":"WWWLW"},{"id":"hull","name":"Hull City","short":"HUL","pos":11,"mp":11,"w":3,"d":5,"l":3,"gf":13,"ga":11,"pts":14,"home":{"mp":6,"w":2,"d":4,"l":0,"gf":9,"ga":5,"pts":10},"away":{"mp":5,"w":1,"d":1,"l":3,"gf":4,"ga":6,"pts":4},"form":"LDDLW"},{"id":"aston-villa","name":"Aston Villa","short":"AVL","pos":12,"mp":11,"w":3,"d":5,"l":3,"gf":14,"ga":17,"pts":14,"home":{"mp":6,"w":1,"d":3,"l":2,"gf":6,"ga":7,"pts":6},"away":{"mp":5,"w":2,"d":2,"l":1,"gf":8,"ga":10,"pts":8},"form":"WWDDD"},{"id":"newcastle","name":"Newcastle United","short":"NEW","pos":13,"mp":11,"w":3,"d":4,"l":4,"gf":15,"ga":18,"pts":13,"home":{"mp":6,"w":1,"d":3,"l":2,"gf":8,"ga":9,"pts":6},"away":{"mp":5,"w":2,"d":1,"l":2,"gf":7,"ga":9,"pts":7},"form":"LWLDD"},{"id":"coventry","name":"Coventry City","short":"COV","pos":14,"mp":11,"w":4,"d":0,"l":7,"gf":13,"ga":21,"pts":12,"home":{"mp":6,"w":3,"d":0,"l":3,"gf":10,"ga":11,"pts":9},"away":{"mp":5,"w":1,"d":0,"l":4,"gf":3,"ga":10,"pts":3},"form":"LLWLW"},{"id":"fulham","name":"Fulham","short":"FUL","pos":15,"mp":11,"w":2,"d":5,"l":4,"gf":11,"ga":13,"pts":11,"home":{"mp":5,"w":1,"d":2,"l":2,"gf":7,"ga":8,"pts":5},"away":{"mp":6,"w":1,"d":3,"l":2,"gf":4,"ga":5,"pts":6},"form":"WWDDD"},{"id":"ipswich","name":"Ipswich Town","short":"IPS","pos":16,"mp":11,"w":3,"d":2,"l":6,"gf":15,"ga":22,"pts":11,"home":{"mp":5,"w":2,"d":1,"l":2,"gf":6,"ga":7,"pts":7},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":9,"ga":15,"pts":4},"form":"LDDLL"},{"id":"nottingham-forest","name":"Nottingham Forest","short":"NFO","pos":17,"mp":11,"w":2,"d":3,"l":6,"gf":9,"ga":15,"pts":9,"home":{"mp":5,"w":1,"d":1,"l":3,"gf":3,"ga":4,"pts":4},"away":{"mp":6,"w":1,"d":2,"l":3,"gf":6,"ga":11,"pts":5},"form":"LDLWL"},{"id":"sunderland","name":"Sunderland","short":"SUN","pos":18,"mp":11,"w":2,"d":3,"l":6,"gf":8,"ga":17,"pts":9,"home":{"mp":5,"w":2,"d":1,"l":2,"gf":2,"ga":4,"pts":7},"away":{"mp":6,"w":0,"d":2,"l":4,"gf":6,"ga":13,"pts":2},"form":"LDLWD"},{"id":"man-utd","name":"Manchester United","short":"MUN","pos":19,"mp":11,"w":1,"d":5,"l":5,"gf":14,"ga":23,"pts":8,"home":{"mp":5,"w":1,"d":2,"l":2,"gf":10,"ga":11,"pts":5},"away":{"mp":6,"w":0,"d":3,"l":3,"gf":4,"ga":12,"pts":3},"form":"DLLDL"},{"id":"crystal-palace","name":"Crystal Palace","short":"CRY","pos":20,"mp":11,"w":2,"d":1,"l":8,"gf":12,"ga":27,"pts":7,"home":{"mp":5,"w":1,"d":0,"l":4,"gf":7,"ga":13,"pts":3},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":5,"ga":14,"pts":4},"form":"LLLLL"}],"fixtures":[{"date":"2026-11-27","time":"20:00","round":"J12","home":"Nottingham Forest","away":"Chelsea"},{"date":"2026-11-28","time":"15:00","round":"J12","home":"Leeds United","away":"Coventry City"},{"date":"2026-11-28","time":"15:00","round":"J12","home":"Manchester United","away":"Brentford"},{"date":"2026-11-28","time":"17:30","round":"J12","home":"Ipswich Town","away":"Aston Villa"},{"date":"2026-11-29","time":"12:00","round":"J12","home":"Everton","away":"Liverpool"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Brighton & Hove Albion","away":"Newcastle United"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Crystal Palace","away":"Hull City"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Fulham","away":"AFC Bournemouth"},{"date":"2026-11-29","time":"14:05","round":"J12","home":"Sunderland","away":"Tottenham Hotspur"},{"date":"2026-11-29","time":"16:30","round":"J12","home":"Arsenal","away":"Manchester City"}]};
+const LEAGUES = [{"slug": "eng.1", "name": "Premier League", "country": "Angleterre"}, {"slug": "esp.1", "name": "LaLiga", "country": "Espagne"}, {"slug": "ita.1", "name": "Serie A", "country": "Italie"}, {"slug": "ger.1", "name": "Bundesliga", "country": "Allemagne"}, {"slug": "fra.1", "name": "Ligue 1", "country": "France"}, {"slug": "ned.1", "name": "Eredivisie", "country": "Pays-Bas"}, {"slug": "por.1", "name": "Primeira Liga", "country": "Portugal"}, {"slug": "bel.1", "name": "Pro League", "country": "Belgique"}, {"slug": "tur.1", "name": "Süper Lig", "country": "Turquie"}, {"slug": "cze.1", "name": "Chance Liga", "country": "Tchéquie"}, {"slug": "gre.1", "name": "Super League (Grèce)", "country": "Grèce"}, {"slug": "aut.1", "name": "Bundesliga (Autriche)", "country": "Autriche"}, {"slug": "pol.1", "name": "Ekstraklasa", "country": "Pologne"}, {"slug": "rus.1", "name": "Premier Liga", "country": "Russie"}, {"slug": "sui.1", "name": "Super League (Suisse)", "country": "Suisse"}];
+const LEAGUE_SLUGS = new Set(LEAGUES.map(l => l.slug));
+const FALLBACK_DATA = {"season":"2026-27","updatedAt":"2026-12-27T05:41:29Z","source":"Instantané embarqué — open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV","leagues":{"eng.1":{"id":"eng.1","name":"Premier League","country":"Angleterre","teamsCount":20,"matchesPlayed":167,"totalCleanSheets":92,"csPerMatch":0.5509,"source":"open-matchday"},"esp.1":{"id":"esp.1","name":"LaLiga","country":"Espagne","teamsCount":20,"matchesPlayed":172,"totalCleanSheets":89,"csPerMatch":0.5174,"source":"open-matchday"},"ita.1":{"id":"ita.1","name":"Serie A","country":"Italie","teamsCount":20,"matchesPlayed":160,"totalCleanSheets":77,"csPerMatch":0.4813,"source":"open-matchday"},"ger.1":{"id":"ger.1","name":"Bundesliga","country":"Allemagne","teamsCount":18,"matchesPlayed":126,"totalCleanSheets":55,"csPerMatch":0.4365,"source":"open-matchday"},"fra.1":{"id":"fra.1","name":"Ligue 1","country":"France","teamsCount":18,"matchesPlayed":126,"totalCleanSheets":60,"csPerMatch":0.4762,"source":"open-matchday"},"tur.1":{"id":"tur.1","name":"Süper Lig","country":"Turquie","teamsCount":18,"matchesPlayed":144,"totalCleanSheets":80,"csPerMatch":0.5556,"source":"open-matchday"},"bel.1":{"id":"bel.1","name":"Pro League","country":"Belgique","teamsCount":18,"matchesPlayed":140,"totalCleanSheets":75,"csPerMatch":0.5357,"source":"open-matchday"},"por.1":{"id":"por.1","name":"Primeira Liga","country":"Portugal","teamsCount":18,"matchesPlayed":134,"totalCleanSheets":70,"csPerMatch":0.5224,"source":"open-matchday"},"ned.1":{"id":"ned.1","name":"Eredivisie","country":"Pays-Bas","teamsCount":18,"matchesPlayed":151,"totalCleanSheets":56,"csPerMatch":0.3709,"source":"open-matchday"},"gre.1":{"id":"gre.1","name":"Super League (Grèce)","country":"Grèce","teamsCount":14,"matchesPlayed":105,"totalCleanSheets":59,"csPerMatch":0.5619,"source":"open-matchday"},"aut.1":{"id":"aut.1","name":"Bundesliga (Autriche)","country":"Autriche","teamsCount":13,"matchesPlayed":96,"totalCleanSheets":44,"csPerMatch":0.4583,"source":"open-matchday"},"pol.1":{"id":"pol.1","name":"Ekstraklasa","country":"Pologne","teamsCount":18,"matchesPlayed":104,"totalCleanSheets":43,"csPerMatch":0.4135,"source":"open-matchday"},"rus.1":{"id":"rus.1","name":"Premier Liga","country":"Russie","teamsCount":23,"matchesPlayed":163,"totalCleanSheets":83,"csPerMatch":0.5092,"source":"open-matchday"},"sui.1":{"id":"sui.1","name":"Super League (Suisse)","country":"Suisse","teamsCount":12,"matchesPlayed":105,"totalCleanSheets":36,"csPerMatch":0.3429,"source":"open-matchday"},"cze.1":{"id":"cze.1","name":"Chance Liga","country":"Tchéquie","teamsCount":16,"matchesPlayed":106,"totalCleanSheets":60,"csPerMatch":0.566,"source":"open-matchday"}},"teams":[{"id":"lask","league":"aut.1","name":"LASK","csvName":"LASK","rank":null,"mp":1,"w":1,"d":0,"l":0,"gf":3,"ga":0,"pts":3,"cs":1,"home":{"mp":1,"w":1,"d":0,"l":0,"gf":3,"ga":0,"pts":0,"cs":1},"away":{"mp":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0,"cs":0},"form":"W"},{"id":"rapid-vienna","league":"aut.1","name":"Rapid Vienna","csvName":"Rapid Vienna","rank":null,"mp":16,"w":14,"d":0,"l":2,"gf":49,"ga":12,"pts":42,"cs":9,"home":{"mp":9,"w":8,"d":0,"l":1,"gf":33,"ga":4,"pts":0,"cs":5},"away":{"mp":7,"w":6,"d":0,"l":1,"gf":16,"ga":8,"pts":0,"cs":4},"form":"WWWLW"},{"id":"rb-salzburg","league":"aut.1","name":"RB Salzburg","csvName":"RB Salzburg","rank":null,"mp":16,"w":10,"d":5,"l":1,"gf":42,"ga":14,"pts":35,"cs":5,"home":{"mp":8,"w":6,"d":2,"l":0,"gf":24,"ga":6,"pts":0,"cs":3},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":18,"ga":8,"pts":0,"cs":2},"form":"WLDWD"},{"id":"tsv-hartberg","league":"aut.1","name":"TSV Hartberg","csvName":"TSV Hartberg","rank":null,"mp":16,"w":7,"d":3,"l":6,"gf":30,"ga":23,"pts":24,"cs":5,"home":{"mp":8,"w":4,"d":1,"l":3,"gf":15,"ga":14,"pts":0,"cs":2},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":15,"ga":9,"pts":0,"cs":3},"form":"WLDLW"},{"id":"lask-linz","league":"aut.1","name":"LASK Linz","csvName":"LASK Linz","rank":null,"mp":15,"w":10,"d":2,"l":3,"gf":35,"ga":18,"pts":32,"cs":4,"home":{"mp":7,"w":5,"d":0,"l":2,"gf":16,"ga":9,"pts":0,"cs":1},"away":{"mp":8,"w":5,"d":2,"l":1,"gf":19,"ga":9,"pts":0,"cs":3},"form":"WWDWW"},{"id":"sk-sturm-graz","league":"aut.1","name":"SK Sturm Graz","csvName":"SK Sturm Graz","rank":null,"mp":16,"w":7,"d":4,"l":5,"gf":27,"ga":21,"pts":25,"cs":4,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":17,"ga":11,"pts":0,"cs":2},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":10,"ga":10,"pts":0,"cs":2},"form":"LLLWW"},{"id":"sc-rheindorf-altach","league":"aut.1","name":"SC Rheindorf Altach","csvName":"SC Rheindorf Altach","rank":null,"mp":16,"w":6,"d":1,"l":9,"gf":19,"ga":28,"pts":19,"cs":3,"home":{"mp":8,"w":4,"d":1,"l":3,"gf":13,"ga":13,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":0,"l":6,"gf":6,"ga":15,"pts":0,"cs":1},"form":"LWWLW"},{"id":"wsg-swarovski-tirol","league":"aut.1","name":"WSG Swarovski Tirol","csvName":"WSG Swarovski Tirol","rank":null,"mp":16,"w":4,"d":4,"l":8,"gf":19,"ga":27,"pts":16,"cs":3,"home":{"mp":8,"w":0,"d":4,"l":4,"gf":6,"ga":14,"pts":0,"cs":0},"away":{"mp":8,"w":4,"d":0,"l":4,"gf":13,"ga":13,"pts":0,"cs":3},"form":"DLWLL"},{"id":"austria-lustenau","league":"aut.1","name":"Austria Lustenau","csvName":"Austria Lustenau","rank":null,"mp":16,"w":4,"d":2,"l":10,"gf":19,"ga":43,"pts":14,"cs":2,"home":{"mp":8,"w":3,"d":1,"l":4,"gf":9,"ga":19,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":10,"ga":24,"pts":0,"cs":1},"form":"WWLLL"},{"id":"austria-vienna","league":"aut.1","name":"Austria Vienna","csvName":"Austria Vienna","rank":null,"mp":16,"w":4,"d":2,"l":10,"gf":17,"ga":29,"pts":14,"cs":2,"home":{"mp":7,"w":3,"d":0,"l":4,"gf":7,"ga":9,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":2,"l":6,"gf":10,"ga":20,"pts":0,"cs":1},"form":"DWWLL"},{"id":"grazer-ak","league":"aut.1","name":"Grazer AK","csvName":"Grazer AK","rank":null,"mp":16,"w":3,"d":4,"l":9,"gf":14,"ga":39,"pts":13,"cs":2,"home":{"mp":8,"w":1,"d":3,"l":4,"gf":7,"ga":16,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":7,"ga":23,"pts":0,"cs":0},"form":"LLLWL"},{"id":"sv-josko-ried","league":"aut.1","name":"SV Josko Ried","csvName":"SV Josko Ried","rank":null,"mp":16,"w":6,"d":5,"l":5,"gf":27,"ga":29,"pts":23,"cs":2,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":16,"ga":12,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":11,"ga":17,"pts":0,"cs":0},"form":"LWDWL"},{"id":"wolfsberger","league":"aut.1","name":"Wolfsberger","csvName":"Wolfsberger","rank":null,"mp":16,"w":2,"d":4,"l":10,"gf":17,"ga":35,"pts":10,"cs":2,"home":{"mp":8,"w":2,"d":2,"l":4,"gf":12,"ga":13,"pts":0,"cs":1},"away":{"mp":8,"w":0,"d":2,"l":6,"gf":5,"ga":22,"pts":0,"cs":1},"form":"LLLWD"},{"id":"union-st-gilloise","league":"bel.1","name":"Union St.-Gilloise","csvName":"Union St.-Gilloise","rank":null,"mp":16,"w":13,"d":3,"l":0,"gf":43,"ga":10,"pts":42,"cs":9,"home":{"mp":8,"w":5,"d":3,"l":0,"gf":20,"ga":6,"pts":0,"cs":4},"away":{"mp":8,"w":8,"d":0,"l":0,"gf":23,"ga":4,"pts":0,"cs":5},"form":"WWWDW"},{"id":"anderlecht","league":"bel.1","name":"Anderlecht","csvName":"Anderlecht","rank":null,"mp":15,"w":10,"d":2,"l":3,"gf":21,"ga":12,"pts":32,"cs":8,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":14,"ga":2,"pts":0,"cs":5},"away":{"mp":8,"w":4,"d":1,"l":3,"gf":7,"ga":10,"pts":0,"cs":3},"form":"DWWWW"},{"id":"waasland-beveren","league":"bel.1","name":"Waasland-Beveren","csvName":"Waasland-Beveren","rank":null,"mp":16,"w":6,"d":3,"l":7,"gf":19,"ga":24,"pts":21,"cs":7,"home":{"mp":8,"w":5,"d":1,"l":2,"gf":13,"ga":6,"pts":0,"cs":5},"away":{"mp":8,"w":1,"d":2,"l":5,"gf":6,"ga":18,"pts":0,"cs":2},"form":"WDWDW"},{"id":"kaa-gent","league":"bel.1","name":"KAA Gent","csvName":"KAA Gent","rank":null,"mp":15,"w":9,"d":2,"l":4,"gf":25,"ga":15,"pts":29,"cs":6,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":14,"ga":4,"pts":0,"cs":4},"away":{"mp":8,"w":3,"d":1,"l":4,"gf":11,"ga":11,"pts":0,"cs":2},"form":"WLLDL"},{"id":"club-brugge","league":"bel.1","name":"Club Brugge","csvName":"Club Brugge","rank":null,"mp":16,"w":11,"d":3,"l":2,"gf":39,"ga":18,"pts":36,"cs":5,"home":{"mp":8,"w":6,"d":2,"l":0,"gf":18,"ga":7,"pts":0,"cs":3},"away":{"mp":8,"w":5,"d":1,"l":2,"gf":21,"ga":11,"pts":0,"cs":2},"form":"WLWDD"},{"id":"royal-charleroi-sc","league":"bel.1","name":"Royal Charleroi SC","csvName":"Royal Charleroi SC","rank":null,"mp":16,"w":9,"d":3,"l":4,"gf":32,"ga":23,"pts":30,"cs":5,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":19,"ga":13,"pts":0,"cs":2},"away":{"mp":8,"w":5,"d":1,"l":2,"gf":13,"ga":10,"pts":0,"cs":3},"form":"DDLLD"},{"id":"lommel-sk","league":"bel.1","name":"Lommel SK","csvName":"Lommel SK","rank":null,"mp":15,"w":4,"d":6,"l":5,"gf":20,"ga":20,"pts":18,"cs":4,"home":{"mp":8,"w":2,"d":2,"l":4,"gf":10,"ga":8,"pts":0,"cs":3},"away":{"mp":7,"w":2,"d":4,"l":1,"gf":10,"ga":12,"pts":0,"cs":1},"form":"DLLDD"},{"id":"racing-genk","league":"bel.1","name":"Racing Genk","csvName":"Racing Genk","rank":null,"mp":15,"w":6,"d":4,"l":5,"gf":27,"ga":22,"pts":22,"cs":4,"home":{"mp":7,"w":5,"d":1,"l":1,"gf":16,"ga":6,"pts":0,"cs":3},"away":{"mp":8,"w":1,"d":3,"l":4,"gf":11,"ga":16,"pts":0,"cs":1},"form":"LWDLW"},{"id":"zulte-waregem","league":"bel.1","name":"Zulte-Waregem","csvName":"Zulte-Waregem","rank":null,"mp":15,"w":5,"d":4,"l":6,"gf":23,"ga":27,"pts":19,"cs":4,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":14,"ga":12,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":9,"ga":15,"pts":0,"cs":3},"form":"LDWWD"},{"id":"oh-leuven","league":"bel.1","name":"OH Leuven","csvName":"OH Leuven","rank":null,"mp":16,"w":4,"d":5,"l":7,"gf":16,"ga":21,"pts":17,"cs":4,"home":{"mp":8,"w":2,"d":4,"l":2,"gf":10,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":6,"ga":11,"pts":0,"cs":1},"form":"LDWLD"},{"id":"antwerp","league":"bel.1","name":"Antwerp","csvName":"Antwerp","rank":null,"mp":15,"w":4,"d":4,"l":7,"gf":23,"ga":29,"pts":16,"cs":3,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":13,"ga":14,"pts":0,"cs":2},"away":{"mp":7,"w":1,"d":2,"l":4,"gf":10,"ga":15,"pts":0,"cs":1},"form":"DDLDW"},{"id":"cercle-brugge-ksv","league":"bel.1","name":"Cercle Brugge KSV","csvName":"Cercle Brugge KSV","rank":null,"mp":16,"w":5,"d":4,"l":7,"gf":22,"ga":29,"pts":19,"cs":3,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":13,"ga":14,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":2,"l":4,"gf":9,"ga":15,"pts":0,"cs":2},"form":"WWLDW"},{"id":"kvc-westerlo","league":"bel.1","name":"KVC Westerlo","csvName":"KVC Westerlo","rank":null,"mp":16,"w":5,"d":3,"l":8,"gf":30,"ga":37,"pts":18,"cs":3,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":20,"ga":23,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":10,"ga":14,"pts":0,"cs":3},"form":"LLLWD"},{"id":"raal-la-louviere","league":"bel.1","name":"RAAL La Louvière","csvName":"RAAL La Louvière","rank":null,"mp":16,"w":3,"d":3,"l":10,"gf":20,"ga":33,"pts":12,"cs":3,"home":{"mp":8,"w":2,"d":2,"l":4,"gf":12,"ga":12,"pts":0,"cs":2},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":8,"ga":21,"pts":0,"cs":1},"form":"LWDDL"},{"id":"standard-liege","league":"bel.1","name":"Standard Liege","csvName":"Standard Liege","rank":null,"mp":16,"w":6,"d":3,"l":7,"gf":25,"ga":27,"pts":21,"cs":3,"home":{"mp":9,"w":4,"d":2,"l":3,"gf":12,"ga":10,"pts":0,"cs":3},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":13,"ga":17,"pts":0,"cs":0},"form":"WWLLL"},{"id":"kv-mechelen","league":"bel.1","name":"KV Mechelen","csvName":"KV Mechelen","rank":null,"mp":15,"w":3,"d":4,"l":8,"gf":16,"ga":33,"pts":13,"cs":2,"home":{"mp":7,"w":2,"d":1,"l":4,"gf":9,"ga":20,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":3,"l":4,"gf":7,"ga":13,"pts":0,"cs":1},"form":"LLLLD"},{"id":"sint-truidense","league":"bel.1","name":"Sint-Truidense","csvName":"Sint-Truidense","rank":null,"mp":15,"w":4,"d":5,"l":6,"gf":34,"ga":30,"pts":17,"cs":1,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":18,"ga":13,"pts":0,"cs":1},"away":{"mp":7,"w":1,"d":3,"l":3,"gf":16,"ga":17,"pts":0,"cs":0},"form":"WDDDW"},{"id":"kv-kortrijk","league":"bel.1","name":"KV Kortrijk","csvName":"KV Kortrijk","rank":null,"mp":16,"w":1,"d":3,"l":12,"gf":8,"ga":33,"pts":6,"cs":1,"home":{"mp":8,"w":1,"d":1,"l":6,"gf":4,"ga":14,"pts":0,"cs":1},"away":{"mp":8,"w":0,"d":2,"l":6,"gf":4,"ga":19,"pts":0,"cs":0},"form":"LDDLL"},{"id":"slavia-prague","league":"cze.1","name":"Slavia Prague","csvName":"Slavia Prague","rank":null,"mp":13,"w":10,"d":2,"l":1,"gf":29,"ga":7,"pts":32,"cs":8,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":15,"ga":7,"pts":0,"cs":2},"away":{"mp":6,"w":6,"d":0,"l":0,"gf":14,"ga":0,"pts":0,"cs":6},"form":"WWWWL"},{"id":"sparta-prague","league":"cze.1","name":"Sparta Prague","csvName":"Sparta Prague","rank":null,"mp":13,"w":5,"d":4,"l":4,"gf":21,"ga":15,"pts":19,"cs":6,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":12,"ga":9,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":3,"l":2,"gf":9,"ga":6,"pts":0,"cs":4},"form":"DLWDL"},{"id":"liberec","league":"cze.1","name":"Liberec","csvName":"Liberec","rank":null,"mp":13,"w":8,"d":3,"l":2,"gf":20,"ga":10,"pts":27,"cs":5,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":9,"ga":3,"pts":0,"cs":4},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":11,"ga":7,"pts":0,"cs":1},"form":"WDWDW"},{"id":"mlada-boleslav","league":"cze.1","name":"Mlada Boleslav","csvName":"Mlada Boleslav","rank":null,"mp":13,"w":6,"d":4,"l":3,"gf":18,"ga":14,"pts":22,"cs":5,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":15,"ga":4,"pts":0,"cs":4},"away":{"mp":6,"w":0,"d":3,"l":3,"gf":3,"ga":10,"pts":0,"cs":1},"form":"DWWDD"},{"id":"plzen","league":"cze.1","name":"Plzen","csvName":"Plzen","rank":null,"mp":13,"w":6,"d":4,"l":3,"gf":24,"ga":14,"pts":22,"cs":5,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":11,"ga":9,"pts":0,"cs":1},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":13,"ga":5,"pts":0,"cs":4},"form":"WDWDW"},{"id":"bohemians","league":"cze.1","name":"Bohemians","csvName":"Bohemians","rank":null,"mp":13,"w":6,"d":3,"l":4,"gf":17,"ga":14,"pts":21,"cs":4,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":10,"ga":4,"pts":0,"cs":4},"away":{"mp":6,"w":2,"d":1,"l":3,"gf":7,"ga":10,"pts":0,"cs":0},"form":"WLLWW"},{"id":"sigma-olomouc","league":"cze.1","name":"Sigma Olomouc","csvName":"Sigma Olomouc","rank":null,"mp":13,"w":5,"d":2,"l":6,"gf":18,"ga":20,"pts":17,"cs":4,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":11,"ga":7,"pts":0,"cs":4},"away":{"mp":6,"w":1,"d":2,"l":3,"gf":7,"ga":13,"pts":0,"cs":0},"form":"LLLWL"},{"id":"jablonec","league":"cze.1","name":"Jablonec","csvName":"Jablonec","rank":null,"mp":14,"w":5,"d":3,"l":6,"gf":15,"ga":21,"pts":18,"cs":4,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":8,"ga":11,"pts":0,"cs":3},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":7,"ga":10,"pts":0,"cs":1},"form":"LDLWW"},{"id":"hradec-kralove","league":"cze.1","name":"Hradec Kralove","csvName":"Hradec Kralove","rank":null,"mp":15,"w":4,"d":2,"l":9,"gf":18,"ga":24,"pts":14,"cs":4,"home":{"mp":8,"w":2,"d":1,"l":5,"gf":12,"ga":13,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":6,"ga":11,"pts":0,"cs":2},"form":"WLLWL"},{"id":"slovacko","league":"cze.1","name":"Slovacko","csvName":"Slovacko","rank":null,"mp":13,"w":4,"d":3,"l":6,"gf":17,"ga":24,"pts":15,"cs":3,"home":{"mp":6,"w":1,"d":2,"l":3,"gf":9,"ga":11,"pts":0,"cs":1},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":8,"ga":13,"pts":0,"cs":2},"form":"WWLLW"},{"id":"teplice","league":"cze.1","name":"Teplice","csvName":"Teplice","rank":null,"mp":13,"w":6,"d":3,"l":4,"gf":21,"ga":17,"pts":21,"cs":3,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":9,"ga":10,"pts":0,"cs":2},"away":{"mp":6,"w":4,"d":0,"l":2,"gf":12,"ga":7,"pts":0,"cs":1},"form":"LWDLW"},{"id":"zbrojovka-brno","league":"cze.1","name":"Zbrojovka Brno","csvName":"Zbrojovka Brno","rank":null,"mp":14,"w":5,"d":4,"l":5,"gf":14,"ga":21,"pts":19,"cs":3,"home":{"mp":7,"w":3,"d":2,"l":2,"gf":9,"ga":9,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":2,"l":3,"gf":5,"ga":12,"pts":0,"cs":1},"form":"LDDDW"},{"id":"artis-brno","league":"cze.1","name":"Artis Brno","csvName":"Artis Brno","rank":null,"mp":13,"w":4,"d":3,"l":6,"gf":19,"ga":25,"pts":15,"cs":2,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":11,"ga":13,"pts":0,"cs":1},"away":{"mp":6,"w":2,"d":1,"l":3,"gf":8,"ga":12,"pts":0,"cs":1},"form":"LWWLL"},{"id":"fk-pardubice","league":"cze.1","name":"FK Pardubice","csvName":"FK Pardubice","rank":null,"mp":13,"w":5,"d":3,"l":5,"gf":17,"ga":14,"pts":18,"cs":2,"home":{"mp":6,"w":2,"d":1,"l":3,"gf":8,"ga":7,"pts":0,"cs":1},"away":{"mp":7,"w":3,"d":2,"l":2,"gf":9,"ga":7,"pts":0,"cs":1},"form":"WDLLD"},{"id":"ostrava","league":"cze.1","name":"Ostrava","csvName":"Ostrava","rank":null,"mp":14,"w":3,"d":2,"l":9,"gf":15,"ga":27,"pts":11,"cs":2,"home":{"mp":6,"w":1,"d":1,"l":4,"gf":3,"ga":9,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":12,"ga":18,"pts":0,"cs":0},"form":"LLLLW"},{"id":"zlin","league":"cze.1","name":"Zlin","csvName":"Zlin","rank":null,"mp":12,"w":0,"d":3,"l":9,"gf":9,"ga":25,"pts":3,"cs":0,"home":{"mp":6,"w":0,"d":1,"l":5,"gf":3,"ga":11,"pts":0,"cs":0},"away":{"mp":6,"w":0,"d":2,"l":4,"gf":6,"ga":14,"pts":0,"cs":0},"form":"DLLLL"},{"id":"brighton","league":"eng.1","name":"Brighton","csvName":"Brighton","rank":null,"mp":17,"w":10,"d":3,"l":4,"gf":36,"ga":11,"pts":33,"cs":11,"home":{"mp":8,"w":6,"d":1,"l":1,"gf":21,"ga":3,"pts":0,"cs":5},"away":{"mp":9,"w":4,"d":2,"l":3,"gf":15,"ga":8,"pts":0,"cs":6},"form":"DDWWW"},{"id":"arsenal","league":"eng.1","name":"Arsenal","csvName":"Arsenal","rank":7,"mp":16,"w":11,"d":4,"l":1,"gf":28,"ga":14,"pts":37,"cs":7,"home":{"mp":8,"w":7,"d":1,"l":0,"gf":19,"ga":7,"pts":0,"cs":3},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":9,"ga":7,"pts":0,"cs":4},"form":"DDDWW"},{"id":"brentford","league":"eng.1","name":"Brentford","csvName":"Brentford","rank":null,"mp":17,"w":6,"d":8,"l":3,"gf":29,"ga":17,"pts":26,"cs":7,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":17,"ga":9,"pts":0,"cs":4},"away":{"mp":8,"w":2,"d":5,"l":1,"gf":12,"ga":8,"pts":0,"cs":3},"form":"DDWLD"},{"id":"leeds","league":"eng.1","name":"Leeds","csvName":"Leeds","rank":null,"mp":17,"w":7,"d":6,"l":4,"gf":22,"ga":14,"pts":27,"cs":7,"home":{"mp":8,"w":5,"d":3,"l":0,"gf":15,"ga":4,"pts":0,"cs":4},"away":{"mp":9,"w":2,"d":3,"l":4,"gf":7,"ga":10,"pts":0,"cs":3},"form":"LWDWL"},{"id":"spurs","league":"eng.1","name":"Spurs","csvName":"Spurs","rank":null,"mp":17,"w":6,"d":5,"l":6,"gf":18,"ga":17,"pts":23,"cs":7,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":12,"ga":8,"pts":0,"cs":4},"away":{"mp":8,"w":2,"d":2,"l":4,"gf":6,"ga":9,"pts":0,"cs":3},"form":"DDLLW"},{"id":"aston-villa","league":"eng.1","name":"Aston Villa","csvName":"Aston Villa","rank":null,"mp":17,"w":7,"d":7,"l":3,"gf":31,"ga":23,"pts":28,"cs":6,"home":{"mp":9,"w":3,"d":4,"l":2,"gf":13,"ga":11,"pts":0,"cs":2},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":18,"ga":12,"pts":0,"cs":4},"form":"WDWWW"},{"id":"hull","league":"eng.1","name":"Hull","csvName":"Hull","rank":null,"mp":17,"w":6,"d":7,"l":4,"gf":23,"ga":17,"pts":25,"cs":6,"home":{"mp":9,"w":3,"d":6,"l":0,"gf":13,"ga":7,"pts":0,"cs":4},"away":{"mp":8,"w":3,"d":1,"l":4,"gf":10,"ga":10,"pts":0,"cs":2},"form":"DWWLD"},{"id":"liverpool","league":"eng.1","name":"Liverpool","csvName":"Liverpool","rank":4,"mp":17,"w":8,"d":6,"l":3,"gf":24,"ga":17,"pts":30,"cs":6,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":12,"ga":8,"pts":0,"cs":4},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":12,"ga":9,"pts":0,"cs":2},"form":"WLDWD"},{"id":"sunderland","league":"eng.1","name":"Sunderland","csvName":"Sunderland","rank":null,"mp":17,"w":4,"d":5,"l":8,"gf":16,"ga":25,"pts":17,"cs":6,"home":{"mp":8,"w":2,"d":3,"l":3,"gf":6,"ga":10,"pts":0,"cs":3},"away":{"mp":9,"w":2,"d":2,"l":5,"gf":10,"ga":15,"pts":0,"cs":3},"form":"LWDDW"},{"id":"bournemouth","league":"eng.1","name":"Bournemouth","csvName":"Bournemouth","rank":null,"mp":17,"w":6,"d":5,"l":6,"gf":22,"ga":23,"pts":23,"cs":5,"home":{"mp":9,"w":3,"d":4,"l":2,"gf":10,"ga":7,"pts":0,"cs":4},"away":{"mp":8,"w":3,"d":1,"l":4,"gf":12,"ga":16,"pts":0,"cs":1},"form":"DLLDL"},{"id":"everton","league":"eng.1","name":"Everton","csvName":"Everton","rank":null,"mp":17,"w":4,"d":6,"l":7,"gf":18,"ga":25,"pts":18,"cs":4,"home":{"mp":8,"w":3,"d":3,"l":2,"gf":11,"ga":10,"pts":0,"cs":2},"away":{"mp":9,"w":1,"d":3,"l":5,"gf":7,"ga":15,"pts":0,"cs":2},"form":"LDLLL"},{"id":"manchester-city","league":"eng.1","name":"Manchester City","csvName":"Man City","rank":6,"mp":17,"w":10,"d":4,"l":3,"gf":34,"ga":22,"pts":34,"cs":4,"home":{"mp":9,"w":6,"d":2,"l":1,"gf":19,"ga":12,"pts":0,"cs":2},"away":{"mp":8,"w":4,"d":2,"l":2,"gf":15,"ga":10,"pts":0,"cs":2},"form":"WDDWW"},{"id":"newcastle","league":"eng.1","name":"Newcastle","csvName":"Newcastle","rank":null,"mp":17,"w":7,"d":4,"l":6,"gf":26,"ga":23,"pts":25,"cs":4,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":11,"ga":13,"pts":0,"cs":0},"away":{"mp":8,"w":5,"d":1,"l":2,"gf":15,"ga":10,"pts":0,"cs":4},"form":"WLWWL"},{"id":"chelsea","league":"eng.1","name":"Chelsea","csvName":"Chelsea","rank":null,"mp":16,"w":7,"d":2,"l":7,"gf":30,"ga":29,"pts":23,"cs":3,"home":{"mp":9,"w":5,"d":1,"l":3,"gf":19,"ga":15,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":11,"ga":14,"pts":0,"cs":1},"form":"LWWDL"},{"id":"fulham","league":"eng.1","name":"Fulham","csvName":"Fulham","rank":null,"mp":17,"w":2,"d":7,"l":8,"gf":15,"ga":27,"pts":13,"cs":3,"home":{"mp":8,"w":1,"d":2,"l":5,"gf":8,"ga":16,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":5,"l":3,"gf":7,"ga":11,"pts":0,"cs":2},"form":"DDLLL"},{"id":"coventry","league":"eng.1","name":"Coventry","csvName":"Coventry","rank":null,"mp":16,"w":5,"d":1,"l":10,"gf":17,"ga":34,"pts":16,"cs":2,"home":{"mp":8,"w":4,"d":0,"l":4,"gf":12,"ga":17,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":5,"ga":17,"pts":0,"cs":1},"form":"LWLLD"},{"id":"nott-m-forest","league":"eng.1","name":"Nott'm Forest","csvName":"Nott'm Forest","rank":null,"mp":16,"w":4,"d":6,"l":6,"gf":17,"ga":21,"pts":18,"cs":2,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":8,"ga":7,"pts":0,"cs":2},"away":{"mp":8,"w":1,"d":4,"l":3,"gf":9,"ga":14,"pts":0,"cs":0},"form":"WDDDW"},{"id":"crystal-palace","league":"eng.1","name":"Crystal Palace","csvName":"Crystal Palace","rank":null,"mp":16,"w":3,"d":3,"l":10,"gf":22,"ga":38,"pts":12,"cs":1,"home":{"mp":7,"w":2,"d":0,"l":5,"gf":11,"ga":17,"pts":0,"cs":0},"away":{"mp":9,"w":1,"d":3,"l":5,"gf":11,"ga":21,"pts":0,"cs":1},"form":"LLDWD"},{"id":"ipswich","league":"eng.1","name":"Ipswich","csvName":"Ipswich","rank":null,"mp":17,"w":3,"d":4,"l":10,"gf":18,"ga":35,"pts":13,"cs":1,"home":{"mp":8,"w":2,"d":3,"l":3,"gf":8,"ga":12,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":1,"l":7,"gf":10,"ga":23,"pts":0,"cs":0},"form":"LLLLD"},{"id":"man-utd","league":"eng.1","name":"Man Utd","csvName":"Man Utd","rank":null,"mp":16,"w":2,"d":5,"l":9,"gf":21,"ga":35,"pts":11,"cs":0,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":13,"ga":16,"pts":0,"cs":0},"away":{"mp":9,"w":0,"d":3,"l":6,"gf":8,"ga":19,"pts":0,"cs":0},"form":"LLWLL"},{"id":"atletico-madrid","league":"esp.1","name":"Atlético Madrid","csvName":"Atlético de Madrid","rank":10,"mp":18,"w":12,"d":2,"l":4,"gf":39,"ga":22,"pts":38,"cs":8,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":19,"ga":13,"pts":0,"cs":3},"away":{"mp":10,"w":8,"d":0,"l":2,"gf":20,"ga":9,"pts":0,"cs":5},"form":"WLLDW"},{"id":"rcd-espanyol-de-barcelona","league":"esp.1","name":"RCD Espanyol de Barcelona","csvName":"RCD Espanyol de Barcelona","rank":null,"mp":17,"w":5,"d":6,"l":6,"gf":19,"ga":17,"pts":21,"cs":7,"home":{"mp":8,"w":1,"d":4,"l":3,"gf":7,"ga":8,"pts":0,"cs":3},"away":{"mp":9,"w":4,"d":2,"l":3,"gf":12,"ga":9,"pts":0,"cs":4},"form":"WDDDW"},{"id":"real-madrid","league":"esp.1","name":"Real Madrid","csvName":"Real Madrid","rank":2,"mp":18,"w":14,"d":1,"l":3,"gf":47,"ga":14,"pts":43,"cs":7,"home":{"mp":8,"w":7,"d":0,"l":1,"gf":25,"ga":6,"pts":0,"cs":3},"away":{"mp":10,"w":7,"d":1,"l":2,"gf":22,"ga":8,"pts":0,"cs":4},"form":"LWDWW"},{"id":"athletic-club","league":"esp.1","name":"Athletic Club","csvName":"Athletic Club","rank":null,"mp":17,"w":7,"d":6,"l":4,"gf":28,"ga":18,"pts":27,"cs":6,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":14,"ga":8,"pts":0,"cs":3},"away":{"mp":8,"w":3,"d":3,"l":2,"gf":14,"ga":10,"pts":0,"cs":3},"form":"WDWDW"},{"id":"celta","league":"esp.1","name":"Celta","csvName":"Celta","rank":null,"mp":17,"w":2,"d":8,"l":7,"gf":14,"ga":21,"pts":14,"cs":6,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":10,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":0,"d":5,"l":3,"gf":4,"ga":11,"pts":0,"cs":3},"form":"LLLDL"},{"id":"real-betis","league":"esp.1","name":"Real Betis","csvName":"Real Betis","rank":null,"mp":17,"w":9,"d":4,"l":4,"gf":29,"ga":25,"pts":31,"cs":6,"home":{"mp":8,"w":5,"d":1,"l":2,"gf":13,"ga":10,"pts":0,"cs":3},"away":{"mp":9,"w":4,"d":3,"l":2,"gf":16,"ga":15,"pts":0,"cs":3},"form":"DLWDL"},{"id":"sevilla-fc","league":"esp.1","name":"Sevilla FC","csvName":"Sevilla FC","rank":null,"mp":17,"w":8,"d":5,"l":4,"gf":32,"ga":23,"pts":29,"cs":6,"home":{"mp":9,"w":5,"d":2,"l":2,"gf":18,"ga":9,"pts":0,"cs":4},"away":{"mp":8,"w":3,"d":3,"l":2,"gf":14,"ga":14,"pts":0,"cs":2},"form":"DWWDW"},{"id":"valencia-cf","league":"esp.1","name":"Valencia CF","csvName":"Valencia CF","rank":null,"mp":17,"w":4,"d":5,"l":8,"gf":15,"ga":25,"pts":17,"cs":6,"home":{"mp":9,"w":0,"d":3,"l":6,"gf":4,"ga":17,"pts":0,"cs":2},"away":{"mp":8,"w":4,"d":2,"l":2,"gf":11,"ga":8,"pts":0,"cs":4},"form":"WDWDL"},{"id":"barcelona","league":"esp.1","name":"Barcelona","csvName":"FC Barcelona","rank":8,"mp":18,"w":17,"d":0,"l":1,"gf":71,"ga":18,"pts":51,"cs":6,"home":{"mp":10,"w":9,"d":0,"l":1,"gf":36,"ga":11,"pts":0,"cs":3},"away":{"mp":8,"w":8,"d":0,"l":0,"gf":35,"ga":7,"pts":0,"cs":3},"form":"WWWWW"},{"id":"ca-osasuna","league":"esp.1","name":"CA Osasuna","csvName":"CA Osasuna","rank":null,"mp":17,"w":5,"d":4,"l":8,"gf":17,"ga":32,"pts":19,"cs":5,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":9,"ga":7,"pts":0,"cs":5},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":8,"ga":25,"pts":0,"cs":0},"form":"WDWLL"},{"id":"deportivo-alaves","league":"esp.1","name":"Deportivo Alavés","csvName":"Deportivo Alavés","rank":null,"mp":17,"w":6,"d":6,"l":5,"gf":27,"ga":24,"pts":24,"cs":5,"home":{"mp":9,"w":5,"d":2,"l":2,"gf":18,"ga":9,"pts":0,"cs":3},"away":{"mp":8,"w":1,"d":4,"l":3,"gf":9,"ga":15,"pts":0,"cs":2},"form":"WWDDW"},{"id":"elche-cf","league":"esp.1","name":"Elche CF","csvName":"Elche CF","rank":null,"mp":17,"w":2,"d":6,"l":9,"gf":17,"ga":28,"pts":12,"cs":4,"home":{"mp":8,"w":0,"d":2,"l":6,"gf":6,"ga":17,"pts":0,"cs":2},"away":{"mp":9,"w":2,"d":4,"l":3,"gf":11,"ga":11,"pts":0,"cs":2},"form":"DLLDL"},{"id":"getafe-cf","league":"esp.1","name":"Getafe CF","csvName":"Getafe CF","rank":null,"mp":17,"w":4,"d":4,"l":9,"gf":9,"ga":26,"pts":16,"cs":4,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":9,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":0,"d":1,"l":7,"gf":0,"ga":16,"pts":0,"cs":1},"form":"LDLLW"},{"id":"levante-ud","league":"esp.1","name":"Levante UD","csvName":"Levante UD","rank":null,"mp":17,"w":2,"d":7,"l":8,"gf":22,"ga":31,"pts":13,"cs":3,"home":{"mp":8,"w":2,"d":3,"l":3,"gf":18,"ga":19,"pts":0,"cs":0},"away":{"mp":9,"w":0,"d":4,"l":5,"gf":4,"ga":12,"pts":0,"cs":3},"form":"DLLDL"},{"id":"villarreal-cf","league":"esp.1","name":"Villarreal CF","csvName":"Villarreal CF","rank":null,"mp":17,"w":8,"d":3,"l":6,"gf":29,"ga":21,"pts":27,"cs":3,"home":{"mp":8,"w":4,"d":1,"l":3,"gf":13,"ga":8,"pts":0,"cs":3},"away":{"mp":9,"w":4,"d":2,"l":3,"gf":16,"ga":13,"pts":0,"cs":0},"form":"LWWWW"},{"id":"real-sociedad","league":"esp.1","name":"Real Sociedad","csvName":"Real Sociedad","rank":null,"mp":18,"w":8,"d":1,"l":9,"gf":28,"ga":37,"pts":25,"cs":3,"home":{"mp":9,"w":5,"d":1,"l":3,"gf":12,"ga":15,"pts":0,"cs":3},"away":{"mp":9,"w":3,"d":0,"l":6,"gf":16,"ga":22,"pts":0,"cs":0},"form":"LLLWL"},{"id":"rayo-vallecano","league":"esp.1","name":"Rayo Vallecano","csvName":"Rayo Vallecano","rank":null,"mp":17,"w":6,"d":3,"l":8,"gf":21,"ga":32,"pts":21,"cs":2,"home":{"mp":9,"w":5,"d":1,"l":3,"gf":14,"ga":16,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":2,"l":5,"gf":7,"ga":16,"pts":0,"cs":1},"form":"WWLLW"},{"id":"malaga-cf","league":"esp.1","name":"Málaga CF","csvName":"Málaga CF","rank":null,"mp":17,"w":0,"d":5,"l":12,"gf":15,"ga":43,"pts":5,"cs":1,"home":{"mp":8,"w":0,"d":3,"l":5,"gf":9,"ga":22,"pts":0,"cs":1},"away":{"mp":9,"w":0,"d":2,"l":7,"gf":6,"ga":21,"pts":0,"cs":0},"form":"LLLLL"},{"id":"rc-deportivo","league":"esp.1","name":"RC Deportivo","csvName":"RC Deportivo","rank":null,"mp":17,"w":4,"d":7,"l":6,"gf":20,"ga":27,"pts":19,"cs":1,"home":{"mp":9,"w":2,"d":4,"l":3,"gf":10,"ga":15,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":10,"ga":12,"pts":0,"cs":1},"form":"LLWDL"},{"id":"r-racing-club","league":"esp.1","name":"R. Racing Club","csvName":"R. Racing Club","rank":null,"mp":17,"w":6,"d":3,"l":8,"gf":25,"ga":40,"pts":21,"cs":0,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":15,"ga":15,"pts":0,"cs":0},"away":{"mp":9,"w":2,"d":1,"l":6,"gf":10,"ga":25,"pts":0,"cs":0},"form":"WWLDL"},{"id":"fc-lorient","league":"fra.1","name":"FC Lorient","csvName":"FC Lorient","rank":null,"mp":14,"w":6,"d":4,"l":4,"gf":14,"ga":11,"pts":22,"cs":8,"home":{"mp":7,"w":3,"d":2,"l":2,"gf":8,"ga":7,"pts":0,"cs":3},"away":{"mp":7,"w":3,"d":2,"l":2,"gf":6,"ga":4,"pts":0,"cs":5},"form":"WDLWW"},{"id":"paris-fc","league":"fra.1","name":"Paris FC","csvName":"Paris FC","rank":null,"mp":14,"w":7,"d":3,"l":4,"gf":21,"ga":13,"pts":24,"cs":6,"home":{"mp":7,"w":5,"d":2,"l":0,"gf":16,"ga":5,"pts":0,"cs":4},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":5,"ga":8,"pts":0,"cs":2},"form":"WWLDL"},{"id":"paris-saint-germain","league":"fra.1","name":"Paris Saint-Germain","csvName":"Paris Saint-Germain","rank":3,"mp":14,"w":11,"d":2,"l":1,"gf":31,"ga":12,"pts":35,"cs":6,"home":{"mp":6,"w":5,"d":0,"l":1,"gf":11,"ga":3,"pts":0,"cs":4},"away":{"mp":8,"w":6,"d":2,"l":0,"gf":20,"ga":9,"pts":0,"cs":2},"form":"WWWWW"},{"id":"losc-lille","league":"fra.1","name":"LOSC Lille","csvName":"LOSC Lille","rank":null,"mp":14,"w":6,"d":4,"l":4,"gf":16,"ga":13,"pts":22,"cs":5,"home":{"mp":7,"w":3,"d":3,"l":1,"gf":8,"ga":5,"pts":0,"cs":3},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":8,"ga":8,"pts":0,"cs":2},"form":"WLLDL"},{"id":"olympique-lyonnais","league":"fra.1","name":"Olympique Lyonnais","csvName":"Olympique Lyonnais","rank":null,"mp":14,"w":7,"d":2,"l":5,"gf":20,"ga":15,"pts":23,"cs":5,"home":{"mp":7,"w":4,"d":1,"l":2,"gf":14,"ga":8,"pts":0,"cs":2},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":6,"ga":7,"pts":0,"cs":3},"form":"LWLWL"},{"id":"olympique-de-marseille","league":"fra.1","name":"Olympique de Marseille","csvName":"Olympique de Marseille","rank":null,"mp":14,"w":9,"d":0,"l":5,"gf":29,"ga":18,"pts":27,"cs":5,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":16,"ga":11,"pts":0,"cs":3},"away":{"mp":7,"w":5,"d":0,"l":2,"gf":13,"ga":7,"pts":0,"cs":2},"form":"WLWWW"},{"id":"angers-sco","league":"fra.1","name":"Angers SCO","csvName":"Angers SCO","rank":null,"mp":14,"w":3,"d":2,"l":9,"gf":13,"ga":30,"pts":11,"cs":4,"home":{"mp":8,"w":2,"d":1,"l":5,"gf":8,"ga":16,"pts":0,"cs":3},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":5,"ga":14,"pts":0,"cs":1},"form":"LLLLW"},{"id":"estac-troyes","league":"fra.1","name":"ESTAC Troyes","csvName":"ESTAC Troyes","rank":null,"mp":14,"w":4,"d":2,"l":8,"gf":13,"ga":24,"pts":14,"cs":4,"home":{"mp":7,"w":2,"d":1,"l":4,"gf":9,"ga":14,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":4,"ga":10,"pts":0,"cs":2},"form":"LWLLW"},{"id":"stade-brestois-29","league":"fra.1","name":"Stade Brestois 29","csvName":"Stade Brestois 29","rank":null,"mp":14,"w":6,"d":3,"l":5,"gf":23,"ga":17,"pts":21,"cs":4,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":11,"ga":7,"pts":0,"cs":2},"away":{"mp":7,"w":3,"d":2,"l":2,"gf":12,"ga":10,"pts":0,"cs":2},"form":"WWWLL"},{"id":"havre-athletic-club","league":"fra.1","name":"Havre Athletic Club","csvName":"Havre Athletic Club","rank":null,"mp":14,"w":2,"d":2,"l":10,"gf":14,"ga":28,"pts":8,"cs":3,"home":{"mp":8,"w":1,"d":1,"l":6,"gf":6,"ga":16,"pts":0,"cs":2},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":8,"ga":12,"pts":0,"cs":1},"form":"LLLWW"},{"id":"as-monaco","league":"fra.1","name":"AS Monaco","csvName":"AS Monaco","rank":null,"mp":14,"w":6,"d":5,"l":3,"gf":21,"ga":18,"pts":23,"cs":2,"home":{"mp":6,"w":3,"d":3,"l":0,"gf":10,"ga":6,"pts":0,"cs":1},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":11,"ga":12,"pts":0,"cs":1},"form":"DDWWL"},{"id":"ogc-nice","league":"fra.1","name":"OGC Nice","csvName":"OGC Nice","rank":null,"mp":14,"w":6,"d":2,"l":6,"gf":22,"ga":19,"pts":20,"cs":2,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":17,"ga":11,"pts":0,"cs":1},"away":{"mp":6,"w":2,"d":0,"l":4,"gf":5,"ga":8,"pts":0,"cs":1},"form":"WLWLL"},{"id":"stade-rennais-fc","league":"fra.1","name":"Stade Rennais FC","csvName":"Stade Rennais FC","rank":null,"mp":14,"w":7,"d":2,"l":5,"gf":32,"ga":30,"pts":23,"cs":2,"home":{"mp":8,"w":6,"d":1,"l":1,"gf":22,"ga":12,"pts":0,"cs":2},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":10,"ga":18,"pts":0,"cs":0},"form":"LDLWW"},{"id":"toulouse-fc","league":"fra.1","name":"Toulouse FC","csvName":"Toulouse FC","rank":null,"mp":14,"w":4,"d":6,"l":4,"gf":20,"ga":20,"pts":18,"cs":2,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":9,"ga":10,"pts":0,"cs":1},"away":{"mp":7,"w":1,"d":5,"l":1,"gf":11,"ga":10,"pts":0,"cs":1},"form":"WDWLD"},{"id":"aj-auxerre","league":"fra.1","name":"AJ Auxerre","csvName":"AJ Auxerre","rank":null,"mp":14,"w":3,"d":4,"l":7,"gf":16,"ga":29,"pts":13,"cs":1,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":6,"ga":9,"pts":0,"cs":1},"away":{"mp":7,"w":1,"d":2,"l":4,"gf":10,"ga":20,"pts":0,"cs":0},"form":"LDLDD"},{"id":"le-mans-fc","league":"fra.1","name":"Le Mans FC","csvName":"Le Mans FC","rank":null,"mp":14,"w":3,"d":6,"l":5,"gf":17,"ga":24,"pts":15,"cs":1,"home":{"mp":6,"w":2,"d":3,"l":1,"gf":9,"ga":10,"pts":0,"cs":0},"away":{"mp":8,"w":1,"d":3,"l":4,"gf":8,"ga":14,"pts":0,"cs":1},"form":"DWWDL"},{"id":"rc-lens","league":"fra.1","name":"RC Lens","csvName":"RC Lens","rank":null,"mp":14,"w":6,"d":2,"l":6,"gf":25,"ga":20,"pts":20,"cs":0,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":11,"ga":9,"pts":0,"cs":0},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":14,"ga":11,"pts":0,"cs":0},"form":"LDWLW"},{"id":"rc-strasbourg-alsace","league":"fra.1","name":"RC Strasbourg Alsace","csvName":"RC Strasbourg Alsace","rank":null,"mp":14,"w":4,"d":1,"l":9,"gf":21,"ga":27,"pts":13,"cs":0,"home":{"mp":6,"w":2,"d":1,"l":3,"gf":9,"ga":9,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":0,"l":6,"gf":12,"ga":18,"pts":0,"cs":0},"form":"LLWLL"},{"id":"borussia-dortmund","league":"ger.1","name":"Borussia Dortmund","csvName":"Borussia Dortmund","rank":null,"mp":14,"w":9,"d":3,"l":2,"gf":23,"ga":13,"pts":30,"cs":7,"home":{"mp":7,"w":5,"d":1,"l":1,"gf":15,"ga":7,"pts":0,"cs":3},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":8,"ga":6,"pts":0,"cs":4},"form":"WLWWL"},{"id":"rb-leipzig","league":"ger.1","name":"RB Leipzig","csvName":"RB Leipzig","rank":null,"mp":14,"w":8,"d":1,"l":5,"gf":38,"ga":23,"pts":25,"cs":6,"home":{"mp":7,"w":6,"d":0,"l":1,"gf":26,"ga":5,"pts":0,"cs":5},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":12,"ga":18,"pts":0,"cs":1},"form":"WDLLW"},{"id":"bayern-munich","league":"ger.1","name":"Bayern Munich","csvName":"FC Bayern München","rank":1,"mp":14,"w":8,"d":5,"l":1,"gf":34,"ga":13,"pts":29,"cs":5,"home":{"mp":7,"w":5,"d":2,"l":0,"gf":24,"ga":5,"pts":0,"cs":3},"away":{"mp":7,"w":3,"d":3,"l":1,"gf":10,"ga":8,"pts":0,"cs":2},"form":"DDWLW"},{"id":"bayer-leverkusen","league":"ger.1","name":"Bayer Leverkusen","csvName":"Bayer 04 Leverkusen","rank":9,"mp":14,"w":10,"d":1,"l":3,"gf":36,"ga":20,"pts":31,"cs":4,"home":{"mp":7,"w":6,"d":0,"l":1,"gf":21,"ga":7,"pts":0,"cs":3},"away":{"mp":7,"w":4,"d":1,"l":2,"gf":15,"ga":13,"pts":0,"cs":1},"form":"WWWWW"},{"id":"fc-schalke-04","league":"ger.1","name":"FC Schalke 04","csvName":"FC Schalke 04","rank":null,"mp":14,"w":3,"d":4,"l":7,"gf":11,"ga":22,"pts":13,"cs":4,"home":{"mp":7,"w":1,"d":3,"l":3,"gf":2,"ga":5,"pts":0,"cs":3},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":9,"ga":17,"pts":0,"cs":1},"form":"DLLWW"},{"id":"sc-freiburg","league":"ger.1","name":"SC Freiburg","csvName":"SC Freiburg","rank":null,"mp":14,"w":9,"d":3,"l":2,"gf":30,"ga":15,"pts":30,"cs":4,"home":{"mp":8,"w":5,"d":2,"l":1,"gf":19,"ga":9,"pts":0,"cs":2},"away":{"mp":6,"w":4,"d":1,"l":1,"gf":11,"ga":6,"pts":0,"cs":2},"form":"WDDWW"},{"id":"1-fsv-mainz-05","league":"ger.1","name":"1. FSV Mainz 05","csvName":"1. FSV Mainz 05","rank":null,"mp":14,"w":5,"d":2,"l":7,"gf":27,"ga":30,"pts":17,"cs":3,"home":{"mp":8,"w":1,"d":2,"l":5,"gf":12,"ga":19,"pts":0,"cs":1},"away":{"mp":6,"w":4,"d":0,"l":2,"gf":15,"ga":11,"pts":0,"cs":2},"form":"LWWLD"},{"id":"fc-augsburg","league":"ger.1","name":"FC Augsburg","csvName":"FC Augsburg","rank":null,"mp":14,"w":6,"d":3,"l":5,"gf":34,"ga":27,"pts":21,"cs":3,"home":{"mp":8,"w":4,"d":3,"l":1,"gf":17,"ga":10,"pts":0,"cs":2},"away":{"mp":6,"w":2,"d":0,"l":4,"gf":17,"ga":17,"pts":0,"cs":1},"form":"WWWLW"},{"id":"sc-paderborn-07","league":"ger.1","name":"SC Paderborn 07","csvName":"SC Paderborn 07","rank":null,"mp":14,"w":3,"d":4,"l":7,"gf":19,"ga":24,"pts":13,"cs":3,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":15,"ga":11,"pts":0,"cs":1},"away":{"mp":7,"w":0,"d":3,"l":4,"gf":4,"ga":13,"pts":0,"cs":2},"form":"LWLLL"},{"id":"vfb-stuttgart","league":"ger.1","name":"VfB Stuttgart","csvName":"VfB Stuttgart","rank":null,"mp":14,"w":5,"d":2,"l":7,"gf":22,"ga":25,"pts":17,"cs":3,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":11,"ga":8,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":11,"ga":17,"pts":0,"cs":2},"form":"DDLWL"},{"id":"1-fc-koln","league":"ger.1","name":"1. FC Köln","csvName":"1. FC Köln","rank":null,"mp":14,"w":4,"d":5,"l":5,"gf":22,"ga":20,"pts":17,"cs":2,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":16,"ga":7,"pts":0,"cs":2},"away":{"mp":7,"w":0,"d":3,"l":4,"gf":6,"ga":13,"pts":0,"cs":0},"form":"DWLWD"},{"id":"1-fc-union-berlin","league":"ger.1","name":"1. FC Union Berlin","csvName":"1. FC Union Berlin","rank":null,"mp":14,"w":1,"d":4,"l":9,"gf":12,"ga":37,"pts":7,"cs":2,"home":{"mp":8,"w":1,"d":3,"l":4,"gf":9,"ga":19,"pts":0,"cs":2},"away":{"mp":6,"w":0,"d":1,"l":5,"gf":3,"ga":18,"pts":0,"cs":0},"form":"LLLLL"},{"id":"eintracht-frankfurt","league":"ger.1","name":"Eintracht Frankfurt","csvName":"Eintracht Frankfurt","rank":null,"mp":14,"w":5,"d":5,"l":4,"gf":23,"ga":29,"pts":20,"cs":2,"home":{"mp":6,"w":4,"d":1,"l":1,"gf":10,"ga":8,"pts":0,"cs":2},"away":{"mp":8,"w":1,"d":4,"l":3,"gf":13,"ga":21,"pts":0,"cs":0},"form":"WDWDL"},{"id":"hamburger-sv","league":"ger.1","name":"Hamburger SV","csvName":"Hamburger SV","rank":null,"mp":14,"w":5,"d":2,"l":7,"gf":14,"ga":29,"pts":17,"cs":2,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":7,"ga":10,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":7,"ga":19,"pts":0,"cs":0},"form":"LDWLD"},{"id":"sv-werder-bremen","league":"ger.1","name":"SV Werder Bremen","csvName":"SV Werder Bremen","rank":null,"mp":14,"w":5,"d":4,"l":5,"gf":25,"ga":25,"pts":19,"cs":2,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":17,"ga":11,"pts":0,"cs":2},"away":{"mp":7,"w":1,"d":2,"l":4,"gf":8,"ga":14,"pts":0,"cs":0},"form":"WDLLL"},{"id":"borussia-monchengladbach","league":"ger.1","name":"Borussia Mönchengladbach","csvName":"Borussia Mönchengladbach","rank":null,"mp":14,"w":1,"d":3,"l":10,"gf":19,"ga":36,"pts":6,"cs":1,"home":{"mp":6,"w":0,"d":2,"l":4,"gf":9,"ga":13,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":10,"ga":23,"pts":0,"cs":0},"form":"LDLDL"},{"id":"sv-07-elversberg","league":"ger.1","name":"SV 07 Elversberg","csvName":"SV 07 Elversberg","rank":null,"mp":14,"w":6,"d":2,"l":6,"gf":27,"ga":28,"pts":20,"cs":1,"home":{"mp":7,"w":4,"d":1,"l":2,"gf":18,"ga":12,"pts":0,"cs":0},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":9,"ga":16,"pts":0,"cs":1},"form":"LLWWD"},{"id":"tsg-hoffenheim","league":"ger.1","name":"TSG Hoffenheim","csvName":"TSG Hoffenheim","rank":null,"mp":14,"w":6,"d":1,"l":7,"gf":25,"ga":25,"pts":19,"cs":1,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":14,"ga":13,"pts":0,"cs":1},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":11,"ga":12,"pts":0,"cs":0},"form":"LLDWW"},{"id":"aek-athens","league":"gre.1","name":"AEK Athens","csvName":"AEK Athens","rank":null,"mp":15,"w":10,"d":4,"l":1,"gf":35,"ga":9,"pts":34,"cs":8,"home":{"mp":7,"w":7,"d":0,"l":0,"gf":26,"ga":3,"pts":0,"cs":5},"away":{"mp":8,"w":3,"d":4,"l":1,"gf":9,"ga":6,"pts":0,"cs":3},"form":"WWWDD"},{"id":"ofi-crete","league":"gre.1","name":"OFI Crete","csvName":"OFI Crete","rank":null,"mp":15,"w":8,"d":3,"l":4,"gf":20,"ga":16,"pts":27,"cs":8,"home":{"mp":8,"w":6,"d":2,"l":0,"gf":12,"ga":3,"pts":0,"cs":6},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":8,"ga":13,"pts":0,"cs":2},"form":"LWWDW"},{"id":"olympiacos","league":"gre.1","name":"Olympiacos","csvName":"Olympiacos","rank":null,"mp":15,"w":11,"d":3,"l":1,"gf":31,"ga":9,"pts":36,"cs":8,"home":{"mp":8,"w":5,"d":2,"l":1,"gf":19,"ga":5,"pts":0,"cs":4},"away":{"mp":7,"w":6,"d":1,"l":0,"gf":12,"ga":4,"pts":0,"cs":4},"form":"WWWWD"},{"id":"panathinaikos","league":"gre.1","name":"Panathinaikos","csvName":"Panathinaikos","rank":null,"mp":15,"w":14,"d":0,"l":1,"gf":35,"ga":7,"pts":42,"cs":8,"home":{"mp":8,"w":8,"d":0,"l":0,"gf":23,"ga":4,"pts":0,"cs":4},"away":{"mp":7,"w":6,"d":0,"l":1,"gf":12,"ga":3,"pts":0,"cs":4},"form":"WWWWW"},{"id":"aris","league":"gre.1","name":"Aris","csvName":"Aris","rank":null,"mp":15,"w":8,"d":2,"l":5,"gf":19,"ga":22,"pts":26,"cs":4,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":11,"ga":6,"pts":0,"cs":3},"away":{"mp":8,"w":4,"d":0,"l":4,"gf":8,"ga":16,"pts":0,"cs":1},"form":"WLLWD"},{"id":"iraklis","league":"gre.1","name":"Iraklis","csvName":"Iraklis","rank":null,"mp":15,"w":3,"d":4,"l":8,"gf":18,"ga":27,"pts":13,"cs":4,"home":{"mp":6,"w":2,"d":1,"l":3,"gf":10,"ga":8,"pts":0,"cs":2},"away":{"mp":9,"w":1,"d":3,"l":5,"gf":8,"ga":19,"pts":0,"cs":2},"form":"LWLLL"},{"id":"levadiakos","league":"gre.1","name":"Levadiakos","csvName":"Levadiakos","rank":null,"mp":15,"w":1,"d":6,"l":8,"gf":9,"ga":21,"pts":9,"cs":4,"home":{"mp":7,"w":1,"d":3,"l":3,"gf":5,"ga":7,"pts":0,"cs":2},"away":{"mp":8,"w":0,"d":3,"l":5,"gf":4,"ga":14,"pts":0,"cs":2},"form":"DLLDD"},{"id":"paok","league":"gre.1","name":"PAOK","csvName":"PAOK","rank":null,"mp":15,"w":9,"d":1,"l":5,"gf":30,"ga":19,"pts":28,"cs":4,"home":{"mp":8,"w":6,"d":0,"l":2,"gf":18,"ga":7,"pts":0,"cs":4},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":12,"ga":12,"pts":0,"cs":0},"form":"WLWLW"},{"id":"panetolikos","league":"gre.1","name":"Panetolikos","csvName":"Panetolikos","rank":null,"mp":15,"w":5,"d":0,"l":10,"gf":12,"ga":30,"pts":15,"cs":3,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":9,"ga":8,"pts":0,"cs":2},"away":{"mp":8,"w":1,"d":0,"l":7,"gf":3,"ga":22,"pts":0,"cs":1},"form":"WLWLL"},{"id":"asteras-tripoli","league":"gre.1","name":"Asteras Tripoli","csvName":"Asteras Tripoli","rank":null,"mp":15,"w":1,"d":6,"l":8,"gf":12,"ga":26,"pts":9,"cs":2,"home":{"mp":9,"w":1,"d":3,"l":5,"gf":6,"ga":13,"pts":0,"cs":1},"away":{"mp":6,"w":0,"d":3,"l":3,"gf":6,"ga":13,"pts":0,"cs":1},"form":"LDLDL"},{"id":"atromitos","league":"gre.1","name":"Atromitos","csvName":"Atromitos","rank":null,"mp":15,"w":1,"d":4,"l":10,"gf":13,"ga":26,"pts":7,"cs":2,"home":{"mp":7,"w":1,"d":1,"l":5,"gf":7,"ga":14,"pts":0,"cs":1},"away":{"mp":8,"w":0,"d":3,"l":5,"gf":6,"ga":12,"pts":0,"cs":1},"form":"LLLLL"},{"id":"kifisia","league":"gre.1","name":"Kifisia","csvName":"Kifisia","rank":null,"mp":15,"w":6,"d":4,"l":5,"gf":25,"ga":25,"pts":22,"cs":2,"home":{"mp":8,"w":2,"d":4,"l":2,"gf":12,"ga":11,"pts":0,"cs":2},"away":{"mp":7,"w":4,"d":0,"l":3,"gf":13,"ga":14,"pts":0,"cs":0},"form":"LDWDW"},{"id":"volos-nfc","league":"gre.1","name":"Volos NFC","csvName":"Volos NFC","rank":null,"mp":15,"w":0,"d":5,"l":10,"gf":9,"ga":28,"pts":5,"cs":2,"home":{"mp":7,"w":0,"d":4,"l":3,"gf":6,"ga":10,"pts":0,"cs":1},"away":{"mp":8,"w":0,"d":1,"l":7,"gf":3,"ga":18,"pts":0,"cs":1},"form":"LDLLD"},{"id":"kalamata","league":"gre.1","name":"Kalamata","csvName":"Kalamata","rank":null,"mp":15,"w":5,"d":4,"l":6,"gf":22,"ga":25,"pts":19,"cs":0,"home":{"mp":8,"w":4,"d":1,"l":3,"gf":15,"ga":12,"pts":0,"cs":0},"away":{"mp":7,"w":1,"d":3,"l":3,"gf":7,"ga":13,"pts":0,"cs":0},"form":"LDWWL"},{"id":"juventus","league":"ita.1","name":"Juventus","csvName":"Juventus","rank":null,"mp":16,"w":8,"d":3,"l":5,"gf":27,"ga":17,"pts":27,"cs":8,"home":{"mp":8,"w":5,"d":1,"l":2,"gf":16,"ga":6,"pts":0,"cs":5},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":11,"ga":11,"pts":0,"cs":3},"form":"WLWLW"},{"id":"roma","league":"ita.1","name":"Roma","csvName":"Roma","rank":null,"mp":16,"w":10,"d":3,"l":3,"gf":41,"ga":17,"pts":33,"cs":7,"home":{"mp":8,"w":6,"d":1,"l":1,"gf":21,"ga":8,"pts":0,"cs":4},"away":{"mp":8,"w":4,"d":2,"l":2,"gf":20,"ga":9,"pts":0,"cs":3},"form":"WWLLL"},{"id":"cagliari","league":"ita.1","name":"Cagliari","csvName":"Cagliari","rank":null,"mp":16,"w":5,"d":2,"l":9,"gf":11,"ga":22,"pts":17,"cs":5,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":3,"ga":5,"pts":0,"cs":3},"away":{"mp":9,"w":3,"d":0,"l":6,"gf":8,"ga":17,"pts":0,"cs":2},"form":"LLLDL"},{"id":"como","league":"ita.1","name":"Como","csvName":"Como","rank":null,"mp":16,"w":10,"d":3,"l":3,"gf":26,"ga":14,"pts":33,"cs":5,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":12,"ga":2,"pts":0,"cs":5},"away":{"mp":9,"w":4,"d":2,"l":3,"gf":14,"ga":12,"pts":0,"cs":0},"form":"WWLWD"},{"id":"inter-milan","league":"ita.1","name":"Inter Milan","csvName":"Internazionale","rank":5,"mp":16,"w":11,"d":4,"l":1,"gf":48,"ga":25,"pts":37,"cs":5,"home":{"mp":8,"w":7,"d":1,"l":0,"gf":26,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":22,"ga":15,"pts":0,"cs":2},"form":"DWDDW"},{"id":"lazio","league":"ita.1","name":"Lazio","csvName":"Lazio","rank":null,"mp":16,"w":13,"d":3,"l":0,"gf":40,"ga":15,"pts":42,"cs":5,"home":{"mp":8,"w":6,"d":2,"l":0,"gf":17,"ga":8,"pts":0,"cs":2},"away":{"mp":8,"w":7,"d":1,"l":0,"gf":23,"ga":7,"pts":0,"cs":3},"form":"WWDWW"},{"id":"milan","league":"ita.1","name":"Milan","csvName":"Milan","rank":null,"mp":16,"w":10,"d":5,"l":1,"gf":32,"ga":16,"pts":35,"cs":5,"home":{"mp":8,"w":6,"d":1,"l":1,"gf":20,"ga":9,"pts":0,"cs":3},"away":{"mp":8,"w":4,"d":4,"l":0,"gf":12,"ga":7,"pts":0,"cs":2},"form":"WWWDD"},{"id":"napoli","league":"ita.1","name":"Napoli","csvName":"Napoli","rank":null,"mp":16,"w":5,"d":6,"l":5,"gf":22,"ga":18,"pts":21,"cs":5,"home":{"mp":8,"w":3,"d":3,"l":2,"gf":11,"ga":8,"pts":0,"cs":3},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":11,"ga":10,"pts":0,"cs":2},"form":"WDLDD"},{"id":"frosinone","league":"ita.1","name":"Frosinone","csvName":"Frosinone","rank":null,"mp":16,"w":8,"d":3,"l":5,"gf":37,"ga":32,"pts":27,"cs":4,"home":{"mp":9,"w":6,"d":1,"l":2,"gf":25,"ga":16,"pts":0,"cs":3},"away":{"mp":7,"w":2,"d":2,"l":3,"gf":12,"ga":16,"pts":0,"cs":1},"form":"LWDWL"},{"id":"atalanta","league":"ita.1","name":"Atalanta","csvName":"Atalanta","rank":null,"mp":16,"w":6,"d":5,"l":5,"gf":30,"ga":29,"pts":23,"cs":3,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":20,"ga":17,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":2,"l":3,"gf":10,"ga":12,"pts":0,"cs":1},"form":"DWDWD"},{"id":"bologna","league":"ita.1","name":"Bologna","csvName":"Bologna","rank":null,"mp":16,"w":7,"d":4,"l":5,"gf":22,"ga":18,"pts":25,"cs":3,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":8,"ga":9,"pts":0,"cs":1},"away":{"mp":9,"w":5,"d":1,"l":3,"gf":14,"ga":9,"pts":0,"cs":2},"form":"DDWLW"},{"id":"genoa","league":"ita.1","name":"Genoa","csvName":"Genoa","rank":null,"mp":16,"w":5,"d":2,"l":9,"gf":15,"ga":27,"pts":17,"cs":3,"home":{"mp":9,"w":3,"d":2,"l":4,"gf":10,"ga":14,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":0,"l":5,"gf":5,"ga":13,"pts":0,"cs":1},"form":"WLDLL"},{"id":"lecce","league":"ita.1","name":"Lecce","csvName":"Lecce","rank":null,"mp":16,"w":4,"d":1,"l":11,"gf":15,"ga":33,"pts":13,"cs":3,"home":{"mp":8,"w":1,"d":0,"l":7,"gf":7,"ga":20,"pts":0,"cs":0},"away":{"mp":8,"w":3,"d":1,"l":4,"gf":8,"ga":13,"pts":0,"cs":3},"form":"LLWLL"},{"id":"monza","league":"ita.1","name":"Monza","csvName":"Monza","rank":null,"mp":16,"w":6,"d":1,"l":9,"gf":26,"ga":31,"pts":19,"cs":3,"home":{"mp":7,"w":4,"d":0,"l":3,"gf":14,"ga":9,"pts":0,"cs":3},"away":{"mp":9,"w":2,"d":1,"l":6,"gf":12,"ga":22,"pts":0,"cs":0},"form":"WLWWW"},{"id":"parma","league":"ita.1","name":"Parma","csvName":"Parma","rank":null,"mp":16,"w":3,"d":2,"l":11,"gf":12,"ga":30,"pts":11,"cs":3,"home":{"mp":8,"w":2,"d":2,"l":4,"gf":6,"ga":13,"pts":0,"cs":2},"away":{"mp":8,"w":1,"d":0,"l":7,"gf":6,"ga":17,"pts":0,"cs":1},"form":"LLLWL"},{"id":"udinese","league":"ita.1","name":"Udinese","csvName":"Udinese","rank":null,"mp":16,"w":3,"d":3,"l":10,"gf":18,"ga":33,"pts":12,"cs":3,"home":{"mp":8,"w":1,"d":1,"l":6,"gf":7,"ga":17,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":2,"l":4,"gf":11,"ga":16,"pts":0,"cs":2},"form":"DWLLW"},{"id":"venezia","league":"ita.1","name":"Venezia","csvName":"Venezia","rank":null,"mp":16,"w":3,"d":2,"l":11,"gf":11,"ga":28,"pts":11,"cs":3,"home":{"mp":9,"w":3,"d":1,"l":5,"gf":8,"ga":14,"pts":0,"cs":2},"away":{"mp":7,"w":0,"d":1,"l":6,"gf":3,"ga":14,"pts":0,"cs":1},"form":"LDWDL"},{"id":"sassuolo","league":"ita.1","name":"Sassuolo","csvName":"Sassuolo","rank":null,"mp":16,"w":4,"d":3,"l":9,"gf":22,"ga":34,"pts":15,"cs":2,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":14,"ga":17,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":1,"l":6,"gf":8,"ga":17,"pts":0,"cs":1},"form":"LDLWW"},{"id":"torino","league":"ita.1","name":"Torino","csvName":"Torino","rank":null,"mp":16,"w":5,"d":4,"l":7,"gf":22,"ga":25,"pts":19,"cs":2,"home":{"mp":8,"w":3,"d":1,"l":4,"gf":10,"ga":13,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":12,"ga":12,"pts":0,"cs":1},"form":"LLDDW"},{"id":"fiorentina","league":"ita.1","name":"Fiorentina","csvName":"Fiorentina","rank":null,"mp":16,"w":3,"d":3,"l":10,"gf":21,"ga":34,"pts":12,"cs":0,"home":{"mp":8,"w":1,"d":3,"l":4,"gf":11,"ga":17,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":0,"l":6,"gf":10,"ga":17,"pts":0,"cs":0},"form":"LLWLL"},{"id":"sc-heerenveen","league":"ned.1","name":"sc Heerenveen","csvName":"sc Heerenveen","rank":null,"mp":17,"w":10,"d":4,"l":3,"gf":34,"ga":19,"pts":34,"cs":7,"home":{"mp":9,"w":6,"d":1,"l":2,"gf":18,"ga":9,"pts":0,"cs":5},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":16,"ga":10,"pts":0,"cs":2},"form":"WWWWD"},{"id":"ajax","league":"ned.1","name":"Ajax","csvName":"Ajax","rank":null,"mp":17,"w":10,"d":6,"l":1,"gf":42,"ga":17,"pts":36,"cs":6,"home":{"mp":9,"w":5,"d":3,"l":1,"gf":21,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":5,"d":3,"l":0,"gf":21,"ga":7,"pts":0,"cs":3},"form":"WDWWD"},{"id":"fc-twente","league":"ned.1","name":"FC Twente","csvName":"FC Twente","rank":null,"mp":16,"w":10,"d":3,"l":3,"gf":39,"ga":17,"pts":33,"cs":5,"home":{"mp":7,"w":5,"d":1,"l":1,"gf":14,"ga":8,"pts":0,"cs":2},"away":{"mp":9,"w":5,"d":2,"l":2,"gf":25,"ga":9,"pts":0,"cs":3},"form":"DWWLW"},{"id":"excelsior-rotterdam","league":"ned.1","name":"Excelsior Rotterdam","csvName":"Excelsior Rotterdam","rank":null,"mp":16,"w":6,"d":2,"l":8,"gf":23,"ga":34,"pts":20,"cs":4,"home":{"mp":8,"w":2,"d":0,"l":6,"gf":7,"ga":23,"pts":0,"cs":1},"away":{"mp":8,"w":4,"d":2,"l":2,"gf":16,"ga":11,"pts":0,"cs":3},"form":"LWWWL"},{"id":"feyenoord","league":"ned.1","name":"Feyenoord","csvName":"Feyenoord","rank":null,"mp":17,"w":7,"d":5,"l":5,"gf":45,"ga":32,"pts":26,"cs":4,"home":{"mp":8,"w":2,"d":4,"l":2,"gf":16,"ga":13,"pts":0,"cs":2},"away":{"mp":9,"w":5,"d":1,"l":3,"gf":29,"ga":19,"pts":0,"cs":2},"form":"LDLLL"},{"id":"fortuna-sittard","league":"ned.1","name":"Fortuna Sittard","csvName":"Fortuna Sittard","rank":null,"mp":17,"w":6,"d":6,"l":5,"gf":23,"ga":25,"pts":24,"cs":4,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":10,"ga":15,"pts":0,"cs":2},"away":{"mp":8,"w":4,"d":3,"l":1,"gf":13,"ga":10,"pts":0,"cs":2},"form":"WLDLL"},{"id":"psv","league":"ned.1","name":"PSV","csvName":"PSV","rank":null,"mp":17,"w":13,"d":2,"l":2,"gf":55,"ga":18,"pts":41,"cs":4,"home":{"mp":9,"w":7,"d":2,"l":0,"gf":30,"ga":6,"pts":0,"cs":4},"away":{"mp":8,"w":6,"d":0,"l":2,"gf":25,"ga":12,"pts":0,"cs":0},"form":"WWWWW"},{"id":"az","league":"ned.1","name":"AZ","csvName":"AZ","rank":null,"mp":17,"w":9,"d":3,"l":5,"gf":34,"ga":22,"pts":30,"cs":3,"home":{"mp":8,"w":4,"d":1,"l":3,"gf":14,"ga":11,"pts":0,"cs":2},"away":{"mp":9,"w":5,"d":2,"l":2,"gf":20,"ga":11,"pts":0,"cs":1},"form":"WDLLW"},{"id":"n-e-c-nijmegen","league":"ned.1","name":"N.E.C. Nijmegen","csvName":"N.E.C. Nijmegen","rank":null,"mp":17,"w":6,"d":5,"l":6,"gf":28,"ga":26,"pts":23,"cs":3,"home":{"mp":9,"w":1,"d":4,"l":4,"gf":13,"ga":17,"pts":0,"cs":1},"away":{"mp":8,"w":5,"d":1,"l":2,"gf":15,"ga":9,"pts":0,"cs":2},"form":"LLWWW"},{"id":"pec-zwolle","league":"ned.1","name":"PEC Zwolle","csvName":"PEC Zwolle","rank":null,"mp":17,"w":4,"d":5,"l":8,"gf":17,"ga":29,"pts":17,"cs":3,"home":{"mp":8,"w":2,"d":1,"l":5,"gf":7,"ga":17,"pts":0,"cs":1},"away":{"mp":9,"w":2,"d":4,"l":3,"gf":10,"ga":12,"pts":0,"cs":2},"form":"WDDLL"},{"id":"sc-cambuur","league":"ned.1","name":"SC Cambuur","csvName":"SC Cambuur","rank":null,"mp":17,"w":5,"d":4,"l":8,"gf":33,"ga":37,"pts":19,"cs":3,"home":{"mp":9,"w":2,"d":2,"l":5,"gf":17,"ga":24,"pts":0,"cs":2},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":16,"ga":13,"pts":0,"cs":1},"form":"WDLLL"},{"id":"fc-utrecht","league":"ned.1","name":"FC Utrecht","csvName":"FC Utrecht","rank":null,"mp":17,"w":5,"d":4,"l":8,"gf":28,"ga":44,"pts":19,"cs":2,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":14,"ga":21,"pts":0,"cs":2},"away":{"mp":8,"w":3,"d":1,"l":4,"gf":14,"ga":23,"pts":0,"cs":0},"form":"LWLWD"},{"id":"go-ahead-eagles","league":"ned.1","name":"Go Ahead Eagles","csvName":"Go Ahead Eagles","rank":null,"mp":17,"w":5,"d":6,"l":6,"gf":27,"ga":37,"pts":21,"cs":2,"home":{"mp":8,"w":4,"d":3,"l":1,"gf":17,"ga":11,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":3,"l":5,"gf":10,"ga":26,"pts":0,"cs":1},"form":"LLWLD"},{"id":"telstar","league":"ned.1","name":"Telstar","csvName":"Telstar","rank":null,"mp":17,"w":3,"d":5,"l":9,"gf":23,"ga":34,"pts":14,"cs":2,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":16,"ga":21,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":2,"l":5,"gf":7,"ga":13,"pts":0,"cs":1},"form":"LLDLW"},{"id":"willem-ii","league":"ned.1","name":"Willem II","csvName":"Willem II","rank":null,"mp":17,"w":1,"d":5,"l":11,"gf":14,"ga":45,"pts":8,"cs":2,"home":{"mp":8,"w":1,"d":3,"l":4,"gf":6,"ga":17,"pts":0,"cs":2},"away":{"mp":9,"w":0,"d":2,"l":7,"gf":8,"ga":28,"pts":0,"cs":0},"form":"LDWDL"},{"id":"ado-den-haag","league":"ned.1","name":"ADO Den Haag","csvName":"ADO Den Haag","rank":null,"mp":16,"w":2,"d":4,"l":10,"gf":19,"ga":35,"pts":10,"cs":1,"home":{"mp":7,"w":2,"d":1,"l":4,"gf":14,"ga":17,"pts":0,"cs":0},"away":{"mp":9,"w":0,"d":3,"l":6,"gf":5,"ga":18,"pts":0,"cs":1},"form":"WLLDL"},{"id":"fc-groningen","league":"ned.1","name":"FC Groningen","csvName":"FC Groningen","rank":null,"mp":17,"w":6,"d":5,"l":6,"gf":40,"ga":39,"pts":23,"cs":1,"home":{"mp":9,"w":3,"d":2,"l":4,"gf":21,"ga":23,"pts":0,"cs":1},"away":{"mp":8,"w":3,"d":3,"l":2,"gf":19,"ga":16,"pts":0,"cs":0},"form":"LDDWW"},{"id":"sparta-rotterdam","league":"ned.1","name":"Sparta Rotterdam","csvName":"Sparta Rotterdam","rank":null,"mp":16,"w":4,"d":4,"l":8,"gf":26,"ga":40,"pts":16,"cs":0,"home":{"mp":8,"w":1,"d":2,"l":5,"gf":10,"ga":22,"pts":0,"cs":0},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":16,"ga":18,"pts":0,"cs":0},"form":"LLDLW"},{"id":"legia","league":"pol.1","name":"Legia","csvName":"Legia","rank":null,"mp":11,"w":4,"d":5,"l":2,"gf":15,"ga":11,"pts":17,"cs":4,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":9,"ga":8,"pts":0,"cs":2},"away":{"mp":5,"w":2,"d":3,"l":0,"gf":6,"ga":3,"pts":0,"cs":2},"form":"LWWDD"},{"id":"gornik-zabrze","league":"pol.1","name":"Gornik Zabrze","csvName":"Gornik Zabrze","rank":null,"mp":12,"w":6,"d":5,"l":1,"gf":17,"ga":10,"pts":23,"cs":4,"home":{"mp":5,"w":3,"d":2,"l":0,"gf":8,"ga":5,"pts":0,"cs":1},"away":{"mp":7,"w":3,"d":3,"l":1,"gf":9,"ga":5,"pts":0,"cs":3},"form":"WLWWD"},{"id":"jagiellonia","league":"pol.1","name":"Jagiellonia","csvName":"Jagiellonia","rank":null,"mp":12,"w":6,"d":0,"l":6,"gf":13,"ga":16,"pts":18,"cs":4,"home":{"mp":6,"w":4,"d":0,"l":2,"gf":7,"ga":7,"pts":0,"cs":3},"away":{"mp":6,"w":2,"d":0,"l":4,"gf":6,"ga":9,"pts":0,"cs":1},"form":"LWWLW"},{"id":"pogon-szczecin","league":"pol.1","name":"Pogon Szczecin","csvName":"Pogon Szczecin","rank":null,"mp":12,"w":6,"d":1,"l":5,"gf":17,"ga":16,"pts":19,"cs":4,"home":{"mp":5,"w":3,"d":0,"l":2,"gf":9,"ga":7,"pts":0,"cs":2},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":8,"ga":9,"pts":0,"cs":2},"form":"LWLDL"},{"id":"zaglebie","league":"pol.1","name":"Zaglebie","csvName":"Zaglebie","rank":null,"mp":12,"w":6,"d":2,"l":4,"gf":16,"ga":17,"pts":20,"cs":4,"home":{"mp":6,"w":5,"d":0,"l":1,"gf":7,"ga":3,"pts":0,"cs":4},"away":{"mp":6,"w":1,"d":2,"l":3,"gf":9,"ga":14,"pts":0,"cs":0},"form":"DWLWL"},{"id":"piast-gliwice","league":"pol.1","name":"Piast Gliwice","csvName":"Piast Gliwice","rank":null,"mp":11,"w":6,"d":3,"l":2,"gf":18,"ga":10,"pts":21,"cs":3,"home":{"mp":6,"w":4,"d":0,"l":2,"gf":11,"ga":6,"pts":0,"cs":1},"away":{"mp":5,"w":2,"d":3,"l":0,"gf":7,"ga":4,"pts":0,"cs":2},"form":"DWWLW"},{"id":"widzew-lodz","league":"pol.1","name":"Widzew Lodz","csvName":"Widzew Lodz","rank":null,"mp":11,"w":3,"d":4,"l":4,"gf":17,"ga":16,"pts":13,"cs":3,"home":{"mp":5,"w":2,"d":3,"l":0,"gf":8,"ga":3,"pts":0,"cs":3},"away":{"mp":6,"w":1,"d":1,"l":4,"gf":9,"ga":13,"pts":0,"cs":0},"form":"WLWLW"},{"id":"wisla","league":"pol.1","name":"Wisla","csvName":"Wisla","rank":null,"mp":11,"w":4,"d":3,"l":4,"gf":13,"ga":15,"pts":15,"cs":3,"home":{"mp":5,"w":4,"d":1,"l":0,"gf":9,"ga":4,"pts":0,"cs":1},"away":{"mp":6,"w":0,"d":2,"l":4,"gf":4,"ga":11,"pts":0,"cs":2},"form":"WDDLL"},{"id":"wisla-plock","league":"pol.1","name":"Wisla Plock","csvName":"Wisla Plock","rank":null,"mp":12,"w":4,"d":2,"l":6,"gf":15,"ga":17,"pts":14,"cs":3,"home":{"mp":7,"w":3,"d":2,"l":2,"gf":9,"ga":7,"pts":0,"cs":2},"away":{"mp":5,"w":1,"d":0,"l":4,"gf":6,"ga":10,"pts":0,"cs":1},"form":"LLWLD"},{"id":"radomiak-radom","league":"pol.1","name":"Radomiak Radom","csvName":"Radomiak Radom","rank":null,"mp":11,"w":2,"d":1,"l":8,"gf":13,"ga":25,"pts":7,"cs":2,"home":{"mp":5,"w":1,"d":1,"l":3,"gf":5,"ga":11,"pts":0,"cs":1},"away":{"mp":6,"w":1,"d":0,"l":5,"gf":8,"ga":14,"pts":0,"cs":1},"form":"WDLLL"},{"id":"slask-wroclaw","league":"pol.1","name":"Slask Wroclaw","csvName":"Slask Wroclaw","rank":null,"mp":11,"w":2,"d":2,"l":7,"gf":11,"ga":20,"pts":8,"cs":2,"home":{"mp":6,"w":1,"d":2,"l":3,"gf":5,"ga":10,"pts":0,"cs":2},"away":{"mp":5,"w":1,"d":0,"l":4,"gf":6,"ga":10,"pts":0,"cs":0},"form":"DWLLD"},{"id":"cracovia","league":"pol.1","name":"Cracovia","csvName":"Cracovia","rank":null,"mp":11,"w":4,"d":1,"l":6,"gf":18,"ga":21,"pts":13,"cs":1,"home":{"mp":6,"w":3,"d":1,"l":2,"gf":12,"ga":10,"pts":0,"cs":0},"away":{"mp":5,"w":1,"d":0,"l":4,"gf":6,"ga":11,"pts":0,"cs":1},"form":"LWWWL"},{"id":"motor-lublin","league":"pol.1","name":"Motor Lublin","csvName":"Motor Lublin","rank":null,"mp":11,"w":4,"d":4,"l":3,"gf":19,"ga":19,"pts":16,"cs":1,"home":{"mp":6,"w":2,"d":3,"l":1,"gf":11,"ga":11,"pts":0,"cs":1},"away":{"mp":5,"w":2,"d":1,"l":2,"gf":8,"ga":8,"pts":0,"cs":0},"form":"WLDDL"},{"id":"gks-katowice","league":"pol.1","name":"GKS Katowice","csvName":"GKS Katowice","rank":null,"mp":12,"w":6,"d":1,"l":5,"gf":22,"ga":16,"pts":19,"cs":1,"home":{"mp":7,"w":4,"d":1,"l":2,"gf":14,"ga":11,"pts":0,"cs":0},"away":{"mp":5,"w":2,"d":0,"l":3,"gf":8,"ga":5,"pts":0,"cs":1},"form":"LLWDW"},{"id":"korona-kielce","league":"pol.1","name":"Korona Kielce","csvName":"Korona Kielce","rank":null,"mp":12,"w":5,"d":0,"l":7,"gf":12,"ga":22,"pts":15,"cs":1,"home":{"mp":6,"w":3,"d":0,"l":3,"gf":6,"ga":8,"pts":0,"cs":1},"away":{"mp":6,"w":2,"d":0,"l":4,"gf":6,"ga":14,"pts":0,"cs":0},"form":"LLLWW"},{"id":"lech-poznan","league":"pol.1","name":"Lech Poznan","csvName":"Lech Poznan","rank":null,"mp":12,"w":7,"d":3,"l":2,"gf":31,"ga":16,"pts":24,"cs":1,"home":{"mp":5,"w":3,"d":1,"l":1,"gf":16,"ga":8,"pts":0,"cs":0},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":15,"ga":8,"pts":0,"cs":1},"form":"WLDWD"},{"id":"rakow","league":"pol.1","name":"Rakow","csvName":"Rakow","rank":null,"mp":12,"w":7,"d":0,"l":5,"gf":28,"ga":21,"pts":21,"cs":1,"home":{"mp":6,"w":3,"d":0,"l":3,"gf":12,"ga":12,"pts":0,"cs":0},"away":{"mp":6,"w":4,"d":0,"l":2,"gf":16,"ga":9,"pts":0,"cs":1},"form":"WWLWW"},{"id":"wieczysta-krakow","league":"pol.1","name":"Wieczysta Krakow","csvName":"Wieczysta Krakow","rank":null,"mp":12,"w":3,"d":1,"l":8,"gf":15,"ga":22,"pts":10,"cs":1,"home":{"mp":6,"w":3,"d":0,"l":3,"gf":11,"ga":10,"pts":0,"cs":1},"away":{"mp":6,"w":0,"d":1,"l":5,"gf":4,"ga":12,"pts":0,"cs":0},"form":"LWLLW"},{"id":"fc-arouca","league":"por.1","name":"FC Arouca","csvName":"FC Arouca","rank":null,"mp":15,"w":6,"d":5,"l":4,"gf":17,"ga":13,"pts":23,"cs":7,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":10,"ga":4,"pts":0,"cs":4},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":7,"ga":9,"pts":0,"cs":3},"form":"LDLDD"},{"id":"fc-porto","league":"por.1","name":"FC Porto","csvName":"FC Porto","rank":null,"mp":15,"w":14,"d":1,"l":0,"gf":38,"ga":12,"pts":43,"cs":7,"home":{"mp":7,"w":7,"d":0,"l":0,"gf":18,"ga":4,"pts":0,"cs":4},"away":{"mp":8,"w":7,"d":1,"l":0,"gf":20,"ga":8,"pts":0,"cs":3},"form":"WWDWW"},{"id":"sl-benfica","league":"por.1","name":"SL Benfica","csvName":"SL Benfica","rank":null,"mp":15,"w":13,"d":1,"l":1,"gf":46,"ga":14,"pts":40,"cs":7,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":17,"ga":6,"pts":0,"cs":3},"away":{"mp":8,"w":7,"d":0,"l":1,"gf":29,"ga":8,"pts":0,"cs":4},"form":"WWWWW"},{"id":"santa-clara","league":"por.1","name":"Santa Clara","csvName":"Santa Clara","rank":null,"mp":15,"w":7,"d":5,"l":3,"gf":21,"ga":13,"pts":26,"cs":7,"home":{"mp":8,"w":2,"d":4,"l":2,"gf":12,"ga":9,"pts":0,"cs":3},"away":{"mp":7,"w":5,"d":1,"l":1,"gf":9,"ga":4,"pts":0,"cs":4},"form":"LWDLD"},{"id":"gil-vicente-fc","league":"por.1","name":"Gil Vicente FC","csvName":"Gil Vicente FC","rank":null,"mp":15,"w":7,"d":3,"l":5,"gf":15,"ga":14,"pts":24,"cs":6,"home":{"mp":8,"w":3,"d":2,"l":3,"gf":8,"ga":8,"pts":0,"cs":3},"away":{"mp":7,"w":4,"d":1,"l":2,"gf":7,"ga":6,"pts":0,"cs":3},"form":"WWLLW"},{"id":"sc-braga","league":"por.1","name":"SC Braga","csvName":"SC Braga","rank":null,"mp":15,"w":7,"d":3,"l":5,"gf":22,"ga":19,"pts":24,"cs":5,"home":{"mp":7,"w":5,"d":0,"l":2,"gf":13,"ga":9,"pts":0,"cs":3},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":9,"ga":10,"pts":0,"cs":2},"form":"WDWLW"},{"id":"sporting-cp","league":"por.1","name":"Sporting CP","csvName":"Sporting CP","rank":null,"mp":15,"w":10,"d":3,"l":2,"gf":34,"ga":16,"pts":33,"cs":5,"home":{"mp":8,"w":6,"d":1,"l":1,"gf":18,"ga":10,"pts":0,"cs":2},"away":{"mp":7,"w":4,"d":2,"l":1,"gf":16,"ga":6,"pts":0,"cs":3},"form":"WLWWW"},{"id":"vitoria-sc","league":"por.1","name":"Vitória SC","csvName":"Vitória SC","rank":null,"mp":15,"w":3,"d":6,"l":6,"gf":15,"ga":15,"pts":15,"cs":5,"home":{"mp":8,"w":3,"d":3,"l":2,"gf":11,"ga":6,"pts":0,"cs":3},"away":{"mp":7,"w":0,"d":3,"l":4,"gf":4,"ga":9,"pts":0,"cs":2},"form":"LDDWD"},{"id":"cd-nacional","league":"por.1","name":"CD Nacional","csvName":"CD Nacional","rank":null,"mp":15,"w":5,"d":2,"l":8,"gf":15,"ga":25,"pts":17,"cs":4,"home":{"mp":8,"w":3,"d":1,"l":4,"gf":8,"ga":15,"pts":0,"cs":3},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":7,"ga":10,"pts":0,"cs":1},"form":"WWLWD"},{"id":"fc-famalicao","league":"por.1","name":"FC Famalicão","csvName":"FC Famalicão","rank":null,"mp":15,"w":4,"d":5,"l":6,"gf":23,"ga":25,"pts":17,"cs":4,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":10,"ga":12,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":3,"l":3,"gf":13,"ga":13,"pts":0,"cs":2},"form":"WLWDL"},{"id":"estoril-praia","league":"por.1","name":"Estoril Praia","csvName":"Estoril Praia","rank":null,"mp":14,"w":1,"d":3,"l":10,"gf":9,"ga":26,"pts":6,"cs":3,"home":{"mp":7,"w":1,"d":3,"l":3,"gf":5,"ga":8,"pts":0,"cs":3},"away":{"mp":7,"w":0,"d":0,"l":7,"gf":4,"ga":18,"pts":0,"cs":0},"form":"LLDWL"},{"id":"academico","league":"por.1","name":"Académico","csvName":"Académico","rank":null,"mp":15,"w":6,"d":3,"l":6,"gf":20,"ga":22,"pts":21,"cs":2,"home":{"mp":7,"w":3,"d":1,"l":3,"gf":8,"ga":10,"pts":0,"cs":0},"away":{"mp":8,"w":3,"d":2,"l":3,"gf":12,"ga":12,"pts":0,"cs":2},"form":"LLLDL"},{"id":"casa-pia-ac","league":"por.1","name":"Casa Pia AC","csvName":"Casa Pia AC","rank":null,"mp":15,"w":2,"d":5,"l":8,"gf":10,"ga":25,"pts":11,"cs":2,"home":{"mp":7,"w":0,"d":1,"l":6,"gf":2,"ga":17,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":4,"l":2,"gf":8,"ga":8,"pts":0,"cs":2},"form":"DDDLD"},{"id":"rio-ave-fc","league":"por.1","name":"Rio Ave FC","csvName":"Rio Ave FC","rank":null,"mp":15,"w":3,"d":3,"l":9,"gf":15,"ga":32,"pts":12,"cs":2,"home":{"mp":8,"w":1,"d":2,"l":5,"gf":10,"ga":23,"pts":0,"cs":0},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":5,"ga":9,"pts":0,"cs":2},"form":"LDDWL"},{"id":"maritimo-m","league":"por.1","name":"Marítimo M.","csvName":"Marítimo M.","rank":null,"mp":14,"w":2,"d":3,"l":9,"gf":14,"ga":29,"pts":9,"cs":1,"home":{"mp":7,"w":1,"d":1,"l":5,"gf":6,"ga":13,"pts":0,"cs":1},"away":{"mp":7,"w":1,"d":2,"l":4,"gf":8,"ga":16,"pts":0,"cs":0},"form":"LLLLD"},{"id":"estrela-amadora","league":"por.1","name":"Estrela Amadora","csvName":"Estrela Amadora","rank":null,"mp":15,"w":3,"d":6,"l":6,"gf":22,"ga":27,"pts":15,"cs":1,"home":{"mp":8,"w":2,"d":3,"l":3,"gf":10,"ga":13,"pts":0,"cs":1},"away":{"mp":7,"w":1,"d":3,"l":3,"gf":12,"ga":14,"pts":0,"cs":0},"form":"LDWLD"},{"id":"fc-alverca","league":"por.1","name":"FC Alverca","csvName":"FC Alverca","rank":null,"mp":15,"w":5,"d":3,"l":7,"gf":21,"ga":21,"pts":18,"cs":1,"home":{"mp":8,"w":2,"d":3,"l":3,"gf":10,"ga":10,"pts":0,"cs":1},"away":{"mp":7,"w":3,"d":0,"l":4,"gf":11,"ga":11,"pts":0,"cs":0},"form":"DWWLL"},{"id":"moreirense-fc","league":"por.1","name":"Moreirense FC","csvName":"Moreirense FC","rank":null,"mp":15,"w":4,"d":4,"l":7,"gf":18,"ga":27,"pts":16,"cs":1,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":9,"ga":13,"pts":0,"cs":0},"away":{"mp":8,"w":2,"d":2,"l":4,"gf":9,"ga":14,"pts":0,"cs":1},"form":"LLLDD"},{"id":"zenit","league":"rus.1","name":"Zenit","csvName":"Zenit","rank":null,"mp":1,"w":1,"d":0,"l":0,"gf":3,"ga":0,"pts":3,"cs":1,"home":{"mp":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0,"cs":0},"away":{"mp":1,"w":1,"d":0,"l":0,"gf":3,"ga":0,"pts":0,"cs":1},"form":"W"},{"id":"fk-rostov","league":"rus.1","name":"FK Rostov","csvName":"FK Rostov","rank":null,"mp":3,"w":2,"d":0,"l":1,"gf":4,"ga":3,"pts":6,"cs":2,"home":{"mp":3,"w":2,"d":0,"l":1,"gf":4,"ga":3,"pts":0,"cs":2},"away":{"mp":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0,"cs":0},"form":"LWW"},{"id":"dynamo-moscow","league":"rus.1","name":"Dynamo Moscow","csvName":"Dynamo Moscow","rank":null,"mp":13,"w":10,"d":2,"l":1,"gf":23,"ga":9,"pts":32,"cs":6,"home":{"mp":6,"w":5,"d":1,"l":0,"gf":12,"ga":4,"pts":0,"cs":2},"away":{"mp":7,"w":5,"d":1,"l":1,"gf":11,"ga":5,"pts":0,"cs":4},"form":"WWDDW"},{"id":"rostov","league":"rus.1","name":"Rostov","csvName":"Rostov","rank":null,"mp":15,"w":5,"d":6,"l":4,"gf":19,"ga":18,"pts":21,"cs":6,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":11,"ga":6,"pts":0,"cs":3},"away":{"mp":8,"w":1,"d":4,"l":3,"gf":8,"ga":12,"pts":0,"cs":3},"form":"WDWDD"},{"id":"dinamo-moscow","league":"rus.1","name":"Dinamo Moscow","csvName":"Dinamo Moscow","rank":null,"mp":16,"w":11,"d":2,"l":3,"gf":27,"ga":15,"pts":35,"cs":6,"home":{"mp":7,"w":6,"d":1,"l":0,"gf":15,"ga":5,"pts":0,"cs":2},"away":{"mp":9,"w":5,"d":1,"l":3,"gf":12,"ga":10,"pts":0,"cs":4},"form":"WWDDW"},{"id":"fc-baltika-kaliningrad","league":"rus.1","name":"FC Baltika Kaliningrad","csvName":"FC Baltika Kaliningrad","rank":null,"mp":16,"w":6,"d":6,"l":4,"gf":20,"ga":14,"pts":24,"cs":6,"home":{"mp":9,"w":3,"d":2,"l":4,"gf":9,"ga":10,"pts":0,"cs":2},"away":{"mp":7,"w":3,"d":4,"l":0,"gf":11,"ga":4,"pts":0,"cs":4},"form":"WLWWD"},{"id":"gazovik-orenburg","league":"rus.1","name":"Gazovik Orenburg","csvName":"Gazovik Orenburg","rank":null,"mp":16,"w":2,"d":9,"l":5,"gf":14,"ga":18,"pts":15,"cs":5,"home":{"mp":8,"w":1,"d":4,"l":3,"gf":8,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":1,"d":5,"l":2,"gf":6,"ga":8,"pts":0,"cs":2},"form":"DLLLD"},{"id":"zenit-st-petersburg","league":"rus.1","name":"Zenit St Petersburg","csvName":"Zenit St Petersburg","rank":null,"mp":16,"w":10,"d":2,"l":4,"gf":33,"ga":20,"pts":32,"cs":5,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":15,"ga":10,"pts":0,"cs":2},"away":{"mp":8,"w":6,"d":0,"l":2,"gf":18,"ga":10,"pts":0,"cs":3},"form":"WDLWD"},{"id":"krylya-sovetov","league":"rus.1","name":"Krylya Sovetov","csvName":"Krylya Sovetov","rank":null,"mp":13,"w":5,"d":5,"l":3,"gf":19,"ga":17,"pts":20,"cs":4,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":8,"ga":9,"pts":0,"cs":2},"away":{"mp":6,"w":3,"d":2,"l":1,"gf":11,"ga":8,"pts":0,"cs":2},"form":"LWLDW"},{"id":"spartak-moscow","league":"rus.1","name":"Spartak Moscow","csvName":"Spartak Moscow","rank":null,"mp":20,"w":9,"d":5,"l":6,"gf":31,"ga":22,"pts":32,"cs":6,"home":{"mp":10,"w":6,"d":1,"l":3,"gf":18,"ga":11,"pts":0,"cs":4},"away":{"mp":10,"w":3,"d":4,"l":3,"gf":13,"ga":11,"pts":0,"cs":2},"form":"WDDLL"},{"id":"cska-moscow","league":"rus.1","name":"CSKA Moscow","csvName":"CSKA Moscow","rank":null,"mp":18,"w":6,"d":6,"l":6,"gf":29,"ga":33,"pts":24,"cs":5,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":13,"ga":10,"pts":0,"cs":4},"away":{"mp":9,"w":2,"d":3,"l":4,"gf":16,"ga":23,"pts":0,"cs":1},"form":"DLLLL"},{"id":"fakel-voronezh","league":"rus.1","name":"Fakel Voronezh","csvName":"Fakel Voronezh","rank":null,"mp":19,"w":4,"d":5,"l":10,"gf":17,"ga":26,"pts":17,"cs":5,"home":{"mp":10,"w":0,"d":5,"l":5,"gf":6,"ga":15,"pts":0,"cs":3},"away":{"mp":9,"w":4,"d":0,"l":5,"gf":11,"ga":11,"pts":0,"cs":2},"form":"LWWDD"},{"id":"krasnodar","league":"rus.1","name":"Krasnodar","csvName":"Krasnodar","rank":null,"mp":19,"w":7,"d":10,"l":2,"gf":29,"ga":23,"pts":31,"cs":5,"home":{"mp":9,"w":5,"d":3,"l":1,"gf":15,"ga":10,"pts":0,"cs":3},"away":{"mp":10,"w":2,"d":7,"l":1,"gf":14,"ga":13,"pts":0,"cs":2},"form":"WDDDW"},{"id":"krylia-sovetov","league":"rus.1","name":"Krylia Sovetov","csvName":"Krylia Sovetov","rank":null,"mp":16,"w":5,"d":6,"l":5,"gf":21,"ga":24,"pts":21,"cs":4,"home":{"mp":9,"w":2,"d":3,"l":4,"gf":9,"ga":15,"pts":0,"cs":2},"away":{"mp":7,"w":3,"d":3,"l":1,"gf":12,"ga":9,"pts":0,"cs":2},"form":"LWLDW"},{"id":"lokomotiv-moscow","league":"rus.1","name":"Lokomotiv Moscow","csvName":"Lokomotiv Moscow","rank":null,"mp":18,"w":4,"d":6,"l":8,"gf":21,"ga":25,"pts":18,"cs":4,"home":{"mp":9,"w":1,"d":4,"l":4,"gf":7,"ga":13,"pts":0,"cs":1},"away":{"mp":9,"w":3,"d":2,"l":4,"gf":14,"ga":12,"pts":0,"cs":3},"form":"LLWWD"},{"id":"rubin-kazan","league":"rus.1","name":"Rubin Kazan","csvName":"Rubin Kazan","rank":null,"mp":19,"w":7,"d":6,"l":6,"gf":22,"ga":20,"pts":27,"cs":4,"home":{"mp":11,"w":5,"d":2,"l":4,"gf":15,"ga":10,"pts":0,"cs":3},"away":{"mp":8,"w":2,"d":4,"l":2,"gf":7,"ga":10,"pts":0,"cs":1},"form":"WWWWL"},{"id":"akhmat-grozny","league":"rus.1","name":"Akhmat Grozny","csvName":"Akhmat Grozny","rank":null,"mp":19,"w":4,"d":6,"l":9,"gf":22,"ga":29,"pts":18,"cs":3,"home":{"mp":9,"w":3,"d":4,"l":2,"gf":17,"ga":14,"pts":0,"cs":2},"away":{"mp":10,"w":1,"d":2,"l":7,"gf":5,"ga":15,"pts":0,"cs":1},"form":"LWWLD"},{"id":"akron-tolyatti","league":"rus.1","name":"Akron Tolyatti","csvName":"Akron Tolyatti","rank":null,"mp":16,"w":2,"d":7,"l":7,"gf":18,"ga":26,"pts":13,"cs":2,"home":{"mp":7,"w":2,"d":2,"l":3,"gf":9,"ga":11,"pts":0,"cs":1},"away":{"mp":9,"w":0,"d":5,"l":4,"gf":9,"ga":15,"pts":0,"cs":1},"form":"LLLLD"},{"id":"dynamo-makhachkala","league":"rus.1","name":"Dynamo Makhachkala","csvName":"Dynamo Makhachkala","rank":null,"mp":18,"w":4,"d":3,"l":11,"gf":20,"ga":33,"pts":15,"cs":2,"home":{"mp":10,"w":2,"d":3,"l":5,"gf":10,"ga":15,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":0,"l":6,"gf":10,"ga":18,"pts":0,"cs":1},"form":"WDLLL"},{"id":"akron-togliatti","league":"rus.1","name":"Akron Togliatti","csvName":"Akron Togliatti","rank":null,"mp":13,"w":2,"d":5,"l":6,"gf":14,"ga":21,"pts":11,"cs":1,"home":{"mp":6,"w":2,"d":2,"l":2,"gf":8,"ga":9,"pts":0,"cs":1},"away":{"mp":7,"w":0,"d":3,"l":4,"gf":6,"ga":12,"pts":0,"cs":0},"form":"LLLLD"},{"id":"rodina-moscow","league":"rus.1","name":"Rodina Moscow","csvName":"Rodina Moscow","rank":null,"mp":17,"w":5,"d":3,"l":9,"gf":24,"ga":32,"pts":18,"cs":1,"home":{"mp":7,"w":2,"d":3,"l":2,"gf":15,"ga":14,"pts":0,"cs":0},"away":{"mp":10,"w":3,"d":0,"l":7,"gf":9,"ga":18,"pts":0,"cs":1},"form":"WLLWW"},{"id":"baltika","league":"rus.1","name":"Baltika","csvName":"Baltika","rank":null,"mp":1,"w":1,"d":0,"l":0,"gf":2,"ga":1,"pts":3,"cs":0,"home":{"mp":1,"w":1,"d":0,"l":0,"gf":2,"ga":1,"pts":0,"cs":0},"away":{"mp":0,"w":0,"d":0,"l":0,"gf":0,"ga":0,"pts":0,"cs":0},"form":"W"},{"id":"orenburg","league":"rus.1","name":"Orenburg","csvName":"Orenburg","rank":null,"mp":4,"w":0,"d":2,"l":2,"gf":3,"ga":6,"pts":2,"cs":0,"home":{"mp":1,"w":0,"d":1,"l":0,"gf":2,"ga":2,"pts":0,"cs":0},"away":{"mp":3,"w":0,"d":1,"l":2,"gf":1,"ga":4,"pts":0,"cs":0},"form":"DLLD"},{"id":"sion","league":"sui.1","name":"Sion","csvName":"Sion","rank":null,"mp":18,"w":11,"d":3,"l":4,"gf":37,"ga":23,"pts":36,"cs":6,"home":{"mp":9,"w":6,"d":1,"l":2,"gf":17,"ga":10,"pts":0,"cs":3},"away":{"mp":9,"w":5,"d":2,"l":2,"gf":20,"ga":13,"pts":0,"cs":3},"form":"WLDWW"},{"id":"young-boys","league":"sui.1","name":"Young Boys","csvName":"Young Boys","rank":null,"mp":18,"w":13,"d":4,"l":1,"gf":53,"ga":29,"pts":43,"cs":5,"home":{"mp":9,"w":6,"d":2,"l":1,"gf":30,"ga":20,"pts":0,"cs":1},"away":{"mp":9,"w":7,"d":2,"l":0,"gf":23,"ga":9,"pts":0,"cs":4},"form":"WWWWW"},{"id":"servette","league":"sui.1","name":"Servette","csvName":"Servette","rank":null,"mp":17,"w":5,"d":4,"l":8,"gf":21,"ga":24,"pts":19,"cs":4,"home":{"mp":8,"w":3,"d":3,"l":2,"gf":9,"ga":7,"pts":0,"cs":3},"away":{"mp":9,"w":2,"d":1,"l":6,"gf":12,"ga":17,"pts":0,"cs":1},"form":"LDDLL"},{"id":"lugano","league":"sui.1","name":"Lugano","csvName":"Lugano","rank":null,"mp":18,"w":13,"d":4,"l":1,"gf":45,"ga":22,"pts":43,"cs":4,"home":{"mp":9,"w":8,"d":1,"l":0,"gf":24,"ga":7,"pts":0,"cs":3},"away":{"mp":9,"w":5,"d":3,"l":1,"gf":21,"ga":15,"pts":0,"cs":1},"form":"WDDWD"},{"id":"grasshoppers","league":"sui.1","name":"Grasshoppers","csvName":"Grasshoppers","rank":null,"mp":17,"w":4,"d":5,"l":8,"gf":24,"ga":38,"pts":17,"cs":3,"home":{"mp":9,"w":3,"d":3,"l":3,"gf":15,"ga":19,"pts":0,"cs":1},"away":{"mp":8,"w":1,"d":2,"l":5,"gf":9,"ga":19,"pts":0,"cs":2},"form":"LWLDW"},{"id":"lausanne","league":"sui.1","name":"Lausanne","csvName":"Lausanne","rank":null,"mp":17,"w":1,"d":7,"l":9,"gf":18,"ga":33,"pts":10,"cs":3,"home":{"mp":8,"w":0,"d":4,"l":4,"gf":14,"ga":21,"pts":0,"cs":0},"away":{"mp":9,"w":1,"d":3,"l":5,"gf":4,"ga":12,"pts":0,"cs":3},"form":"DDDLD"},{"id":"st-gallen","league":"sui.1","name":"St. Gallen","csvName":"St. Gallen","rank":null,"mp":18,"w":8,"d":3,"l":7,"gf":32,"ga":31,"pts":27,"cs":3,"home":{"mp":9,"w":5,"d":1,"l":3,"gf":19,"ga":14,"pts":0,"cs":2},"away":{"mp":9,"w":3,"d":2,"l":4,"gf":13,"ga":17,"pts":0,"cs":1},"form":"DLWLD"},{"id":"basel","league":"sui.1","name":"Basel","csvName":"Basel","rank":null,"mp":17,"w":4,"d":4,"l":9,"gf":25,"ga":33,"pts":16,"cs":2,"home":{"mp":9,"w":2,"d":2,"l":5,"gf":9,"ga":14,"pts":0,"cs":2},"away":{"mp":8,"w":2,"d":2,"l":4,"gf":16,"ga":19,"pts":0,"cs":0},"form":"LLDLW"},{"id":"luzern","league":"sui.1","name":"Luzern","csvName":"Luzern","rank":null,"mp":17,"w":5,"d":6,"l":6,"gf":33,"ga":35,"pts":21,"cs":2,"home":{"mp":8,"w":4,"d":2,"l":2,"gf":19,"ga":14,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":4,"l":4,"gf":14,"ga":21,"pts":0,"cs":1},"form":"WDDWL"},{"id":"thun","league":"sui.1","name":"Thun","csvName":"Thun","rank":null,"mp":17,"w":4,"d":3,"l":10,"gf":32,"ga":45,"pts":15,"cs":2,"home":{"mp":9,"w":1,"d":3,"l":5,"gf":12,"ga":21,"pts":0,"cs":2},"away":{"mp":8,"w":3,"d":0,"l":5,"gf":20,"ga":24,"pts":0,"cs":0},"form":"LWDLL"},{"id":"vaduz","league":"sui.1","name":"Vaduz","csvName":"Vaduz","rank":null,"mp":18,"w":4,"d":4,"l":10,"gf":32,"ga":37,"pts":16,"cs":1,"home":{"mp":9,"w":3,"d":2,"l":4,"gf":18,"ga":17,"pts":0,"cs":1},"away":{"mp":9,"w":1,"d":2,"l":6,"gf":14,"ga":20,"pts":0,"cs":0},"form":"DDLWD"},{"id":"zurich","league":"sui.1","name":"Zurich","csvName":"Zurich","rank":null,"mp":18,"w":6,"d":7,"l":5,"gf":32,"ga":34,"pts":25,"cs":1,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":18,"ga":16,"pts":0,"cs":0},"away":{"mp":9,"w":2,"d":4,"l":3,"gf":14,"ga":18,"pts":0,"cs":1},"form":"DDDDL"},{"id":"trabzonspor","league":"tur.1","name":"Trabzonspor","csvName":"Trabzonspor","rank":null,"mp":16,"w":11,"d":1,"l":4,"gf":32,"ga":12,"pts":34,"cs":9,"home":{"mp":8,"w":7,"d":0,"l":1,"gf":19,"ga":2,"pts":0,"cs":6},"away":{"mp":8,"w":4,"d":1,"l":3,"gf":13,"ga":10,"pts":0,"cs":3},"form":"WWWLL"},{"id":"fenerbahce","league":"tur.1","name":"Fenerbahçe","csvName":"Fenerbahçe","rank":null,"mp":16,"w":8,"d":4,"l":4,"gf":39,"ga":15,"pts":28,"cs":8,"home":{"mp":7,"w":5,"d":0,"l":2,"gf":23,"ga":7,"pts":0,"cs":3},"away":{"mp":9,"w":3,"d":4,"l":2,"gf":16,"ga":8,"pts":0,"cs":5},"form":"DWDWD"},{"id":"kocaelispor","league":"tur.1","name":"Kocaelispor","csvName":"Kocaelispor","rank":null,"mp":16,"w":9,"d":3,"l":4,"gf":21,"ga":14,"pts":30,"cs":7,"home":{"mp":7,"w":4,"d":2,"l":1,"gf":10,"ga":5,"pts":0,"cs":4},"away":{"mp":9,"w":5,"d":1,"l":3,"gf":11,"ga":9,"pts":0,"cs":3},"form":"DWDWW"},{"id":"kasimpasa","league":"tur.1","name":"Kasimpasa","csvName":"Kasimpasa","rank":null,"mp":16,"w":7,"d":7,"l":2,"gf":23,"ga":16,"pts":28,"cs":6,"home":{"mp":8,"w":2,"d":6,"l":0,"gf":12,"ga":8,"pts":0,"cs":2},"away":{"mp":8,"w":5,"d":1,"l":2,"gf":11,"ga":8,"pts":0,"cs":4},"form":"WLDWD"},{"id":"konyaspor","league":"tur.1","name":"Konyaspor","csvName":"Konyaspor","rank":null,"mp":16,"w":5,"d":2,"l":9,"gf":14,"ga":22,"pts":17,"cs":6,"home":{"mp":9,"w":4,"d":1,"l":4,"gf":9,"ga":11,"pts":0,"cs":5},"away":{"mp":7,"w":1,"d":1,"l":5,"gf":5,"ga":11,"pts":0,"cs":1},"form":"LWWLW"},{"id":"amedspor","league":"tur.1","name":"Amedspor","csvName":"Amedspor","rank":null,"mp":16,"w":10,"d":3,"l":3,"gf":38,"ga":19,"pts":33,"cs":5,"home":{"mp":9,"w":7,"d":1,"l":1,"gf":23,"ga":7,"pts":0,"cs":4},"away":{"mp":7,"w":3,"d":2,"l":2,"gf":15,"ga":12,"pts":0,"cs":1},"form":"LWDWW"},{"id":"besiktas","league":"tur.1","name":"Besiktas","csvName":"Besiktas","rank":null,"mp":16,"w":11,"d":2,"l":3,"gf":40,"ga":18,"pts":35,"cs":5,"home":{"mp":9,"w":8,"d":1,"l":0,"gf":27,"ga":6,"pts":0,"cs":5},"away":{"mp":7,"w":3,"d":1,"l":3,"gf":13,"ga":12,"pts":0,"cs":0},"form":"WDWWW"},{"id":"galatasaray","league":"tur.1","name":"Galatasaray","csvName":"Galatasaray","rank":null,"mp":16,"w":12,"d":3,"l":1,"gf":38,"ga":20,"pts":39,"cs":5,"home":{"mp":9,"w":7,"d":2,"l":0,"gf":21,"ga":13,"pts":0,"cs":1},"away":{"mp":7,"w":5,"d":1,"l":1,"gf":17,"ga":7,"pts":0,"cs":4},"form":"WDWWD"},{"id":"caykur-rizespor","league":"tur.1","name":"Çaykur Rizespor","csvName":"Çaykur Rizespor","rank":null,"mp":16,"w":7,"d":2,"l":7,"gf":22,"ga":24,"pts":23,"cs":5,"home":{"mp":7,"w":3,"d":0,"l":4,"gf":10,"ga":13,"pts":0,"cs":1},"away":{"mp":9,"w":4,"d":2,"l":3,"gf":12,"ga":11,"pts":0,"cs":4},"form":"WWLWL"},{"id":"erzurumspor","league":"tur.1","name":"Erzurumspor","csvName":"Erzurumspor","rank":null,"mp":16,"w":4,"d":4,"l":8,"gf":13,"ga":25,"pts":16,"cs":4,"home":{"mp":8,"w":3,"d":1,"l":4,"gf":7,"ga":11,"pts":0,"cs":3},"away":{"mp":8,"w":1,"d":3,"l":4,"gf":6,"ga":14,"pts":0,"cs":1},"form":"LLDLD"},{"id":"genclerbirligi","league":"tur.1","name":"Gençlerbirligi","csvName":"Gençlerbirligi","rank":null,"mp":16,"w":5,"d":3,"l":8,"gf":17,"ga":27,"pts":18,"cs":4,"home":{"mp":9,"w":4,"d":3,"l":2,"gf":14,"ga":8,"pts":0,"cs":3},"away":{"mp":7,"w":1,"d":0,"l":6,"gf":3,"ga":19,"pts":0,"cs":1},"form":"WLDLW"},{"id":"alanyaspor","league":"tur.1","name":"Alanyaspor","csvName":"Alanyaspor","rank":null,"mp":16,"w":3,"d":5,"l":8,"gf":14,"ga":26,"pts":14,"cs":3,"home":{"mp":7,"w":1,"d":2,"l":4,"gf":6,"ga":10,"pts":0,"cs":2},"away":{"mp":9,"w":2,"d":3,"l":4,"gf":8,"ga":16,"pts":0,"cs":1},"form":"LLDLD"},{"id":"goztepe","league":"tur.1","name":"Göztepe","csvName":"Göztepe","rank":null,"mp":16,"w":6,"d":4,"l":6,"gf":27,"ga":25,"pts":22,"cs":3,"home":{"mp":7,"w":2,"d":1,"l":4,"gf":10,"ga":11,"pts":0,"cs":1},"away":{"mp":9,"w":4,"d":3,"l":2,"gf":17,"ga":14,"pts":0,"cs":2},"form":"WLDWL"},{"id":"istanbul-basaksehir","league":"tur.1","name":"Istanbul Basaksehir","csvName":"Istanbul Basaksehir","rank":null,"mp":16,"w":7,"d":4,"l":5,"gf":31,"ga":25,"pts":25,"cs":3,"home":{"mp":9,"w":5,"d":3,"l":1,"gf":23,"ga":12,"pts":0,"cs":2},"away":{"mp":7,"w":2,"d":1,"l":4,"gf":8,"ga":13,"pts":0,"cs":1},"form":"WWDLD"},{"id":"gaziantep","league":"tur.1","name":"Gaziantep","csvName":"Gaziantep","rank":null,"mp":16,"w":2,"d":3,"l":11,"gf":12,"ga":28,"pts":9,"cs":2,"home":{"mp":8,"w":0,"d":2,"l":6,"gf":5,"ga":16,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":1,"l":5,"gf":7,"ga":12,"pts":0,"cs":1},"form":"LLLLD"},{"id":"samsunspor","league":"tur.1","name":"Samsunspor","csvName":"Samsunspor","rank":null,"mp":16,"w":4,"d":2,"l":10,"gf":20,"ga":37,"pts":14,"cs":2,"home":{"mp":8,"w":2,"d":2,"l":4,"gf":10,"ga":17,"pts":0,"cs":1},"away":{"mp":8,"w":2,"d":0,"l":6,"gf":10,"ga":20,"pts":0,"cs":1},"form":"LWLWD"},{"id":"corum","league":"tur.1","name":"Çorum","csvName":"Çorum","rank":null,"mp":16,"w":5,"d":1,"l":10,"gf":24,"ga":35,"pts":16,"cs":2,"home":{"mp":7,"w":2,"d":0,"l":5,"gf":6,"ga":14,"pts":0,"cs":1},"away":{"mp":9,"w":3,"d":1,"l":5,"gf":18,"ga":21,"pts":0,"cs":1},"form":"LLLLL"},{"id":"eyupspor","league":"tur.1","name":"Eyüpspor","csvName":"Eyüpspor","rank":null,"mp":16,"w":1,"d":1,"l":14,"gf":4,"ga":41,"pts":4,"cs":1,"home":{"mp":8,"w":1,"d":0,"l":7,"gf":3,"ga":20,"pts":0,"cs":0},"away":{"mp":8,"w":0,"d":1,"l":7,"gf":1,"ga":21,"pts":0,"cs":1},"form":"LLDLL"}],"fixtures":[{"date":"2026-12-27","time":"13:30","round":"J16","league":"bel.1","leagueName":"Pro League","home":"Anderlecht","away":"Sint-Truidense","homeId":"anderlecht","awayId":"sint-truidense"},{"date":"2026-12-27","time":"15:00","round":"J17","league":"eng.1","leagueName":"Premier League","home":"Coventry","away":"Chelsea","homeId":"coventry","awayId":"chelsea"},{"date":"2026-12-27","time":"16:00","round":"J16","league":"bel.1","leagueName":"Pro League","home":"Racing Genk","away":"Lommel SK","homeId":"racing-genk","awayId":"lommel-sk"},{"date":"2026-12-27","time":"16:30","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Santa Clara","away":"Estrela Amadora","homeId":"santa-clara","awayId":"estrela-amadora"},{"date":"2026-12-27","time":"17:30","round":"J17","league":"eng.1","leagueName":"Premier League","home":"Man Utd","away":"Nott'm Forest","homeId":"man-utd","awayId":"nott-m-forest"},{"date":"2026-12-27","time":"18:30","round":"J16","league":"bel.1","leagueName":"Pro League","home":"KAA Gent","away":"Antwerp","homeId":"kaa-gent","awayId":"antwerp"},{"date":"2026-12-27","time":"19:15","round":"J16","league":"bel.1","leagueName":"Pro League","home":"KV Mechelen","away":"Zulte-Waregem","homeId":"kv-mechelen","awayId":"zulte-waregem"},{"date":"2026-12-27","time":"20:00","round":"J17","league":"eng.1","leagueName":"Premier League","home":"Crystal Palace","away":"Arsenal","homeId":"crystal-palace","awayId":"arsenal"},{"date":"2026-12-28","time":"19:00","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Marítimo M.","away":"SC Braga","homeId":"maritimo-m","awayId":"sc-braga"},{"date":"2026-12-28","time":"19:45","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Gil Vicente FC","away":"FC Arouca","homeId":"gil-vicente-fc","awayId":"fc-arouca"},{"date":"2026-12-28","time":"21:45","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"FC Porto","away":"CD Nacional","homeId":"fc-porto","awayId":"cd-nacional"},{"date":"2026-12-29","time":"19:45","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Casa Pia AC","away":"FC Famalicão","homeId":"casa-pia-ac","awayId":"fc-famalicao"},{"date":"2026-12-29","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Hull","away":"Leeds","homeId":"hull","awayId":"leeds"},{"date":"2026-12-29","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Spurs","away":"Brighton","homeId":"spurs","awayId":"brighton"},{"date":"2026-12-29","time":"21:15","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Everton","away":"Man City","homeId":"everton","awayId":"manchester-city"},{"date":"2026-12-29","time":"21:45","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"SL Benfica","away":"Sporting CP","homeId":"sl-benfica","awayId":"sporting-cp"},{"date":"2026-12-30","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Coventry","away":"Brentford","homeId":"coventry","awayId":"brentford"},{"date":"2026-12-30","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Crystal Palace","away":"Bournemouth","homeId":"crystal-palace","awayId":"bournemouth"},{"date":"2026-12-30","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Fulham","away":"Arsenal","homeId":"fulham","awayId":"arsenal"},{"date":"2026-12-30","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Man Utd","away":"Sunderland","homeId":"man-utd","awayId":"sunderland"},{"date":"2026-12-30","time":"20:30","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Newcastle","away":"Nott'm Forest","homeId":"newcastle","awayId":"nott-m-forest"},{"date":"2026-12-30","time":"21:15","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Aston Villa","away":"Liverpool","homeId":"aston-villa","awayId":"liverpool"},{"date":"2026-12-30","time":"21:15","round":"J18","league":"eng.1","leagueName":"Premier League","home":"Ipswich","away":"Chelsea","homeId":"ipswich","awayId":"chelsea"},{"date":"2026-12-30","time":"21:15","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Estoril Praia","away":"FC Alverca","homeId":"estoril-praia","awayId":"fc-alverca"},{"date":"2027-01-01","time":"21:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Leeds","away":"Everton","homeId":"leeds","awayId":"everton"},{"date":"2027-01-02","time":"12:30","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Cagliari","away":"Genoa","homeId":"cagliari","awayId":"genoa"},{"date":"2027-01-02","time":"13:30","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Brighton","away":"Man Utd","homeId":"brighton","awayId":"man-utd"},{"date":"2027-01-02","time":"14:00","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Rayo Vallecano","away":"Atlético de Madrid","homeId":"rayo-vallecano","awayId":"atletico-madrid"},{"date":"2027-01-02","time":"15:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Fiorentina","away":"Lazio","homeId":"fiorentina","awayId":"lazio"},{"date":"2027-01-02","time":"15:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Torino","away":"Venezia","homeId":"torino","awayId":"venezia"},{"date":"2027-01-02","time":"16:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Arsenal","away":"Ipswich","homeId":"arsenal","awayId":"ipswich"},{"date":"2027-01-02","time":"16:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Brentford","away":"Crystal Palace","homeId":"brentford","awayId":"crystal-palace"},{"date":"2027-01-02","time":"16:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Liverpool","away":"Coventry","homeId":"liverpool","awayId":"coventry"},{"date":"2027-01-02","time":"16:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Nott'm Forest","away":"Fulham","homeId":"nott-m-forest","awayId":"fulham"},{"date":"2027-01-02","time":"16:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Sunderland","away":"Hull","homeId":"sunderland","awayId":"hull"},{"date":"2027-01-02","time":"16:15","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Levante UD","away":"Valencia CF","homeId":"levante-ud","awayId":"valencia-cf"},{"date":"2027-01-02","time":"17:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"Stade Brestois 29","away":"Olympique de Marseille","homeId":"stade-brestois-29","awayId":"olympique-de-marseille"},{"date":"2027-01-02","time":"18:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Roma","away":"Frosinone","homeId":"roma","awayId":"frosinone"},{"date":"2027-01-02","time":"18:30","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Real Sociedad","away":"CA Osasuna","homeId":"real-sociedad","awayId":"ca-osasuna"},{"date":"2027-01-02","time":"18:30","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Bournemouth","away":"Aston Villa","homeId":"bournemouth","awayId":"aston-villa"},{"date":"2027-01-02","time":"20:45","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Monza","away":"Milan","homeId":"monza","awayId":"milan"},{"date":"2027-01-02","time":"21:00","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"RCD Espanyol de Barcelona","away":"FC Barcelona","homeId":"rcd-espanyol-de-barcelona","awayId":"barcelona"},{"date":"2027-01-02","time":"21:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"AS Monaco","away":"OGC Nice","homeId":"as-monaco","awayId":"ogc-nice"},{"date":"2027-01-02","time":"21:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"ESTAC Troyes","away":"Stade Rennais FC","homeId":"estac-troyes","awayId":"stade-rennais-fc"},{"date":"2027-01-02","time":"21:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"FC Lorient","away":"AJ Auxerre","homeId":"fc-lorient","awayId":"aj-auxerre"},{"date":"2027-01-02","time":"21:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"Toulouse FC","away":"Angers SCO","homeId":"toulouse-fc","awayId":"angers-sco"},{"date":"2027-01-02","time":"21:30","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"Sporting CP","away":"Santa Clara","homeId":"sporting-cp","awayId":"santa-clara"},{"date":"2027-01-03","time":"12:30","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Internazionale","away":"Sassuolo","homeId":"inter-milan","awayId":"sassuolo"},{"date":"2027-01-03","time":"14:00","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Villarreal CF","away":"Sevilla FC","homeId":"villarreal-cf","awayId":"sevilla-fc"},{"date":"2027-01-03","time":"15:00","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"Le Mans FC","away":"Olympique Lyonnais","homeId":"le-mans-fc","awayId":"olympique-lyonnais"},{"date":"2027-01-03","time":"15:00","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Chelsea","away":"Newcastle","homeId":"chelsea","awayId":"newcastle"},{"date":"2027-01-03","time":"15:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Como","away":"Lecce","homeId":"como","awayId":"lecce"},{"date":"2027-01-03","time":"15:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Udinese","away":"Atalanta","homeId":"udinese","awayId":"atalanta"},{"date":"2027-01-03","time":"16:15","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Real Madrid","away":"Getafe CF","homeId":"real-madrid","awayId":"getafe-cf"},{"date":"2027-01-03","time":"16:30","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Moreirense FC","away":"Académico","homeId":"moreirense-fc","awayId":"academico"},{"date":"2027-01-03","time":"17:15","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"LOSC Lille","away":"RC Strasbourg Alsace","homeId":"losc-lille","awayId":"rc-strasbourg-alsace"},{"date":"2027-01-03","time":"17:15","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"Paris FC","away":"Havre Athletic Club","homeId":"paris-fc","awayId":"havre-athletic-club"},{"date":"2027-01-03","time":"17:30","round":"J19","league":"eng.1","leagueName":"Premier League","home":"Man City","away":"Spurs","homeId":"manchester-city","awayId":"spurs"},{"date":"2027-01-03","time":"18:00","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Parma","away":"Napoli","homeId":"parma","awayId":"napoli"},{"date":"2027-01-03","time":"18:30","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Málaga CF","away":"Elche CF","homeId":"malaga-cf","awayId":"elche-cf"},{"date":"2027-01-03","time":"18:30","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"R. Racing Club","away":"Athletic Club","homeId":"r-racing-club","awayId":"athletic-club"},{"date":"2027-01-03","time":"20:45","round":"J15","league":"fra.1","leagueName":"Ligue 1","home":"RC Lens","away":"Paris Saint-Germain","homeId":"rc-lens","awayId":"paris-saint-germain"},{"date":"2027-01-03","time":"20:45","round":"J17","league":"ita.1","leagueName":"Serie A","home":"Bologna","away":"Juventus","homeId":"bologna","awayId":"juventus"},{"date":"2027-01-03","time":"21:00","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Celta","away":"RC Deportivo","homeId":"celta","awayId":"rc-deportivo"},{"date":"2027-01-03","time":"21:30","round":"J16","league":"por.1","leagueName":"Primeira Liga","home":"Vitória SC","away":"Rio Ave FC","homeId":"vitoria-sc","awayId":"rio-ave-fc"},{"date":"2027-01-04","time":"21:00","round":"J18","league":"esp.1","leagueName":"LaLiga","home":"Real Betis","away":"Deportivo Alavés","homeId":"real-betis","awayId":"deportivo-alaves"},{"date":"2027-01-04","time":"21:15","round":"J11","league":"por.1","leagueName":"Primeira Liga","home":"Estoril Praia","away":"Marítimo M.","homeId":"estoril-praia","awayId":"maritimo-m"},{"date":"2027-01-05","time":"18:30","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Genoa","away":"Monza","homeId":"genoa","awayId":"monza"},{"date":"2027-01-05","time":"18:30","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Venezia","away":"Roma","homeId":"venezia","awayId":"roma"},{"date":"2027-01-05","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Arsenal","away":"Brentford","homeId":"arsenal","awayId":"brentford"},{"date":"2027-01-05","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Brighton","away":"Bournemouth","homeId":"brighton","awayId":"bournemouth"},{"date":"2027-01-05","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Everton","away":"Aston Villa","homeId":"everton","awayId":"aston-villa"},{"date":"2027-01-05","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Nott'm Forest","away":"Hull","homeId":"nott-m-forest","awayId":"hull"},{"date":"2027-01-05","time":"20:45","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Milan","away":"Fiorentina","homeId":"milan","awayId":"fiorentina"},{"date":"2027-01-05","time":"21:15","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Sunderland","away":"Liverpool","homeId":"sunderland","awayId":"liverpool"},{"date":"2027-01-06","time":"12:30","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Juventus","away":"Torino","homeId":"juventus","awayId":"torino"},{"date":"2027-01-06","time":"15:00","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Frosinone","away":"Bologna","homeId":"frosinone","awayId":"bologna"},{"date":"2027-01-06","time":"15:00","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Lecce","away":"Parma","homeId":"lecce","awayId":"parma"},{"date":"2027-01-06","time":"18:00","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Atalanta","away":"Como","homeId":"atalanta","awayId":"como"},{"date":"2027-01-06","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Crystal Palace","away":"Chelsea","homeId":"crystal-palace","awayId":"chelsea"},{"date":"2027-01-06","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Fulham","away":"Spurs","homeId":"fulham","awayId":"spurs"},{"date":"2027-01-06","time":"20:30","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Ipswich","away":"Coventry","homeId":"ipswich","awayId":"coventry"},{"date":"2027-01-06","time":"20:45","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Lazio","away":"Internazionale","homeId":"lazio","awayId":"inter-milan"},{"date":"2027-01-06","time":"21:15","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Leeds","away":"Man City","homeId":"leeds","awayId":"manchester-city"},{"date":"2027-01-07","time":"18:30","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Sassuolo","away":"Udinese","homeId":"sassuolo","awayId":"udinese"},{"date":"2027-01-07","time":"20:45","round":"J18","league":"ita.1","leagueName":"Serie A","home":"Napoli","away":"Cagliari","homeId":"napoli","awayId":"cagliari"},{"date":"2027-01-07","time":"21:00","round":"J20","league":"eng.1","leagueName":"Premier League","home":"Man Utd","away":"Newcastle","homeId":"man-utd","awayId":"newcastle"},{"date":"2027-01-08","time":"20:00","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"FC Twente","away":"Fortuna Sittard","homeId":"fc-twente","awayId":"fortuna-sittard"},{"date":"2027-01-08","time":"20:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"Borussia Dortmund","away":"1. FSV Mainz 05","homeId":"borussia-dortmund","awayId":"1-fsv-mainz-05"},{"date":"2027-01-08","time":"21:00","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Elche CF","away":"Getafe CF","homeId":"elche-cf","awayId":"getafe-cf"},{"date":"2027-01-09","time":"14:00","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Atlético de Madrid","away":"R. Racing Club","homeId":"atletico-madrid","awayId":"r-racing-club"},{"date":"2027-01-09","time":"15:00","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Monza","away":"Frosinone","homeId":"monza","awayId":"frosinone"},{"date":"2027-01-09","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"1. FC Köln","away":"SC Freiburg","homeId":"1-fc-koln","awayId":"sc-freiburg"},{"date":"2027-01-09","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"Eintracht Frankfurt","away":"FC Schalke 04","homeId":"eintracht-frankfurt","awayId":"fc-schalke-04"},{"date":"2027-01-09","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"SC Paderborn 07","away":"RB Leipzig","homeId":"sc-paderborn-07","awayId":"rb-leipzig"},{"date":"2027-01-09","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"TSG Hoffenheim","away":"SV 07 Elversberg","homeId":"tsg-hoffenheim","awayId":"sv-07-elversberg"},{"date":"2027-01-09","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"VfB Stuttgart","away":"FC Augsburg","homeId":"vfb-stuttgart","awayId":"fc-augsburg"},{"date":"2027-01-09","time":"16:00","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Levadiakos","away":"OFI Crete","homeId":"levadiakos","awayId":"ofi-crete"},{"date":"2027-01-09","time":"16:15","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"RC Deportivo","away":"Rayo Vallecano","homeId":"rc-deportivo","awayId":"rayo-vallecano"},{"date":"2027-01-09","time":"16:30","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"Sparta Rotterdam","away":"Excelsior Rotterdam","homeId":"sparta-rotterdam","awayId":"excelsior-rotterdam"},{"date":"2027-01-09","time":"18:00","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Roma","away":"Milan","homeId":"roma","awayId":"milan"},{"date":"2027-01-09","time":"18:00","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"AEK Athens","away":"Atromitos","homeId":"aek-athens","awayId":"atromitos"},{"date":"2027-01-09","time":"18:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"Borussia Mönchengladbach","away":"FC Bayern München","homeId":"borussia-monchengladbach","awayId":"bayern-munich"},{"date":"2027-01-09","time":"18:30","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Valencia CF","away":"Málaga CF","homeId":"valencia-cf","awayId":"malaga-cf"},{"date":"2027-01-09","time":"18:30","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Kalamata","away":"Olympiacos","homeId":"kalamata","awayId":"olympiacos"},{"date":"2027-01-09","time":"18:45","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"PEC Zwolle","away":"FC Utrecht","homeId":"pec-zwolle","awayId":"fc-utrecht"},{"date":"2027-01-09","time":"19:00","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Iraklis","away":"Volos NFC","homeId":"iraklis","awayId":"volos-nfc"},{"date":"2027-01-09","time":"20:00","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"Willem II","away":"Ajax","homeId":"willem-ii","awayId":"ajax"},{"date":"2027-01-09","time":"20:45","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Bologna","away":"Genoa","homeId":"bologna","awayId":"genoa"},{"date":"2027-01-09","time":"21:00","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"AZ","away":"sc Heerenveen","homeId":"az","awayId":"sc-heerenveen"},{"date":"2027-01-09","time":"21:00","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Real Madrid","away":"Levante UD","homeId":"real-madrid","awayId":"levante-ud"},{"date":"2027-01-10","time":"12:15","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"N.E.C. Nijmegen","away":"SC Cambuur","homeId":"n-e-c-nijmegen","awayId":"sc-cambuur"},{"date":"2027-01-10","time":"12:30","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Como","away":"Lazio","homeId":"como","awayId":"lazio"},{"date":"2027-01-10","time":"14:00","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Deportivo Alavés","away":"Real Sociedad","homeId":"deportivo-alaves","awayId":"real-sociedad"},{"date":"2027-01-10","time":"14:30","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"ADO Den Haag","away":"Telstar","homeId":"ado-den-haag","awayId":"telstar"},{"date":"2027-01-10","time":"14:30","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"Feyenoord","away":"PSV","homeId":"feyenoord","awayId":"psv"},{"date":"2027-01-10","time":"15:00","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Fiorentina","away":"Lecce","homeId":"fiorentina","awayId":"lecce"},{"date":"2027-01-10","time":"15:00","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Parma","away":"Venezia","homeId":"parma","awayId":"venezia"},{"date":"2027-01-10","time":"15:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"SV Werder Bremen","away":"1. FC Union Berlin","homeId":"sv-werder-bremen","awayId":"1-fc-union-berlin"},{"date":"2027-01-10","time":"16:00","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Asteras Tripoli","away":"Panathinaikos","homeId":"asteras-tripoli","awayId":"panathinaikos"},{"date":"2027-01-10","time":"16:15","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"RCD Espanyol de Barcelona","away":"Real Betis","homeId":"rcd-espanyol-de-barcelona","awayId":"real-betis"},{"date":"2027-01-10","time":"16:30","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"CD Nacional","away":"Gil Vicente FC","homeId":"cd-nacional","awayId":"gil-vicente-fc"},{"date":"2027-01-10","time":"16:30","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"FC Alverca","away":"Marítimo M.","homeId":"fc-alverca","awayId":"maritimo-m"},{"date":"2027-01-10","time":"16:45","round":"J18","league":"ned.1","leagueName":"Eredivisie","home":"FC Groningen","away":"Go Ahead Eagles","homeId":"fc-groningen","awayId":"go-ahead-eagles"},{"date":"2027-01-10","time":"17:30","round":"J15","league":"ger.1","leagueName":"Bundesliga","home":"Hamburger SV","away":"Bayer 04 Leverkusen","homeId":"hamburger-sv","awayId":"bayer-leverkusen"},{"date":"2027-01-10","time":"18:00","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Torino","away":"Atalanta","homeId":"torino","awayId":"atalanta"},{"date":"2027-01-10","time":"18:30","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"Athletic Club","away":"Villarreal CF","homeId":"athletic-club","awayId":"villarreal-cf"},{"date":"2027-01-10","time":"18:30","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Aris","away":"PAOK","homeId":"aris","awayId":"paok"},{"date":"2027-01-10","time":"18:30","round":"J17","league":"gre.1","leagueName":"Super League (Grèce)","home":"Panetolikos","away":"Kifisia","homeId":"panetolikos","awayId":"kifisia"},{"date":"2027-01-10","time":"19:00","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"Académico","away":"Casa Pia AC","homeId":"academico","awayId":"casa-pia-ac"},{"date":"2027-01-10","time":"19:00","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"FC Arouca","away":"SL Benfica","homeId":"fc-arouca","awayId":"sl-benfica"},{"date":"2027-01-10","time":"19:00","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"Rio Ave FC","away":"Moreirense FC","homeId":"rio-ave-fc","awayId":"moreirense-fc"},{"date":"2027-01-10","time":"20:45","round":"J19","league":"ita.1","leagueName":"Serie A","home":"Internazionale","away":"Juventus","homeId":"inter-milan","awayId":"juventus"},{"date":"2027-01-10","time":"21:00","round":"J19","league":"esp.1","leagueName":"LaLiga","home":"CA Osasuna","away":"FC Barcelona","homeId":"ca-osasuna","awayId":"barcelona"},{"date":"2027-01-10","time":"21:30","round":"J17","league":"por.1","leagueName":"Primeira Liga","home":"SC Braga","away":"FC Porto","homeId":"sc-braga","awayId":"fc-porto"}]};
+const SEUIL_EQUILIBRE = 0.03;
 
 const LS = {
-  data: 'plou_data_v1',
+  data: 'plou_data_eu15_v1',
   journal: 'plou_journal_v1',
   prefs: 'plou_prefs_v1'
 };
 
 const DATA_URLS = [
-  './data/pl-2026-27.json',
-  '../data/pl-2026-27.json',
-  'https://raw.githubusercontent.com/bilama54-a11y/Bilama54/main/data/pl-2026-27.json'
+  './data/top10-europe.json',
+  '../data/top10-europe.json',
+  'https://raw.githubusercontent.com/bilama54-a11y/Bilama54/main/data/top10-europe.json'
 ];
-const ESPN_STANDINGS = 'https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings';
-const ESPN_SCOREBOARD = 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 const state = {
   data: null,
-  mode: 'split',        // mode de l'analyseur : split | global
-  tiersMode: 'global',  // mode du tableau des tiers
+  league: 'eng.1',
+  mode: 'split',        // analyseur Over/Under : split | global
+  tiersMode: 'global',  // tableau des tiers : global | home | away
   tab: 'tiers',
-  dom: '',
+  dom: '',              // clé équipe = "slug/id"
   ext: '',
   line: 2.5,
   odds: 1.90,
   stake: 10,
+  oddsDC: 1.45,        // cote du double chance 1X ou X2
+  stakeX12: 10,
   journal: [],
   sync: 'idle'
 };
@@ -475,7 +506,10 @@ const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFr
 const fmt2 = v => (v === null || v === undefined || !isFinite(v)) ? '—' : nf2.format(v);
 const fmt1 = v => (v === null || v === undefined || !isFinite(v)) ? '—' : nf1.format(v);
 const fmtPct = v => (v === null || v === undefined || !isFinite(v)) ? '—' : (v * 100 >= 0 ? '+' : '') + nf1.format(v * 100) + ' %';
+const pct = v => (v === null || v === undefined || !isFinite(v)) ? '—' : nf1.format(v * 100) + ' %';
 const sgn = v => (v > 0 ? '+' : '') + v;
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function toast(msg, isErr) {
   const el = $('#toast');
@@ -485,22 +519,16 @@ function toast(msg, isErr) {
   toast._t = setTimeout(() => { el.className = 'toast' + (isErr ? ' err' : ''); }, 2600);
 }
 
-/* Lettres nordiques/germaniques que NFD ne décompose pas (Bodø, ŁKS, Straßburg…). */
 function foldLetters(str) {
   return str
     .replace(/[øØ]/g, 'o').replace(/[łŁ]/g, 'l').replace(/[đĐ]/g, 'd')
     .replace(/[ðÐ]/g, 'd').replace(/[þÞ]/g, 'th').replace(/[ß]/g, 'ss')
     .replace(/[æÆ]/g, 'ae').replace(/[œŒ]/g, 'oe').replace(/[ıİ]/g, 'i');
 }
-
 function normName(s) {
   return foldLetters((s || '').toString().toLowerCase()).normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
-
-/* Similarité de Dice sur les bigrammes : tolère « Nott'm » vs « Nottingham ». */
 function bigrams(str) {
   const t = ' ' + str.replace(/ /g, '') + ' ';
   const out = new Set();
@@ -515,35 +543,37 @@ function similarity(a, b) {
   return (2 * inter) / (A.size + B.size);
 }
 
-function teamByKey(key) {
-  if (!key || !state.data) return null;
-  const teams = state.data.teams;
-  let t = teams.find(t => t.id === key);
-  if (t) return t;
-  t = teams.find(t => t.short === key);
-  if (t) return t;
-  const n = normName(key);
-  t = teams.find(t => normName(t.name) === n) || teams.find(t => normName(t.short) === n);
-  if (t) return t;
-  // tolérance (noms FPL/ESPN abrégés : "Man Utd", "Spurs", "Nott'm Forest"…)
-  const cands = teams.filter(t => {
-    const a = normName(t.name);
-    return a.startsWith(n) || n.startsWith(a) || a.includes(n) || n.includes(a);
-  });
-  if (cands.length === 1) return cands[0];
-  if (cands.length > 1) {
-    return cands.sort((a, b) => Math.abs(normName(a.name).length - n.length) - Math.abs(normName(b.name).length - n.length))[0];
-  }
-  // dernier recours : similarité bigrammes (« Nott'm Forest » ↔ « Nottingham Forest »)
-  let best = null, bestScore = 0;
-  teams.forEach(t => {
-    const sc = similarity(n, normName(t.name));
-    if (sc > bestScore) { bestScore = sc; best = t; }
-  });
-  return bestScore >= 0.6 ? best : null;
+/* ----------------------- données & championnats ----------------------- */
+function leagueInfo(slug) {
+  const meta = LEAGUES.find(l => l.slug === slug) || { slug, name: slug, country: '' };
+  const raw = (state.data && state.data.leagues && state.data.leagues[slug]) || {};
+  return { ...meta, name: raw.name || meta.name };
 }
 
-/* ----------------------- rangs & tiers ----------------------- */
+function leagueTeams(slug) {
+  return state.data ? state.data.teams.filter(t => t.league === slug) : [];
+}
+
+function leaguesWithData() {
+  return LEAGUES.filter(l => leagueTeams(l.slug).length >= 4);
+}
+
+const statCache = new Map();
+/* μ = buts marqués ÷ matchs joués (par équipe-match), calculé sur le championnat. */
+function leagueStats(slug) {
+  if (statCache.has(slug)) return statCache.get(slug);
+  const teams = leagueTeams(slug);
+  const mp = teams.reduce((s, t) => s + t.mp, 0);
+  const gf = teams.reduce((s, t) => s + t.gf, 0);
+  const ga = teams.reduce((s, t) => s + t.ga, 0);
+  const cs = teams.reduce((s, t) => s + (t.cs || 0), 0);
+  const res = (teams.length && mp && gf === ga)
+    ? { n: teams.length, matches: mp / 2, mu: gf / mp, csPerMatch: cs / (mp / 2) }
+    : null;
+  statCache.set(slug, res);
+  return res;
+}
+
 function statLine(team, mode, side) {
   if (!team) return null;
   if (mode === 'global') return { mp: team.mp, gf: team.gf, ga: team.ga };
@@ -552,13 +582,16 @@ function statLine(team, mode, side) {
   return { mp: s.mp, gf: s.gf, ga: s.ga };
 }
 
+/* ----------------------- rangs & tiers (par championnat) ----------------------- */
 const rankCache = new Map();
 
-function ranksFor(mode, side) {
-  const key = mode + '|' + (mode === 'global' ? 'x' : side);
+/* Tiers proportionnels : 50 % / 30 % / 20 % des clubs du championnat.
+   PL (20) → 10 / 6 / 4 ; 18 clubs → 9 / 5 / 4 ; 12 clubs → 6 / 4 / 2. */
+function ranksFor(slug, mode, side) {
+  const key = slug + '|' + mode + '|' + (mode === 'global' ? 'x' : side);
   if (rankCache.has(key)) return rankCache.get(key);
 
-  const rows = (state.data ? state.data.teams : [])
+  const rows = leagueTeams(slug)
     .map(t => ({ t, s: statLine(t, mode, side) }))
     .filter(r => r.s && r.s.mp > 0);
 
@@ -566,25 +599,23 @@ function ranksFor(mode, side) {
     (b.s.gf / b.s.mp) - (a.s.gf / a.s.mp) || (b.t.pts - a.t.pts));
   const def = rows.slice().sort((a, b) =>
     (a.s.ga / a.s.mp) - (b.s.ga / b.s.mp) || (b.t.pts - a.t.pts));
-
   const offRank = new Map(), defRank = new Map();
-  off.forEach((r, i) => offRank.set(r.t.id, i + 1));
-  def.forEach((r, i) => defRank.set(r.t.id, i + 1));
+  off.forEach((r, i) => offRank.set(r.t.key, i + 1));
+  def.forEach((r, i) => defRank.set(r.t.key, i + 1));
 
   let gf = 0, ga = 0, mp = 0;
   rows.forEach(r => { gf += r.s.gf; ga += r.s.ga; mp += r.s.mp; });
-  // (GF + GA) / Σmp = buts marqués + encaissés par "équipe-match" = buts par match,
-  // que l'on soit sur le tableau global (20 clubs) ou sur un split (10 matchs à domicile).
-  const avg = mp > 0 ? (gf + ga) / mp : null;
-
-  const res = { offRank, defRank, avg, rows };
+  const n = rows.length;
+  const cut1 = Math.round(n * 0.5);
+  const cut2 = cut1 + Math.round(n * 0.3);
+  const res = { offRank, defRank, avg: mp > 0 ? (gf + ga) / mp : null, n, cut1, cut2 };
   rankCache.set(key, res);
   return res;
 }
 
-function tierOf(rank, kind) {
+function tierOf(rank, kind, r) {
   if (!rank) return { rank: null, tier: 0, pts: 0 };
-  const tier = rank <= 10 ? 1 : rank <= 16 ? 2 : 3;
+  const tier = rank <= r.cut1 ? 1 : rank <= r.cut2 ? 2 : 3;
   let pts;
   if (kind === 'off') pts = tier === 1 ? 1 : tier === 2 ? 0 : -1;
   else pts = tier === 1 ? -1 : tier === 2 ? 0 : 1;
@@ -600,7 +631,7 @@ function defRate(team, mode, side) {
   return l && l.mp ? l.ga / l.mp : null;
 }
 
-/* ----------------------- analyse ----------------------- */
+/* ----------------------- Over/Under : analyse ----------------------- */
 function verdictOf(score) {
   if (score >= 2) return { cls: 'v-red', label: 'OVER 2.5 FORT', advice: 'Value OVER — 2 unités', key: 'over2' };
   if (score === 1) return { cls: 'v-orange', label: 'OVER 2.5 LÉGER', advice: 'OVER léger — 1 unité max', key: 'over1' };
@@ -613,18 +644,17 @@ function analyse() {
   if (!state.data) return null;
   const H = teamByKey(state.dom);
   const A = teamByKey(state.ext);
-  if (!H || !A) return null;
-  if (H.id === A.id) return null;
+  if (!H || !A || H.key === A.key || H.league !== A.league) return null;
 
+  const slug = H.league;
   const mode = state.mode;
   const rMode = mode === 'global' ? 'global' : 'split';
 
   const build = (team, side, kind, label) => {
-    const r = ranksFor(rMode, side);
-    const rank = (kind === 'off' ? r.offRank : r.defRank).get(team.id) || null;
+    const r = ranksFor(slug, rMode, side);
+    const rank = (kind === 'off' ? r.offRank : r.defRank).get(team.key) || null;
     const value = kind === 'off' ? offRate(team, mode, side) : defRate(team, mode, side);
-    const tier = tierOf(rank, kind);
-    return { team, side, kind, label, value, rank, tier };
+    return { team, side, kind, label, value, rank, tier: tierOf(rank, kind, r) };
   };
 
   const comps = [
@@ -641,11 +671,22 @@ function analyse() {
     ? ((bmH.gf / bmH.mp + bmA.ga / bmA.mp) + (bmA.gf / bmA.mp + bmH.ga / bmH.mp)) / 2
     : null;
 
-  const verdict = verdictOf(score);
-  return { H, A, comps, score, proj, verdict, mode };
+  return {
+    H, A, slug, comps, score, proj, mode,
+    verdict: verdictOf(score),
+    avg: ranksFor(slug, rMode, 'home').avg
+  };
 }
 
-/* probabilité Poisson P(total > ligne) */
+/* ----------------------- Poisson, 1X2, Kelly ----------------------- */
+function poissonPmf(lambda, max) {
+  const m = max || 30;
+  const p = [Math.exp(-lambda)];
+  for (let k = 1; k <= m; k++) p.push(p[k - 1] * lambda / k);
+  return p;
+}
+
+/* P(total > ligne) pour une ligne demi-entière */
 function poissonOver(lambda, line) {
   if (!isFinite(lambda) || lambda <= 0) return null;
   const k = Math.floor(line);
@@ -654,11 +695,60 @@ function poissonOver(lambda, line) {
   return Math.max(0, Math.min(1, 1 - cdf));
 }
 
+/* Deux lois de Poisson indépendantes → 1 / X / 2 */
+function poisson1x2(lh, la) {
+  const ph = poissonPmf(lh), pa = poissonPmf(la);
+  let p1 = 0, px = 0, p2 = 0;
+  for (let i = 0; i < ph.length; i++) {
+    for (let j = 0; j < pa.length; j++) {
+      const w = ph[i] * pa[j];
+      if (i > j) p1 += w;
+      else if (i === j) px += w;
+      else p2 += w;
+    }
+  }
+  return { p1, px, p2, p1x: p1 + px, px2: p2 + px, lh, la };
+}
+
 function kelly(p, odds, fraction) {
   if (!isFinite(p) || !isFinite(odds) || odds <= 1) return null;
   const b = odds - 1;
   const f = (p * odds - 1) / b;
   return f > 0 ? Math.min(f * (fraction || 1), 0.25) : 0;
+}
+
+function teamEquilibre(t, mu) {
+  const bm = t.gf / t.mp, be = t.ga / t.mp;
+  const rAtt = (bm - mu) / mu;
+  const rDef = (mu - be) / mu;
+  return { bm, be, rAtt, rDef, balance: Math.min(rAtt, rDef) };
+}
+
+/* Règle 1X2 : équipe la plus équilibrée → 1X (si elle reçoit) ou X2 (si elle se déplace).
+   Intensités Poisson : λ_dom = (BM_dom + BE_ext)/2 ; λ_ext = (BM_ext + BE_dom)/2 (référence globale). */
+function x12Analysis() {
+  if (!state.data) return null;
+  const H = teamByKey(state.dom), A = teamByKey(state.ext);
+  if (!H || !A || H.key === A.key || H.league !== A.league) return null;
+  const lg = leagueStats(H.league);
+  if (!lg) return null;
+  const mu = lg.mu;
+  const ph = teamEquilibre(H, mu), pa = teamEquilibre(A, mu);
+  const balDiff = ph.balance - pa.balance;
+  const pickSide = Math.abs(balDiff) < SEUIL_EQUILIBRE ? null : (balDiff > 0 ? 'home' : 'away');
+  const pick = pickSide === 'home' ? '1X' : pickSide === 'away' ? 'X2' : null;
+  const lamH = (ph.bm + pa.be) / 2;
+  const lamA = (pa.bm + ph.be) / 2;
+  const P = poisson1x2(lamH, lamA);
+  const pDC = pick === '1X' ? P.p1x : pick === 'X2' ? P.px2 : null;
+
+  let split = null;
+  if (H.home && H.home.mp && A.away && A.away.mp) {
+    const sH = (H.home.gf / H.home.mp + A.away.ga / A.away.mp) / 2;
+    const sA = (A.away.gf / A.away.mp + H.home.ga / H.home.mp) / 2;
+    split = poisson1x2(sH, sA);
+  }
+  return { H, A, lg, mu, ph, pa, balDiff, pickSide, pick, lamH, lamA, P, pDC, split };
 }
 
 /* ----------------------- rendu : onglets ----------------------- */
@@ -678,27 +768,22 @@ function showTab(tab) {
 function renderTiers() {
   const body = $('#tiersBody');
   if (!state.data) { body.innerHTML = '<tr><td colspan="9" class="empty">Chargement…</td></tr>'; return; }
-
+  const slug = state.league;
   const mode = state.tiersMode;
   const modeKey = mode === 'global' ? 'global' : 'split';
-  const r = ranksFor(modeKey, mode === 'global' ? 'home' : mode);
+  const r = ranksFor(slug, modeKey, mode === 'global' ? 'home' : mode);
 
-  const rows = state.data.teams.map(t => {
+  const rows = leagueTeams(slug).map(t => {
     const line = statLine(t, mode, mode === 'home' ? 'home' : 'away');
-    const isGlobal = mode === 'global';
     return {
       t,
-      mp: line ? line.mp : 0,
       bm: line && line.mp ? line.gf / line.mp : null,
       be: line && line.mp ? line.ga / line.mp : null,
-      off: tierOf(r.offRank.get(t.id), 'off'),
-      def: tierOf(r.defRank.get(t.id), 'def'),
-      pos: t.pos || 0
+      off: tierOf(r.offRank.get(t.key), 'off', r),
+      def: tierOf(r.defRank.get(t.key), 'def', r)
     };
   });
-
-  // tri par mérite offensif du mode courant
-  rows.sort((a, b) => (r.offRank.get(a.t.id) || 99) - (r.offRank.get(b.t.id) || 99));
+  rows.sort((a, b) => (r.offRank.get(a.t.key) || 99) - (r.offRank.get(b.t.key) || 99));
 
   body.innerHTML = rows.map((row, i) => {
     const offCls = row.off.pts > 0 ? 't-pos' : row.off.pts < 0 ? 't-neg' : 't-zero';
@@ -706,7 +791,7 @@ function renderTiers() {
     return '<tr>' +
       '<td><span class="pos">' + (i + 1) + '</span></td>' +
       '<td><div class="club">' + esc(row.t.name) + '</div></td>' +
-      '<td>' + row.mp + '</td>' +
+      '<td>' + (row.t.mp) + '</td>' +
       '<td><b>' + fmt2(row.bm) + '</b></td>' +
       '<td class="rk">' + (row.off.rank || '—') + '</td>' +
       '<td><span class="tbadge ' + offCls + '">' + sgn(row.off.pts) + '</span></td>' +
@@ -716,55 +801,83 @@ function renderTiers() {
       '</tr>';
   }).join('');
 
-  const avg = r.avg;
-  $('#avgTag').textContent = 'Moyenne ligue : ' + fmt2(avg) + ' buts/match';
-}
-
-function esc(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  const info = leagueInfo(slug);
+  $('#tiersSub').textContent = r.n + ' clubs · tiers ' + r.cut1 + ' / ' + (r.cut2 - r.cut1) + ' / ' + (r.n - r.cut2) +
+    ' (50 / 30 / 20 %) · ' + info.name;
+  $('#avgTag').textContent = 'Moyenne ligue : ' + fmt2(r.avg) + ' buts/match';
 }
 
 /* ----------------------- rendu : sélecteurs ----------------------- */
-function fillSelects() {
-  if (!state.data) return;
-  const teams = state.data.teams.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-  const opts = teams.map(t => '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>').join('');
-  const dom = $('#selDom'), ext = $('#selExt');
-  dom.innerHTML = '<option value="">— Choisir —</option>' + opts;
-  ext.innerHTML = '<option value="">— Choisir —</option>' + opts;
-
-  // La sélection vient peut-être d'un instantané plus ancien : on la re-résout par le nom.
-  const ids = new Set(teams.map(t => t.id));
-  if (state.dom && !ids.has(state.dom)) { const r = teamByKey(state.dom); state.dom = r ? r.id : ''; }
-  if (state.ext && !ids.has(state.ext)) { const r = teamByKey(state.ext); state.ext = r ? r.id : ''; }
-
-  const fx = (state.data.fixtures || [])[0];
-  const fxHome = fx ? teamByKey(fx.home) : null;
-  const fxAway = fx ? teamByKey(fx.away) : null;
-  if (!state.dom) state.dom = (fxHome || teamByKey('arsenal') || teams[0]).id;
-  if (!state.ext) {
-    const other = fxAway && fxAway.id !== state.dom ? fxAway : teams.find(t => t.id !== state.dom);
-    state.ext = other ? other.id : '';
-  }
-  dom.value = state.dom || '';
-  ext.value = state.ext || '';
+function fillLeagueSelect() {
+  const sel = $('#leagueSel');
+  if (!sel) return;
+  const list = leaguesWithData();
+  if (!list.length) return;
+  sel.innerHTML = list.map((l, i) =>
+    '<option value="' + esc(l.slug) + '">' + (i + 1) + '. ' + esc(leagueInfo(l.slug).name) + ' — ' + esc(l.country) + '</option>'
+  ).join('');
+  sel.value = state.league;
 }
 
-/* ----------------------- rendu : analyse ----------------------- */
+function fillSelects() {
+  if (!state.data) return;
+  const teams = leagueTeams(state.league).slice().sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  const opts = teams.map(t => '<option value="' + esc(t.key) + '">' + esc(t.name) + '</option>').join('');
+  $('#selDom').innerHTML = '<option value="">— Choisir —</option>' + opts;
+  $('#selExt').innerHTML = '<option value="">— Choisir —</option>' + opts;
+
+  // anciennes préférences (clé "id" seule) → clé "slug/id"
+  const fixKey = k => {
+    if (!k) return '';
+    if (teams.some(t => t.key === k)) return k;
+    const t = teams.find(t => t.id === k);
+    return t ? t.key : '';
+  };
+  state.dom = fixKey(state.dom);
+  state.ext = fixKey(state.ext);
+
+  const fx = ((state.data.fixtures) || []).filter(f => f.league === state.league)[0];
+  const fxHome = fx ? teamOfFixture(fx, 'home') : null;
+  const fxAway = fx ? teamOfFixture(fx, 'away') : null;
+  if (!state.dom) state.dom = (fxHome || teams[0] || {}).key || '';
+  if (!state.ext) {
+    const other = fxAway && fxAway.key !== state.dom ? fxAway : teams.find(t => t.key !== state.dom);
+    state.ext = other ? other.key : '';
+  }
+  $('#selDom').value = state.dom;
+  $('#selExt').value = state.ext;
+}
+
+function selectLeague(slug) {
+  state.league = slug;
+  state.dom = '';
+  state.ext = '';
+  fillSelects();
+  renderTiers();
+  renderFixtures();
+  renderAnalysis();
+  savePrefs();
+}
+
+/* ----------------------- rendu : analyse Over/Under ----------------------- */
 function renderAnalysis() {
+  renderOU();
+  renderX12();
+}
+
+function renderOU() {
   const box = $('#compBox');
   const a = analyse();
 
   if (!a) {
     box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">En attente</div>' +
-      '<div class="meta">Choisissez une équipe à domicile et une à l\'extérieur (différentes).</div></div>';
+      '<div class="meta">Choisissez deux équipes du même championnat (différentes).</div></div>';
     $('#needle').style.left = '50%';
     $('#verdictBox').className = 'verdict v-yellow';
     $('#verdictLabel').textContent = 'NEUTRE';
     $('#verdictAdvice').textContent = 'Sélection incomplète';
     $('#verdictScore').textContent = '0';
+    $('#verdictSub').textContent = leagueInfo(state.league).name;
     $('#projBox').innerHTML = '';
     $('#betMetrics').innerHTML = '';
     return;
@@ -785,26 +898,22 @@ function renderAnalysis() {
       '</div>';
   }).join('');
 
-  // jauge : -4 → 0 %, +4 → 100 %
-  const pct = ((a.score + 4) / 8) * 100;
-  $('#needle').style.left = pct + '%';
+  const pctPos = ((a.score + 4) / 8) * 100;
+  $('#needle').style.left = pctPos + '%';
   $('#verdictBox').className = 'verdict ' + a.verdict.cls;
   $('#verdictLabel').textContent = a.verdict.label;
   $('#verdictAdvice').textContent = a.verdict.advice + ' · ' + (a.mode === 'global' ? 'mode global' : 'split Dom/Ext');
   $('#verdictScore').textContent = sgn(a.score);
+  $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name + ' · ' + leagueInfo(a.slug).name;
 
-  const avg = ranksFor(a.mode === 'global' ? 'global' : 'split', 'home').avg;
-  $('#verdictSub').textContent = a.H.name + ' — ' + a.A.name + ' · ' +
-    (a.mode === 'global' ? 'moyennes globales' : 'splits Domicile/Extérieur');
-
-  const staleSplits = state.data.teams.some(t => t.home && t.away && (t.home.mp + t.away.mp) !== t.mp);
+  const staleSplits = leagueTeams(a.slug).some(t => t.home && t.away && (t.home.mp + t.away.mp) !== t.mp);
   const staleWarn = (a.mode === 'split' && staleSplits)
     ? '<div class="kv" style="color:#ffd08a"><span>⚠️ Splits Dom/Ext en retard</span><span>mode Global conseillé</span></div>'
     : '';
 
   $('#projBox').innerHTML = staleWarn +
     '<div class="kv"><span>Projection de buts</span><span>' + fmt2(a.proj) + '</span></div>' +
-    '<div class="kv"><span>Moyenne ligue (ce mode)</span><span>' + fmt2(avg) + '</span></div>' +
+    '<div class="kv"><span>Moyenne ligue (ce mode)</span><span>' + fmt2(a.avg) + '</span></div>' +
     '<div class="kv"><span>Ligne de référence</span><span>' + fmt2(state.line) + '</span></div>';
 
   renderBetMetrics(a);
@@ -826,9 +935,9 @@ function renderBetMetrics(a) {
     '<div class="metric"><div class="k">Écart vs ligne</div><div class="v" style="color:' +
       (diff >= 0 ? '#7fe0a2' : '#9cc4ff') + '">' + (diff >= 0 ? '+' : '') + fmt2(diff) + '</div></div>' +
     '<div class="metric"><div class="k">P(' + (over ? 'OVER' : 'UNDER') + ') modèle</div><div class="v">' +
-      (pSide != null ? nf1.format(pSide * 100) + ' %' : '—') + '</div></div>' +
+      (pSide != null ? pct(pSide) : '—') + '</div></div>' +
     '<div class="metric"><div class="k">P implicite (' + fmt2(state.odds) + ')</div><div class="v">' +
-      (implied != null ? nf1.format(implied * 100) + ' %' : '—') + '</div></div>' +
+      (implied != null ? pct(implied) : '—') + '</div></div>' +
     '<div class="metric"><div class="k">Valeur (edge)</div><div class="v" style="color:' +
       (edge != null && edge > 0 ? '#7fe0a2' : '#ffb4b4') + '">' + fmtPct(edge) + '</div></div>' +
     '<div class="metric" style="grid-column:1/-1"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
@@ -846,30 +955,120 @@ function betReading(a) {
   }
   const pOver = poissonOver(a.proj, state.line);
   const probs = pOver == null ? '' :
-    ' Modèle Poisson : ' + nf1.format(pOver * 100) + ' % OVER / ' + nf1.format((1 - pOver) * 100) + ' % UNDER.';
+    ' Modèle Poisson : ' + pct(pOver) + ' OVER / ' + pct(1 - pOver) + ' UNDER.';
   return pick + ' ' + fmt2(state.line) + ' : projection ' + fmt2(a.proj) + ' buts (' +
     (diff >= 0 ? '+' : '−') + fmt2(Math.abs(diff)) + ' vs ligne).' + probs;
 }
 
+/* ----------------------- rendu : analyse 1X2 ----------------------- */
+function renderX12() {
+  const box = $('#x12Box');
+  const mb = $('#x12Metrics');
+  const x = x12Analysis();
+
+  if (!x) {
+    box.innerHTML = '<div class="cbox" style="grid-column:1/-1"><div class="lbl">En attente</div>' +
+      '<div class="meta">Choisissez deux équipes du même championnat ci-dessus.</div></div>';
+    mb.innerHTML = '';
+    return;
+  }
+
+  const pickBadge = x.pick
+    ? '<span class="badge-x12">' + x.pick + '</span>'
+    : '<span class="badge-league">No Bet</span>';
+  const who = x.pickSide === 'home' ? x.H.name : x.pickSide === 'away' ? x.A.name : '—';
+  const bar = '<div class="pbar">' +
+    '<i class="p1" style="width:' + (x.P.p1 * 100).toFixed(2) + '%"></i>' +
+    '<i class="px" style="width:' + (x.P.px * 100).toFixed(2) + '%"></i>' +
+    '<i class="p2" style="width:' + (x.P.p2 * 100).toFixed(2) + '%"></i></div>';
+  const legend = '<div class="plegend">' +
+    '<span>■ 1 ' + pct(x.P.p1) + '</span><span>■ X ' + pct(x.P.px) + '</span><span>■ 2 ' + pct(x.P.p2) + '</span></div>';
+  const split = x.split
+    ? '<div class="kv"><span>Contrôle split Dom/Ext</span><span>1 ' + pct(x.split.p1) + ' · X ' + pct(x.split.px) + ' · 2 ' + pct(x.split.p2) + '</span></div>'
+    : '';
+
+  box.innerHTML =
+    '<div class="kv"><span>Équilibre ' + esc(x.H.name) + ' (dom.)</span><span>' + fmtPct(x.ph.balance) + '</span></div>' +
+    '<div class="kv"><span>Équilibre ' + esc(x.A.name) + ' (ext.)</span><span>' + fmtPct(x.pa.balance) + '</span></div>' +
+    '<div class="kv"><span>Écart d\'équilibre (seuil 0,03)</span><span>' + fmt2(Math.abs(x.balDiff)) + '</span></div>' +
+    '<div class="kv"><span>Choix équilibre</span><span>' + pickBadge + ' ' + esc(who) + '</span></div>' +
+    '<div class="kv"><span>λ dom. / λ ext.</span><span>' + fmt2(x.lamH) + ' / ' + fmt2(x.lamA) + '</span></div>' +
+    bar + legend +
+    '<div class="kv"><span>P(1X) · P(X2)</span><span>' + pct(x.P.p1x) + ' · ' + pct(x.P.px2) + '</span></div>' +
+    split;
+
+  const cell = (k, v, full, color) =>
+    '<div class="metric"' + (full ? ' style="grid-column:1/-1"' : '') + '><div class="k">' + k + '</div><div class="v"' +
+    (color ? ' style="color:' + color + '"' : '') + '>' + v + '</div></div>';
+
+  if (!x.pick || x.pDC == null) {
+    mb.innerHTML =
+      cell('Cotes justes 1 · X · 2', fmt2(1 / x.P.p1) + ' · ' + fmt2(1 / x.P.px) + ' · ' + fmt2(1 / x.P.p2), true) +
+      '<div class="metric" style="grid-column:1/-1"><div class="k">Pas de pari 1X2</div><div style="font-size:12px;color:#b8c6d6;margin-top:2px">' +
+      'Écart d\'équilibre inférieur à 0,03 : aucune équipe nettement plus équilibrée (No Bet). Probabilités Poisson indicatives.</div></div>';
+    return;
+  }
+
+  const odds = Number(state.oddsDC);
+  const edge = odds > 1 ? x.pDC * odds - 1 : null;
+  const k = kelly(x.pDC, odds, 0.25);
+  mb.innerHTML =
+    cell('P(' + x.pick + ') modèle', pct(x.pDC)) +
+    cell('Cote juste ' + x.pick, fmt2(1 / x.pDC)) +
+    cell('P implicite (' + fmt2(odds) + ')', odds > 1 ? pct(1 / odds) : '—') +
+    cell('Valeur (edge)', fmtPct(edge), false, edge != null && edge > 0 ? '#7fe0a2' : '#ffb4b4') +
+    cell('Cotes justes 1 · X · 2', fmt2(1 / x.P.p1) + ' · ' + fmt2(1 / x.P.px) + ' · ' + fmt2(1 / x.P.p2), true) +
+    cell('Mise conseillée (Kelly ¼)', k != null ? nf2.format(k * state.stakeX12) + ' € sur ' + fmt2(state.stakeX12) + ' €' : '—', true) +
+    '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div style="font-size:12px;color:#b8c6d6;margin-top:2px">' +
+    esc(x.pick + ' : ' + who + ' est l\'équipe la plus équilibrée de ' + leagueInfo(x.H.league).name + '. ' +
+      'Poisson : P(' + x.pick + ') = ' + pct(x.pDC) + ' ; λ total ' + fmt2(x.lamH + x.lamA) + ' buts.') +
+    '</div></div>';
+}
+
 /* ----------------------- rendu : fixtures ----------------------- */
+function teamOfFixture(f, side) {
+  const id = f[side + 'Id'];
+  const direct = leagueTeams(f.league).find(t => t.id === id);
+  return direct || findTeam(f.league, f[side]);
+}
+
+function findTeam(slug, name) {
+  const teams = leagueTeams(slug);
+  const n = normName(name);
+  if (!n) return null;
+  const exact = teams.find(t => normName(t.name) === n || normName(t.short || '') === n);
+  if (exact) return exact;
+  const cands = teams.filter(t => {
+    const a = normName(t.name);
+    return a.startsWith(n) || n.startsWith(a) || a.includes(n) || n.includes(a);
+  });
+  if (cands.length === 1) return cands[0];
+  let best = null, bestScore = 0;
+  teams.forEach(t => {
+    const sc = similarity(n, normName(t.name));
+    if (sc > bestScore) { bestScore = sc; best = t; }
+  });
+  return bestScore >= 0.6 ? best : null;
+}
+
 function renderFixtures() {
   const box = $('#fixtures');
-  const fx = (state.data && state.data.fixtures) || [];
+  const fx = ((state.data && state.data.fixtures) || []).filter(f => f.league === state.league);
+  $('#fxSub').textContent = leagueInfo(state.league).name + ' · ' +
+    (fx.length ? fx.length + ' match(s) à venir · 1 tap = match chargé' : 'aucun match à venir dans l\'instantané');
   if (!fx.length) { box.innerHTML = '<div class="empty">Aucun match à venir dans l\'instantané.</div>'; return; }
 
-  const round = fx[0].round || '';
-  $('#fxSub').textContent = round ? round + ' · 1 tap = match chargé' : '1 tap = match chargé';
-
-  box.innerHTML = fx.map(f => {
+  box.innerHTML = fx.map((f, i) => {
     const d = f.date ? f.date.slice(8, 10) + '/' + f.date.slice(5, 7) : '';
-    const H = teamByKey(f.home), A = teamByKey(f.away);
-    const ok = H && A;
+    const H = teamOfFixture(f, 'home'), A = teamOfFixture(f, 'away');
+    const ok = H && A && H.key !== A.key;
     return '<div class="fx">' +
       '<div class="when">' + esc(d) + '<br>' + esc(f.time || '') + '</div>' +
-      '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) + '</div>' +
+      '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) +
+      (f.round ? ' <span>· ' + esc(f.round) + '</span>' : '') + '</div>' +
       (ok
-        ? '<button class="chip" data-fx="split" data-h="' + esc(H.id) + '" data-a="' + esc(A.id) + '">Split</button>' +
-          '<button class="chip alt" data-fx="global" data-h="' + esc(H.id) + '" data-a="' + esc(A.id) + '">Global</button>'
+        ? '<button class="chip" data-fx="split" data-h="' + esc(H.key) + '" data-a="' + esc(A.key) + '">Split</button>' +
+          '<button class="chip alt" data-fx="global" data-h="' + esc(H.key) + '" data-a="' + esc(A.key) + '">Global</button>'
         : '<span class="fine">—</span>') +
       '</div>';
   }).join('');
@@ -897,11 +1096,9 @@ function loadJournal() {
   try { state.journal = JSON.parse(localStorage.getItem(LS.journal) || '[]') || []; }
   catch (e) { state.journal = []; }
 }
-
 function saveJournal() {
   try { localStorage.setItem(LS.journal, JSON.stringify(state.journal)); } catch (e) {}
 }
-
 function betProfit(b) {
   const stake = Number(b.stake) || 0;
   if (b.result === 'won') return stake * ((Number(b.odds) || 0) - 1);
@@ -922,14 +1119,14 @@ function renderJournal() {
 
   $('#journalStats').innerHTML =
     '<div class="metric"><div class="k">Paris</div><div class="v">' + state.journal.length + '</div></div>' +
-    '<div class="metric"><div class="k">Winrate</div><div class="v">' + (winrate != null ? nf1.format(winrate * 100) + ' %' : '—') + '</div></div>' +
+    '<div class="metric"><div class="k">Winrate</div><div class="v">' + (winrate != null ? pct(winrate) : '—') + '</div></div>' +
     '<div class="metric"><div class="k">Profit</div><div class="v" style="color:' + (profit >= 0 ? '#7fe0a2' : '#ffb4b4') + '">' +
       (profit >= 0 ? '+' : '') + nf2.format(profit) + ' €</div></div>' +
     '<div class="metric"><div class="k">ROI</div><div class="v" style="color:' + (roi != null && roi >= 0 ? '#7fe0a2' : '#ffb4b4') + '">' +
       fmtPct(roi) + '</div></div>';
 
   if (!bets.length) {
-    list.innerHTML = '<div class="empty">Aucun pari.<br>Analysez un match puis touchez « Enregistrer au Journal_Paris ».</div>';
+    list.innerHTML = '<div class="empty">Aucun pari.<br>Analysez un match puis touchez « Enregistrer ».</div>';
     return;
   }
 
@@ -937,18 +1134,21 @@ function renderJournal() {
     const badge = b.result === 'won' ? 'b-won' : b.result === 'lost' ? 'b-lost' : b.result === 'push' ? 'b-push' : 'b-pend';
     const label = b.result === 'won' ? 'GAGNÉ' : b.result === 'lost' ? 'PERDU' : b.result === 'push' ? 'PUSH' : 'EN ATTENTE';
     const p = betProfit(b);
+    const isX = b.type === '1X2';
+    const line = isX
+      ? '<span><b>' + esc(b.pick) + '</b> 1X2</span><span>Cote ' + fmt2(b.odds) + '</span>'
+      : '<span><b>' + esc(b.pick) + '</b> ' + fmt2(b.line) + '</span>' +
+        '<span>Score <b>' + sgn(b.score) + '</b></span>' +
+        '<span>Proj. <b>' + fmt2(b.projection) + '</b></span>' +
+        '<span>Cote ' + fmt2(b.odds) + '</span>';
     return '<div class="bet" data-id="' + b.id + '">' +
       '<div class="top">' +
         '<div class="who">' + esc(b.dom) + ' vs ' + esc(b.ext) + '</div>' +
         '<span class="badge ' + badge + '">' + label + '</span>' +
       '</div>' +
-      '<div class="l2">' +
-        '<span><b>' + esc(b.pick) + '</b> ' + fmt2(b.line) + '</span>' +
-        '<span>Score <b>' + sgn(b.score) + '</b></span>' +
-        '<span>Proj. <b>' + fmt2(b.projection) + '</b></span>' +
-        '<span>Cote ' + fmt2(b.odds) + '</span>' +
+      '<div class="l2">' + line +
         '<span>Mise ' + nf2.format(Number(b.stake) || 0) + ' €</span>' +
-        '<span>' + (b.mode === 'global' ? 'Global' : 'Split') + '</span>' +
+        '<span>' + esc(b.leagueName || '') + '</span>' +
         '<span>' + esc((b.date || '').slice(0, 10)) + '</span>' +
       '</div>' +
       '<div class="l2" style="margin-top:3px"><span>' + esc(b.verdict) + '</span>' +
@@ -984,10 +1184,13 @@ function renderJournal() {
 /* ----------------------- actions ----------------------- */
 function saveBet() {
   const a = analyse();
-  if (!a) { toast('Sélectionnez deux équipes différentes', true); return; }
-  const bet = {
+  if (!a) { toast('Sélectionnez deux équipes du même championnat', true); return; }
+  state.journal.push({
     id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
+    type: 'OU',
     date: new Date().toISOString(),
+    league: a.slug,
+    leagueName: leagueInfo(a.slug).name,
     dom: a.H.name,
     ext: a.A.name,
     mode: a.mode,
@@ -999,11 +1202,37 @@ function saveBet() {
     odds: Number(state.odds),
     stake: Number(state.stake),
     result: 'pending'
-  };
-  state.journal.push(bet);
+  });
   saveJournal();
   renderJournal();
-  toast('Pari enregistré dans le Journal ✓');
+  toast('Pari Over/Under enregistré ✓');
+}
+
+function saveBetX12() {
+  const x = x12Analysis();
+  if (!x) { toast('Sélectionnez deux équipes du même championnat', true); return; }
+  if (!x.pick) { toast('Pas de pari 1X2 : équilibre trop proche (No Bet)', true); return; }
+  state.journal.push({
+    id: 'x' + Date.now() + Math.random().toString(36).slice(2, 6),
+    type: '1X2',
+    date: new Date().toISOString(),
+    league: x.H.league,
+    leagueName: leagueInfo(x.H.league).name,
+    dom: x.H.name,
+    ext: x.A.name,
+    mode: 'global',
+    score: null,
+    verdict: '1X2 · équilibre + Poisson · P ' + pct(x.pDC),
+    pick: x.pick,
+    projection: x.lamH + x.lamA,
+    line: null,
+    odds: Number(state.oddsDC),
+    stake: Number(state.stakeX12),
+    result: 'pending'
+  });
+  saveJournal();
+  renderJournal();
+  toast('Pari 1X2 enregistré ✓');
 }
 
 function download(name, text, type) {
@@ -1017,24 +1246,25 @@ function download(name, text, type) {
 
 function exportCsv() {
   if (!state.journal.length) { toast('Journal vide', true); return; }
-  const head = ['Date', 'Domicile', 'Exterieur', 'Mode', 'Score', 'Verdict', 'Pari', 'Ligne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
+  const head = ['Date', 'Type', 'Championnat', 'Domicile', 'Exterieur', 'Mode', 'Score', 'Verdict', 'Pari', 'Ligne', 'Projection', 'Cote', 'Mise', 'Resultat', 'Profit'];
   const rows = state.journal.map(b => [
-    (b.date || '').slice(0, 19).replace('T', ' '), b.dom, b.ext,
-    b.mode === 'global' ? 'Global' : 'Split', b.score, b.verdict, b.pick,
-    String(b.line).replace('.', ','), String(fmt2(b.projection)).replace('.', ','),
+    (b.date || '').slice(0, 19).replace('T', ' '), b.type || 'OU', b.leagueName || '', b.dom, b.ext,
+    b.mode === 'global' ? 'Global' : 'Split', b.score == null ? '' : b.score, b.verdict, b.pick,
+    b.line == null ? '' : String(b.line).replace('.', ','),
+    b.projection == null ? '' : String(fmt2(b.projection)).replace('.', ','),
     String(b.odds).replace('.', ','), String(b.stake).replace('.', ','),
     b.result, String(nf2.format(betProfit(b))).replace('.', ',')
   ]);
   const csv = [head, ...rows]
     .map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(';'))
     .join('\r\n');
-  download('journal_paris_pl_2026-27.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
+  download('journal_paris_eu15_2026-27.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
   toast('CSV exporté');
 }
 
 function exportJson() {
   if (!state.journal.length) { toast('Journal vide', true); return; }
-  download('journal_paris_pl_2026-27.json', JSON.stringify(state.journal, null, 2), 'application/json');
+  download('journal_paris_eu15_2026-27.json', JSON.stringify(state.journal, null, 2), 'application/json');
   toast('JSON exporté');
 }
 
@@ -1042,9 +1272,10 @@ function exportJson() {
 function savePrefs() {
   try {
     localStorage.setItem(LS.prefs, JSON.stringify({
-      mode: state.mode, tiersMode: state.tiersMode, tab: state.tab,
+      league: state.league, mode: state.mode, tiersMode: state.tiersMode, tab: state.tab,
       dom: state.dom, ext: state.ext,
-      line: state.line, odds: state.odds, stake: state.stake
+      line: state.line, odds: state.odds, stake: state.stake,
+      oddsDC: state.oddsDC, stakeX12: state.stakeX12
     }));
   } catch (e) {}
 }
@@ -1052,6 +1283,7 @@ function savePrefs() {
 function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(LS.prefs) || '{}') || {};
+    if (p.league) state.league = p.league;
     if (p.mode) state.mode = p.mode;
     if (p.tiersMode) state.tiersMode = p.tiersMode;
     if (p.tab && p.tab !== 'install') state.tab = p.tab;
@@ -1060,6 +1292,8 @@ function loadPrefs() {
     if (p.line) state.line = Number(p.line);
     if (p.odds) state.odds = Number(p.odds);
     if (p.stake) state.stake = Number(p.stake);
+    if (p.oddsDC) state.oddsDC = Number(p.oddsDC);
+    if (p.stakeX12) state.stakeX12 = Number(p.stakeX12);
   } catch (e) {}
 }
 
@@ -1085,31 +1319,35 @@ function refreshMeta(origin) {
   $('#updTag').textContent = 'MAJ ' + when.toLocaleString('fr-FR', {
     day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
   });
-  $('#srcTag').textContent = 'J' + (data.matchday || '?') + ' · ' + (origin || data.source || 'local');
-
-  // les splits Dom/Ext sont-ils alignés sur la journée affichée ?
-  const splitMp = data.teams.reduce((m, t) => Math.max(m, (t.home ? t.home.mp : 0) + (t.away ? t.away.mp : 0)), 0);
-  const tag = $('#splitTag');
-  if (splitMp && data.matchday && splitMp !== data.matchday) {
-    tag.textContent = 'splits J' + splitMp;
-    tag.title = 'Les moyennes Domicile/Extérieur datent de la J' + splitMp +
-      ' : le mode Global est plus fiable jusqu\'à la prochaine synchro complète.';
-    tag.classList.remove('hidden');
-  } else {
-    tag.classList.add('hidden');
-  }
+  $('#srcTag').textContent = (origin || 'local') + ' · ' + leaguesWithData().length + ' D1';
+  $('#splitTag').classList.add('hidden');
 }
 
 function setData(data, origin) {
-  if (!data || !Array.isArray(data.teams) || data.teams.length < 10) return false;
-  state.data = data;
+  if (!data || !Array.isArray(data.teams)) return false;
+  const teams = data.teams.filter(t => LEAGUE_SLUGS.has(t.league) && t.mp > 0);
+  if (teams.length < 100) return false;
+  teams.forEach(t => {
+    t.key = t.league + '/' + t.id;
+    if (!t.home) t.home = { mp: 0, gf: 0, ga: 0 };
+    if (!t.away) t.away = { mp: 0, gf: 0, ga: 0 };
+  });
+  state.data = { ...data, teams, leagues: data.leagues || {} };
+  if (!leagueTeams(state.league).length) state.league = leaguesWithData()[0].slug;
   rankCache.clear();
+  statCache.clear();
   refreshMeta(origin);
+  fillLeagueSelect();
   fillSelects();
   renderTiers();
   renderFixtures();
   renderAnalysis();
   return true;
+}
+
+function teamByKey(key) {
+  if (!key || !state.data) return null;
+  return state.data.teams.find(t => t.key === key) || null;
 }
 
 async function fetchJson(url, timeout) {
@@ -1124,115 +1362,6 @@ async function fetchJson(url, timeout) {
     return await res.json();
   } finally {
     clearTimeout(timer);
-  }
-}
-
-/* Fusion ESPN : uniquement si ESPN a joué plus de matchs que l'instantané. */
-function mergeEspn(local, espnTeams) {
-  if (!espnTeams || espnTeams.length < 18) return { merged: false };
-  const localByNorm = new Map(state.data.teams.map(t => [normName(t.name), t]));
-  let maxLocal = 0, maxEspn = 0;
-  const parsed = [];
-
-  espnTeams.forEach(e => {
-    const name = (e.team && (e.team.displayName || e.team.name)) || '';
-    const stats = e.stats || [];
-    const get = n => {
-      const s = stats.find(x => x.name === n);
-      return s && s.value != null ? Number(s.value) : 0;
-    };
-    const mp = Math.round(get('gamesPlayed'));
-    const w = Math.round(get('wins'));
-    const d = Math.round(get('ties'));
-    const l = Math.round(get('losses'));
-    const gf = Math.round(get('pointsFor'));
-    const ga = Math.round(get('pointsAgainst'));
-    const pts = Math.round(get('points') || (w * 3 + d));
-    if (mp > maxEspn) maxEspn = mp;
-    parsed.push({ name, mp, w, d, l, gf, ga, pts, match: localByNorm.get(normName(name)) });
-  });
-
-  state.data.teams.forEach(t => { if (t.mp > maxLocal) maxLocal = t.mp; });
-  if (maxEspn <= maxLocal) return { merged: false, maxEspn, maxLocal };
-
-  // garde-fou : ESPN doit renvoyer des BUTS (ΣGF = ΣGA et moyenne plausible)
-  const sumGf = parsed.reduce((s, p) => s + p.gf, 0);
-  const sumGa = parsed.reduce((s, p) => s + p.ga, 0);
-  const games = parsed.reduce((s, p) => s + p.mp, 0) / 2;
-  const goalsPerGame = games > 0 ? sumGf / games : 0;
-  if (sumGf !== sumGa || goalsPerGame < 1.5 || goalsPerGame > 4.5) {
-    return { merged: false, rejected: true };
-  }
-
-  let updated = 0;
-  parsed.forEach(p => {
-    if (!p.match) return;
-    const t = p.match;
-    if (p.mp < t.mp) return;
-    // les splits Dom/Ext restent ceux du snapshot si le nombre de matchs diffère
-    const sameMp = p.mp === t.mp;
-    t.mp = p.mp; t.w = p.w; t.d = p.d; t.l = p.l;
-    t.gf = p.gf; t.ga = p.ga; t.pts = p.pts;
-    if (!sameMp) {
-      // on ne peut pas reconstruire les splits exacts : on les laisse tels quels
-      t.splitsStale = true;
-    }
-    updated++;
-  });
-
-  if (!updated) return { merged: false };
-
-  // re-classement
-  state.data.teams.sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
-  state.data.teams.forEach((t, i) => { t.pos = i + 1; });
-  state.data.matchday = maxEspn;
-  state.data.updatedAt = new Date().toISOString();
-  state.data.source = 'ESPN live (J' + maxEspn + ')';
-  return { merged: true, maxEspn };
-}
-
-async function syncEspn(silent) {
-  try {
-    const [standings, board] = await Promise.all([
-      fetchJson(ESPN_STANDINGS, 9000),
-      fetchJson(ESPN_SCOREBOARD, 9000).catch(() => null)
-    ]);
-    const entries = (standings && standings.children && standings.children[0] &&
-      standings.children[0].standings && standings.children[0].standings.entries) ||
-      (standings && standings.standings && standings.standings.entries) || [];
-    const res = mergeEspn(state.data, entries);
-
-    if (board && board.events) {
-      const upcoming = [];
-      board.events.forEach(ev => {
-        const comp = (ev.competitions || [{}])[0];
-        const st = comp.status && comp.status.type && comp.status.type.state;
-        if (st === 'post') return;
-        const cs = comp.competitors || [];
-        const h = cs.find(c => c.homeAway === 'home');
-        const a = cs.find(c => c.homeAway === 'away');
-        if (!h || !a) return;
-        const dt = ev.date || '';
-        upcoming.push({
-          date: dt.slice(0, 10),
-          time: dt.length >= 16 ? dt.slice(11, 16) : '',
-          round: 'J' + ((state.data.matchday || 0) + 1),
-          home: (h.team && h.team.displayName) || '',
-          away: (a.team && a.team.displayName) || ''
-        });
-      });
-      if (upcoming.length >= 5) {
-        state.data.fixtures = upcoming.slice(0, 20);
-      }
-    }
-
-    rankCache.clear();
-    if (res.merged) refreshMeta('ESPN live');
-    renderTiers(); renderFixtures(); renderAnalysis();
-    if (res.merged && !silent) toast('ESPN : J' + res.maxEspn + ' fusionnée ✓');
-    return res;
-  } catch (e) {
-    return { merged: false, error: String(e && e.message || e) };
   }
 }
 
@@ -1258,14 +1387,9 @@ async function syncAll(opts) {
     } catch (e) { /* URL suivante */ }
   }
 
-  const espn = await syncEspn(opts.silent);
-  if (espn.merged) {
-    try { localStorage.setItem(LS.data, JSON.stringify(state.data)); } catch (e) {}
-  }
-
-  if (got || espn.merged) {
+  if (got) {
     setSync('ok', 'À jour');
-    if (!opts.silent) toast(espn.merged ? 'Données synchronisées (ESPN live)' : 'Données synchronisées ✓');
+    if (!opts.silent) toast('Données synchronisées ✓');
   } else if (state.data) {
     setSync('ok', 'Local');
     if (!opts.silent) toast('Réseau indisponible : instantané local conservé', true);
@@ -1298,10 +1422,10 @@ function boot() {
   loadPrefs();
   loadJournal();
 
-  // 1) instantané embarqué (toujours disponible)
+  // 1) instantané embarqué (15 D1, toujours disponible hors-ligne)
   setData(FALLBACK_DATA, 'embarqué');
 
-  // 2) dernier instantané réseau
+  // 2) dernier instantané réseau mis en cache
   try {
     const cached = JSON.parse(localStorage.getItem(LS.data) || 'null');
     if (cached && cached.updatedAt) {
@@ -1311,13 +1435,16 @@ function boot() {
     }
   } catch (e) {}
 
-  // 3) UI
+  // 3) interface
+  fillLeagueSelect();
   setModeButtons(state.mode);
   $('#inLine').value = state.line;
   $('#inOdds').value = state.odds;
   $('#inStake').value = state.stake;
-  $('#selDom').value = state.dom;
-  $('#selExt').value = state.ext;
+  $('#inCoteDC').value = state.oddsDC;
+  $('#inStakeX12').value = state.stakeX12;
+  $$('#tiersMode button').forEach(x => x.classList.toggle('on', x.dataset.m === state.tiersMode));
+  fillSelects();
   updateNetUi();
   showTab(state.tab || 'tiers');
   renderTiers(); renderFixtures(); renderAnalysis(); renderJournal();
@@ -1340,6 +1467,8 @@ function boot() {
   }, 10 * 60 * 1000);
 
   $$('.tabbar button[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  $('#leagueSel').addEventListener('change', e => selectLeague(e.target.value));
 
   $$('#tiersMode button').forEach(b => b.addEventListener('click', () => {
     state.tiersMode = b.dataset.m;
@@ -1364,14 +1493,14 @@ function boot() {
     renderAnalysis(); savePrefs();
   });
 
-  const onLine = e => { state.line = Number(e.target.value) || 2.5; renderAnalysis(); savePrefs(); };
-  const onOdds = e => { state.odds = Number(e.target.value) || 1.9; renderAnalysis(); savePrefs(); };
-  const onStake = e => { state.stake = Number(e.target.value) || 0; renderAnalysis(); savePrefs(); };
-  $('#inLine').addEventListener('input', onLine);
-  $('#inOdds').addEventListener('input', onOdds);
-  $('#inStake').addEventListener('input', onStake);
+  $('#inLine').addEventListener('input', e => { state.line = Number(e.target.value) || 2.5; renderAnalysis(); savePrefs(); });
+  $('#inOdds').addEventListener('input', e => { state.odds = Number(e.target.value) || 1.9; renderAnalysis(); savePrefs(); });
+  $('#inStake').addEventListener('input', e => { state.stake = Number(e.target.value) || 0; renderAnalysis(); savePrefs(); });
+  $('#inCoteDC').addEventListener('input', e => { state.oddsDC = Number(e.target.value) || 1.45; renderX12(); savePrefs(); });
+  $('#inStakeX12').addEventListener('input', e => { state.stakeX12 = Number(e.target.value) || 0; renderX12(); savePrefs(); });
 
   $('#saveBet').addEventListener('click', saveBet);
+  $('#saveBetX12').addEventListener('click', saveBetX12);
   $('#resetBet').addEventListener('click', () => {
     state.dom = ''; state.ext = '';
     fillSelects(); renderAnalysis(); savePrefs();
@@ -1386,7 +1515,6 @@ function boot() {
     }
   });
 
-  // service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
@@ -1394,6 +1522,7 @@ function boot() {
 }
 
 document.addEventListener('DOMContentLoaded', boot);
+
 </script>
 </body>
 </html>

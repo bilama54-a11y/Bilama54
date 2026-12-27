@@ -228,8 +228,8 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   vs ligne/cote, module 🥅 cages inviolées (somme CS/m vs 0,411 CS/match League Phase → somme > moyenne :
   U3.5 · somme < : O1.5) avec filtre ⭐ Top 10 UEFA, `Journal_Paris` (ROI, winrate, export CSV/JSON),
   matchs à venir par journée (J6→J8).
-- **[`pl/index.html`](pl/index.html)** — **PL Over/Under 2026-27** (déployé à la racine du site) :
-  classements & tiers (50/30/20), analyseur Dom vs Ext, verdict couleur, `Journal_Paris`.
+- **[`pl/index.html`](pl/index.html)** — **Over/Under Europe 15 D1 2026-27** (déployé à la racine du site ; ex-« PL Over/Under », sélecteur de 15 championnats + analyse 1X2 équilibre + Poisson) :
+  15 D1 (sélecteur de championnat), tiers 50/30/20 par ligue, analyseur Dom vs Ext, analyse 1X2 (équilibre + Poisson), `Journal_Paris`.
 - **[`index.html`](index.html)** — PPG Lab (NBA) : calculateur de PPG (global / domicile / extérieur / last 5-6-10), heatmap 5 couleurs et filtre « PPG + cote ». Doc : [`docs/ppg-lab.md`](docs/ppg-lab.md)
 - [`analyses/`](analyses) — analyses ponctuelles produites depuis FootyStats.
 
