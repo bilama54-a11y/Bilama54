@@ -23,7 +23,10 @@
         <p>Domination H2H&nbsp;+ écart au classement · victoire ou nul</p>
       </div>
     </div>
-    <button id="install" class="ghost" type="button" hidden>Installer</button>
+    <div class="topbar-actions">
+      <button id="forceUpdate" class="ghost small" type="button" title="Vider le cache et recharger la dernière version">Mettre à jour</button>
+      <button id="install" class="ghost" type="button" hidden>Installer</button>
+    </div>
   </header>
 
   <div id="banner" class="banner" role="status" hidden></div>
@@ -44,6 +47,7 @@
     <p><b>Aucune garantie de gain.</b> Application d’analyse statistique, réservée aux adultes (18+).
       Les paris comportent un risque de perte : ne jouez que ce que vous pouvez perdre.</p>
     <p class="muted" id="foot-source">Chargement des données…</p>
+    <p class="muted tiny" id="foot-version">DominaRadar</p>
   </footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
