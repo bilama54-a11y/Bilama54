@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DominaRadar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a2c"/>
+      <stop offset="1" stop-color="#1d1330"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8a72e"/>
+      <stop offset="1" stop-color="#ffd77a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="264" r="158" fill="none" stroke="#27324a" stroke-width="16"/>
+  <g fill="url(#gold)">
+    <rect x="140" y="236" width="46" height="132" rx="14"/>
+    <rect x="204" y="182" width="46" height="186" rx="14"/>
+    <rect x="268" y="254" width="46" height="114" rx="14" opacity=".55"/>
+  </g>
+  <rect x="332" y="292" width="46" height="76" rx="14" fill="#8b5cf6"/>
+  <path d="M256 96l30 44h-60z" fill="#f5b942"/>
+  <circle cx="256" cy="404" r="12" fill="#34d399"/>
+</svg>
