@@ -198,7 +198,7 @@
       <b>R1</b> : somme des cleansheets <b>bruts</b> de la saison <code>&gt; 12</code> et projection de buts <code>≤ 2,5</code> → <b>Under 3.5</b>.<br>
       <b>R2</b> : somme des cleansheets <b>bruts</b> <code>&lt; 7</code> et projection <code>≥ 3</code> → <b>Over 1.5</b>.<br>
       <b>R3</b> : une équipe a <code>2 défaites</code> de suite (<code>LL</code>) et l'adversaire <code>2 victoires</code> de suite (<code>WW</code>) → <b>1X / X2</b> pour l'équipe en victoires.<br>
-      <b>R4</b> : écart de cleansheets <b>= 4</b> exactement et l'équipe avec le plus de CS a un <b>BM/m &gt; de 0,5</b> à l'autre → <b>1X / X2</b> pour cette équipe.<br>
+      <b>R4</b> : écart de cleansheets <b>≥ 4</b> et l'équipe avec le plus de CS a un <b>BM/m &gt; de 0,5</b> à l'autre → <b>1X / X2</b> pour cette équipe.<br>
       En cas de déclenchement, un <b>✦</b> marque le badge et le journal précise la règle (<code>R1</code>–<code>R4</code>). Sinon les règles cages ancienne et ⚖️ Équilibre (μ) s'appliquent.</p>
       <p>Un match entre deux clubs de <b>ligues différentes</b> n'est pas évaluable (une seule référence ne s'applique pas) : l'analyseur le signale.</p>
       <p>Modèles descriptifs non calibrés, cotes saisies manuellement, aucune garantie de gain.</p>
@@ -532,7 +532,7 @@ function balanceInfo(H, A) {
    R1 : somme CS (brut) > 12 ET projection ≤ 2,5 → Under 3.5
    R2 : somme CS (brut) < 7  ET projection ≥ 3,0 → Over 1.5
    R3 : 2 défaites d'affilée vs 2 victoires d'affilée → 1X / X2 pour l'équipe en forme
-   R4 : |écart CS| = 4 ET BM/m du club avec le plus de CS > adversaire + 0,5 → 1X / X2 pour ce club
+   R4 : |écart CS| ≥ 4 ET BM/m du club avec le plus de CS > adversaire + 0,5 → 1X / X2 pour ce club
 */
 function formTail(t) {
   return (t && typeof t.form === 'string') ? t.form.slice(-2) : '';
@@ -562,15 +562,15 @@ function formCsSignal(H, A) {
       reason: `${H.name} : 2 victoires de suite (${fH}) vs ${A.name} : 2 défaites de suite (${fA})` };
   }
   const csH = Number(H.cs), csA = Number(A.cs);
-  if (isFinite(csH) && isFinite(csA) && Math.abs(csH - csA) === 4 && H.mp > 0 && A.mp > 0) {
+  if (isFinite(csH) && isFinite(csA) && Math.abs(csH - csA) >= 4 && H.mp > 0 && A.mp > 0) {
     const bmH = H.gf / H.mp, bmA = A.gf / A.mp;
     if (csH > csA && bmH - bmA > 0.5) {
       return { pick: '1X', team: H, rule: 'R4',
-        reason: `Écart CS = ${csH}−${csA} = 4 et BM/m ${fmt2(bmH)} vs ${fmt2(bmA)} (> +0,5)` };
+        reason: `Écart CS = ${csH}−${csA} (≥ 4) et BM/m ${fmt2(bmH)} vs ${fmt2(bmA)} (> +0,5)` };
     }
     if (csA > csH && bmA - bmH > 0.5) {
       return { pick: 'X2', team: A, rule: 'R4',
-        reason: `Écart CS = ${csA}−${csH} = 4 et BM/m ${fmt2(bmA)} vs ${fmt2(bmH)} (> +0,5)` };
+        reason: `Écart CS = ${csA}−${csH} (≥ 4) et BM/m ${fmt2(bmA)} vs ${fmt2(bmH)} (> +0,5)` };
     }
   }
   return null;
@@ -890,7 +890,7 @@ function renderBalanceSection(p) {
       (k != null ? nf2.format(k * state.dcStake) + ' € sur ' + fmt2(state.dcStake) + ' €' : '—') + '</div></div>'
     : '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div class="v" style="font-size:12px">' +
       'Aucun signal 1X / X2 : écart μ &lt; ' + fmt2(BALANCE_EPS) +
-      ', ni 2 défaite vs 2 victoire, ni écart CS = 4 avec +0,5 BM/m.</div></div>';
+      ', ni 2 défaite vs 2 victoire, ni écart CS ≥ 4 avec +0,5 BM/m.</div></div>';
 }
 
 function renderBetMetrics(p) {
