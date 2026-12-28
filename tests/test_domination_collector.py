@@ -213,6 +213,29 @@ class OpenMatchdayTests(unittest.TestCase):
         self.assertEqual(collector.reconcile_team("Queens Park Rangers", table), "QPR")
         self.assertIsNone(collector.reconcile_team("Équipe inconnue", table))
 
+    def test_rapprochement_des_abreviations_football_data(self):
+        table = self.table("Blackburn Rovers", "Bristol City", "Bristol Rovers", "Sheffield Wednesday",
+                           "Sheffield United", "Manchester City", "Manchester United", "Sporting CP",
+                           "Paris Saint-Germain")
+        cases = {
+            "Blackburn": "Blackburn Rovers",
+            "Bristol City": "Bristol City",
+            "Bristol Rovers": "Bristol Rovers",
+            "Sheff Wed": "Sheffield Wednesday",
+            "Sheff Utd": "Sheffield United",
+            "Man City": "Manchester City",
+            "Man Utd": "Manchester United",
+            "Sp Lisbon": "Sporting CP",
+            "Paris SG": "Paris Saint-Germain",
+        }
+        for source, expected in cases.items():
+            self.assertEqual(collector.reconcile_team(source, table), expected, source)
+
+    def test_rapprochement_refuse_les_ambiguites(self):
+        table = self.table("Bristol City", "Bristol Rovers")
+        self.assertIsNone(collector.reconcile_team("Bristol", table))
+        self.assertIsNone(collector.reconcile_team("", table))
+
     def test_index_open_matchday_lit_les_deux_formats_de_date(self):
         pages = {
             "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_2_championship/fixtures_2627.csv":

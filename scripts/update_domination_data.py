@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import re
 import os
 import sys
 import time
@@ -160,15 +161,22 @@ STATUS_LABELS = {
 # --------------------------------------------------------------------------- #
 
 
+ACCENTS = str.maketrans(
+    "àâäáãåçéèêëíìîïñóòôöõúùûüýÿœæ",
+    "aaaaaaceeeeiiiinooooouuuuyyoa",
+)
+
+
+def _plain(name: str) -> str:
+    """Minuscules sans accents, mots séparés par des espaces."""
+    text = (name or "").strip().lower().translate(ACCENTS)
+    text = text.replace("'", "").replace("’", "")  # Nott'm → nottm, Queen's → queens
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
 def norm_team(name: str) -> str:
     """Identifiant stable d'équipe (même règle que slug() du moteur JS)."""
-    text = (name or "").strip().lower()
-    accents = str.maketrans(
-        "àâäáãåçéèêëíìîïñóòôöõúùûüýÿœæ",
-        "aaaaaaceeeeiiiinooooouuuuyyoa",
-    )
-    text = text.translate(accents)
-    return "".join(ch for ch in text if ch.isalnum())
+    return "".join(ch for ch in (name or "").strip().lower().translate(ACCENTS) if ch.isalnum())
 
 
 def parse_int(value: Any) -> int | None:
@@ -475,45 +483,79 @@ def build_omd_index(
     return index
 
 
+SYNONYMS = {
+    "utd": "united", "man": "manchester", "nottm": "nottingham", "sheff": "sheffield",
+    "wed": "wednesday", "weds": "wednesday", "peterboro": "peterborough",
+    "dag": "dagenham", "red": "redbridge", "ath": "athletic", "wand": "wanderers",
+    "intl": "international", "st": "saint", "mt": "mount", "univ": "universidad",
+}
+
+GENERIC_TOKENS = {"fc", "afc", "cf", "sc", "ac", "as", "ss", "ssc", "us", "ud", "sd", "rc",
+                  "cd", "club", "de", "do", "da", "the", "calcio", "1", "ii", "b"}
+
+
 def _alias(name: str) -> str:
     """Normalisations courantes entre open-matchday et football-data."""
     text = norm_team(name)
     replacements = (
-        ("manchester", "man"), ("nottingham", "nottm"), ("wolverhampton", "wolves"),
-        ("tottenhamhotspur", "tottenham"), ("brightonandhovealbion", "brighton"),
-        ("westbromwichalbion", "westbrom"), ("queensparkrangers", "qpr"),
-        ("sheffieldwednesday", "sheffwed"), ("sheffieldunited", "sheffutd"),
-        ("newcastleunited", "newcastle"), ("leicestercity", "leicester"),
-        ("leedsunited", "leeds"), ("norwichcity", "norwich"),
-        ("psg", "parissaintgermain"), ("parisstgermain", "parissaintgermain"),
-        ("bayernmunich", "bayernmunchen"), ("intermilan", "inter"),
+        ("queensparkrangers", "qpr"), ("miltonkeynesdons", "mkdons"),
+        ("parissaintgermain", "psg"), ("parisstgermain", "psg"),
+        ("bayernmunchen", "bayernmunich"), ("intermilan", "inter"),
         ("internazionale", "inter"), ("acmilan", "milan"),
+        ("wolverhamptonwanderers", "wolves"), ("wolverhampton", "wolves"),
+        ("tottenhamhotspur", "tottenham"), ("brightonhovealbion", "brighton"),
+        ("westbromwichalbion", "westbrom"), ("huddersfieldtown", "huddersfield"),
+        ("parissg", "psg"), ("splisbon", "sportingcp"), ("sportinglisbon", "sportingcp"),
+        ("municipal", "muni"),
     )
     for source, target in replacements:
-        if source in text:
-            text = text.replace(source, target)
+        text = text.replace(source, target)
     return text
 
 
+def _tokens(name: str) -> list[str]:
+    """Jetons significatifs (sans mots génériques), abréviations développées."""
+    tokens = []
+    for word in _plain(name).split():
+        if word in GENERIC_TOKENS:
+            continue
+        tokens.append(SYNONYMS.get(word, word))
+    return tokens
+
+
 def reconcile_team(name: str, table: list[dict[str, Any]]) -> str | None:
-    """Retrouve le nom d'équipe de football-data correspondant à un nom open-matchday."""
-    if not name:
+    """Retrouve le nom football-data correspondant à un nom open-matchday.
+
+    Trois passes, de la plus stricte à la plus tolérante :
+    1. nom normalisé identique (alias connus inclus) ;
+    2. jetons significatifs inclus l'un dans l'autre (« Blackburn » ⊂ « Blackburn Rovers »),
+       uniquement si un seul candidat correspond ;
+    3. similarité de chaînes ≥ 0,88 sur un candidat unique.
+    Aucun rapprochement approximatif n'est accepté s'il est ambigu.
+    """
+    if not name or not table:
         return None
     key = _alias(name)
-    exact = {row["id"]: row for row in table}
-    straightforward = {row["id"]: row for row in table}
-    if key in straightforward:
-        return straightforward[key]["name"]
-    aliased = {_alias(row["name"]): row for row in table}
-    if key in aliased:
-        return aliased[key]["name"]
-    # rapprochement prudent : un seul candidat crédible, jamais d'invention
-    close = difflib.get_close_matches(key, list(aliased), n=2, cutoff=0.88)
+    for row in table:
+        if _alias(row["name"]) == key:
+            return row["name"]
+
+    name_tokens = set(_tokens(name))
+    if name_tokens and max(len(token) for token in name_tokens) >= 4:
+        subset_matches = []
+        for row in table:
+            row_tokens = set(_tokens(row["name"]))
+            if not row_tokens:
+                continue
+            if name_tokens <= row_tokens or row_tokens <= name_tokens:
+                subset_matches.append(row["name"])
+        if len(subset_matches) == 1:
+            return subset_matches[0]
+
+    candidates = {_alias(row["name"]): row["name"] for row in table}
+    close = difflib.get_close_matches(key, list(candidates), n=2, cutoff=0.88)
     if len(close) == 1:
-        return aliased[close[0]]["name"]
-    if len(close) == 2 and difflib.SequenceMatcher(None, key, close[0]).ratio() > 0.94:
-        return aliased[close[0]]["name"]
-    _ = exact
+        return candidates[close[0]]
     return None
 
 
