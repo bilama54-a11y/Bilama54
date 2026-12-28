@@ -359,6 +359,34 @@ class HistoryDepthTests(unittest.TestCase):
         self.assertEqual(collector.fd_season_codes(2026, 3), ["2627", "2526", "2425"])
 
 
+class ResilienceTests(unittest.TestCase):
+    """Une division qui échoue ne doit pas emporter toute la collecte."""
+
+    def test_une_division_en_erreur_n_arrete_pas_les_autres(self):
+        original = collector.collect_fd_main
+        cassee = next(league["id"] for league in collector.FD_MAIN_LEAGUES if league["code"] == "E0")
+        intacte = next(league["id"] for league in collector.FD_MAIN_LEAGUES if league["code"] == "E1")
+
+        def boom(fetch, league, *args, **kwargs):
+            if league["id"] == cassee:
+                raise ValueError("source cassée")
+            return original(fetch, league, *args, **kwargs)
+
+        collector.collect_fd_main = boom
+        try:
+            snapshot = collector.collect(now=NOW, days=3, fetch=FakeFetch(main_pages()),
+                                         only={cassee, intacte}, seasons=1)
+        finally:
+            collector.collect_fd_main = original
+
+        statuts = {league["id"]: league["status"] for league in snapshot["leagues"]}
+        self.assertEqual(statuts[cassee], "error")
+        self.assertEqual(statuts[intacte], "ok")
+        self.assertTrue(any("source cassée" in w for w in snapshot["warnings"]))
+        detail = next(l["detail"] for l in snapshot["leagues"] if l["id"] == cassee)
+        self.assertIn("source cassée", detail)
+
+
 class CollectorIntegrationTests(unittest.TestCase):
     def test_collecte_fd_et_criteres(self):
         fetch = FakeFetch(main_pages())
