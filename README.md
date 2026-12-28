@@ -216,11 +216,12 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   version comparative **cages seules** conservant la règle d'avant audit (somme < moyenne → Under 3.5 · somme > → Over 1.5) :
   mêmes données que `/top10/`, verdicts opposés, design bordeaux/or + bandeau « MODÈLE ANCIEN », stockage `t10c_*` isolé,
   APK séparé `com.bilama54.top10classic` installable à côté de l'app corrigée.
-- **[`top10-classic-equilibre/index.html`](top10-classic-equilibre/index.html)** — **Top 10 Cages Ancien + Équilibre** (déployé sur `/top10-classic-equilibre/`) :
-  fusion de l'ancienne règle cages avec le module **⚖️ Équilibre** (μ par ligue → 1X / X2) de la dernière version d'Orientation,
-  + **nouvelles règles R1–R4** (CS bruts + projection → U3.5 / O1.5, forme `LL`/`WW` & écart CS = 4 → 1X / X2, signal `✦`),
-  sans modifier l'ancienne version cages seules : design bordeaux/or + badge « + », stockage `t10ce_*` isolé,
-  journal unifié avec colonne `Strategie`, APK séparé `com.bilama54.top10classicequilibre` (v1.1.0).
+- **[`top10-classic-equilibre/index.html`](top10-classic-equilibre/index.html)** — **Top 10 Europe — Règles CS & Forme (R1–R4)** (déployé sur `/top10-classic-equilibre/`) :
+  affichage épuré ne conservant que les **4 règles R1–R4** (CS bruts + projection → U3.5 / O1.5,
+  forme `LL`/`WW` & écart CS `≥ 4` → 1X / X2, signal `✦`, sinon `NO BET`) ; ancien modèle cages et module
+  ⚖️ Équilibre (μ) biffés, l'ancienne version cages seules restant disponible dans `/top10-classic/` :
+  design bordeaux/or, stockage `t10ce_*` isolé, journal unifié avec colonne `Strategie`,
+  APK séparé `com.bilama54.top10classicequilibre` (v1.2.0).
 - **[`paliers/index.html`](paliers/index.html)** — **Paliers & Cages Europe 15 D1** (sélecteur de championnat, analyse 1X2 équilibre + Poisson) : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.

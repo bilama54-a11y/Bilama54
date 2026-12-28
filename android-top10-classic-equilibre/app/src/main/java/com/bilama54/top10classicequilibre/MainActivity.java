@@ -17,7 +17,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /**
- * Top 10 Cages Ancien + Équilibre (version comparative, règle cages d'avant audit + ⚖️ Équilibre) — coquille WebView de la PWA.
+ * Top 10 Europe — Règles CS & Forme (R1–R4 uniquement, sans ancien modèle) — coquille WebView de la PWA.
  *
  * - Charge https://bilama54-a11y.github.io/Bilama54/top10-classic-equilibre/ (plein écran).
  * - Service Worker activé (cache hors-ligne de la PWA) + stockage DOM (journal + préférences).

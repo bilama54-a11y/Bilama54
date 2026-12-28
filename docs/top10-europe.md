@@ -171,19 +171,15 @@ jumelle pour comparaison A/B : [`/top10-classic/`](https://bilama54-a11y.github.
 Objectif : suivre les deux modèles en parallèle (journal gagné/perdu) pour comparer leurs
 performances réelles sur la saison.
 
-## 4 ter. Fusion « Ancien + Équilibre » — app distincte (`/top10-classic-equilibre/`)
+## 4 ter. App Règles CS & Forme (`/top10-classic-equilibre/`) — R1–R4 uniquement
 
-L'ancienne version **cages seules** reste intacte dans `/top10-classic/`. La fusion de cette
-règle avec le module **⚖️ Équilibre** issu d'Orientation Europe est publiée sous un autre nom :
+L'ancienne version **cages seules** reste intacte dans `/top10-classic/` ; l'app corrigée reste
+dans `/top10/`. L'app issue de la fusion est désormais **épurée** : tous les éléments de l'ancien
+modèle (bandeau « MODÈLE ANCIEN », sélecteur Global/Domicile/Extérieur, tableau à 8 colonnes
+« Top 10 UEFA », carte « Moyennes par championnat », notes ①②, jauge, contrôle croisé,
+pari cages ancien, module ⚖️ Équilibre à `μ`) ont été **biffés** de
 [`/top10-classic-equilibre/`](https://bilama54-a11y.github.io/Bilama54/top10-classic-equilibre/)
-(« Top 10 Cages Ancien + Équilibre — MODÈLE ANCIEN »).
-
-- **Base** : l'ancienne règle cages (`somme CS/m < moyenne → Under 3.5`, `> → Over 1.5`) et
-  l'⚖️ Équilibre (`μ = ΣBM/ΣMJ`, `min((BM/m − μ)/μ, (μ − BE/m)/μ)`, seuil `0,03`, Poisson 1X2 → 1X / X2)
-  restent les règles de repli. Tableau à 8 colonnes (`Équil.`), double badge sur les affiches,
-  journal unifié et colonne `Strategie`, exports `journal_paris_top10_classic_equilibre_2026-27.{csv,json}`.
-
-### Nouvelles règles (mise à jour, signal `✦`, prioritaires)
+(« Top 10 Europe — Règles CS & Forme (R1–R4) »).
 
 Avec `cs` = total des cleansheets de la saison, `BM/m = gf / mp`, `proj = goalsProjection(H, A)`
 et `form` = 5 derniers résultats (`LL` = 2 défaites de suite, `WW` = 2 victoires de suite) :
@@ -195,14 +191,17 @@ et `form` = 5 derniers résultats (`LL` = 2 défaites de suite, `WW` = 2 victoir
 | **R3** | une équipe `LL` et l'adversaire `WW` | **1X / X2** pour l'équipe à `WW` |
 | **R4** | `|cs_H − cs_A| ≥ 4` **et** `BM/m` du club au plus de CS `> +0,5` que l'autre | **1X / X2** pour ce club |
 
-R1/R2 remplacent le verdict cages ancien quand elles se déclenchent (l'ancien verdict reste affiché
-en contrôle) ; R3/R4 remplacent le 1X / X2 Issu de μ (R3 prioritaire sur R4 si les deux se
-déclenchent). Les badges activés portent un `✦`, l'analyse détaille la condition exacte, et le
-journal enregistre la règle dans `verdict` (`R1`–`R4`) avec `Strategie` = `Cages` ou `Forme/CS`.
+R3 est prioritaire sur R4. Les badges activés portent un `✦`, l'analyse détaille la condition
+exacte, et le journal enregistre la règle (`R1`–`R4`) avec `Strategie` = `Cages` ou `Forme/CS`.
+**Aucune autre règle** : si aucune condition n'est remplie, l'app affiche `NO BET`.
+Les probabilités 1X2 affichées dans l'analyseur restent calculées par deux lois de Poisson
+indépendantes (formatrices, sans déclencher de pari).
 
-- **Identité distincte** : icône bordeaux/or avec badge « + », bandeau « ⚠️ MODÈLE ANCIEN + NOUVELLES RÈGLES
-  CS & FORME », manifest `/Bilama54/top10-classic-equilibre/` (nom court « Cages Ancien + Éq. »),
-  cache SW `t10ce-v3`, APK `v1.1.1`.
+- **Affichage épuré** : tableau Clubs à 6 colonnes (`#`, `Club`, `J`, `CS`, `BM/m`, `Forme`),
+  une seule ligne par affiche, deux encarts de paris (`R1/R2` et `R3/R4`), 4 onglets visibles.
+- **Identité distincte** : palette bordeaux/or, manifest
+  `/Bilama54/top10-classic-equilibre/` (nom court « CS & Forme »), cache SW `t10ce-v4`,
+  APK `v1.2.0` (`versionCode 4`).
 - **Stockage isolé** (`t10ce_*`) : aucun partage avec l'ancienne version cages seules (`t10c_*`)
   ni avec l'app corrigée (`t10_*`).
 - **APK séparé** `Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk`
