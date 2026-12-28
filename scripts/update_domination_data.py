@@ -139,6 +139,23 @@ FD_NEW_LEAGUES: list[dict[str, str]] = [
     {"code": "USA", "id": "usa.1", "name": "MLS", "country": "États-Unis", "tier": "D1", "confederation": "CONCACAF"},
 ]
 
+# Divisions anglaises absentes de football-data.co.uk : open-matchday fournit
+# résultats + calendrier de la saison en cours (pas d'archive des saisons passées).
+OMD_LEAGUES: list[dict[str, str]] = [
+    {"id": "eng.6.north", "slug": "ENG_6_national-league-north", "name": "National League North",
+     "country": "Angleterre", "tier": "D6", "confederation": "UEFA"},
+    {"id": "eng.6.south", "slug": "ENG_6_national-league-south", "name": "National League South",
+     "country": "Angleterre", "tier": "D6", "confederation": "UEFA"},
+    {"id": "eng.7.isthmian", "slug": "ENG_7_isthmian-league-premier", "name": "Isthmian Premier Division",
+     "country": "Angleterre", "tier": "D7", "confederation": "UEFA"},
+    {"id": "eng.7.npl", "slug": "ENG_7_northern-premier-league", "name": "Northern Premier League",
+     "country": "Angleterre", "tier": "D7", "confederation": "UEFA"},
+    {"id": "eng.7.sl-central", "slug": "ENG_7_southern-league-premier-central", "name": "Southern Premier Central",
+     "country": "Angleterre", "tier": "D7", "confederation": "UEFA"},
+    {"id": "eng.7.sl-south", "slug": "ENG_7_southern-league-premier-south", "name": "Southern Premier South",
+     "country": "Angleterre", "tier": "D7", "confederation": "UEFA"},
+]
+
 # API-Football : résolution par nom (l'identifiant numérique est découvert et mis en cache)
 API_LEAGUES: list[dict[str, str]] = [
     # Afrique
@@ -862,6 +879,76 @@ def collect_fd_new(
     }
 
 
+OMD_SEASON = "2627"
+
+
+def collect_omd_league(
+    fetch: Callable[..., bytes | None],
+    league: dict[str, str],
+    now: datetime,
+    days: int,
+    season: str = OMD_SEASON,
+) -> dict[str, Any]:
+    """Division anglaise basse : résultats + calendrier open-matchday (gratuit).
+
+    open-matchday ne conserve que la saison en cours : le classement porte donc
+    sur l'échantillon réellement disponible (indiqué dans `detail`) et le
+    face-à-face est souvent trop court pour être évaluable — l'application le dit.
+    """
+    base = f"{OMD_BASE}/{league['slug']}"
+    results_text = decode(http_get(fetch, f"{base}/results_{season}.csv"))
+    fixtures_text = decode(http_get(fetch, f"{base}/fixtures_{season}.csv"))
+    if not results_text:
+        return {"status": "error", "matches": [], "teamCount": 0, "season": season,
+                "detail": "résultats open-matchday indisponibles"}
+
+    results = []
+    for row in _csv_rows(results_text):
+        home, away = _row_get(row, "home", "Home"), _row_get(row, "away", "Away")
+        day = parse_any_date(_row_get(row, "date", "Date"))
+        hg, ag = parse_int(_row_get(row, "ft_home", "FTHG")), parse_int(_row_get(row, "ft_away", "FTAG"))
+        if not home or not away or day is None or hg is None or ag is None:
+            continue
+        kickoff, time_known = to_utc_iso(day, _row_get(row, "time", "Time"), "Europe/London")
+        results.append({"date": day.isoformat(), "home": home, "away": away,
+                        "homeGoals": hg, "awayGoals": ag, "kickoff": kickoff,
+                        "timeKnown": time_known, "season": season})
+    if not results:
+        return {"status": "error", "matches": [], "teamCount": 0, "season": season,
+                "detail": "aucun résultat exploitable"}
+
+    table = build_table(results)
+    start = now.date()
+    end = start + timedelta(days=max(0, days - 1))
+    window = []
+    for row in _csv_rows(fixtures_text or ""):
+        home, away = _row_get(row, "home", "Home"), _row_get(row, "away", "Away")
+        day = parse_any_date(_row_get(row, "date", "Date"))
+        if not home or not away or day is None or not start <= day <= end:
+            continue
+        kickoff, time_known = to_utc_iso(day, _row_get(row, "time", "Time"), "Europe/London")
+        if not kickoff:
+            continue
+        window.append({"home": home, "away": away, "date": day.isoformat(),
+                       "kickoff": kickoff, "timeKnown": time_known})
+
+    matches = []
+    for fixture in merge_fixtures([], window, table, "open-matchday"):
+        if not fixture.get("kickoff"):
+            continue
+        matches.append(make_match(league, fixture["home"], fixture["away"], fixture["kickoff"],
+                                  table, results, "open-matchday", fixture.get("timeKnown", False)))
+
+    first = min(result["date"] for result in results)
+    detail = (f"{len(results)} résultats depuis le {date.fromisoformat(first).strftime('%d/%m/%Y')}"
+              f" · {len(matches)} affiche(s)")
+    return {
+        "status": "ok" if matches else "no-fixtures",
+        "matches": matches, "teamCount": len(table), "season": season, "detail": detail,
+        "squad": build_squad(table, results),
+    }
+
+
 def _csv_rows(text: str) -> list[dict[str, str]]:
     import csv
     import io
@@ -1153,6 +1240,14 @@ def collect(
         matches.extend(result["matches"])
         pause(0.05)
 
+    for league in OMD_LEAGUES:
+        if only and league["id"] not in only:
+            continue
+        result = collect_omd_league(fetch, league, now, days)
+        leagues.append(coverage_entry(league, "open-matchday", result))
+        matches.extend(result["matches"])
+        pause(0.05)
+
     api_requested = [l for l in API_LEAGUES if not only or l["id"] in only]
     if api_key:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -1198,6 +1293,19 @@ def collect(
         "url": "https://www.football-data.co.uk/",
         "status": "ok" if any(l["provider"] == "football-data.co.uk" and l["status"] in ("ok", "no-fixtures", "off-season") for l in leagues) else "error",
     }]
+    if any(l["provider"] == "open-matchday" and l["status"] in ("ok", "no-fixtures") for l in leagues):
+        providers.append({
+            "id": "open-matchday",
+            "name": "open-matchday (GitHub)",
+            "url": "https://github.com/oladeeayo/open-matchday",
+            "status": "ok",
+        })
+        warnings.append(
+            "National League North/South et divisions Isthmian, Northern Premier et Southern "
+            "proviennent d'open-matchday : seuls les résultats de la saison en cours y figurent, "
+            "donc les classements portent sur l'échantillon couvert et le face-à-face est souvent "
+            "trop court (moins de 4 confrontations) pour être évaluable."
+        )
     if api_key:
         providers.append({
             "id": "api-football",

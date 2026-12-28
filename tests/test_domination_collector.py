@@ -543,6 +543,50 @@ class SquadTests(unittest.TestCase):
         self.assertTrue(table)
 
 
+class OmdLeagueTests(unittest.TestCase):
+    """Divisions anglaises basses servies uniquement par open-matchday."""
+
+    SPEC = next(l for l in collector.OMD_LEAGUES if l["id"] == "eng.7.isthmian")
+
+    def pages(self):
+        results = "gw,date,time,home,away,ft_home,ft_away,ft_result\n"
+        results += "".join(
+            f"{gw},2026-{month:02d}-{day:02d},14:00,Alpha,Beta,2,0,H\n"
+            for gw, (month, day) in enumerate([(10, 27), (11, 10), (11, 24), (12, 8)], start=1)
+        )
+        results += "5,2026-12-20,14:00,Beta,Alpha\n"          # ligne sans score : ignorée
+        results += "4,2026-12-01,14:00,Gamma,Beta,1,1,D\n"     # Gamma entre au classement
+        fixtures = ("gw,date,time,home,away\n"
+                    "6,2026-12-29,14:00,Alpha,Gamma\n"
+                    "7,2027-01-05,14:00,Gamma,Alpha\n"       # hors fenêtre
+                    "8,2026-12-30,14:00,Inconnu,Beta\n")     # équipe hors classement
+        base = f"{collector.OMD_BASE}/{self.SPEC['slug']}"
+        return {
+            f"{base}/results_2627.csv": results.encode(),
+            f"{base}/fixtures_2627.csv": fixtures.encode(),
+        }
+
+    def test_collecte_resultats_calendrier_et_classe(self):
+        result = collector.collect_omd_league(FakeFetch(self.pages()), self.SPEC, NOW, days=7)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["teamCount"], 3)          # Alpha, Beta, Gamma
+        self.assertEqual(len(result["matches"]), 1)        # hors fenêtre et équipe inconnue écartées
+        self.assertEqual(result["matches"][0]["home"]["name"], "Alpha")
+        self.assertEqual(result["matches"][0]["provider"], "open-matchday")
+        self.assertEqual(result["matches"][0]["league"]["tier"], "D7")
+        self.assertIn("résultats depuis le 27/10/2026", result["detail"])
+        self.assertEqual(len(result["matches"][0]["h2h"]["meetings"]), 0)  # Alpha et Gamma ne se sont pas rencontrés
+        self.assertIsNotNone(result["squad"])
+        squads = {team["id"]: index for index, team in enumerate(result["squad"]["teams"])}
+        self.assertEqual(len(result["squad"]["pairs"]), 2)  # Alpha-Beta et Beta-Gamma
+        self.assertIn(sorted([squads["alpha"], squads["beta"]]), [pair[:2] for pair in result["squad"]["pairs"]])
+
+    def test_fichier_absent_ne_casse_rien(self):
+        result = collector.collect_omd_league(FakeFetch({}), self.SPEC, NOW, days=7)
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["matches"], [])
+
+
 class EuropeanCatalogTests(unittest.TestCase):
     """Championnats européens ajoutés via les fichiers « new/ » de football-data."""
 
