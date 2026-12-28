@@ -285,6 +285,32 @@ function dayBar(days) {
   </div>`;
 }
 
+function windowStrip(days) {
+  if (days.length < 2) return '';
+  const counts = days.map(day => {
+    const result = selectDay(matchesOfDay(day), state.criteria, { nearLimit: 0 });
+    return { day, signals: result.signals.length, analysed: result.analysed, target: result.target };
+  });
+  const best = counts.reduce((acc, row) => (row.signals > acc.signals ? row : acc), counts[0]);
+  const total = counts.reduce((sum, row) => sum + row.signals, 0);
+  return `<div class="window">
+    <div class="window-head">
+      <span>Fenêtre de ${days.length} jour(s) · <b>${total}</b> signal(aux) au total</span>
+      ${best.signals > 0 && best.day !== state.day
+        ? `<button class="btn small" type="button" data-act="day" data-day="${best.day}">Meilleur jour : ${esc(dayLabel(best.day, false))}</button>`
+        : ''}
+    </div>
+    <div class="windowbar">
+      ${counts.map(row => `<button class="wday ${row.day === state.day ? 'is-active' : ''} ${row.signals ? 'has' : ''}"
+          type="button" data-act="day" data-day="${row.day}" title="${row.analysed} affiche(s) analysée(s), objectif ${row.target}">
+        <span class="wd">${esc(dayLabel(row.day, false))}</span>
+        <b>${row.signals}</b>
+        <small>signal${row.signals > 1 ? 'aux' : ''}</small>
+      </button>`).join('')}
+    </div>
+  </div>`;
+}
+
 function viewSignals() {
   const days = dataDays();
   const all = state.data?.matches || [];
@@ -333,7 +359,7 @@ function viewSignals() {
       </div>`
     : '';
 
-  return `${dayBar(days)}${quota}${emptyState}${signals}${near}`;
+  return `${dayBar(days)}${windowStrip(days)}${quota}${emptyState}${signals}${near}`;
 }
 
 function viewScanner() {
@@ -497,7 +523,9 @@ function viewCoverage() {
   ${body || '<div class="empty">Aucune couverture publiée.</div>'}
   <div class="card">
     <h3>Sources &amp; import</h3>
-    <p class="tiny muted">football-data.co.uk (gratuit) couvre les divisions anglaises D1→D5, écossaises D1→D4,
+    <p class="tiny muted">Calendriers : <b>open-matchday</b> (dépôt GitHub gratuit) pour les 27 championnats,
+      complété par le <b>fixtures.csv</b> de football-data.co.uk.
+      Résultats, classements et face-à-face : football-data.co.uk (gratuit) pour les divisions anglaises D1→D5, écossaises D1→D4,
       les D1/D2 d’Allemagne, Italie, Espagne, France, et les D1 d’Argentine, Brésil, Mexique, Japon, Chine.
       API-Football (clé <span class="kbd">API_FOOTBALL_KEY</span>) ajoute l’Afrique (Égypte, Maroc, Tunisie,
       Afrique du Sud, Algérie, Nigéria, Côte d’Ivoire) et l’Asie (Arabie saoudite, Corée, Qatar, Émirats, Iran, Inde).</p>
@@ -507,6 +535,9 @@ function viewCoverage() {
       <label class="btn small">Charger un JSON<input type="file" id="importJson" accept="application/json,.json" hidden></label>
       ${state.data?.mode === 'demo' ? '<button class="btn small ghost" type="button" data-act="reload">Revenir à l’instantané par défaut</button>' : ''}
     </div>
+    ${state.data?.diagnostics?.calendar ? `<p class="tiny muted">Calendrier reçu : <b>${nf.format(state.data.diagnostics.calendar.total)}</b>
+      affiche(s) sur ${Object.keys(state.data.diagnostics.calendar.divisions || {}).length} division(s)
+      (${esc(Object.entries(state.data.diagnostics.calendar.divisions || {}).map(([div, n]) => `${div} ${n}`).join(' · '))}).</p>` : ''}
     <p class="tiny muted" style="margin-top:8px">Instantané : <b>${esc(state.source)}</b>
       · mis à jour ${esc(state.data?.updatedAt || 'inconnu')} · mode <b>${esc(state.data?.mode || '?')}</b>.</p>
   </div>`;
