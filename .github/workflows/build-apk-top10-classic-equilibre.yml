@@ -98,13 +98,13 @@ jobs:
               gh release upload apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" --clobber
           } || {
             gh release create apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" \
-              --title "Top 10 Cages Ancien + Équilibre — APK v1.1.0 (règles CS & Forme)" \
+              --title "Top 10 Cages Ancien + Équilibre — APK v1.1.1 (règles CS & Forme, R4 ≥ 4)" \
               --notes "APK Android (debug signé) de la version COMPARATIVE « Top 10 Cages Ancien + Équilibre » : règle cages d'avant audit + module ⚖️ Équilibre.
 
           - ⚠️ Règle ANCIENNE (conservée telle quelle pour comparaison A/B) : somme CS/m < moyenne → Under 3.5 · somme > moyenne → Over 1.5
           - L'app corrigée (somme > moyenne → Under 3.5) est dans « Top 10 Cages » (package com.bilama54.top10)
           - Mêmes données (16 championnats, mises à jour toutes les 6 h), verdicts opposés
-          - Nouvelles règles R1–R4 (CS bruts + projection → U3.5 / O1.5, forme LL/WW & écart CS=4 → 1X / X2, signal ✦)
+          - Nouvelles règles R1–R4 (CS bruts + projection → U3.5 / O1.5, forme LL/WW & écart CS ≥ 4 → 1X / X2, signal ✦)
           - Module ⚖️ Équilibre identique à Orientation : μ par ligue, 1X / X2, journal unifié avec colonne Strategie
           - Journal et préférences stockés séparément (t10ce_*) — aucune confusion avec l'ancienne version cages seules (t10c_*) ni l'app corrigée
           - Design bordeaux/or distinct + bandeau permanent « MODÈLE ANCIEN »

@@ -193,7 +193,7 @@ et `form` = 5 derniers résultats (`LL` = 2 défaites de suite, `WW` = 2 victoir
 | **R1** | `cs_H + cs_A > 12` **et** `proj ≤ 2,5` | **Under 3.5** |
 | **R2** | `cs_H + cs_A < 7` **et** `proj ≥ 3` | **Over 1.5** |
 | **R3** | une équipe `LL` et l'adversaire `WW` | **1X / X2** pour l'équipe à `WW` |
-| **R4** | `|cs_H − cs_A| = 4` **et** `BM/m` du club au plus de CS `> +0,5` que l'autre | **1X / X2** pour ce club |
+| **R4** | `|cs_H − cs_A| ≥ 4` **et** `BM/m` du club au plus de CS `> +0,5` que l'autre | **1X / X2** pour ce club |
 
 R1/R2 remplacent le verdict cages ancien quand elles se déclenchent (l'ancien verdict reste affiché
 en contrôle) ; R3/R4 remplacent le 1X / X2 Issu de μ (R3 prioritaire sur R4 si les deux se
@@ -202,7 +202,7 @@ journal enregistre la règle dans `verdict` (`R1`–`R4`) avec `Strategie` = `Ca
 
 - **Identité distincte** : icône bordeaux/or avec badge « + », bandeau « ⚠️ MODÈLE ANCIEN + NOUVELLES RÈGLES
   CS & FORME », manifest `/Bilama54/top10-classic-equilibre/` (nom court « Cages Ancien + Éq. »),
-  cache SW `t10ce-v2`, APK `v1.1.0`.
+  cache SW `t10ce-v3`, APK `v1.1.1`.
 - **Stockage isolé** (`t10ce_*`) : aucun partage avec l'ancienne version cages seules (`t10c_*`)
   ni avec l'app corrigée (`t10_*`).
 - **APK séparé** `Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk`
