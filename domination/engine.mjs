@@ -22,8 +22,7 @@ export const CRITERIA_DEFAULT = Object.freeze({
   recentWinsMin: 2,
   minMeetings: 4,
   pointsGapMin: 10,
-  minPlayed: 5,
-  dailyQuota: 5
+  minPlayed: 5
 });
 
 export const CRITERIA_BOUNDS = Object.freeze({
@@ -32,8 +31,7 @@ export const CRITERIA_BOUNDS = Object.freeze({
   recentWinsMin: { min: 1, max: 10 },
   minMeetings: { min: 2, max: 20 },
   pointsGapMin: { min: 1, max: 40 },
-  minPlayed: { min: 0, max: 30 },
-  dailyQuota: { min: 1, max: 20 }
+  minPlayed: { min: 0, max: 30 }
 });
 
 /** Paramètres nettoyés : entiers, bornés, jamais NaN. */
@@ -257,17 +255,30 @@ export function evaluateMatch(match, criteria = CRITERIA_DEFAULT) {
   };
 }
 
-/** Objectif du jour : min(quota, nombre de matchs analysés) — 5 dès qu'il y a 5 affiches. */
-export function dailyTarget(analysedMatches, criteria = CRITERIA_DEFAULT) {
+/**
+ * Matchs éligibles : ceux qui valident **les deux** conditions. Aucun quota,
+ * aucune liste de complément : s'il n'y en a aucun, la liste est vide.
+ */
+export function eligibleMatches(matches, criteria = CRITERIA_DEFAULT) {
   const c = normalizeCriteria(criteria);
-  const analysed = Math.max(0, Math.round(Number(analysedMatches) || 0));
-  return Math.min(c.dailyQuota, analysed);
+  return (Array.isArray(matches) ? matches : [])
+    .map(match => ({ match, verdict: evaluateMatch(match, c) }))
+    .filter(row => row.verdict.status === 'signal')
+    .sort((a, b) => b.verdict.score - a.verdict.score ||
+      (Date.parse(a.match.kickoff) || 0) - (Date.parse(b.match.kickoff) || 0));
+}
+
+/** Matchs éligibles de toute la fenêtre, groupés par jour local (jours vides exclus). */
+export function eligibleByDay(matches, criteria = CRITERIA_DEFAULT, tzOffsetMinutes = 0) {
+  return availableDays(matches, tzOffsetMinutes)
+    .map(day => ({ day, matches: eligibleMatches(matchesForDay(matches, day, tzOffsetMinutes), criteria) }))
+    .filter(group => group.matches.length > 0);
 }
 
 /**
- * Sélection d'une journée : tous les signaux conformes, triés par indice de
- * domination, plus les « écarts » (non conformes) pour transparence.
- * Le quota n'élimine JAMAIS un signal conforme : il sert d'objectif affiché.
+ * Sélection d'une journée : tous les matchs éligibles, triés par indice de
+ * domination, plus les « écarts » (non éligibles) pour transparence.
+ * Aucun objectif de nombre : la liste s'arrête où la règle s'arrête.
  */
 export function selectDay(matches, criteria = CRITERIA_DEFAULT, options = {}) {
   const c = normalizeCriteria(criteria);
@@ -288,15 +299,11 @@ export function selectDay(matches, criteria = CRITERIA_DEFAULT, options = {}) {
   const counts = { signal: 0, conflit: 0, partial: 0, insufficient: 0 };
   for (const row of evaluated) counts[row.verdict.status] += 1;
 
-  const target = dailyTarget(evaluated.length, c);
   return {
     analysed: evaluated.length,
     signals,
     near,
-    counts,
-    target,
-    quotaMet: signals.length >= target && target > 0,
-    deficit: Math.max(0, target - signals.length)
+    counts
   };
 }
 

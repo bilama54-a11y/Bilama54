@@ -1,7 +1,7 @@
 /* DominaRadar — interface. Le moteur (engine.mjs) décide, l'interface affiche. */
 import {
   CRITERIA_DEFAULT, CRITERIA_BOUNDS, normalizeCriteria, dayKeyOf,
-  matchesForDay, availableDays, evaluateMatch, selectDay,
+  matchesForDay, availableDays, evaluateMatch, selectDay, eligibleByDay,
   doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario
 } from './engine.mjs';
 
@@ -289,23 +289,23 @@ function windowStrip(days) {
   if (days.length < 2) return '';
   const counts = days.map(day => {
     const result = selectDay(matchesOfDay(day), state.criteria, { nearLimit: 0 });
-    return { day, signals: result.signals.length, analysed: result.analysed, target: result.target };
+    return { day, signals: result.signals.length, analysed: result.analysed };
   });
   const best = counts.reduce((acc, row) => (row.signals > acc.signals ? row : acc), counts[0]);
   const total = counts.reduce((sum, row) => sum + row.signals, 0);
   return `<div class="window">
     <div class="window-head">
-      <span>Fenêtre de ${days.length} jour(s) · <b>${total}</b> signal(aux) au total</span>
+      <span>Fenêtre de ${days.length} jour(s) · <b>${total}</b> match(s) éligible(s)</span>
       ${best.signals > 0 && best.day !== state.day
         ? `<button class="btn small" type="button" data-act="day" data-day="${best.day}">Meilleur jour : ${esc(dayLabel(best.day, false))}</button>`
         : ''}
     </div>
     <div class="windowbar">
       ${counts.map(row => `<button class="wday ${row.day === state.day ? 'is-active' : ''} ${row.signals ? 'has' : ''}"
-          type="button" data-act="day" data-day="${row.day}" title="${row.analysed} affiche(s) analysée(s), objectif ${row.target}">
+          type="button" data-act="day" data-day="${row.day}" title="${row.analysed} affiche(s) analysée(s), ${row.signals} éligible(s)">
         <span class="wd">${esc(dayLabel(row.day, false))}</span>
         <b>${row.signals}</b>
-        <small>signal${row.signals > 1 ? 'aux' : ''}</small>
+        <small>éligible${row.signals > 1 ? 's' : ''}</small>
       </button>`).join('')}
     </div>
   </div>`;
@@ -323,43 +323,64 @@ function viewSignals() {
   }
   const dayMatches = matchesOfDay(state.day);
   const result = selectDay(dayMatches, state.criteria, { nearLimit: 10 });
-  const pct = result.target ? Math.min(100, Math.round((result.signals.length / result.target) * 100)) : 0;
-  const nextDays = days.filter(day => day > state.day).slice(0, 3);
+  const groups = eligibleByDay(all, state.criteria, tzOffset());
+  const totalEligible = groups.reduce((sum, group) => sum + group.matches.length, 0);
+  const c = state.criteria;
+  const bestOther = groups.find(group => group.day !== state.day);
 
-  const quota = `<section class="quota ${result.quotaMet ? 'met' : 'short'}">
-    <div class="quota-line">
+  const headline = `<section class="eligible ${result.signals.length ? 'has' : 'none'}">
+    <div class="elig-line">
       <span class="big">${result.signals.length}</span>
-      <span>${result.signals.length > 1 ? 'signaux conformes' : 'signal conforme'}</span>
-      ${chip(result.quotaMet ? 'Objectif atteint' : 'Objectif non atteint', result.quotaMet ? 'ok' : 'short')}
+      <span>${result.signals.length > 1 ? 'matchs éligibles' : 'match éligible'} ce jour</span>
+      <span class="tiny muted">sur ${result.analysed} affiche(s) analysée(s)</span>
     </div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
     <p class="note tiny muted">
-      Objectif du jour : <b>${result.target}</b> = min(${state.criteria.dailyQuota} signaux ; ${result.analysed} affiche(s) analysée(s)).
-      ${result.quotaMet
-        ? 'Tous les signaux conformes sont affichés, triés par indice de domination.'
-        : `Il manque ${result.deficit} signal(aux) : les matchs les plus proches restent listés plus bas, clairement marqués non conformes.`}
+      Éligible = <b>les deux</b> conditions validées : face-à-face (écart ≥ ${c.h2hGapMin} victoires, dont
+      ≥ ${c.recentWinsMin} sur les ${c.recentWindow} dernières) <b>et</b> classement (écart ≥ ${c.pointsGapMin} points).
+      Aucun quota : la liste n’est jamais complétée par un match non conforme.
     </p>
-    ${result.quotaMet ? '' : `<div class="btn-row" style="margin-top:8px">
-      ${nextDays.map(day => `<button class="btn small" type="button" data-act="day" data-day="${day}">Voir ${esc(dayLabel(day, false))}</button>`).join('')}
-      <button class="btn small ghost" type="button" data-act="tab" data-tab="scanner">Analyser la journée</button>
-    </div>`}
   </section>`;
 
   const signals = result.signals.map(signalCard).join('');
-  const near = result.near.length
-    ? `<details class="block"><summary><span>Écarts du jour — non conformes (${result.near.length})</span><span class="tiny">voir</span></summary>
-        <div>${result.near.map(nearRow).join('')}</div></details>`
+
+  const windowList = groups.length
+    ? `<section class="card windowlist">
+        <h3>Matchs éligibles sur la fenêtre (${totalEligible})</h3>
+        ${groups.map(group => `<div class="wgroup">
+          <button class="wgroup-head" type="button" data-act="day" data-day="${group.day}">
+            <b>${esc(dayLabel(group.day))}</b>
+            <span class="tiny muted">${group.matches.length} éligible(s)</span>
+          </button>
+          ${group.matches.map(({ match, verdict }) => `<button class="wrow" type="button" data-act="day" data-day="${group.day}">
+            <span class="wtime">${esc(timeLabel(match.kickoff, match.timeKnown))}</span>
+            <span class="wteams">${esc(match.home.name)} – ${esc(match.away.name)}</span>
+            <span class="wpick">${esc(verdict.pick)}</span>
+            <span class="wscore">${verdict.score}</span>
+          </button>`).join('')}
+        </div>`).join('')}
+      </section>`
     : '';
 
   const emptyState = result.signals.length === 0
     ? `<div class="card empty"><div class="big">◇</div>
-        <p><b>Aucun signal conforme pour cette journée.</b></p>
-        <p class="tiny">Les ${result.analysed} affiche(s) analysée(s) ne réunissent pas les deux conditions.
-        Aucun pari n’est proposé : les paris « de complaisance » ne sont jamais affichés comme conformes.</p>
+        <p><b>Aucun match éligible ce jour.</b></p>
+        <p class="tiny">Les ${result.analysed} affiche(s) analysée(s) ne valident pas les deux conditions : aucun pari
+        n’est proposé. Les écarts restent visibles plus bas, jamais présentés comme conformes.</p>
+        ${bestOther ? `<div class="btn-row" style="margin-top:8px">
+          <button class="btn small" type="button" data-act="day" data-day="${bestOther.day}">Voir ${esc(dayLabel(bestOther.day, false))} (${bestOther.matches.length})</button>
+          <button class="btn small ghost" type="button" data-act="tab" data-tab="scanner">Analyser la journée</button>
+        </div>` : `<div class="btn-row" style="margin-top:8px">
+          <button class="btn small ghost" type="button" data-act="tab" data-tab="scanner">Analyser la journée</button>
+        </div>`}
       </div>`
     : '';
 
-  return `${dayBar(days)}${windowStrip(days)}${quota}${emptyState}${signals}${near}`;
+  const near = result.near.length
+    ? `<details class="block"><summary><span>Écarts du jour — non éligibles (${result.near.length})</span><span class="tiny">voir</span></summary>
+        <div>${result.near.map(nearRow).join('')}</div></details>`
+    : '';
+
+  return `${dayBar(days)}${windowStrip(days)}${headline}${emptyState}${signals}${windowList}${near}`;
 }
 
 function viewScanner() {
@@ -550,8 +571,7 @@ function criteriaForm() {
     ['recentWindow', 'Fenêtre « dernières confrontations »'],
     ['minMeetings', 'Confrontations minimum pour juger'],
     ['pointsGapMin', 'Écart de points minimum'],
-    ['minPlayed', 'Matchs joués minimum par équipe'],
-    ['dailyQuota', 'Objectif de signaux par jour']
+    ['minPlayed', 'Matchs joués minimum par équipe']
   ];
   return `<div class="form-block">
     <h4>Seuils appliqués (modifiables)</h4>
@@ -562,7 +582,7 @@ function criteriaForm() {
       </label>`).join('')}
     </div>
     <div class="btn-row" style="margin-top:10px">
-      <button class="btn small ghost" type="button" data-act="reset-criteria">Rétablir 4 / 2 / 5 / 10 / 5</button>
+      <button class="btn small ghost" type="button" data-act="reset-criteria">Rétablir les seuils par défaut</button>
     </div>
     <p class="tiny muted" style="margin-top:8px">Les seuils par défaut reproduisent votre règle : au moins 4 victoires
       d’écart en face-à-face, dont 2 sur les dernières confrontations, et au moins 10 points d’écart au classement.</p>
@@ -587,11 +607,11 @@ function viewMethod() {
       <li><b>Même équipe.</b> Le dominateur du face-à-face doit être celle qui est mieux classée. Le pari est alors
         <b>1X</b> s’il reçoit, <b>X2</b> s’il se déplace.</li>
     </ol>
-    <h2>Objectif de 5 signaux par jour</h2>
-    <p>L’objectif affiché est <b>min(${c.dailyQuota} ; nombre d’affiches analysées)</b> : dès qu’une journée compte
-      ${c.dailyQuota} matchs, l’application vise ${c.dailyQuota} signaux ; en dessous, elle ne peut pas proposer plus de
-      matchs qu’il n’en existe. Quand l’objectif n’est pas atteint, elle l’écrit noir sur blanc et n’ajoute
-      <b>jamais</b> de match non conforme pour faire le compte.</p>
+    <h2>Aucun quota de matchs</h2>
+    <p>L’application affiche <b>tous les matchs éligibles</b>, et seulement eux : ceux qui valident les deux
+      conditions ci-dessus. S’il n’y en a aucun un jour donné, elle l’écrit et n’ajoute <b>jamais</b> un match
+      non conforme pour atteindre un nombre. Le nombre de matchs affichés dépend donc des championnats qui jouent,
+      pas d’un objectif à remplir.</p>
     <h2>Indice de domination</h2>
     <p>Score 0–100 purement descriptif : 40 % écart de victoires H2H (plafonné à 8), 20 % victoires récentes
       (plafonné à 3), 32 % écart de points (plafonné à 20), 8 % profondeur d’échantillon. Il trie les signaux ;
