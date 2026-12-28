@@ -294,3 +294,30 @@ label.field input, label.field select { margin-top: 4px; }
 .wday.has { border-color: rgba(52, 211, 153, .45); }
 .wday.has b { color: var(--ok); }
 .wday.is-active { border-color: var(--accent); background: rgba(245, 185, 66, .12); color: var(--txt); }
+
+/* ---------- capture d'écran ---------- */
+.dropzone {
+  display: grid; gap: 4px; place-items: center; text-align: center; cursor: pointer;
+  padding: 26px 14px; border-radius: 14px; border: 1.5px dashed rgba(245, 185, 66, .45);
+  background: var(--bg2); transition: .15s;
+}
+.dropzone:hover, .dropzone:focus-within { border-color: var(--accent); background: rgba(245, 185, 66, .06); }
+.dropzone b { font-size: 14px; }
+.progress { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); }
+.review-wrap { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+.review { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 12px; }
+.review th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px;
+  color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); font-weight: 600;
+}
+.review td { padding: 4px 6px; border-bottom: 1px solid rgba(39, 50, 74, .6); vertical-align: middle; }
+.review input {
+  width: 100%; background: var(--card2); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--txt); padding: 6px 8px; font-size: 12px; font-family: inherit;
+}
+.review input:focus { outline: none; border-color: rgba(245, 185, 66, .6); }
+.review td.score { white-space: nowrap; text-align: center; }
+.review td.score input { width: 52px; text-align: center; }
+.review td.score span { color: var(--muted); padding: 0 2px; }
+.review td input[type="date"] { min-width: 118px; }
+.sub { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 16px 0 4px; }

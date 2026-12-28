@@ -88,6 +88,27 @@ Aucune donnée n’est inventée : une paire jamais rencontrée donne un face-à
 aucun sens). Les championnats couverts seulement par API-Football (clé absente) ne proposent pas de
 squad tant que la clé n’est pas fournie.
 
+## 3 bis. Lire une capture d’écran
+
+Onglet **Capture** : on choisit une ou plusieurs images, l’application en extrait les confrontations,
+les affiche dans un tableau **modifiable**, puis applique les mêmes conditions que partout.
+
+* **Tout se passe sur l’appareil.** L’OCR est [Tesseract.js](https://github.com/naptha/tesseract.js)
+  embarqué dans `domination/vendor/tesseract/` (Apache-2.0) : aucune image n’est envoyée, aucun
+  serveur, aucune clé. Le moteur (≈ 4,7 Mo la première fois, modèle français inclus) n’est téléchargé
+  qu’à la première capture, puis conservé par le service worker.
+* **Rien n’est deviné sans contrôle.** La lecture produit un tableau *date · recevant · score ·
+  visiteur* que l’on corrige (noms, scores, lignes manquantes) avant de cliquer sur
+  « Calculer le verdict ». Les en-têtes de compétition (« NATIONAL LEAGUE NORTH »), les dates
+  françaises et les mises en page verticales sont écartés ou recomposés.
+* **Le classement vient de l’instantané publié** quand les deux clubs y figurent : les points et les
+  matchs joués sont préremplis et restent modifiables. Sinon, il faut les saisir — sans eux, la
+  condition classement reste **non évaluable** et l’application le dit.
+* **Traçabilité.** La carte de verdict rappelle que les données viennent d’une capture corrigée à la
+  main, donc hors collecte automatique : ni vérifiées, ni archivées.
+* Module pur testé hors navigateur : `domination/capture.mjs` (`parseCaptureText`,
+  `captureOutcomes`, `buildCaptureMatch`, `findCaptureContext`).
+
 ## 4. Écrans
 
 * **Signaux** — navigation par journée (fuseau local), nombre de matchs éligibles du jour, cartes de
@@ -95,6 +116,7 @@ squad tant que la clé n’est pas fournie.
   classement des deux équipes, bilan H2H avec l’écart et les victoires récentes, pari 1X/X2, indice,
   cote juste, détail des confrontations, ajout au journal.
 * **Ma confrontation** — étude d’une affiche choisie à la main (voir section 3).
+* **Capture** — lire une capture d’écran (FotMob, FlashScore…) et en tirer un verdict (voir section 3 bis).
 * **Scanner** — toutes les affiches de la journée avec leur verdict (conforme / conflit / partiel /
   données insuffisantes), recherche, filtres par championnat et par verdict, et **calculateur manuel**
   (saisie libre des victoires H2H, des victoires récentes, des points et des matchs joués).
@@ -273,9 +295,10 @@ Notes de lecture :
 | Fichier | Contenu |
 |---|---|
 | [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 33 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), étude manuelle d’une paire, tri, Poisson, CSV, calculateur manuel |
-| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 38 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
+| [`tests/domination-capture.test.mjs`](../tests/domination-capture.test.mjs) | 11 tests : similarité des noms, dates françaises/numériques/ISO, scores (tiret, demi-cadratin, deux-points), mise en page verticale, en-têtes de compétition écartés, comptage dans les deux sens, capture FotMob 9-2-0 → `1X`, classement repris de l’instantané |
+| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 40 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh
-node --test tests/domination-engine.test.mjs
+node --test tests/domination-engine.test.mjs tests/domination-capture.test.mjs
 python3 -m unittest tests.test_domination_collector
 ```

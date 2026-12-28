@@ -125,9 +125,13 @@ jobs:
           cd .deploy
           mkdir -p domination/data
           cp ../domination/index.html ../domination/style.css ../domination/app.mjs ../domination/engine.mjs \
+             ../domination/capture.mjs ../domination/ocr.mjs \
              ../domination/fallback.js ../domination/manifest.webmanifest ../domination/sw.js \
              ../domination/icon.svg ../domination/icon-192.png ../domination/icon-512.png \
              ../domination/apple-touch-icon.png domination/
+          # moteur de lecture local (OCR) : gros fichiers binaires, servis tels quels
+          rm -rf domination/vendor
+          cp -r ../domination/vendor domination/vendor
           cp ../data/domination.json domination/data/domination.json
 
           git config user.name  "github-actions[bot]"
