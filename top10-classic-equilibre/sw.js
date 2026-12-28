@@ -1,10 +1,10 @@
-/* Top 10 Cages Ancien + Équilibre — Règles CS & Forme — Service Worker
+/* Top 10 Europe — Règles CS & Forme (R1–R4) — Service Worker
    Stratégies :
    - data/*.json  -> network-first (jamais de données périmées quand Internet est là)
    - navigation   -> network-first + fallback cache (app shell hors-ligne)
    - assets       -> cache-first + mise à jour en tâche de fond
 */
-const CACHE = 't10ce-v3';
+const CACHE = 't10ce-v4';
 const SHELL = [
   './',
   './index.html',
