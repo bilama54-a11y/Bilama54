@@ -189,7 +189,7 @@ et `form` = 5 derniers résultats (`LL` = 2 défaites de suite, `WW` = 2 victoir
 | **R1** | `cs_H + cs_A > 12` **et** `proj ≤ 2,5` | **Under 3.5** |
 | **R2** | `cs_H + cs_A < 7` **et** `proj ≥ 3` | **Over 1.5** |
 | **R3** | une équipe `LL` et l'adversaire `WW` | **1X / X2** pour l'équipe à `WW` |
-| **R4** | `|cs_H − cs_A| ≥ 4` **et** `BM/m` du club au plus de CS `> +0,5` que l'autre | **1X / X2** pour ce club |
+| **R4** | `|cs_H − cs_A| ≥ 5` **et** `BM/m (club au CS haut) ÷ BE/m (club au CS bas) > 0,6` | **1X / X2** pour le club au CS le plus élevé |
 
 R3 est prioritaire sur R4. Les badges activés portent un `✦`, l'analyse détaille la condition
 exacte, et le journal enregistre la règle (`R1`–`R4`) avec `Strategie` = `Cages` ou `Forme/CS`.
@@ -197,15 +197,15 @@ exacte, et le journal enregistre la règle (`R1`–`R4`) avec `Strategie` = `Cag
 Les probabilités 1X2 affichées dans l'analyseur restent calculées par deux lois de Poisson
 indépendantes (formatrices, sans déclencher de pari).
 
-- **Affichage épuré** : tableau Clubs à 6 colonnes (`#`, `Club`, `J`, `CS`, `BM/m`, `Forme`),
+- **Affichage épuré** : tableau Clubs à 7 colonnes (`#`, `Club`, `J`, `CS`, `BM/m`, `BE/m`, `Forme`),
   une seule ligne par affiche, deux encarts de paris (`R1/R2` et `R3/R4`), 4 onglets visibles.
 - **Choix des équipes dans l'analyseur** : séquence « 1 · Championnat (filtre des équipes) →
   2 · Domicile (recevant) → 3 · Extérieur (visiteur) » ; les listes déroulantes ne contiennent que les
   équipes du championnat sélectionné (`analyseLeague` mémorisé dans `t10ce_prefs_v1`), et un tap sur une
   affiche présélectionne automatiquement son championnat.
 - **Identité distincte** : palette bordeaux/or, manifest
-  `/Bilama54/top10-classic-equilibre/` (nom court « CS & Forme »), cache SW `t10ce-v5`,
-  APK `v1.2.1` (`versionCode 5`).
+  `/Bilama54/top10-classic-equilibre/` (nom court « CS & Forme »), cache SW `t10ce-v6`,
+  APK `v1.3.0` (`versionCode 6`).
 - **Stockage isolé** (`t10ce_*`) : aucun partage avec l'ancienne version cages seules (`t10c_*`)
   ni avec l'app corrigée (`t10_*`).
 - **APK séparé** `Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk`
