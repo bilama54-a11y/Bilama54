@@ -180,9 +180,17 @@
     <div class="card">
       <h2><span class="step">🥅⚡</span>Analyseur — règles R1–R4</h2>
       <p class="sub">Uniquement CS bruts, projection de buts, BM/m et forme</p>
-      <div class="grid2" style="margin-top:10px">
-        <div class="field"><label>Domicile (recevant)</label><select id="selDom"></select></div>
-        <div class="field"><label>Extérieur (visiteur)</label><select id="selExt"></select></div>
+      <div class="field" style="margin-top:10px">
+        <label>1 · Championnat (filtre des équipes)</label>
+        <select id="analyseLeague"></select>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>2 · Domicile (recevant)</label>
+        <select id="selDom"></select>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>3 · Extérieur (visiteur)</label>
+        <select id="selExt"></select>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn" id="swapBtn" style="flex:0 0 auto">⇄ Inverser</button>
@@ -285,6 +293,7 @@ const state = {
   data: null,
   clubLeague: '',       // filtre championnat du tableau clubs ('' = tous)
   fxLeague: '',         // filtre championnat des affiches ('' = toutes)
+  analyseLeague: '',    // filtre championnat du choix des équipes dans l'analyse ('' = tous)
   tab: 'clubs',
   dom: '',
   ext: '',
@@ -532,6 +541,9 @@ function renderFixtures() {
 
 /* ----------------------- rendu : analyse ----------------------- */
 function loadMatch(homeId, awayId) {
+  const H = teamById(homeId), A = teamById(awayId);
+  state.analyseLeague = (H && A && H.league === A.league) ? H.league : '';
+  fillTeamSelects();
   state.dom = homeId;
   state.ext = awayId;
   $('#selDom').value = homeId;
@@ -541,29 +553,51 @@ function loadMatch(homeId, awayId) {
   savePrefs();
 }
 
-function fillSelects() {
+function leagueOptions() {
+  const lgs = state.data.leagues || {};
+  return '<option value="">Tous les championnats</option>' + Object.keys(lgs)
+    .sort((a, b) => ((lgs[a] && lgs[a].name) || a).localeCompare((lgs[b] && lgs[b].name) || b, 'fr'))
+    .map(k => '<option value="' + esc(k) + '">' + esc((lgs[k] && lgs[k].name) || k) + '</option>').join('');
+}
+
+/* Listes des équipes de l'analyseur, filtrées par le championnat choisi en 1er. */
+function fillTeamSelects() {
   if (!hasData()) return;
   const lgs = state.data.leagues || {};
+  if (state.analyseLeague && !lgs[state.analyseLeague]) state.analyseLeague = '';
+  const lg = state.analyseLeague;
   const groups = {};
-  state.data.teams.forEach(t => {
+  state.data.teams.filter(t => !lg || t.league === lg).forEach(t => {
     (groups[t.league] = groups[t.league] || []).push(t);
   });
-  const opts = Object.keys(groups).sort((a, b) => (lgs[a] && lgs[b]) ?
-    (lgs[a].name || a).localeCompare(lgs[b].name || b) : 0).map(lg => {
-    const label = (lgs[lg] && lgs[lg].name) || lg;
-    const rows = groups[lg].slice().sort((a, b) =>
+  const keys = Object.keys(groups).sort((a, b) =>
+    ((lgs[a] && lgs[a].name) || a).localeCompare((lgs[b] && lgs[b].name) || b, 'fr'));
+  const opts = keys.map(k => {
+    const label = (lgs[k] && lgs[k].name) || k;
+    const rows = groups[k].slice().sort((a, b) =>
       (a.rank != null ? a.rank : 99) - (b.rank != null ? b.rank : 99) || a.name.localeCompare(b.name, 'fr'));
-    return '<optgroup label="' + esc(label) + '">' + rows.map(t =>
-      '<option value="' + esc(t.id) + '">' + (t.rank ? '⭐ ' : '') + esc(t.name) + '</option>').join('') +
-      '</optgroup>';
+    const items = rows.map(t => '<option value="' + esc(t.id) + '">' +
+      (t.rank ? '⭐ ' : '') + esc(t.name) + '</option>').join('');
+    return lg ? items : '<optgroup label="' + esc(label) + '">' + items + '</optgroup>';
   }).join('');
   $('#selDom').innerHTML = '<option value="">— Choisir —</option>' + opts;
   $('#selExt').innerHTML = '<option value="">— Choisir —</option>' + opts;
+  const inLeague = id => {
+    const t = teamById(id);
+    return !!(t && (!lg || t.league === lg));
+  };
+  if (!inLeague(state.dom)) state.dom = '';
+  if (!inLeague(state.ext)) state.ext = '';
   $('#selDom').value = state.dom;
   $('#selExt').value = state.ext;
-  const lgOpts = '<option value="">Tous les championnats</option>' + Object.keys(lgs)
-    .sort((a, b) => ((lgs[a] && lgs[a].name) || a).localeCompare((lgs[b] && lgs[b].name) || b, 'fr'))
-    .map(k => '<option value="' + esc(k) + '">' + esc((lgs[k] && lgs[k].name) || k) + '</option>').join('');
+  $('#analyseLeague').value = lg;
+}
+
+function fillSelects() {
+  if (!hasData()) return;
+  const lgOpts = leagueOptions();
+  $('#analyseLeague').innerHTML = lgOpts;
+  fillTeamSelects();
   $('#clubLeague').innerHTML = lgOpts;
   $('#clubLeague').value = state.clubLeague;
   $('#fxLeague').innerHTML = lgOpts;
@@ -861,7 +895,7 @@ function savePrefs() {
   try {
     localStorage.setItem(LS.prefs, JSON.stringify({
       tab: state.tab,
-      clubLeague: state.clubLeague, fxLeague: state.fxLeague,
+      clubLeague: state.clubLeague, fxLeague: state.fxLeague, analyseLeague: state.analyseLeague,
       dom: state.dom, ext: state.ext,
       odds: state.odds, stake: state.stake,
       dcOdds: state.dcOdds, dcStake: state.dcStake
@@ -873,6 +907,7 @@ function loadPrefs() {
   try { p = JSON.parse(localStorage.getItem(LS.prefs) || '{}') || {}; } catch (e) {}
   if (p.clubLeague) state.clubLeague = p.clubLeague;
   if (p.fxLeague) state.fxLeague = p.fxLeague;
+  if (p.analyseLeague) state.analyseLeague = p.analyseLeague;
   if (p.tab) state.tab = p.tab;
   if (p.dom) state.dom = p.dom;
   if (p.ext) state.ext = p.ext;
@@ -1014,10 +1049,23 @@ function boot() {
 
   $$('.tabbar button[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
-  $('#selDom').addEventListener('change', e => { state.dom = e.target.value; renderAnalysis(); savePrefs(); });
+  $('#analyseLeague').addEventListener('change', e => {
+    state.analyseLeague = e.target.value;
+    fillTeamSelects();
+    renderAnalysis();
+    savePrefs();
+  });
+  const onTeamChange = (key, sel, e) => {
+    const id = e.target.value, t = teamById(id), lg = state.analyseLeague;
+    state[key] = (t && (!lg || t.league === lg)) ? id : '';
+    $(sel).value = state[key];
+    renderAnalysis();
+    savePrefs();
+  };
+  $('#selDom').addEventListener('change', e => onTeamChange('dom', '#selDom', e));
   $('#clubLeague').addEventListener('change', e => { state.clubLeague = e.target.value; renderClubsTable(); savePrefs(); });
   $('#fxLeague').addEventListener('change', e => { state.fxLeague = e.target.value; renderFixtures(); savePrefs(); });
-  $('#selExt').addEventListener('change', e => { state.ext = e.target.value; renderAnalysis(); savePrefs(); });
+  $('#selExt').addEventListener('change', e => onTeamChange('ext', '#selExt', e));
   $('#swapBtn').addEventListener('click', () => {
     const d = state.dom, x = state.ext;
     state.dom = x; state.ext = d;
