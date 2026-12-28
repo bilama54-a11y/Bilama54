@@ -260,6 +260,71 @@ def fd_season_codes(start_year: int, count: int = 3) -> list[str]:
     return codes
 
 
+def build_squad(
+    table: list[dict[str, Any]],
+    results: Iterable[dict[str, Any]],
+    recent_window: int = 5,
+) -> dict[str, Any] | None:
+    """Classe + face-à-face de **toutes** les paires d'un championnat.
+
+    Permet à l'application d'étudier une confrontation saisie à la main, même si
+    elle ne figure pas au calendrier. Format compact et stable :
+      teams : [{id, name, rank, points, played, gf, ga}] (ordre du classement)
+      pairs : [[i, j, victoires_i, victoires_j, nuls, "HDA…", dernière_date]]
+              i < j (indices de `teams`), "H" = victoire de l'équipe i,
+              la chaîne donne les dernières confrontations, la plus récente en tête.
+    Aucune donnée n'est inventée : seules les paires réellement jouées existent.
+    """
+    if not table:
+        return None
+    order = {row["id"]: index for index, row in enumerate(table)}
+    teams = [{
+        "id": row["id"], "name": row["name"], "rank": row.get("rank"),
+        "points": row.get("points"), "played": row.get("played"),
+        "gf": row.get("gf"), "ga": row.get("ga"),
+    } for row in table]
+
+    pairs: dict[tuple[int, int], dict[str, Any]] = {}
+    played = 0
+    for result in sorted(results, key=lambda row: row.get("date") or ""):
+        hg, ag = parse_int(result.get("homeGoals")), parse_int(result.get("awayGoals"))
+        if hg is None or ag is None:
+            continue
+        ih = order.get(norm_team(result.get("home")))
+        ia = order.get(norm_team(result.get("away")))
+        if ih is None or ia is None or ih == ia:
+            continue
+        played += 1
+        first, second = (ih, ia) if ih < ia else (ia, ih)
+        flip = ih != first  # l'équipe « first » jouait à l'extérieur ?
+        if hg > ag:
+            outcome = "A" if flip else "H"
+        elif ag > hg:
+            outcome = "H" if flip else "A"
+        else:
+            outcome = "D"
+        entry = pairs.setdefault((first, second), {"h": 0, "a": 0, "d": 0, "recent": [], "last": ""})
+        if outcome == "H":
+            entry["h"] += 1
+        elif outcome == "A":
+            entry["a"] += 1
+        else:
+            entry["d"] += 1
+        entry["recent"].insert(0, outcome)
+        del entry["recent"][recent_window:]
+        entry["last"] = str(result.get("date") or "")[:10]
+    if not pairs:
+        return None
+    return {
+        "seasons": None,
+        "played": played,
+        "recentWindow": recent_window,
+        "teams": teams,
+        "pairs": [[first, second, e["h"], e["a"], e["d"], "".join(e["recent"]), e["last"]]
+                  for (first, second), e in sorted(pairs.items())],
+    }
+
+
 def build_table(results: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     """Classement (victoire 3 pts) reconstruit à partir des seuls résultats."""
     stats: dict[str, dict[str, Any]] = {}
@@ -740,6 +805,7 @@ def collect_fd_main(
     return {
         "status": status, "matches": matches, "teamCount": len(table),
         "season": codes[0], "detail": f"{len(results)} résultats · {len(fixtures)} affiche(s)",
+        "squad": build_squad(table, history),
     }
 
 
@@ -775,6 +841,7 @@ def collect_fd_new(
                 "detail": "aucun résultat récent"}
 
     table = build_table(results)
+    history = [r for r in parsed if r["homeGoals"] is not None and r["awayGoals"] is not None]
     _, fixtures = split_results_fixtures(season_rows, now, days)
     fixtures = merge_fixtures(fixtures, omd_fixtures or [], table, "open-matchday")
     matches = []
@@ -791,6 +858,7 @@ def collect_fd_new(
         "teamCount": len(table), "season": latest,
         "detail": f"{len(results)} résultats · {len(fixtures)} affiche(s)"
                   + (f" · division « {division} »" if division else ""),
+        "squad": build_squad(table, history),
     }
 
 
@@ -1024,6 +1092,7 @@ def coverage_entry(league: dict[str, str], provider: str, result: dict[str, Any]
         "teamCount": result.get("teamCount") or 0,
         "season": result.get("season"),
         "signalCapable": status == "ok",
+        **({"squad": result["squad"]} if result.get("squad") else {}),
     }
 
 
@@ -1169,6 +1238,18 @@ def validate_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
     mode = snapshot.get("mode")
     if mode not in ("live", "demo"):
         raise ValueError("mode inconnu")
+    for league in snapshot.get("leagues") or []:
+        squad = league.get("squad")
+        if not squad:
+            continue
+        teams = squad.get("teams") or []
+        if len(teams) < 2:
+            raise ValueError(f"squad incomplète pour {league.get('id')}")
+        for pair in squad.get("pairs") or []:
+            if (not isinstance(pair, list) or len(pair) < 7
+                    or not 0 <= int(pair[0]) < len(teams) or not 0 <= int(pair[1]) < len(teams)
+                    or int(pair[0]) >= int(pair[1])):
+                raise ValueError(f"paire invalide dans {league.get('id')}")
     for match in snapshot.get("matches") or []:
         if not match.get("kickoff") or not match.get("home", {}).get("name") or not match.get("away", {}).get("name"):
             raise ValueError("affiche incomplète")

@@ -484,6 +484,65 @@ class DemoSnapshotTests(unittest.TestCase):
             self.assertIn("FALLBACK_META", text)
 
 
+class SquadTests(unittest.TestCase):
+    """Classe + face-à-face publiés pour l'étude manuelle d'une confrontation."""
+
+    RESULTS = [
+        {"date": "2026-01-10", "home": "Alpha", "away": "Beta", "homeGoals": 2, "awayGoals": 0},
+        {"date": "2026-03-10", "home": "Beta", "away": "Alpha", "homeGoals": 1, "awayGoals": 1},
+        {"date": "2026-05-10", "home": "Alpha", "away": "Beta", "homeGoals": 0, "awayGoals": 3},
+        {"date": "2026-06-10", "home": "Beta", "away": "Alpha", "homeGoals": 0, "awayGoals": 2},
+        {"date": "2026-07-10", "home": "Gamma", "away": "Beta", "homeGoals": 1, "awayGoals": 0},
+        {"date": "2026-08-10", "home": "Alpha", "away": "Beta", "homeGoals": None, "awayGoals": None},
+    ]
+
+    def squad(self, recent_window=5):
+        played = [r for r in self.RESULTS if r["homeGoals"] is not None]
+        table = collector.build_table(played)
+        return collector.build_squad(table, self.RESULTS, recent_window=recent_window)
+
+    def test_paires_agregees_et_orientees(self):
+        squad = self.squad()
+        self.assertIsNotNone(squad)
+        teams = squad["teams"]
+        index = {team["id"]: position for position, team in enumerate(teams)}
+        alpha, beta = index["alpha"], index["beta"]
+        first, second = min(alpha, beta), max(alpha, beta)
+        row = next(r for r in squad["pairs"] if r[0] == first and r[1] == second)
+        wins_first, wins_second, draws = row[2], row[3], row[4]
+        # Alpha gagne 2 fois (2-0 et 0-2 à l'extérieur), Beta 1 fois, 1 nul
+        expected_first = 2 if alpha < beta else 1
+        expected_second = 1 if alpha < beta else 2
+        self.assertEqual((wins_first, wins_second, draws), (expected_first, expected_second, 1))
+        self.assertEqual(row[6], "2026-06-10", "dernière confrontation jouée")
+        self.assertEqual(len(row[5]), 4, "4 confrontations jouées")
+
+    def test_fenetre_recente_limitee_et_plus_recente_en_tete(self):
+        squad = self.squad(recent_window=2)
+        row = next(r for r in squad["pairs"] if len(r) == 7)
+        self.assertEqual(len(row[5]), 2)
+        self.assertEqual(squad["recentWindow"], 2)
+        self.assertEqual(squad["played"], 5)
+
+    def test_squad_absente_sans_resultat(self):
+        self.assertIsNone(collector.build_squad([], []))
+        table = collector.build_table([])
+        self.assertIsNone(collector.build_squad(table, []))
+
+    def test_squad_refusee_si_paire_incoherente(self):
+        played = [r for r in self.RESULTS if r["homeGoals"] is not None]
+        table = collector.build_table(played)
+        snapshot = {
+            "schemaVersion": collector.SCHEMA_VERSION, "mode": "live", "status": "ok",
+            "leagues": [{"id": "x.1", "squad": {"teams": [{"id": "alpha", "name": "Alpha"}],
+                                               "pairs": [[0, 0, 1, 0, 0, "H", "2026-01-10"]]}}],
+            "matches": [],
+        }
+        with self.assertRaises(ValueError):
+            collector.validate_snapshot(snapshot)
+        self.assertTrue(table)
+
+
 class EuropeanCatalogTests(unittest.TestCase):
     """Championnats européens ajoutés via les fichiers « new/ » de football-data."""
 

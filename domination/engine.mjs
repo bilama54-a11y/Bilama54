@@ -92,30 +92,24 @@ function meetingOutcome(meeting, homeId, awayId) {
   return 'unknown';
 }
 
-/** Bilan du face-à-face, du point de vue de l'équipe à domicile de l'affiche. */
-export function h2hStats(match, criteria = CRITERIA_DEFAULT) {
-  const c = normalizeCriteria(criteria);
-  const homeId = slug(match?.home?.id ?? match?.home?.name);
-  const awayId = slug(match?.away?.id ?? match?.away?.name);
-  const meetings = sortedMeetings(match);
-
+/** Bilan commun à partir d'une liste d'issues, la plus récente en tête. */
+function summarizeOutcomes(outcomes, c) {
+  const list = Array.isArray(outcomes) ? outcomes : [];
   let winsHome = 0;
   let winsAway = 0;
   let draws = 0;
-  for (const meeting of meetings) {
-    const outcome = meetingOutcome(meeting, homeId, awayId);
-    if (outcome === 'home') winsHome += 1;
-    else if (outcome === 'away') winsAway += 1;
-    else if (outcome === 'draw') draws += 1;
+  for (const outcome of list) {
+    if (outcome.side === 'home') winsHome += 1;
+    else if (outcome.side === 'away') winsAway += 1;
+    else if (outcome.side === 'draw') draws += 1;
   }
 
-  const recent = meetings.slice(0, c.recentWindow);
+  const recent = list.slice(0, c.recentWindow);
   let recentWinsHome = 0;
   let recentWinsAway = 0;
-  for (const meeting of recent) {
-    const outcome = meetingOutcome(meeting, homeId, awayId);
-    if (outcome === 'home') recentWinsHome += 1;
-    else if (outcome === 'away') recentWinsAway += 1;
+  for (const outcome of recent) {
+    if (outcome.side === 'home') recentWinsHome += 1;
+    else if (outcome.side === 'away') recentWinsAway += 1;
   }
 
   const gap = Math.abs(winsHome - winsAway);
@@ -123,21 +117,21 @@ export function h2hStats(match, criteria = CRITERIA_DEFAULT) {
   const recentWinsDominant = dominantSide === 'home' ? recentWinsHome : dominantSide === 'away' ? recentWinsAway : 0;
 
   const missing = [];
-  if (!meetings.length) missing.push('aucune confrontation directe');
-  else if (meetings.length < c.minMeetings) missing.push(`moins de ${c.minMeetings} confrontations`);
+  if (!list.length) missing.push('aucune confrontation directe');
+  else if (list.length < c.minMeetings) missing.push(`moins de ${c.minMeetings} confrontations`);
   if (dominantSide && gap < c.h2hGapMin) missing.push(`écart de victoires ${gap} < ${c.h2hGapMin}`);
   if (dominantSide && recentWinsDominant < c.recentWinsMin) {
     missing.push(`${recentWinsDominant} victoire(s) sur les ${recent.length} dernières < ${c.recentWinsMin}`);
   }
-  if (!dominantSide && meetings.length) missing.push('aucune équipe ne domine');
+  if (!dominantSide && list.length) missing.push('aucune équipe ne domine');
 
-  const ok = meetings.length >= c.minMeetings && dominantSide !== null &&
+  const ok = list.length >= c.minMeetings && dominantSide !== null &&
     gap >= c.h2hGapMin && recentWinsDominant >= c.recentWinsMin;
 
   return {
-    available: meetings.length > 0,
-    evaluated: meetings.length >= c.minMeetings,
-    total: meetings.length,
+    available: list.length > 0,
+    evaluated: list.length >= c.minMeetings,
+    total: list.length,
     winsHome,
     winsAway,
     draws,
@@ -153,6 +147,47 @@ export function h2hStats(match, criteria = CRITERIA_DEFAULT) {
     ok,
     missing
   };
+}
+
+/** Bilan du face-à-face, du point de vue de l'équipe à domicile de l'affiche. */
+export function h2hStats(match, criteria = CRITERIA_DEFAULT) {
+  const c = normalizeCriteria(criteria);
+  const homeId = slug(match?.home?.id ?? match?.home?.name);
+  const awayId = slug(match?.away?.id ?? match?.away?.name);
+  const outcomes = sortedMeetings(match)
+    .map(meeting => ({ side: meetingOutcome(meeting, homeId, awayId), date: meeting.date }))
+    .filter(outcome => outcome.side !== 'unknown');
+  return summarizeOutcomes(outcomes, c);
+}
+
+/**
+ * Bilan à partir d'un résumé publié (classe + paires), sans liste de rencontres :
+ * `{ winsHome, winsAway, draws, recent: ['H','D','A',…], lastDate }`,
+ * les lettres étant vues du côté de l'équipe à domicile de l'affiche.
+ */
+export function h2hFromSummary(summary = {}, criteria = CRITERIA_DEFAULT) {
+  const c = normalizeCriteria(criteria);
+  const winsHome = Math.max(0, Math.round(Number(summary.winsHome) || 0));
+  const winsAway = Math.max(0, Math.round(Number(summary.winsAway) || 0));
+  const draws = Math.max(0, Math.round(Number(summary.draws) || 0));
+  const letters = (Array.isArray(summary.recent) ? summary.recent : [])
+    .map(letter => String(letter || '').toUpperCase())
+    .slice(0, c.recentWindow);
+
+  const toSide = letter => (letter === 'H' ? 'home' : letter === 'A' ? 'away' : 'draw');
+  const outcomes = letters.map(letter => ({ side: toSide(letter), date: summary.lastDate || null }));
+  const recentHome = letters.filter(letter => letter === 'H').length;
+  const recentAway = letters.filter(letter => letter === 'A').length;
+  const recentDraw = letters.length - recentHome - recentAway;
+  const older = [
+    ['home', winsHome - recentHome],
+    ['away', winsAway - recentAway],
+    ['draw', draws - recentDraw]
+  ];
+  for (const [side, count] of older) {
+    for (let index = 0; index < count; index += 1) outcomes.push({ side, date: null });
+  }
+  return summarizeOutcomes(outcomes, c);
 }
 
 /** Écart de points au classement, du point de vue de l'équipe à domicile. */
@@ -213,7 +248,7 @@ export function dominationScore(h2h, ranking) {
  */
 export function evaluateMatch(match, criteria = CRITERIA_DEFAULT) {
   const c = normalizeCriteria(criteria);
-  const h2h = h2hStats(match, c);
+  const h2h = match?.h2hSummary ? h2hFromSummary(match.h2hSummary, c) : h2hStats(match, c);
   const ranking = rankingStats(match, c);
 
   const evaluable = h2h.available && ranking.available;
@@ -304,6 +339,70 @@ export function selectDay(matches, criteria = CRITERIA_DEFAULT, options = {}) {
     signals,
     near,
     counts
+  };
+}
+
+const flipLetter = letter => (letter === 'H' ? 'A' : letter === 'A' ? 'H' : letter);
+
+/** Équipe d'une classe publiée, retrouvée par identifiant ou par nom. */
+export function findSquadTeam(squad, key) {
+  const needle = slug(key);
+  if (!needle) return null;
+  const teams = Array.isArray(squad?.teams) ? squad.teams : [];
+  return teams.find(team => slug(team.id) === needle || slug(team.name) === needle) || null;
+}
+
+/**
+ * Affiche construite à partir d'une classe publiée (équipes + paires), pour
+ * étudier une confrontation saisie à la main. Le face-à-face est orienté du
+ * point de vue de l'équipe à domicile demandée ; aucune donnée n'est inventée :
+ * une paire jamais rencontrée donne simplement un face-à-face vide.
+ */
+export function squadPairMatch(squad, homeKey, awayKey, options = {}) {
+  const teams = Array.isArray(squad?.teams) ? squad.teams : [];
+  const home = findSquadTeam(squad, homeKey);
+  const away = findSquadTeam(squad, awayKey);
+  if (!home || !away) return { error: 'unknown-team' };
+  if (slug(home.id) === slug(away.id)) return { error: 'same-team' };
+
+  const indexHome = teams.indexOf(home);
+  const indexAway = teams.indexOf(away);
+  const first = Math.min(indexHome, indexAway);
+  const second = Math.max(indexHome, indexAway);
+  const row = (Array.isArray(squad.pairs) ? squad.pairs : [])
+    .find(pair => pair[0] === first && pair[1] === second);
+  const flipped = indexHome !== first;
+  let summary = { winsHome: 0, winsAway: 0, draws: 0, recent: [], lastDate: null };
+  if (row) {
+    const recent = String(row[5] || '').split('').filter(Boolean);
+    summary = flipped
+      ? { winsHome: row[3], winsAway: row[2], draws: row[4],
+          recent: recent.map(flipLetter), lastDate: row[6] || null }
+      : { winsHome: row[2], winsAway: row[3], draws: row[4], recent, lastDate: row[6] || null };
+  }
+
+  const standings = team => ({
+    rank: Number.isFinite(Number(team.rank)) ? Number(team.rank) : null,
+    points: Number.isFinite(Number(team.points)) ? Number(team.points) : null,
+    played: Number.isFinite(Number(team.played)) ? Number(team.played) : null,
+    gf: Number.isFinite(Number(team.gf)) ? Number(team.gf) : null,
+    ga: Number.isFinite(Number(team.ga)) ? Number(team.ga) : null
+  });
+
+  return {
+    match: {
+      id: `duel-${slug(home.id)}-${slug(away.id)}`,
+      kickoff: options.kickoff || new Date().toISOString(),
+      timeKnown: false,
+      simulated: false,
+      provider: 'manuel',
+      home: { id: home.id, name: home.name },
+      away: { id: away.id, name: away.name },
+      league: options.league || null,
+      standings: { home: standings(home), away: standings(away) },
+      h2hSummary: summary,
+      manual: true
+    }
   };
 }
 
