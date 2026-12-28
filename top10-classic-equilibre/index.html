@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Top 10 Cages Ancien + Équilibre — MODÈLE ANCIEN (comparaison)</title>
-<meta name="description" content="Version comparative « Cages Ancien + Equilibre » (regle d'avant audit 04/12/2026 : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5) + module Equilibre (faces vs mu -> 1X / X2). Memes donnees que l'app corrigee, verdicts cages opposes." />
+<title>Top 10 Cages Ancien + Équilibre — Règles CS & Forme (comparaison)</title>
+<meta name="description" content="Version comparative « Cages Ancien + Equilibre » : regle d'avant audit + nouvelles regles CS/projection (Under 3.5 / Over 1.5) et forme/CS (1X / X2). Memes donnees que l'app corrigee." />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./icon-192.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -144,17 +144,17 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="pill">🧪 ANCIEN + ⚖️</span>
-    <h1>Cages inviolées + Équilibre <small>MODÈLE ANCIEN · comparaison</small></h1>
+    <span class="pill">🧪 ANCIEN + ⚡</span>
+    <h1>Cages + Équilibre <small>MODÈLE ANCIEN · règles CS & Forme</small></h1>
     <button class="btn" id="syncBtn" style="padding:6px 10px">Sync</button>
     <span class="net" id="netUi"><i></i><b id="netTxt">—</b></span>
   </header>
-  <div class="classicBanner">⚠️ MODÈLE ANCIEN + ÉQUILIBRE — cages : règle d'avant audit (conservée pour comparaison) · ⚖️ Équilibre issu d'Orientation
+  <div class="classicBanner">⚠️ MODÈLE ANCIEN + NOUVELLES RÈGLES CS & FORME (✦) — cages anciennes + ⚖️ Équilibre + signaux R1–R4
     <small>l'ancienne version cages seules est dans « Top 10 Cages — Modèle ancien » · l'app corrigée dans « Top 10 Cages »</small></div>
 
   <p class="sub" style="padding:2px 4px">Les 10 meilleurs clubs européens (coefficients UEFA 26/11/2026) en championnat ·
-  <b>🥅 Cages (règle ancienne)</b> : somme CS/m vs moyenne → Under 3.5 / Over 1.5 ·
-  <b>⚖️ Équilibre</b> : faces vs μ → équipe la plus équilibrée (1X / X2)</p>
+  <b>🥅 Cages</b> : nouvelles règles R1/R2 (CS brut + projection) sinon ancienne règle ·
+  <b>⚡ 1X / X2</b> : règles R3/R4 (forme & écart CS) sinon <b>⚖️ Équilibre</b> (faces vs μ)</p>
 
   <!-- ================= CLUBS ================= -->
   <section id="tab-clubs">
@@ -190,10 +190,16 @@
     </div>
 
     <details class="note">
-      <summary>Les deux stratégies (🥅 Cages anciennes + ⚖️ Équilibre)</summary>
+      <summary>Les stratégies (🥅 Cages + ⚡ Forme/CS + ⚖️ Équilibre)</summary>
       <p><b>① Moyenne du championnat du match</b> : cages inviolées de toute la ligue ÷ matchs joués. Chaque championnat a sa propre référence (calendriers, styles et niveaux différents).</p>
       <p><b>② Confrontation</b> : somme des CS/m des deux équipes — CS/m <b>domicile</b> du recevant + CS/m <b>extérieur</b> du visiteur. Somme <code>&lt;</code> moyenne → <b>Under 3.5 buts</b> · somme <code>&gt;</code> moyenne → <b>Over 1.5 buts</b> <span style="color:#fbbf24">(règle ancienne)</span> · égalité → no bet.</p>
       <p><b>⚖️ Équilibre (issu d'Orientation Europe)</b> — <code>μ = Σ buts marqués ÷ Σ matchs joués</code> de toutes les équipes de la ligue (buts / équipe / match). Pour chaque équipe : <code>rAtt = (BM/m − μ)/μ</code>, <code>rDef = (μ − BE/m)/μ</code>, <code>équilibre = min(rAtt, rDef)</code>. L'équipe au score le plus élevé est la mieux placée pour gagner ou faire match nul → <b>1X</b> si elle reçoit, <b>X2</b> si elle se déplace (écart &lt; 0,03 → pas de dégagement). Probabilités 1X2 par deux lois de Poisson indépendantes. Cette règle est identique à celle de l'app corrigée.</p>
+      <p><b>✦ Nouvelles règles (mise à jour)</b> — prioritaire sur les règles ci-dessus quand la condition est remplie :<br>
+      <b>R1</b> : somme des cleansheets <b>bruts</b> de la saison <code>&gt; 12</code> et projection de buts <code>≤ 2,5</code> → <b>Under 3.5</b>.<br>
+      <b>R2</b> : somme des cleansheets <b>bruts</b> <code>&lt; 7</code> et projection <code>≥ 3</code> → <b>Over 1.5</b>.<br>
+      <b>R3</b> : une équipe a <code>2 défaites</code> de suite (<code>LL</code>) et l'adversaire <code>2 victoires</code> de suite (<code>WW</code>) → <b>1X / X2</b> pour l'équipe en victoires.<br>
+      <b>R4</b> : écart de cleansheets <b>= 4</b> exactement et l'équipe avec le plus de CS a un <b>BM/m &gt; de 0,5</b> à l'autre → <b>1X / X2</b> pour cette équipe.<br>
+      En cas de déclenchement, un <b>✦</b> marque le badge et le journal précise la règle (<code>R1</code>–<code>R4</code>). Sinon les règles cages ancienne et ⚖️ Équilibre (μ) s'appliquent.</p>
       <p>Un match entre deux clubs de <b>ligues différentes</b> n'est pas évaluable (une seule référence ne s'applique pas) : l'analyseur le signale.</p>
       <p>Modèles descriptifs non calibrés, cotes saisies manuellement, aucune garantie de gain.</p>
     </details>
@@ -202,8 +208,8 @@
   <!-- ================= MATCHS ================= -->
   <section id="tab-fixtures" class="hidden">
     <div class="card">
-      <h2><span class="step">📅</span>Prochains matchs — cages anciennes + équilibre</h2>
-      <p class="sub">U3.5 / O1.5 (règle ancienne) + 1X / X2 (équilibre) · 16 championnats, 14 jours · 1 tap = analyse</p>
+      <h2><span class="step">📅</span>Prochains matchs — cages + forme/CS + équilibre</h2>
+      <p class="sub">U3.5 / O1.5 (R1/R2 ou ancien) + 1X / X2 (R3/R4 ou μ) · ✦ = nouvelle règle · 16 championnats, 14 jours · 1 tap = analyse</p>
       <div class="field"><label>Championnat</label><select id="fxLeague"></select></div>
       <div id="fixturesList"></div>
     </div>
@@ -429,8 +435,12 @@ function pairInfo(domId, extId) {
   const sum = (rH == null || rA == null) ? null : rH + rA;
   const avg = leagueAvg(H);
   const proj = goalsProjection(H, A);
-  return { H, A, sameLeague: true, rH, rA, sum, avg, verdict: verdictOf(sum, avg),
-    gap: (sum != null && avg != null) ? sum - avg : null, proj, bal: balanceInfo(H, A) };
+  const oldVerdict = verdictOf(sum, avg);
+  const newVerdict = newCagesVerdict(H, A, proj);
+  return { H, A, sameLeague: true, rH, rA, sum, avg, oldVerdict, newVerdict,
+    verdict: newVerdict || oldVerdict,
+    gap: (sum != null && avg != null) ? sum - avg : null, proj,
+    bal: balanceInfo(H, A), formSignal: formCsSignal(H, A) };
 }
 
 /* Projection de buts : (att dom + déf ext) et (att ext + déf dom), moyennées. */
@@ -515,6 +525,55 @@ function balanceInfo(H, A) {
   const pPick = pick === '1X' ? p.p1x : pick === 'X2' ? p.px2 : null;
   return { mu, bH, bA, diff, best, pick, p, pPick,
     fair: pPick ? 1 / pPick : null, lambda: lamH + lamA };
+}
+
+/* ----------------------- nouvelles règles (CS totaux + forme) ----------------------- */
+/* Mise à jour :
+   R1 : somme CS (brut) > 12 ET projection ≤ 2,5 → Under 3.5
+   R2 : somme CS (brut) < 7  ET projection ≥ 3,0 → Over 1.5
+   R3 : 2 défaites d'affilée vs 2 victoires d'affilée → 1X / X2 pour l'équipe en forme
+   R4 : |écart CS| = 4 ET BM/m du club avec le plus de CS > adversaire + 0,5 → 1X / X2 pour ce club
+*/
+function formTail(t) {
+  return (t && typeof t.form === 'string') ? t.form.slice(-2) : '';
+}
+function newCagesVerdict(H, A, proj) {
+  const csH = Number(H.cs), csA = Number(A.cs);
+  if (!isFinite(csH) || !isFinite(csA) || proj == null || !isFinite(proj)) return null;
+  const csSum = csH + csA;
+  if (csSum > 12 && proj <= 2.5) {
+    return { key: 'under', cls: 'v-blue', label: 'UNDER 3.5 BUTS', rule: 'R1',
+      advice: `NOUVELLE RÈGLE R1 — somme CS ${csH}+${csA} = ${csSum} > 12 et projection ${fmt2(proj)} ≤ 2,5 → UNDER 3.5` };
+  }
+  if (csSum < 7 && proj >= 3) {
+    return { key: 'over', cls: 'v-red', label: 'OVER 1.5 BUTS', rule: 'R2',
+      advice: `NOUVELLE RÈGLE R2 — somme CS ${csH}+${csA} = ${csSum} < 7 et projection ${fmt2(proj)} ≥ 3 → OVER 1.5` };
+  }
+  return null;
+}
+function formCsSignal(H, A) {
+  const fH = formTail(H), fA = formTail(A);
+  if (fH === 'LL' && fA === 'WW') {
+    return { pick: 'X2', team: A, rule: 'R3',
+      reason: `${A.name} : 2 victoires de suite (${fA}) vs ${H.name} : 2 défaites de suite (${fH})` };
+  }
+  if (fA === 'LL' && fH === 'WW') {
+    return { pick: '1X', team: H, rule: 'R3',
+      reason: `${H.name} : 2 victoires de suite (${fH}) vs ${A.name} : 2 défaites de suite (${fA})` };
+  }
+  const csH = Number(H.cs), csA = Number(A.cs);
+  if (isFinite(csH) && isFinite(csA) && Math.abs(csH - csA) === 4 && H.mp > 0 && A.mp > 0) {
+    const bmH = H.gf / H.mp, bmA = A.gf / A.mp;
+    if (csH > csA && bmH - bmA > 0.5) {
+      return { pick: '1X', team: H, rule: 'R4',
+        reason: `Écart CS = ${csH}−${csA} = 4 et BM/m ${fmt2(bmH)} vs ${fmt2(bmA)} (> +0,5)` };
+    }
+    if (csA > csH && bmA - bmH > 0.5) {
+      return { pick: 'X2', team: A, rule: 'R4',
+        reason: `Écart CS = ${csA}−${csH} = 4 et BM/m ${fmt2(bmA)} vs ${fmt2(bmH)} (> +0,5)` };
+    }
+  }
+  return null;
 }
 
 /* ----------------------- rendu : moyennes championnats ----------------------- */
@@ -617,10 +676,16 @@ function renderFixtures() {
         : !p.sameLeague ? '<span class="chip mut">ligues diff.</span>'
         : !p.verdict || p.verdict.key === 'neutral' ? '<span class="chip mut">= ' + fmt2(p.sum) + '</span>'
         : '<button class="chip ' + (p.verdict.key === 'over' ? '' : 'alt') +
+          '" title="' + esc(p.newVerdict ? p.newVerdict.advice : p.verdict.advice) +
           '" data-h="' + esc(f.homeId) + '" data-a="' + esc(f.awayId) + '">' +
-          (p.verdict.key === 'under' ? 'U3.5' : 'O1.5') + ' ' + fmt2(p.sum) + '</button>';
+          (p.verdict.key === 'under' ? 'U3.5' : 'O1.5') + ' ' + fmt2(p.sum) +
+          (p.newVerdict ? ' ✦' : '') + '</button>';
       const bal = (p && p.bal) ? p.bal : null;
-      const balBadge = !bal ? '' : '<span class="chip eq">' + (bal.pick || '=') + '</span>';
+      const sig = (p && p.formSignal) ? p.formSignal : null;
+      const balPick = sig ? sig.pick : (bal ? bal.pick : null);
+      const balBadge = !bal ? '' :
+        '<span class="chip eq" title="' + esc(sig ? sig.reason : 'Équilibre μ') + '">' +
+        (balPick || '=') + (sig ? ' ✦' : '') + '</span>';
       return '<div class="fx" data-h="' + esc(f.homeId) + '" data-a="' + esc(f.awayId) + '">' +
         '<div class="when"><span class="lg">' + esc((f.leagueName || '') + (f.round ? ' · ' + f.round : '')) + '</span>' + esc(f.time || '') + '</div>' +
         '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) + '</div>' +
@@ -747,7 +812,16 @@ function renderAnalysis() {
     '<div class="kv"><span>Moyenne du championnat</span><b>' + fmt2(avg) + '</b></div>' +
     '<div class="kv"><span>Écart vs moyenne</span><b style="color:' + (p.gap > 0 ? '#7fe0a2' : '#9cc4ff') + '">' +
       (p.gap >= 0 ? '+' : '') + fmt2(p.gap) + '</b></div>' +
-    '<div class="kv"><span>Projection de buts</span><b>' + fmt2(p.proj) + '</b></div>';
+    '<div class="kv"><span>Somme CS (brut : ' + H.cs + ' + ' + A.cs + ')</span><b>' + (Number(H.cs) + Number(A.cs)) + '</b></div>' +
+    '<div class="kv"><span>Projection de buts</span><b>' + fmt2(p.proj) + '</b></div>' +
+    (p.newVerdict
+      ? '<div class="kv"><span>Règle déclenchée</span><b style="color:#fde68a">' + p.newVerdict.rule + ' → ' + p.newVerdict.label + '</b></div>' +
+        '<div class="kv"><span>Contrôle ancien modèle</span><b>' + p.oldVerdict.label + '</b></div>'
+      : '<div class="kv"><span>Règle active</span><b>Ancien modèle (CS/m vs moy.)</b></div>') +
+    (p.formSignal
+      ? '<div class="kv"><span>Signal forme / CS</span><b style="color:#fde68a">' + p.formSignal.rule + ' → ' +
+        p.formSignal.team.name + ' ' + p.formSignal.pick + '</b></div>'
+      : '');
 
   $('#cagesPick').textContent = p.verdict.key === 'under' ? 'U3.5' : p.verdict.key === 'over' ? 'O1.5' : 'NO BET';
   renderBetMetrics(p);
@@ -767,40 +841,56 @@ function clearBalance() {
 function renderBalanceSection(p) {
   const b = p && p.bal;
   if (!b) { clearBalance(); return; }
-  const H = p.H, A = p.A;
-  $('#balBox').className = 'verdict ' + (b.pick ? 'v-green' : 'v-yellow');
-  $('#balLabel').textContent = b.pick ? `⚖️ ${b.best.name} — ${b.pick}` : '⚖️ Équilibre comparable — pas de dégagement';
-  $('#balAdvice').textContent = b.pick
-    ? `Équilibre ${fmt2(b.best === H ? b.bH.bal : b.bA.bal)} vs ` +
-      `${fmt2(b.best === H ? b.bA.bal : b.bH.bal)} · P(${b.pick}) ${fmtPct(b.pPick)} · cote juste ${fmt2(b.fair)}`
+  const H = p.H, A = p.A, sig = p.formSignal;
+  const pick = sig ? sig.pick : b.pick;
+  const team = sig ? sig.team : b.best;
+  const pPick = pick === '1X' ? b.p.p1x : pick === 'X2' ? b.p.px2 : null;
+  const fair = pPick ? 1 / pPick : null;
+
+  $('#balBox').className = 'verdict ' + (pick ? 'v-green' : 'v-yellow');
+  $('#balLabel').textContent = pick
+    ? (sig ? `⚡ ${sig.rule} · ${team.name} — ${pick}` : `⚖️ ${team.name} — ${pick}`)
+    : '⚖️ Équilibre comparable — pas de dégagement';
+  $('#balAdvice').textContent = pick
+    ? (sig
+      ? `${sig.reason} · P(${pick}) ${fmtPct(pPick)} · cote juste ${fmt2(fair)}`
+      : `Équilibre ${fmt2(b.best === H ? b.bH.bal : b.bA.bal)} vs ` +
+        `${fmt2(b.best === H ? b.bA.bal : b.bH.bal)} · P(${pick}) ${fmtPct(pPick)} · cote juste ${fmt2(b.fair)}`)
     : `Équilibre ${fmt2(b.bH.bal)} vs ${fmt2(b.bA.bal)} (seuil ${fmt2(BALANCE_EPS)})`;
-  $('#balScore').textContent = b.pPick != null ? fmtPct(b.pPick) : '—';
-  $('#balPick').textContent = b.pick || 'NO BET';
+  $('#balScore').textContent = pPick != null ? fmtPct(pPick) : '—';
+  $('#balPick').textContent = pick || 'NO BET';
 
   $('#balMetrics').innerHTML =
+    (sig
+      ? '<div class="kv"><span>Signal forme / CS (' + sig.rule + ')</span><b style="color:#fde68a">' + esc(sig.reason) + '</b></div>' +
+        '<div class="kv"><span>Équilibre μ (référence)</span><b>' + (b.pick ? esc(b.best.name) + ' ' + b.pick : 'NO BET') + '</b></div>'
+      : '') +
     '<div class="kv"><span>μ ' + esc((leagueOf(H) || {}).name || H.league) + ' (buts/équipe/match)</span><b>' + fmt2(b.mu) + '</b></div>' +
     '<div class="kv"><span>Équilibre ' + esc(H.name) + ' · ' + esc(b.bH.profile) + '</span><b>' +
       (b.bH.bal >= 0 ? '+' : '') + fmt2(b.bH.bal) + ' <span class="fine">(Att ' + fmt2(b.bH.bm) + ' / Déf ' + fmt2(b.bH.be) + ')</span></b></div>' +
     '<div class="kv"><span>Équilibre ' + esc(A.name) + ' · ' + esc(b.bA.profile) + '</span><b>' +
       (b.bA.bal >= 0 ? '+' : '') + fmt2(b.bA.bal) + ' <span class="fine">(Att ' + fmt2(b.bA.bm) + ' / Déf ' + fmt2(b.bA.be) + ')</span></b></div>' +
+    '<div class="kv"><span>Forme (5 derniers)</span><b>' + esc(H.form || '—') + ' · ' + esc(A.form || '—') + '</b></div>' +
     '<div class="kv"><span>1 · Nul · 2 (Poisson)</span><b>' + fmtPct(b.p.p1) + ' · ' + fmtPct(b.p.px) + ' · ' + fmtPct(b.p.p2) + '</b></div>' +
     '<div class="kv"><span>1X · X2</span><b>' + fmtPct(b.p.p1x) + ' · ' + fmtPct(b.p.px2) + '</b></div>' +
-    '<div class="kv"><span>Contrôle croisé cages (ancien)</span><b>' + p.verdict.label + '</b></div>';
+    '<div class="kv"><span>Contrôle croisé cages</span><b>' + p.verdict.label +
+      (p.newVerdict ? ' (' + p.newVerdict.rule + ')' : ' (ancien modèle)') + '</b></div>';
 
-  const pPick = b.pPick, odds = state.dcOdds;
+  const odds = state.dcOdds;
   const implied = odds > 0 ? 1 / odds : null;
   const edge = (pPick != null && odds > 1) ? pPick * odds - 1 : null;
   const k = kelly(pPick, odds, 0.25);
-  $('#dcMetrics').innerHTML = b.pick ?
-    '<div class="metric"><div class="k">P(' + b.pick + ') modèle / cote juste</div><div class="v">' +
-      fmtPct(pPick) + ' <span class="fine">' + fmt2(b.fair) + '</span></div></div>' +
+  $('#dcMetrics').innerHTML = pick ?
+    '<div class="metric"><div class="k">P(' + pick + ') modèle / cote juste</div><div class="v">' +
+      fmtPct(pPick) + ' <span class="fine">' + fmt2(fair) + '</span></div></div>' +
     '<div class="metric"><div class="k">P implicite (' + fmt2(odds) + ')</div><div class="v">' + fmtPct(implied) + '</div></div>' +
     '<div class="metric"><div class="k">Valeur (edge)</div><div class="v" style="color:' +
       (edge != null && edge > 0 ? '#7fe0a2' : '#ffb4b4') + '">' + fmtPct(edge) + '</div></div>' +
     '<div class="metric"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
       (k != null ? nf2.format(k * state.dcStake) + ' € sur ' + fmt2(state.dcStake) + ' €' : '—') + '</div></div>'
     : '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div class="v" style="font-size:12px">' +
-      'Aucun écart d’équilibre suffisant (&lt; ' + fmt2(BALANCE_EPS) + ') : No Bet sur 1X / X2.</div></div>';
+      'Aucun signal 1X / X2 : écart μ &lt; ' + fmt2(BALANCE_EPS) +
+      ', ni 2 défaite vs 2 victoire, ni écart CS = 4 avec +0,5 BM/m.</div></div>';
 }
 
 function renderBetMetrics(p) {
@@ -931,40 +1021,44 @@ function saveBet() {
     strategie: 'Cages',
     pick: under ? 'UNDER 3.5' : 'OVER 1.5',
     line: under ? 3.5 : 1.5,
-    verdict: p.verdict.label,
+    verdict: p.verdict.label + (p.newVerdict ? ' · ' + p.newVerdict.rule : ' · ancien modèle'),
     sum: p.sum, avg: p.avg,
+    csSum: Number(p.H.cs) + Number(p.A.cs),
     projection: p.proj,
     odds: Number(state.odds), stake: Number(state.stake),
     result: 'pending'
   });
   saveJournal();
   renderJournal();
-  toast('Pari 🥅 Cages (ancien modèle) enregistré ✓');
+  toast('Pari 🥅 Cages enregistré ✓');
 }
 
 function saveDcBet() {
   const p = pairInfo(state.dom, state.ext);
   if (!p) { toast('Sélectionnez deux équipes différentes', true); return; }
   if (!p.sameLeague) { toast('Ligues différentes : pari non évaluable', true); return; }
-  const b = p.bal;
-  if (!b || !b.pick) { toast('Équilibre comparable : No Bet sur 1X / X2', true); return; }
+  const b = p.bal, sig = p.formSignal;
+  const pick = sig ? sig.pick : (b ? b.pick : null);
+  if (!pick) { toast('Aucun signal 1X / X2 : No Bet', true); return; }
+  const team = sig ? sig.team : b.best;
+  const pPick = pick === '1X' ? b.p.p1x : b.p.px2;
   state.journal.push({
     id: 'b' + Date.now() + Math.random().toString(36).slice(2, 6),
     date: new Date().toISOString(),
     dom: p.H.name, ext: p.A.name,
     league: p.H.league, leagueName: (leagueOf(p.H) || {}).name || '',
-    strategie: 'Équilibre',
-    pick: b.pick,
-    verdict: b.best.name + ' — ' + b.pick,
+    strategie: sig ? 'Forme/CS' : 'Équilibre',
+    pick,
+    verdict: team.name + ' — ' + pick + (sig ? ' · ' + sig.rule : ' · μ'),
     balanceBest: b.best === p.H ? b.bH.bal : b.bA.bal,
     balanceOther: b.best === p.H ? b.bA.bal : b.bH.bal,
-    mu: b.mu, prob: b.pPick,
+    mu: b.mu, prob: pPick,
     odds: Number(state.dcOdds), stake: Number(state.dcStake),
     result: 'pending'
   });
   saveJournal();
   renderJournal();
-  toast('Pari ⚖️ Équilibre enregistré dans le Journal ✓');
+  toast(sig ? 'Pari ⚡ Forme/CS enregistré dans le Journal ✓' : 'Pari ⚖️ Équilibre enregistré dans le Journal ✓');
 }
 
 /* ----------------------- export ----------------------- */
@@ -1212,7 +1306,7 @@ function boot() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-  $('#buildTag').textContent = 'Top 10 Cages Ancien + Équilibre · MODÈLE ANCIEN · comparaison';
+  $('#buildTag').textContent = 'Top 10 Cages Ancien + Équilibre · Règles CS & Forme · comparaison';
 }
 
 document.addEventListener('DOMContentLoaded', boot);
