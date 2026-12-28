@@ -318,6 +318,47 @@ class FixtureCalendarTests(unittest.TestCase):
         self.assertEqual(verdict["pick"], "1X")
 
 
+class HistoryDepthTests(unittest.TestCase):
+    """L'historique remonte désormais plusieurs saisons pour le face-à-face."""
+
+    def pages(self):
+        def season(code, year, day):
+            return csv_main(
+                f"E1,{day:02d}/09/{year},15:00,Alpha,Beta,2,0,H",
+                f"E1,{day + 3:02d}/09/{year},15:00,Beta,Alpha,1,1,D",
+                f"E1,{day:02d}/10/{year},15:00,Alpha,Delta,1,0,H",
+                f"E1,{day:02d}/10/{year},15:00,Beta,Gamma,0,1,A",
+            )
+        return {
+            "https://www.football-data.co.uk/mmz4281/2627/E1.csv": season("2627", 2026, 1),
+            "https://www.football-data.co.uk/mmz4281/2526/E1.csv": season("2526", 2025, 1),
+            "https://www.football-data.co.uk/mmz4281/2425/E1.csv": season("2425", 2024, 1),
+            "https://www.football-data.co.uk/mmz4281/2324/E1.csv": season("2324", 2023, 1),
+        }
+
+    def test_historique_profond_nourrit_le_face_a_face(self):
+        league = next(l for l in collector.FD_MAIN_LEAGUES if l["code"] == "E1")
+        fetch = FakeFetch(self.pages())
+        profondeur = collector.collect_fd_main(fetch, league, NOW, days=3, seasons=8)
+        assert profondeur["squad"] is not None
+        shallow = collector.collect_fd_main(FakeFetch(self.pages()), league, NOW, days=3, seasons=1)
+        def pair_counts(squad):
+            index = {team["id"]: position for position, team in enumerate(squad["teams"])}
+            first, second = sorted((index["alpha"], index["beta"]))
+            row = next(r for r in squad["pairs"] if r[0] == first and r[1] == second)
+            return sum(row[2:5])
+
+        # avec 4 saisons chargées, Alpha–Beta a 8 rencontres ; avec 1 saison, 2
+        self.assertEqual(pair_counts(profondeur["squad"]), 8)
+        self.assertEqual(pair_counts(shallow["squad"]), 2)
+        # le classement, lui, reste celui de la saison en cours
+        self.assertEqual(profondeur["teamCount"], shallow["teamCount"])
+
+    def test_profondeur_par_defaut(self):
+        self.assertEqual(collector.HISTORY_SEASONS, 8)
+        self.assertEqual(collector.fd_season_codes(2026, 3), ["2627", "2526", "2425"])
+
+
 class CollectorIntegrationTests(unittest.TestCase):
     def test_collecte_fd_et_criteres(self):
         fetch = FakeFetch(main_pages())
