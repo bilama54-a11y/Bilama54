@@ -1,12 +1,14 @@
 /* Service Worker DominaRadar — données réseau d'abord (repli cache),
    coquille de l'application en cache-first rafraîchie en arrière-plan. */
-const VERSION = 'dominaradar-v4';
+const VERSION = 'dominaradar-v5';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.mjs',
   './engine.mjs',
+  './capture.mjs',
+  './ocr.mjs',
   './fallback.js',
   './manifest.webmanifest',
   './icon.svg',

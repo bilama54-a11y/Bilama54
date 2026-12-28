@@ -14,6 +14,10 @@ un **conflit** et aucun pari n'est proposé. Tous les seuils sont visibles et mo
 deux conditions sur les données réelles — classement actuel et confrontations déjà jouées — et rend un
 verdict (éligible / conflit / non éligible). La confrontation n'a pas besoin d'être au calendrier.
 
+**Capture** : tu déposes une capture d'écran (FotMob, FlashScore…) ; l'OCR embarqué la lit **sur ton
+appareil** (aucune image envoyée, aucune clé), l'app affiche un tableau corrigeable des confrontations,
+préremplit le classement depuis l'instantané publié, puis applique les mêmes deux conditions.
+
 Aucun quota : l'app affiche **tous les matchs éligibles** du jour (ceux qui valident les deux conditions) et
 rien d'autre ; s'il n'y en a aucun, elle l'écrit. Les autres matchs n'apparaissent que dans le bloc
 « Écarts du jour », marqués non éligibles — jamais de match ajouté pour faire un compte. Une section
@@ -246,7 +250,8 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 
 - **[`domination/index.html`](domination/index.html)** — **DominaRadar** (déployé sur `/domination/`) :
   écart H2H ≥ 4 victoires dont 2 récentes + écart de classement ≥ 10 points → 1X / X2, liste des
-  matchs éligibles par jour et sur la fenêtre, étude d'une confrontation saisie à la main, calculateur manuel, journal local, couverture par ligue et statut de collecte.
+  matchs éligibles par jour et sur la fenêtre, étude d'une confrontation saisie à la main, lecture d'une
+  capture d'écran avec OCR local, calculateur manuel, journal local, couverture par ligue et statut de collecte.
   Doc : [`docs/domination.md`](docs/domination.md).
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.

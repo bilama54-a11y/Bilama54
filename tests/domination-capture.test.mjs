@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import {
+  similarity, matchTeam, parseDateFrom, parseScoreFrom, parseCaptureText,
+  captureOutcomes, buildCaptureMatch, findCaptureContext, normalizeName
+} from '../domination/capture.mjs';
+import { evaluateMatch } from '../domination/engine.mjs';
+
+/* Texte tel qu'un OCR le rend sur une capture FotMob « Équipe vs équipe » :
+   la date, l'en-tête de compétition, puis la ligne de score. */
+const FOTMOB_TEXT = `Équipe vs équipe
+AFC Fylde
+Gateshead FC
+Matches précédents (11)
+sam. 22 nov. 2025
+NATIONAL LEAGUE
+AFC Fylde 3 - 0 Gateshead FC
+sam. 15 févr. 2025
+NATIONAL LEAGUE NORTH
+Gateshead FC 0 - 2 AFC Fylde
+sam. 5 oct. 2024
+NATIONAL LEAGUE
+AFC Fylde 1 - 1 Gateshead FC
+mar. 20 août 2024
+NATIONAL LEAGUE
+Gateshead FC 0 - 4 AFC Fylde
+sam. 12 mars 2022
+NATIONAL LEAGUE NORTH
+Gateshead FC 0 - 3 AFC Fylde`;
+
+test('les noms de clubs se comparent malgré les variantes et les fautes', () => {
+  assert.ok(similarity('AFC Fylde', 'Fylde') > 0.8);
+  assert.ok(similarity('Gateshead FC', 'Gateshead') > 0.8);
+  assert.ok(similarity('Gateshead', 'Gatehead') > 0.6);
+  assert.ok(similarity('AFC Fylde', 'Gateshead') < 0.2);
+  assert.equal(normalizeName('AFC Fylde'), 'fylde');
+  assert.equal(normalizeName('Dagenham & Redbridge'), 'dagenham redbridge');
+  const found = matchTeam('Fylde', [{ name: 'AFC Fylde' }, { name: 'Gateshead' }]);
+  assert.equal(found.team.name, 'AFC Fylde');
+  assert.equal(matchTeam('Inconnu FC', [{ name: 'AFC Fylde' }]), null);
+});
+
+test('les dates françaises, numériques et ISO sont reconnues', () => {
+  assert.equal(parseDateFrom('sam. 5 févr. 2022').date, '2022-02-05');
+  assert.equal(parseDateFrom('05/02/2022').date, '2022-02-05');
+  assert.equal(parseDateFrom('2022-02-05').date, '2022-02-05');
+  assert.equal(parseDateFrom('12 mars 2022').date, '2022-03-12');
+  assert.equal(parseDateFrom('AFC Fylde').date, null);
+});
+
+test('un score se lit avec tiret, demi-cadratin ou deux-points', () => {
+  assert.deepEqual(
+    [parseScoreFrom('AFC Fylde 3 - 0 Gateshead').homeGoals, parseScoreFrom('AFC Fylde 3 - 0 Gateshead').awayGoals],
+    [3, 0]
+  );
+  assert.equal(parseScoreFrom('Gateshead 0–2 Fylde').awayGoals, 2);
+  assert.equal(parseScoreFrom('Fylde 1:1 Gateshead').homeGoals, 1);
+  assert.equal(parseScoreFrom('NATIONAL LEAGUE'), null);
+});
+
+test('la capture FotMob donne cinq lignes exploitables', () => {
+  const { rows, warnings } = parseCaptureText(FOTMOB_TEXT);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(warnings, []);
+  assert.equal(rows[0].date, '2025-11-22');
+  assert.equal(rows[0].homeName, 'AFC Fylde');
+  assert.equal(rows[0].awayName, 'Gateshead FC');
+  assert.equal(rows[0].homeGoals, 3);
+  assert.equal(rows[4].date, '2022-03-12');
+});
+
+test('la mise en page verticale (nom, score, nom) est comprise elle aussi', () => {
+  const text = `sam. 5 févr. 2022
+AFC Fylde
+3 - 0
+Gateshead FC`;
+  const { rows } = parseCaptureText(text);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].homeName, 'AFC Fylde');
+  assert.equal(rows[0].awayName, 'Gateshead FC');
+  assert.equal(rows[0].homeGoals, 3);
+});
+
+test('les en-têtes de compétition ne deviennent jamais des noms de club', () => {
+  const { rows } = parseCaptureText('NATIONAL LEAGUE NORTH\n15/02/2022\nFylde 2 - 0 Gateshead');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].homeName, 'Fylde');
+  assert.equal(rows[0].awayName, 'Gateshead');
+});
+
+test('les résultats sont comptés pour l’équipe qui reçoit, quel que soit l’ordre', () => {
+  const { rows } = parseCaptureText(FOTMOB_TEXT);
+  const { summary, total, warnings } = captureOutcomes(rows, 'AFC Fylde', 'Gateshead FC');
+  assert.deepEqual(warnings, []);
+  assert.equal(total, 5);
+  assert.equal(summary.winsHome, 4);
+  assert.equal(summary.winsAway, 0);
+  assert.equal(summary.draws, 1);
+  assert.deepEqual(summary.recent, ['H', 'H', 'D', 'H', 'H']);
+  assert.equal(summary.lastDate, '2025-11-22');
+
+  /* même liste lue dans l'autre sens : on étudie Gateshead à domicile */
+  const flipped = captureOutcomes(rows, 'Gateshead FC', 'AFC Fylde');
+  assert.equal(flipped.summary.winsHome, 0);
+  assert.equal(flipped.summary.winsAway, 4);
+  assert.deepEqual(flipped.summary.recent, ['A', 'A', 'D', 'A', 'A']);
+});
+
+test('une ligne dont les deux équipes sont inconnues est écartée avec une explication', () => {
+  const rows = [
+    { date: '2024-01-01', homeName: 'Ville A', awayName: 'Ville B', homeGoals: 1, awayGoals: 0 },
+    { date: '2024-02-01', homeName: 'AFC Fylde', awayName: 'Gateshead', homeGoals: 2, awayGoals: 0 }
+  ];
+  const { total, warnings } = captureOutcomes(rows, 'AFC Fylde', 'Gateshead');
+  assert.equal(total, 1);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /Ligne 1/);
+});
+
+test('la capture complète (11 confrontations, 9-2-0) donne un signal 1X comme FotMob', () => {
+  const rows = [];
+  /* 9 victoires Fylde, 2 nuls, aucune victoire Gateshead, sur 11 rencontres */
+  for (let index = 0; index < 11; index += 1) {
+    const year = 2025 - Math.floor(index / 2);
+    const fyldeHome = index % 2 === 0;
+    const draw = index === 2 || index === 7;
+    const fyldeGoals = draw ? 1 : 3;
+    const gatesheadGoals = draw ? 1 : 0;
+    rows.push({
+      date: `${year}-0${(index % 9) + 1}-1${index % 9}`,
+      homeName: fyldeHome ? 'AFC Fylde' : 'Gateshead FC',
+      awayName: fyldeHome ? 'Gateshead FC' : 'AFC Fylde',
+      homeGoals: fyldeHome ? fyldeGoals : gatesheadGoals,
+      awayGoals: fyldeHome ? gatesheadGoals : fyldeGoals
+    });
+  }
+  const { match, resolved } = buildCaptureMatch({
+    homeName: 'AFC Fylde',
+    awayName: 'Gateshead FC',
+    rows,
+    standings: { home: { points: 39, played: 22 }, away: { points: 11, played: 23 } }
+  });
+  assert.equal(resolved.total, 11);
+  assert.equal(resolved.summary.winsHome, 9);
+  assert.equal(resolved.summary.draws, 2);
+  const verdict = evaluateMatch(match);
+  assert.equal(verdict.status, 'signal');
+  assert.equal(verdict.pick, '1X');
+  assert.equal(verdict.h2h.gap, 9);
+  assert.ok(verdict.ranking.gap >= 10);
+});
+
+test('sans classement, la capture reste non évaluable', () => {
+  const { rows } = parseCaptureText(FOTMOB_TEXT);
+  const { match } = buildCaptureMatch({ homeName: 'AFC Fylde', awayName: 'Gateshead FC', rows });
+  const verdict = evaluateMatch(match);
+  assert.equal(verdict.status, 'insufficient');
+});
+
+test('les points sont repris de l’instantané quand les deux clubs y figurent', () => {
+  const snapshot = JSON.parse(readFileSync(new URL('../data/domination.json', import.meta.url), 'utf8'));
+  const context = findCaptureContext(snapshot.leagues, 'AFC Fylde', 'Gateshead FC');
+  assert.ok(context, 'contexte introuvable');
+  assert.equal(context.league.id, 'eng.5');
+  assert.equal(context.standings.home.points, 39);
+  assert.equal(context.standings.away.points, 11);
+  assert.equal(findCaptureContext(snapshot.leagues, 'Ville A', 'Ville B'), null);
+});

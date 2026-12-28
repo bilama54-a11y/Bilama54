@@ -4,6 +4,9 @@ import {
   matchesForDay, availableDays, evaluateMatch, selectDay, eligibleByDay,
   doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario, squadPairMatch
 } from './engine.mjs';
+import {
+  parseCaptureText, captureOutcomes, buildCaptureMatch, findCaptureContext, CAPTURE_SAMPLE
+} from './capture.mjs';
 
 const STORE_CRITERIA = 'dr_criteria_v1';
 const STORE_JOURNAL = 'dr_journal_v1';
@@ -43,7 +46,18 @@ const state = {
   expanded: new Set(),
   manual: { ...MANUAL_DEFAULT },
   manualOpen: false,
-  duel: { home: '', away: '', done: false }
+  duel: { home: '', away: '', done: false },
+  capture: {
+    home: '', away: '',
+    rows: [],
+    standings: { home: { points: '', played: '' }, away: { points: '', played: '' } },
+    context: null,
+    warnings: [],
+    error: '',
+    busy: false,
+    done: false,
+    progress: ''
+  }
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -563,9 +577,9 @@ function duelResultHtml(home, away) {
       <span class="tiny muted">${esc(home.league.country)} · ${esc(home.league.name)}</span>
     </div>
     <div class="teams">
-      <div class="team home"><span class="name">${esc(match.home.name)}</span>${teamMeta(match.standings.home)}</div>
+      <div class="team home"><span class="name">${esc(match.home.name)}</span>${teamMeta(captureSide(match.standings.home))}</div>
       <div class="vs">reçoit</div>
-      <div class="team away"><span class="name">${esc(match.away.name)}</span>${teamMeta(match.standings.away)}</div>
+      <div class="team away"><span class="name">${esc(match.away.name)}</span>${teamMeta(captureSide(match.standings.away))}</div>
     </div>
     <p class="verdict-note"><b>Aucun pari proposé</b> : les deux conditions ne sont pas validées par la même équipe.</p>
     <ul class="checks">
@@ -803,6 +817,309 @@ function viewJournal() {
 
 /* ---------------- rendu ---------------- */
 
+
+/* ---------------- capture d'écran ---------------- */
+
+function captureLeagues() {
+  return (state.data?.leagues || [])
+    .filter(league => Array.isArray(league?.squad?.teams) && league.squad.teams.length > 1);
+}
+
+function captureTeamNames() {
+  const names = new Set();
+  for (const league of captureLeagues()) {
+    for (const team of league.squad.teams) if (team?.name) names.add(team.name);
+  }
+  return [...names].sort((a, b) => a.localeCompare(b, 'fr'));
+}
+
+function captureNumber(value) {
+  if (value === '' || value === null || value === undefined) return Number.NaN;
+  return Number(value);
+}
+
+function captureStandings() {
+  const c = state.capture;
+  return {
+    home: { points: captureNumber(c.standings.home.points), played: captureNumber(c.standings.home.played) },
+    away: { points: captureNumber(c.standings.away.points), played: captureNumber(c.standings.away.played) }
+  };
+}
+
+function captureSide(side) {
+  return side && Number.isFinite(side.points) && Number.isFinite(side.played) ? side : null;
+}
+
+function captureVerdict() {
+  const c = state.capture;
+  if (!c.home || !c.away || !c.rows.length) return null;
+  const league = c.context?.league
+    ? { id: c.context.league.id, name: c.context.league.name, country: c.context.league.country, tier: c.context.league.tier, confederation: c.context.league.confederation }
+    : undefined;
+  const built = buildCaptureMatch({
+    homeName: c.home,
+    awayName: c.away,
+    rows: c.rows,
+    standings: captureStandings(),
+    league
+  });
+  if (built.resolved.total === 0) return { ...built, verdict: null };
+  return { ...built, verdict: evaluateMatch(built.match, state.criteria) };
+}
+
+function captureAttention(list) {
+  if (!list.length) return '';
+  return `<ul class="reasons">${list.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+}
+
+function captureResultHtml() {
+  const c = state.capture;
+  if (c.error) return `<div class="callout danger">${esc(c.error)}</div>`;
+  if (!c.done) return '';
+  const built = captureVerdict();
+  if (!built) {
+    return `<div class="card empty"><p><b>Complète les deux équipes et au moins une confrontation.</b></p></div>`;
+  }
+  if (!built.verdict) {
+    return `<div class="card empty"><p><b>Aucune confrontation exploitable.</b></p>
+      ${captureAttention(built.resolved.warnings)}
+      <p class="tiny">Vérifie les noms et les scores : chaque ligne doit opposer les deux équipes étudiées.</p></div>`;
+  }
+  const { match, resolved, verdict } = built;
+  const status = STATUS[verdict.status] || STATUS.partial;
+  const model = doubleChanceModel(match);
+  const fair = model && verdict.pick ? (verdict.pick === '1X' ? model.fair1x : model.fairx2) : null;
+  const signal = verdict.status === 'signal';
+  const leagueLineText = [match.league?.country, match.league?.name, match.league?.tier]
+    .filter(value => value && value !== '—').join(' · ');
+  const head = signal
+    ? `<div class="callout ok"><b>Éligible.</b> Les deux conditions désignent la même équipe :
+        pari <b>${esc(verdict.pick)}</b> sur ${esc(verdict.dominantName)}.</div>`
+    : `<p class="verdict-note"><b>Aucun pari proposé</b> : les deux conditions ne sont pas validées par la même équipe.</p>`;
+  const reasons = verdict.reasons.length ? `<ul class="reasons">${verdict.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '';
+  return `<div class="card">
+    <div class="card-top">
+      <span class="chip ${status.cls}">${esc(status.label)}</span>
+      <span class="tiny muted">${esc(leagueLineText || 'Capture')} · ${nf.format(resolved.total)} confrontation(s)</span>
+    </div>
+    <div class="teams">
+      <div class="team home"><span class="name">${esc(match.home.name)}</span>${teamMeta(captureSide(match.standings.home))}</div>
+      <div class="vs">reçoit</div>
+      <div class="team away"><span class="name">${esc(match.away.name)}</span>${teamMeta(captureSide(match.standings.away))}</div>
+    </div>
+    ${signal ? head : ''}
+    <ul class="checks">
+      <li class="${verdict.h2h.ok ? '' : 'no'}"><b>Face-à-face</b><span>${esc(h2hSentence(verdict))}</span></li>
+      <li class="${verdict.ranking.ok ? '' : 'no'}"><b>Classement</b><span>${rankingSentence(verdict)}</span></li>
+    </ul>
+    ${signal ? '' : head}
+    ${reasons}
+    ${fair ? `<p class="fair">Cote juste ${esc(verdict.pick)} ≈ <b>${nf2.format(fair)}</b></p>` : ''}
+    ${duelSeries(match)}
+    <p class="tiny muted">Données lues sur une capture puis corrigées à la main : elles ne proviennent pas de la
+      collecte automatique et ne sont pas vérifiées par l’application.</p>
+    ${captureAttention([...(c.warnings || []), ...resolved.warnings])}
+  </div>`;
+}
+
+function captureRowTable() {
+  const c = state.capture;
+  if (!c.rows.length) {
+    return `<p class="tiny muted">Aucune confrontation pour l’instant : ajoute une ligne ou choisis une capture.</p>`;
+  }
+  const rows = c.rows.map((row, index) => `<tr>
+      <td><input type="date" data-cap="row" data-index="${index}" data-field="date" value="${esc(row.date || '')}" aria-label="Date ${index + 1}"></td>
+      <td><input data-cap="row" data-index="${index}" data-field="homeName" value="${esc(row.homeName || '')}" aria-label="Équipe recevante ${index + 1}" placeholder="équipe"></td>
+      <td class="score">
+        <input type="number" min="0" max="20" inputmode="numeric" data-cap="row" data-index="${index}" data-field="homeGoals" value="${esc(row.homeGoals ?? '')}" aria-label="Buts recevant ${index + 1}">
+        <span aria-hidden="true">–</span>
+        <input type="number" min="0" max="20" inputmode="numeric" data-cap="row" data-index="${index}" data-field="awayGoals" value="${esc(row.awayGoals ?? '')}" aria-label="Buts visiteur ${index + 1}">
+      </td>
+      <td><input data-cap="row" data-index="${index}" data-field="awayName" value="${esc(row.awayName || '')}" aria-label="Équipe visiteuse ${index + 1}" placeholder="équipe"></td>
+      <td><button class="btn small ghost" type="button" data-act="capture-del" data-index="${index}" aria-label="Supprimer la ligne ${index + 1}">✕</button></td>
+    </tr>`).join('');
+  return `<div class="review-wrap"><table class="review">
+      <thead><tr><th>Date</th><th>Reçoit</th><th class="score">Score</th><th>Se déplace</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+}
+
+function viewCapture() {
+  const c = state.capture;
+  const teams = captureTeamNames();
+  const hasWork = c.rows.length > 0 || c.home || c.away;
+
+  const intro = `<div class="card">
+    <h3>Lire une capture</h3>
+    <p class="tiny muted">Choisis une capture d’écran (FotMob, FlashScore, autre) : l’image est lue
+      <b>sur ton appareil</b>, rien n’est envoyé à un serveur et aucune clé n’est demandée.
+      L’application affiche ensuite ce qu’elle a compris — tu corriges, puis elle applique
+      exactement les mêmes conditions que partout ailleurs.</p>
+    <p class="tiny muted">Première utilisation : le moteur de lecture (≈ 4,7 Mo) est téléchargé une seule fois,
+      puis conservé en cache. Les captures suivantes sont immédiates.</p>
+  </div>`;
+
+  const picker = `<div class="card">
+    <label class="dropzone" for="captureFile">
+      <b>Choisir une capture</b>
+      <span class="tiny muted">PNG ou JPG · appareil photo accepté · plusieurs captures possibles</span>
+    </label>
+    <input id="captureFile" type="file" accept="image/*" multiple hidden>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn small ghost" type="button" data-act="capture-sample">Essayer avec un exemple</button>
+      <button class="btn small ghost" type="button" data-act="capture-reset">Tout effacer</button>
+    </div>
+    ${c.busy ? `<div class="progress" role="status" aria-live="polite"><div id="captureProgress" class="tiny">${esc(c.progress || 'Lecture…')}</div></div>` : ''}
+  </div>`;
+
+  const review = hasWork ? `<div class="card">
+    <h3>Ce que l’application a compris</h3>
+    <p class="tiny muted">Corrige ce qui est faux : l’OCR se trompe parfois sur les noms ou les scores.
+      Les points du classement sont repris de l’instantané publié quand les deux clubs y figurent.</p>
+    <div class="grid2">
+      <label class="field">Reçoit (domicile)
+        <input id="cap-home" data-cap="home" list="captureTeams" value="${esc(c.home)}" placeholder="équipe à domicile">
+      </label>
+      <label class="field">Se déplace (extérieur)
+        <input id="cap-away" data-cap="away" list="captureTeams" value="${esc(c.away)}" placeholder="équipe à l’extérieur">
+      </label>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <label class="field">Points ${esc(c.home || 'A')}
+        <input type="number" min="0" max="200" inputmode="numeric" data-cap="pts-home" value="${esc(c.standings.home.points)}">
+      </label>
+      <label class="field">Joués ${esc(c.home || 'A')}
+        <input type="number" min="0" max="60" inputmode="numeric" data-cap="played-home" value="${esc(c.standings.home.played)}">
+      </label>
+      <label class="field">Points ${esc(c.away || 'B')}
+        <input type="number" min="0" max="200" inputmode="numeric" data-cap="pts-away" value="${esc(c.standings.away.points)}">
+      </label>
+      <label class="field">Joués ${esc(c.away || 'B')}
+        <input type="number" min="0" max="60" inputmode="numeric" data-cap="played-away" value="${esc(c.standings.away.played)}">
+      </label>
+    </div>
+    <p class="tiny muted">${c.context
+      ? `Points et matchs joués repris de <b>${esc(c.context.league.name)}</b> (instantané publié) — modifiables à la main.`
+      : 'Ces deux clubs ne figurent pas dans l’instantané publié : saisis leurs points et leurs matchs joués.'}</p>
+    <datalist id="captureTeams">${teams.map(name => `<option value="${esc(name)}"></option>`).join('')}</datalist>
+    <h4 class="sub">Confrontations (${c.rows.length})</h4>
+    ${captureRowTable()}
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn small ghost" type="button" data-act="capture-add">Ajouter une ligne</button>
+      <button class="btn primary" type="button" data-act="capture-run">Calculer le verdict</button>
+    </div>
+    ${captureAttention(c.warnings || [])}
+  </div>
+  <div id="captureResult" class="manual-result">${captureResultHtml()}</div>` : '';
+
+  return `${intro}${picker}${review}`;
+}
+
+function syncCaptureFromDom() {
+  const c = state.capture;
+  const read = selector => {
+    const node = $(selector);
+    return node ? node.value : null;
+  };
+  const home = read('[data-cap="home"]');
+  const away = read('[data-cap="away"]');
+  if (home !== null) c.home = home.trim();
+  if (away !== null) c.away = away.trim();
+  const pointsHome = read('[data-cap="pts-home"]');
+  if (pointsHome !== null) c.standings.home.points = pointsHome;
+  const pointsAway = read('[data-cap="pts-away"]');
+  if (pointsAway !== null) c.standings.away.points = pointsAway;
+  const playedHome = read('[data-cap="played-home"]');
+  if (playedHome !== null) c.standings.home.played = playedHome;
+  const playedAway = read('[data-cap="played-away"]');
+  if (playedAway !== null) c.standings.away.played = playedAway;
+  document.querySelectorAll('[data-cap="row"]').forEach(node => {
+    const index = Number(node.dataset.index);
+    const field = node.dataset.field;
+    if (!c.rows[index] || !field) return;
+    c.rows[index][field] = node.value;
+  });
+}
+
+function captureAutofill() {
+  const c = state.capture;
+  if (!c.home || !c.away) return false;
+  const context = findCaptureContext(captureLeagues(), c.home, c.away);
+  c.context = context;
+  if (!context) return false;
+  c.standings = {
+    home: { points: context.standings.home.points, played: context.standings.home.played },
+    away: { points: context.standings.away.points, played: context.standings.away.played }
+  };
+  const setValue = (selector, value) => {
+    const node = $(selector);
+    if (node) node.value = value ?? '';
+  };
+  setValue('[data-cap="pts-home"]', c.standings.home.points);
+  setValue('[data-cap="played-home"]', c.standings.home.played);
+  setValue('[data-cap="pts-away"]', c.standings.away.points);
+  setValue('[data-cap="played-away"]', c.standings.away.played);
+  return true;
+}
+
+function refreshCaptureResult() {
+  const box = el('captureResult');
+  if (box) box.innerHTML = captureResultHtml();
+}
+
+function captureLoadRows(rows, warnings) {
+  const c = state.capture;
+  c.rows = rows;
+  c.warnings = warnings || [];
+  c.done = false;
+  c.error = '';
+  const first = rows.find(row => row.homeName && row.awayName);
+  if (first) {
+    c.home = first.homeName;
+    c.away = first.awayName;
+  }
+}
+
+async function handleCaptureFiles(files) {
+  const c = state.capture;
+  const list = [...(files || [])];
+  if (!list.length) return;
+  c.busy = true;
+  c.progress = 'Préparation…';
+  c.error = '';
+  render();
+  const texts = [];
+  try {
+    const { readImage } = await import('./ocr.mjs');
+    for (const [index, file] of list.entries()) {
+      const { text } = await readImage(file, {
+        onProgress: value => {
+          const label = `${value.phase || 'lecture'} · ${Math.round((value.ratio || 0) * 100)} %`
+            + (list.length > 1 ? ` · capture ${index + 1}/${list.length}` : '');
+          c.progress = label;
+          const node = el('captureProgress');
+          if (node) node.textContent = label;
+        }
+      });
+      texts.push(text);
+    }
+    const parsed = parseCaptureText(texts.join('\n'));
+    captureLoadRows(parsed.rows, parsed.warnings);
+    if (parsed.rows.length) {
+      captureAutofill();
+      toast(`${parsed.rows.length} confrontation(s) lue(s) — vérifie avant de calculer`);
+    } else {
+      c.error = 'Aucun score reconnu sur cette capture. Essaie une image plus nette, ou saisis les lignes à la main.';
+    }
+  } catch (error) {
+    c.error = `Lecture impossible : ${error?.message || error}. Tu peux saisir les lignes à la main.`;
+  } finally {
+    c.busy = false;
+    c.progress = '';
+    render();
+  }
+}
+
 function renderBanner() {
   const banner = el('banner');
   const data = state.data;
@@ -832,6 +1149,7 @@ function render() {
     signals: viewSignals,
     scanner: viewScanner,
     duel: viewDuel,
+    capture: viewCapture,
     coverage: viewCoverage,
     method: viewMethod,
     journal: viewJournal
@@ -996,6 +1314,43 @@ document.addEventListener('click', event => {
       state.duel = { home: '', away: '', done: false };
       render();
       break;
+    case 'capture-run':
+      syncCaptureFromDom();
+      captureAutofill();
+      state.capture.done = true;
+      state.tab = 'capture';
+      render();
+      break;
+    case 'capture-add':
+      syncCaptureFromDom();
+      state.capture.rows = [...state.capture.rows, { date: '', homeName: '', awayName: '', homeGoals: '', awayGoals: '' }];
+      state.capture.done = false;
+      render();
+      break;
+    case 'capture-del': {
+      syncCaptureFromDom();
+      const index = Number(target.dataset.index);
+      state.capture.rows = state.capture.rows.filter((_, position) => position !== index);
+      state.capture.done = false;
+      render();
+      break;
+    }
+    case 'capture-sample': {
+      const parsed = parseCaptureText(CAPTURE_SAMPLE);
+      captureLoadRows(parsed.rows, parsed.warnings);
+      captureAutofill();
+      render();
+      toast('Exemple chargé : corrige les noms puis calcule');
+      break;
+    }
+    case 'capture-reset':
+      state.capture = {
+        home: '', away: '', rows: [], context: null, warnings: [], error: '',
+        busy: false, done: false, progress: '',
+        standings: { home: { points: '', played: '' }, away: { points: '', played: '' } }
+      };
+      render();
+      break;
     case 'result':
       state.journal = state.journal.map(entry => entry.id === target.dataset.id
         ? { ...entry, result: target.dataset.result } : entry);
@@ -1053,6 +1408,12 @@ document.addEventListener('input', event => {
     state.criteria = normalizeCriteria({ ...state.criteria, [target.dataset.crit]: target.value });
     saveCriteria();
   }
+  if (target.dataset && target.dataset.cap) {
+    syncCaptureFromDom();
+    if (target.dataset.cap === 'home' || target.dataset.cap === 'away') captureAutofill();
+    refreshCaptureResult();
+    return;
+  }
   if (target.closest('#manualBlock')) {
     readManualInputs();
     const box = el('manualResult');
@@ -1067,6 +1428,7 @@ document.addEventListener('change', event => {
   if (target.id === 'duelAway') { state.duel = { ...state.duel, away: target.value, done: false }; render(); }
   if (target.id === 'fstatus') { state.filters.status = target.value; render(); }
   if (target.id === 'importJson' && target.files?.[0]) importSnapshot(target.files[0]);
+  if (target.id === 'captureFile' && target.files?.length) handleCaptureFiles(target.files);
   if (target.dataset && target.dataset.crit) {
     state.criteria = normalizeCriteria({ ...state.criteria, [target.dataset.crit]: target.value });
     saveCriteria();
