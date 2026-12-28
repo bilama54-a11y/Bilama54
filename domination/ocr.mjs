@@ -47,7 +47,12 @@ async function loadWorker(onProgress) {
   if (!enginePromise) {
     enginePromise = import('./vendor/tesseract/tesseract.esm.min.js')
       .then(async module => {
-        const created = await module.createWorker('fra', 1, {
+        /* le bundle ESM n'expose qu'un export par défaut : on accepte les deux formes */
+        const engine = typeof module.createWorker === 'function' ? module : module.default;
+        if (!engine || typeof engine.createWorker !== 'function') {
+          throw new Error('moteur de lecture introuvable');
+        }
+        const created = await engine.createWorker('fra', 1, {
           workerPath: `${BASE}worker.min.js`,
           /* fichier explicite : le worker choisirait sinon une variante « relaxedsimd »
              que tesseract.js-core ne publie pas. */
