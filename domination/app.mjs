@@ -1,0 +1,921 @@
+/* DominaRadar — interface. Le moteur (engine.mjs) décide, l'interface affiche. */
+import {
+  CRITERIA_DEFAULT, CRITERIA_BOUNDS, normalizeCriteria, dayKeyOf,
+  matchesForDay, availableDays, evaluateMatch, selectDay,
+  doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario
+} from './engine.mjs';
+
+const STORE_CRITERIA = 'dr_criteria_v1';
+const STORE_JOURNAL = 'dr_journal_v1';
+const nf = new Intl.NumberFormat('fr-FR');
+const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const STATUS = {
+  signal: { label: 'Conforme', cls: 'ok' },
+  conflit: { label: 'Conflit', cls: 'conflict' },
+  partial: { label: 'Partiel', cls: 'short' },
+  insufficient: { label: 'Données insuffisantes', cls: 'bad' }
+};
+
+const CONF_ORDER = ['UEFA', 'AFC', 'CAF', 'CONMEBOL', 'CONCACAF', 'OFC'];
+
+const MANUAL_DEFAULT = {
+  homeName: 'Équipe A',
+  awayName: 'Équipe B',
+  winsHome: 6,
+  winsAway: 1,
+  recentHome: 3,
+  recentAway: 1,
+  pointsHome: 46,
+  playedHome: 22,
+  pointsAway: 28,
+  playedAway: 22
+};
+
+const state = {
+  data: null,
+  source: '',
+  tab: 'signals',
+  day: null,
+  criteria: loadCriteria(),
+  journal: loadJournal(),
+  filters: { q: '', league: 'all', status: 'all' },
+  expanded: new Set(),
+  manual: { ...MANUAL_DEFAULT },
+  manualOpen: false
+};
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const el = id => document.getElementById(id);
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
+
+function tzOffset() {
+  return -new Date().getTimezoneOffset();
+}
+
+function todayKey() {
+  return new Date(Date.now() + tzOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function loadCriteria() {
+  try {
+    return normalizeCriteria(JSON.parse(localStorage.getItem(STORE_CRITERIA) || '{}'));
+  } catch {
+    return { ...CRITERIA_DEFAULT };
+  }
+}
+
+function saveCriteria() {
+  try { localStorage.setItem(STORE_CRITERIA, JSON.stringify(state.criteria)); } catch { /* stockage plein */ }
+}
+
+function loadJournal() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(STORE_JOURNAL) || '[]');
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveJournal() {
+  try { localStorage.setItem(STORE_JOURNAL, JSON.stringify(state.journal)); } catch { /* stockage plein */ }
+}
+
+function toast(message) {
+  const node = el('toast');
+  node.textContent = message;
+  node.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { node.hidden = true; }, 2600);
+}
+
+/* ---------------- dates ---------------- */
+
+function dayLabel(key, long = true) {
+  const date = new Date(`${key}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return key;
+  return long
+    ? date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+    : date.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+}
+
+function timeLabel(iso, timeKnown = true) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '—';
+  const text = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  return timeKnown === false ? `${text}*` : text;
+}
+
+/* ---------------- data ---------------- */
+
+async function loadData() {
+  for (const url of ['../data/domination.json', './data/domination.json']) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) continue;
+      const payload = await response.json();
+      if (payload && Array.isArray(payload.matches)) return { data: payload, source: url };
+    } catch { /* fichier absent */ }
+  }
+  const { FALLBACK_DATA } = await import('./fallback.js');
+  return { data: FALLBACK_DATA, source: 'fallback' };
+}
+
+function dataDays() {
+  return availableDays(state.data?.matches || [], tzOffset());
+}
+
+function matchesOfDay(day) {
+  return matchesForDay(state.data?.matches || [], day, tzOffset());
+}
+
+/* ---------------- fragments ---------------- */
+
+function chip(text, cls = '') {
+  return `<span class="chip ${cls}">${esc(text)}</span>`;
+}
+
+function leagueLine(match) {
+  const league = match.league || {};
+  return `<div class="league">
+    ${chip(league.confederation || '—', 'conf')}
+    ${chip(league.tier || 'D?', 'tier')}
+    <span class="lg">${esc(league.name || 'Championnat')}</span>
+    <span>· ${esc(league.country || '')}</span>
+    ${match.simulated ? chip('Simulé', 'demo') : ''}
+  </div>`;
+}
+
+function teamMeta(side) {
+  if (!side) return '<span class="meta">classement indisponible</span>';
+  const rank = side.rank ? `${side.rank}<sup>e</sup>` : '—';
+  return `<span class="meta">${rank} · <b>${nf.format(side.points ?? 0)} pts</b> · ${nf.format(side.played ?? 0)} m</span>`;
+}
+
+function meetingsList(match) {
+  const meetings = (match.h2h?.meetings || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (!meetings.length) return '<p class="muted tiny">Aucune confrontation directe disponible.</p>';
+  const nameOf = id => (id === match.home.id ? match.home.name : id === match.away.id ? match.away.name : id);
+  return `<ul class="meetings">${meetings.map(meeting => `
+    <li>
+      <span>${esc(nameOf(meeting.homeId))} – ${esc(nameOf(meeting.awayId))}</span>
+      <span class="score">${Number(meeting.homeGoals)}–${Number(meeting.awayGoals)}
+        <span class="muted tiny">${esc(String(meeting.date).slice(0, 10).split('-').reverse().join('/'))}</span>
+      </span>
+    </li>`).join('')}</ul>`;
+}
+
+function h2hSentence(verdict) {
+  const h = verdict.h2h;
+  const dominantWins = h.dominantSide === 'home' ? h.winsHome : h.winsAway;
+  const otherWins = h.dominantSide === 'home' ? h.winsAway : h.winsHome;
+  return `${dominantWins}–${otherWins} en ${h.total} confrontations · écart ${h.gap} ≥ ${state.criteria.h2hGapMin}
+    · ${h.recent.winsDominant} des ${h.recent.played} dernières ≥ ${state.criteria.recentWinsMin}`;
+}
+
+function rankingSentence(verdict) {
+  const r = verdict.ranking;
+  const dominant = r.betterSide;
+  const rank = dominant === 'home' ? r.rankHome : r.rankAway;
+  const otherRank = dominant === 'home' ? r.rankAway : r.rankHome;
+  const pts = dominant === 'home' ? r.pointsHome : r.pointsAway;
+  const otherPts = dominant === 'home' ? r.pointsAway : r.pointsHome;
+  const rankTxt = rank ? `${rank}<sup>e</sup>` : '—';
+  const otherTxt = otherRank ? `${otherRank}<sup>e</sup>` : '—';
+  return `${rankTxt} ${nf.format(pts ?? 0)} pts vs ${otherTxt} ${nf.format(otherPts ?? 0)} pts
+    · écart ${r.gap} ≥ ${state.criteria.pointsGapMin}`;
+}
+
+function signalCard(row) {
+  const { match, verdict } = row;
+  const model = doubleChanceModel(match);
+  const fair = model ? (verdict.pick === '1X' ? model.fair1x : model.fairx2) : null;
+  const diff = verdict.h2h.dominantSide === 'home';
+  const open = state.expanded.has(match.id);
+  const dominantName = diff ? match.home.name : match.away.name;
+  const pickLabel = verdict.pick === '1X' ? '1X' : 'X2';
+  const inJournal = state.journal.some(entry => entry.matchId === match.id);
+
+  return `<article class="card signal" data-id="${esc(match.id)}">
+    <div class="card-top">
+      ${leagueLine(match)}
+      <span class="kick">${esc(timeLabel(match.kickoff, match.timeKnown))}</span>
+    </div>
+    <div class="teams">
+      <div class="team home">
+        <span class="name">${esc(match.home.name)}</span>
+        ${teamMeta(match.standings?.home)}
+      </div>
+      <div class="vs">reçoit</div>
+      <div class="team away">
+        <span class="name">${esc(match.away.name)}</span>
+        ${teamMeta(match.standings?.away)}
+      </div>
+    </div>
+    <div class="pick">
+      <span class="badge">${pickLabel}</span>
+      <span class="pick-txt"><b>${esc(dominantName)}</b> victoire ou match nul${diff ? ' (à domicile)' : ' (à l’extérieur)'}</span>
+      <span class="idx">${verdict.score}<small>/100</small></span>
+    </div>
+    <ul class="checks">
+      <li><b>Face-à-face</b>${esc(h2hSentence(verdict))}</li>
+      <li><b>Classement</b><span>${rankingSentence(verdict)}</span></li>
+    </ul>
+    <div class="card-foot">
+      <span class="fair">${fair ? `Cote juste ${pickLabel} ≈ <b>${nf2.format(fair)}</b> <span class="tiny">(indicatif)</span>` : 'Cote juste non calculable'}</span>
+      <span class="actions">
+        <button class="btn small" type="button" data-act="journal" data-id="${esc(match.id)}">${inJournal ? 'Dans le journal' : '+ Journal'}</button>
+        <button class="btn small ghost" type="button" data-act="detail" data-id="${esc(match.id)}">${open ? 'Masquer' : 'Détail'}</button>
+      </span>
+    </div>
+    ${open ? `<div class="detail">
+      <h4>Confrontations directes (${verdict.h2h.total})</h4>
+      ${meetingsList(match)}
+      <p class="verdict-note">
+        Indice de domination ${verdict.score}/100 — il sert uniquement à trier les signaux, jamais à déclarer un match conforme.
+        Probabilités descriptives${model ? ` : λ ${nf2.format(model.lambdaHome)} – ${nf2.format(model.lambdaAway)},
+        1X ${(model.p1x * 100).toFixed(1)} %, X2 ${(model.px2 * 100).toFixed(1)} %` : ' non calculables (historique trop court)'}.
+        Aucune garantie de gain.
+      </p>
+    </div>` : ''}
+  </article>`;
+}
+
+function nearRow(row) {
+  const { match, verdict } = row;
+  const status = STATUS[verdict.status] || STATUS.partial;
+  const reasons = verdict.reasons.length ? verdict.reasons.join(' ') : 'Conditions non réunies.';
+  return `<div class="row">
+    <div class="left">
+      <div class="title">${esc(match.home.name)} – ${esc(match.away.name)}</div>
+      <div class="sub">${esc(match.league?.name || '')} · ${esc(match.league?.country || '')} · ${esc(timeLabel(match.kickoff, match.timeKnown))}</div>
+      <div class="sub">${esc(reasons)}</div>
+    </div>
+    <div class="right">
+      ${chip(status.label, status.cls)}
+      <div class="sub">indice ${verdict.score}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- vues ---------------- */
+
+function dayBar(days) {
+  const index = days.indexOf(state.day);
+  const prev = index > 0 ? days[index - 1] : (index === -1 && days.length ? days[days.length - 1] : null);
+  const next = index >= 0 && index < days.length - 1 ? days[index + 1] : (index === -1 && days.length ? days[0] : null);
+  return `<div class="daybar">
+    <button class="arrow" type="button" data-act="prevday" ${days.length < 2 ? 'disabled' : ''} aria-label="Jour précédent">‹</button>
+    <div class="daylabel">
+      <div class="d1">${esc(dayLabel(state.day))}</div>
+      <div class="d2">${state.day === todayKey() ? 'aujourd’hui' : 'journée sélectionnée'} · ${matchesOfDay(state.day).length} affiche(s)</div>
+    </div>
+    <button class="arrow" type="button" data-act="nextday" ${days.length < 2 ? 'disabled' : ''} aria-label="Jour suivant">›</button>
+  </div>
+  <div class="daysrow">
+    ${days.map(day => `<button class="daychip ${day === state.day ? 'is-active' : ''}" type="button" data-act="day" data-day="${day}">
+      ${esc(dayLabel(day, false))}${day === todayKey() ? ' · auj.' : ''}
+    </button>`).join('')}
+  </div>`;
+}
+
+function viewSignals() {
+  const days = dataDays();
+  const all = state.data?.matches || [];
+  if (!all.length) {
+    return `<div class="card empty"><div class="big">◌</div>
+      <p><b>Aucune affiche dans l’instantané.</b></p>
+      <p class="tiny">Le collecteur n’a rien publié pour cette fenêtre. Vérifiez la couverture ou lancez
+      <span class="kbd">python3 scripts/update_domination_data.py</span>.</p>
+    </div>`;
+  }
+  const dayMatches = matchesOfDay(state.day);
+  const result = selectDay(dayMatches, state.criteria, { nearLimit: 10 });
+  const pct = result.target ? Math.min(100, Math.round((result.signals.length / result.target) * 100)) : 0;
+  const nextDays = days.filter(day => day > state.day).slice(0, 3);
+
+  const quota = `<section class="quota ${result.quotaMet ? 'met' : 'short'}">
+    <div class="quota-line">
+      <span class="big">${result.signals.length}</span>
+      <span>${result.signals.length > 1 ? 'signaux conformes' : 'signal conforme'}</span>
+      ${chip(result.quotaMet ? 'Objectif atteint' : 'Objectif non atteint', result.quotaMet ? 'ok' : 'short')}
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="note tiny muted">
+      Objectif du jour : <b>${result.target}</b> = min(${state.criteria.dailyQuota} signaux ; ${result.analysed} affiche(s) analysée(s)).
+      ${result.quotaMet
+        ? 'Tous les signaux conformes sont affichés, triés par indice de domination.'
+        : `Il manque ${result.deficit} signal(aux) : les matchs les plus proches restent listés plus bas, clairement marqués non conformes.`}
+    </p>
+    ${result.quotaMet ? '' : `<div class="btn-row" style="margin-top:8px">
+      ${nextDays.map(day => `<button class="btn small" type="button" data-act="day" data-day="${day}">Voir ${esc(dayLabel(day, false))}</button>`).join('')}
+      <button class="btn small ghost" type="button" data-act="tab" data-tab="scanner">Analyser la journée</button>
+    </div>`}
+  </section>`;
+
+  const signals = result.signals.map(signalCard).join('');
+  const near = result.near.length
+    ? `<details class="block"><summary><span>Écarts du jour — non conformes (${result.near.length})</span><span class="tiny">voir</span></summary>
+        <div>${result.near.map(nearRow).join('')}</div></details>`
+    : '';
+
+  const emptyState = result.signals.length === 0
+    ? `<div class="card empty"><div class="big">◇</div>
+        <p><b>Aucun signal conforme pour cette journée.</b></p>
+        <p class="tiny">Les ${result.analysed} affiche(s) analysée(s) ne réunissent pas les deux conditions.
+        Aucun pari n’est proposé : les paris « de complaisance » ne sont jamais affichés comme conformes.</p>
+      </div>`
+    : '';
+
+  return `${dayBar(days)}${quota}${emptyState}${signals}${near}`;
+}
+
+function viewScanner() {
+  const days = dataDays();
+  const dayMatches = matchesOfDay(state.day);
+  const leagues = [...new Map(dayMatches.map(m => [m.league?.id, m.league])).values()];
+  const query = state.filters.q.trim().toLowerCase();
+
+  const rows = dayMatches
+    .map(match => ({ match, verdict: evaluateMatch(match, state.criteria) }))
+    .filter(({ match, verdict }) => {
+      if (state.filters.league !== 'all' && match.league?.id !== state.filters.league) return false;
+      if (state.filters.status !== 'all' && verdict.status !== state.filters.status) return false;
+      if (!query) return true;
+      return [match.home?.name, match.away?.name, match.league?.name, match.league?.country]
+        .some(value => String(value || '').toLowerCase().includes(query));
+    })
+    .sort((a, b) => (a.verdict.status === 'signal' ? -1 : 0) - (b.verdict.status === 'signal' ? -1 : 0) ||
+      b.verdict.score - a.verdict.score);
+
+  const counts = { signal: 0, conflit: 0, partial: 0, insufficient: 0 };
+  for (const match of dayMatches) counts[evaluateMatch(match, state.criteria).status] += 1;
+
+  const list = rows.length ? rows.map(({ match, verdict }) => {
+    const status = STATUS[verdict.status];
+    return `<div class="row">
+      <div class="left">
+        <div class="title">${esc(match.home.name)} – ${esc(match.away.name)} ${match.simulated ? chip('Simulé', 'demo') : ''}</div>
+        <div class="sub">${esc(match.league?.name || '')} · ${esc(match.league?.country || '')} · ${esc(timeLabel(match.kickoff, match.timeKnown))}
+          ${verdict.pick ? ` · pari <b>${verdict.pick}</b>` : ''}</div>
+        <div class="sub">${esc(verdict.reasons.join(' ') || (verdict.status === 'signal' ? `H2H ${verdict.h2h.winsHome}–${verdict.h2h.winsAway}, écart ${verdict.ranking.gap} pts.` : ''))}</div>
+      </div>
+      <div class="right">${chip(status.label, status.cls)}<div class="sub">indice ${verdict.score}</div></div>
+    </div>`;
+  }).join('') : '<div class="empty">Aucune affiche ne correspond aux filtres.</div>';
+
+  return `${dayBar(days)}
+  <div class="card">
+    <h3>Toutes les affiches — ${esc(dayLabel(state.day))}</h3>
+    <p class="muted tiny">${dayMatches.length} affiche(s) · conformes ${counts.signal} · conflits ${counts.conflit}
+      · partielles ${counts.partial} · données insuffisantes ${counts.insufficient}</p>
+    <div class="filters">
+      <input type="search" id="fq" placeholder="Rechercher une équipe ou un championnat" value="${esc(state.filters.q)}" aria-label="Recherche">
+      <select id="fleague" aria-label="Championnat">
+        <option value="all">Tous les championnats</option>
+        ${leagues.map(league => `<option value="${esc(league.id)}" ${state.filters.league === league.id ? 'selected' : ''}>
+          ${esc(league.name)} (${esc(league.country)})</option>`).join('')}
+      </select>
+      <select id="fstatus" aria-label="Verdict">
+        <option value="all">Tous les verdicts</option>
+        ${Object.entries(STATUS).map(([key, value]) => `<option value="${key}" ${state.filters.status === key ? 'selected' : ''}>${value.label}</option>`).join('')}
+      </select>
+    </div>
+    ${list}
+  </div>
+  ${manualCalculator()}`;
+}
+
+function manualCalculator() {
+  return `<details class="block" ${state.manualOpen ? 'open' : ''} id="manualBlock">
+    <summary><span>Calculateur manuel — tester vos propres chiffres</span><span class="tiny">ouvrir</span></summary>
+    <div style="padding:12px 0 14px">
+      <p class="tiny muted">Saisissez le face-à-face et le classement d’une affiche : les mêmes seuils sont appliqués,
+        sans aucun envoi de données (calcul local).</p>
+      <div class="grid2">
+        <label class="field">Équipe A<input type="text" id="m-home" value="${esc(state.manual.homeName)}" maxlength="40"></label>
+        <label class="field">Équipe B<input type="text" id="m-away" value="${esc(state.manual.awayName)}" maxlength="40"></label>
+      </div>
+      <div class="form-block">
+        <h4>Face-à-face</h4>
+        <div class="grid3">
+          <label class="field">Victoires A<input type="number" min="0" max="40" id="m-winsA" value="${Number(state.manual.winsHome)}"></label>
+          <label class="field">Victoires B<input type="number" min="0" max="40" id="m-winsB" value="${Number(state.manual.winsAway)}"></label>
+          <label class="field">Victoires A (5 dernières)<input type="number" min="0" max="12" id="m-recentA" value="${Number(state.manual.recentHome)}"></label>
+          <label class="field">Victoires B (5 dernières)<input type="number" min="0" max="12" id="m-recentB" value="${Number(state.manual.recentAway)}"></label>
+        </div>
+      </div>
+      <div class="form-block">
+        <h4>Classement</h4>
+        <div class="grid3">
+          <label class="field">Points A<input type="number" min="0" max="200" id="m-ptsA" value="${Number(state.manual.pointsHome)}"></label>
+          <label class="field">Matchs joués A<input type="number" min="0" max="60" id="m-playedA" value="${Number(state.manual.playedHome)}"></label>
+          <label class="field">Points B<input type="number" min="0" max="200" id="m-ptsB" value="${Number(state.manual.pointsAway)}"></label>
+          <label class="field">Matchs joués B<input type="number" min="0" max="60" id="m-playedB" value="${Number(state.manual.playedAway)}"></label>
+        </div>
+      </div>
+      <div class="manual-result" id="manualResult"></div>
+    </div>
+  </details>`;
+}
+
+function manualResultHtml() {
+  const scenario = manualScenario(state.manual, state.criteria);
+  const verdict = scenario.verdict;
+  const status = STATUS[verdict.status];
+  const pick = verdict.pick;
+  return `<div class="card" style="margin:0">
+    <div class="card-top">
+      <h3>Verdict du calculateur</h3>
+      ${chip(status.label, status.cls)}
+    </div>
+    <div class="pick" style="margin-top:10px">
+      <span class="badge">${pick || '—'}</span>
+      <span class="pick-txt">${pick
+        ? `<b>${esc(verdict.dominantName)}</b> victoire ou match nul`
+        : verdict.status === 'conflit'
+          ? 'Aucun pari : le face-à-face et le classement désignent deux équipes différentes.'
+          : verdict.status === 'partial'
+            ? 'Aucun pari : au moins une des deux conditions n’est pas remplie.'
+            : 'Aucun pari : données insuffisantes pour valider les deux conditions.'}</span>
+      <span class="idx">${verdict.score}<small>/100</small></span>
+    </div>
+    <ul class="checks">
+      <li class="${verdict.h2h.ok ? '' : 'no'}"><b>Face-à-face</b>${esc(h2hSentence(verdict))}</li>
+      <li class="${verdict.ranking.ok ? '' : 'no'}"><b>Classement</b><span>${rankingSentence(verdict)}</span></li>
+    </ul>
+  </div>`;
+}
+
+function viewCoverage() {
+  const leagues = (state.data?.leagues || []).slice();
+  const groups = new Map();
+  for (const league of leagues) {
+    const key = league.confederation || 'AUTRE';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(league);
+  }
+  const order = [...CONF_ORDER.filter(conf => groups.has(conf)), ...[...groups.keys()].filter(conf => !CONF_ORDER.includes(conf))];
+  const active = leagues.filter(l => l.status === 'ok').length;
+  const noKey = leagues.filter(l => l.status === 'missing-key').length;
+  const errors = leagues.filter(l => l.status === 'error').length;
+  const analysed = state.data?.matches?.length || 0;
+
+  const statusChip = league => {
+    if (league.status === 'ok') return chip(league.statusLabel || 'collecté', 'ok');
+    if (league.status === 'missing-key') return chip('clé absente', 'short');
+    if (league.status === 'error') return chip('indisponible', 'bad');
+    return chip(league.statusLabel || league.status, 'short');
+  };
+
+  const body = order.map(conf => `<section class="conf-group">
+    <h3>${esc(conf)}</h3>
+    ${groups.get(conf).map(league => `<div class="row">
+      <div class="left">
+        <div class="title">${esc(league.name)} ${chip(league.tier || 'D?', 'tier')}</div>
+        <div class="sub">${esc(league.country || '')} · ${esc(league.provider || '')}${league.detail ? ` · ${esc(league.detail)}` : ''}</div>
+      </div>
+      <div class="right">${statusChip(league)}<div class="sub">${nf.format(league.matches || 0)} affiche(s)</div></div>
+    </div>`).join('')}
+  </section>`).join('');
+
+  return `
+  <div class="cov-summary">
+    <div class="stat"><div class="n">${leagues.length}</div><div class="l">championnats suivis</div></div>
+    <div class="stat"><div class="n">${active}</div><div class="l">avec affiches / données</div></div>
+    <div class="stat"><div class="n">${noKey}</div><div class="l">clé API absente</div></div>
+    <div class="stat"><div class="n">${analysed}</div><div class="l">affiches analysables</div></div>
+  </div>
+  ${errors ? `<div class="callout danger">${errors} championnat(s) en erreur de collecte — voir le détail ci-dessous.</div>` : ''}
+  ${state.data?.warnings?.length ? `<div class="callout">${state.data.warnings.map(w => esc(w)).join('<br>')}</div>` : ''}
+  ${body || '<div class="empty">Aucune couverture publiée.</div>'}
+  <div class="card">
+    <h3>Sources &amp; import</h3>
+    <p class="tiny muted">football-data.co.uk (gratuit) couvre les divisions anglaises D1→D5, écossaises D1→D4,
+      les D1/D2 d’Allemagne, Italie, Espagne, France, et les D1 d’Argentine, Brésil, Mexique, Japon, Chine.
+      API-Football (clé <span class="kbd">API_FOOTBALL_KEY</span>) ajoute l’Afrique (Égypte, Maroc, Tunisie,
+      Afrique du Sud, Algérie, Nigéria, Côte d’Ivoire) et l’Asie (Arabie saoudite, Corée, Qatar, Émirats, Iran, Inde).</p>
+    <p class="tiny muted">Un instantané JSON collecté ailleurs peut être chargé ici : il reste dans votre navigateur,
+      il n’est jamais envoyé.</p>
+    <div class="btn-row" style="margin-top:8px">
+      <label class="btn small">Charger un JSON<input type="file" id="importJson" accept="application/json,.json" hidden></label>
+      ${state.data?.mode === 'demo' ? '<button class="btn small ghost" type="button" data-act="reload">Revenir à l’instantané par défaut</button>' : ''}
+    </div>
+    <p class="tiny muted" style="margin-top:8px">Instantané : <b>${esc(state.source)}</b>
+      · mis à jour ${esc(state.data?.updatedAt || 'inconnu')} · mode <b>${esc(state.data?.mode || '?')}</b>.</p>
+  </div>`;
+}
+
+function criteriaForm() {
+  const fields = [
+    ['h2hGapMin', 'Écart de victoires H2H minimum'],
+    ['recentWinsMin', 'Victoires récentes minimum'],
+    ['recentWindow', 'Fenêtre « dernières confrontations »'],
+    ['minMeetings', 'Confrontations minimum pour juger'],
+    ['pointsGapMin', 'Écart de points minimum'],
+    ['minPlayed', 'Matchs joués minimum par équipe'],
+    ['dailyQuota', 'Objectif de signaux par jour']
+  ];
+  return `<div class="form-block">
+    <h4>Seuils appliqués (modifiables)</h4>
+    <div class="grid3">
+      ${fields.map(([key, label]) => `<label class="field">${esc(label)}
+        <input type="number" inputmode="numeric" data-crit="${key}" value="${state.criteria[key]}"
+          min="${CRITERIA_BOUNDS[key].min}" max="${CRITERIA_BOUNDS[key].max}">
+      </label>`).join('')}
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn small ghost" type="button" data-act="reset-criteria">Rétablir 4 / 2 / 5 / 10 / 5</button>
+    </div>
+    <p class="tiny muted" style="margin-top:8px">Les seuils par défaut reproduisent votre règle : au moins 4 victoires
+      d’écart en face-à-face, dont 2 sur les dernières confrontations, et au moins 10 points d’écart au classement.</p>
+  </div>`;
+}
+
+function viewMethod() {
+  const c = state.criteria;
+  return `<div class="method">
+    <h2>La règle, sans boîte noire</h2>
+    <div class="callout">
+      <b>Signal = victoire ou match nul (1X / X2)</b> de l’équipe qui valide <b>les deux</b> conditions ci-dessous.
+      Si le face-à-face et le classement désignent deux équipes différentes, le match est un <b>conflit</b> : aucun pari.
+    </div>
+    <ol>
+      <li><b>Face-à-face dominant.</b> Écart de victoires ≥ <b>${c.h2hGapMin}</b> sur l’ensemble des confrontations directes,
+        et l’équipe qui domine compte ≥ <b>${c.recentWinsMin}</b> victoires dans les <b>${c.recentWindow}</b> dernières
+        confrontations. Il faut au moins <b>${c.minMeetings}</b> confrontations connues, sinon la condition est jugée
+        non évaluable (et non « validée »).</li>
+      <li><b>Classement.</b> Écart de points ≥ <b>${c.pointsGapMin}</b> entre les deux équipes du même championnat,
+        chacune ayant joué au moins <b>${c.minPlayed}</b> matchs (pour éviter les classements de début de saison).</li>
+      <li><b>Même équipe.</b> Le dominateur du face-à-face doit être celle qui est mieux classée. Le pari est alors
+        <b>1X</b> s’il reçoit, <b>X2</b> s’il se déplace.</li>
+    </ol>
+    <h2>Objectif de 5 signaux par jour</h2>
+    <p>L’objectif affiché est <b>min(${c.dailyQuota} ; nombre d’affiches analysées)</b> : dès qu’une journée compte
+      ${c.dailyQuota} matchs, l’application vise ${c.dailyQuota} signaux ; en dessous, elle ne peut pas proposer plus de
+      matchs qu’il n’en existe. Quand l’objectif n’est pas atteint, elle l’écrit noir sur blanc et n’ajoute
+      <b>jamais</b> de match non conforme pour faire le compte.</p>
+    <h2>Indice de domination</h2>
+    <p>Score 0–100 purement descriptif : 40 % écart de victoires H2H (plafonné à 8), 20 % victoires récentes
+      (plafonné à 3), 32 % écart de points (plafonné à 20), 8 % profondeur d’échantillon. Il trie les signaux ;
+      il ne rend jamais un match conforme.</p>
+    <h2>Cote juste</h2>
+    <p>Deux lois de Poisson indépendantes avec λ = moyenne(attaque de l’équipe, défense de l’adversaire) sur la saison,
+      puis P(1X) et P(X2). Estimation descriptive, <b>sans avantage du terrain ni calibration</b> : la cote affichée
+      n’est pas un conseil de mise.</p>
+    ${criteriaForm()}
+    <h2>Limites assumées</h2>
+    <ul>
+      <li>Les classements sont reconstruits à partir des résultats collectés : forfaits, pénalités et play-offs
+        peuvent différer du classement officiel.</li>
+      <li>Un écart de 10 points en divisions inférieures reflète aussi un calendrier déséquilibré ; la condition
+        « matchs joués ≥ ${c.minPlayed} » limite ce biais, elle ne l’annule pas.</li>
+      <li>Les confrontations directes mélangent parfois plusieurs saisons et des effectifs différents.</li>
+      <li>Sans clé API-Football, l’Afrique et une partie de l’Asie ne sont pas couvertes : l’application le dit
+        au lieu de deviner.</li>
+      <li>Une cote juste n’est pas une probabilité calibrée ; aucun modèle ne garantit un gain.</li>
+    </ul>
+    <div class="callout danger"><b>Jeu responsable.</b> 18+. Les paris peuvent créer une dépendance.
+      Ne jouez jamais ce que vous ne pouvez pas perdre, et fixez-vous une limite avant de parier.</div>
+  </div>`;
+}
+
+function viewJournal() {
+  const rows = state.journal.slice().reverse();
+  const won = state.journal.filter(r => r.result === 'won').length;
+  const lost = state.journal.filter(r => r.result === 'lost').length;
+  const pending = state.journal.filter(r => r.result === 'pending').length;
+  const list = rows.length ? rows.map(entry => `<div class="journal-item" data-id="${esc(entry.id)}">
+    <div class="top">
+      <div>
+        <div class="title"><b>${esc(entry.match)}</b></div>
+        <div class="sub muted tiny">${esc(entry.league)} · ${esc(entry.kickoffLabel)}</div>
+      </div>
+      <div>${chip(entry.pick, 'ok')} ${chip(`indice ${entry.score}`, 'tier')}</div>
+    </div>
+    <div class="sub muted tiny">H2H ${esc(entry.h2h)} · ${esc(entry.ranking)}${entry.fair ? ` · cote juste ${esc(entry.fair)}` : ''}</div>
+    <div class="result-btns">
+      ${[['pending', 'En attente'], ['won', 'Gagné'], ['lost', 'Perdu'], ['void', 'Annulé']]
+        .map(([value, label]) => `<button class="btn small ${entry.result === value ? 'is-on' : ''}" type="button"
+          data-act="result" data-id="${esc(entry.id)}" data-result="${value}">${label}</button>`).join('')}
+      <button class="btn small ghost" type="button" data-act="remove" data-id="${esc(entry.id)}">Supprimer</button>
+    </div>
+  </div>`).join('') : `<div class="empty"><div class="big">▤</div>
+    <p><b>Journal vide.</b></p><p class="tiny">Ajoutez un signal depuis l’onglet Signaux : il reste sur cet appareil.</p></div>`;
+
+  return `<div class="card">
+    <div class="card-top"><h3>Journal local</h3>
+      <div class="btn-row">
+        <button class="btn small" type="button" data-act="export" ${state.journal.length ? '' : 'disabled'}>Export CSV</button>
+        <button class="btn small ghost" type="button" data-act="clear" ${state.journal.length ? '' : 'disabled'}>Vider</button>
+      </div>
+    </div>
+    <p class="muted tiny">${state.journal.length} entrée(s) · gagnées ${won} · perdues ${lost} · en attente ${pending}.
+      Stockage local au navigateur, rien n’est envoyé.</p>
+    ${list}
+  </div>`;
+}
+
+/* ---------------- rendu ---------------- */
+
+function renderBanner() {
+  const banner = el('banner');
+  const data = state.data;
+  if (!data) { banner.hidden = true; return; }
+  const demo = data.mode === 'demo';
+  banner.hidden = false;
+  banner.className = `banner ${demo ? 'demo' : 'live'}`;
+  const updated = data.updatedAt ? new Date(data.updatedAt).toLocaleString('fr-FR') : 'inconnu';
+  const message = demo
+    ? `<strong>Mode démonstration.</strong> Classements, confrontations et affiches sont <strong>générés</strong>
+       pour montrer le fonctionnement. Aucun de ces signaux n’est réel et aucun ne doit être joué.
+       Lancez le collecteur pour des données réelles.`
+    : `<strong>Données réelles.</strong> Instantané du ${esc(updated)} ·
+       ${nf.format(data.matches?.length || 0)} affiche(s) · ${nf.format(data.leagues?.length || 0)} championnat(s).`;
+  banner.innerHTML = `<span class="dot" aria-hidden="true"></span>
+    <span>${message}</span>
+    <span class="tiny muted">${esc(updated)}</span>`;
+}
+
+function render() {
+  const view = el('view');
+  if (!state.data) {
+    view.innerHTML = '<div class="card empty">Chargement des données…</div>';
+    return;
+  }
+  const renderers = {
+    signals: viewSignals,
+    scanner: viewScanner,
+    coverage: viewCoverage,
+    method: viewMethod,
+    journal: viewJournal
+  };
+  view.innerHTML = (renderers[state.tab] || viewSignals)();
+  document.querySelectorAll('.tab').forEach(tab => {
+    const active = tab.dataset.tab === state.tab;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
+  const manual = el('manualResult');
+  if (manual) manual.innerHTML = manualResultHtml();
+  renderBanner();
+  const source = el('foot-source');
+  if (source) {
+    const data = state.data;
+    source.textContent = `Source : ${state.source} · mode ${data.mode} · MAJ ${data.updatedAt || 'inconnue'}`;
+  }
+}
+
+/* ---------------- actions ---------------- */
+
+function goDay(delta) {
+  const days = dataDays();
+  if (!days.length) return;
+  const index = days.indexOf(state.day);
+  if (index === -1) { state.day = days[0]; render(); return; }
+  const next = Math.min(days.length - 1, Math.max(0, index + delta));
+  state.day = days[next];
+  render();
+}
+
+function readManualInputs() {
+  const read = id => {
+    const node = el(id);
+    return node ? node.value : '';
+  };
+  state.manual = {
+    homeName: read('m-home') || 'Équipe A',
+    awayName: read('m-away') || 'Équipe B',
+    winsHome: Number(read('m-winsA')),
+    winsAway: Number(read('m-winsB')),
+    recentHome: Number(read('m-recentA')),
+    recentAway: Number(read('m-recentB')),
+    pointsHome: Number(read('m-ptsA')),
+    pointsAway: Number(read('m-ptsB')),
+    playedHome: Number(read('m-playedA')),
+    playedAway: Number(read('m-playedB'))
+  };
+}
+
+function addToJournal(matchId) {
+  const match = (state.data?.matches || []).find(item => item.id === matchId);
+  if (!match) return;
+  if (state.journal.some(entry => entry.matchId === matchId)) { toast('Déjà dans le journal'); return; }
+  const verdict = evaluateMatch(match, state.criteria);
+  if (verdict.status !== 'signal') { toast('Match non conforme : non ajouté'); return; }
+  const model = doubleChanceModel(match);
+  const fair = model ? (verdict.pick === '1X' ? model.fair1x : model.fairx2) : null;
+  state.journal.push({
+    id: `${matchId}-${Date.now()}`,
+    matchId,
+    addedAt: new Date().toISOString(),
+    kickoff: match.kickoff,
+    kickoffLabel: `${dayLabel(dayKeyOf(match.kickoff, tzOffset()), false)} ${timeLabel(match.kickoff, match.timeKnown)}`,
+    league: `${match.league?.name || ''} · ${match.league?.country || ''}`,
+    match: `${match.home.name} – ${match.away.name}`,
+    pick: verdict.pick,
+    score: verdict.score,
+    h2h: `${verdict.h2h.winsHome}–${verdict.h2h.winsAway} (écart ${verdict.h2h.gap})`,
+    ranking: `écart ${verdict.ranking.gap} pts`,
+    odds: fair ? nf2.format(fair) : '',
+    fair: fair ? nf2.format(fair) : '',
+    result: 'pending'
+  });
+  saveJournal();
+  render();
+  toast('Ajouté au journal');
+}
+
+function exportJournal() {
+  if (!state.journal.length) return;
+  const rows = state.journal.map(entry => ({
+    ...entry,
+    result: ({ pending: 'En attente', won: 'Gagné', lost: 'Perdu', void: 'Annulé' })[entry.result] || entry.result
+  }));
+  const columns = JOURNAL_COLUMNS.map(column => ({
+    label: column.label,
+    value: row => (column.key === 'odds' ? row.fair : column.value(row))
+  }));
+  const csv = toCsv(rows, columns);
+  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `dominaradar-journal-${todayKey()}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  toast('Export CSV prêt');
+}
+
+async function importSnapshot(file) {
+  try {
+    const text = await file.text();
+    const payload = JSON.parse(text);
+    if (!payload || !Array.isArray(payload.matches)) throw new Error('format');
+    state.data = payload;
+    state.source = `import local (${file.name})`;
+    state.day = dataDays()[0] || todayKey();
+    render();
+    toast('Instantané importé');
+  } catch {
+    toast('JSON illisible : attendu un instantané DominaRadar');
+  }
+}
+
+/* ---------------- écouteurs ---------------- */
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-act], [data-tab]');
+  if (!target) return;
+  const action = target.dataset.act;
+  const tab = target.dataset.tab;
+
+  if (tab && !action) {
+    state.tab = tab;
+    render();
+    return;
+  }
+  switch (action) {
+    case 'tab':
+      state.tab = target.dataset.tab;
+      render();
+      break;
+    case 'day':
+      state.day = target.dataset.day;
+      render();
+      break;
+    case 'prevday':
+      goDay(-1);
+      break;
+    case 'nextday':
+      goDay(1);
+      break;
+    case 'detail': {
+      const id = target.dataset.id;
+      if (state.expanded.has(id)) state.expanded.delete(id); else state.expanded.add(id);
+      render();
+      break;
+    }
+    case 'journal':
+      addToJournal(target.dataset.id);
+      break;
+    case 'result':
+      state.journal = state.journal.map(entry => entry.id === target.dataset.id
+        ? { ...entry, result: target.dataset.result } : entry);
+      saveJournal();
+      render();
+      break;
+    case 'remove':
+      state.journal = state.journal.filter(entry => entry.id !== target.dataset.id);
+      saveJournal();
+      render();
+      break;
+    case 'export':
+      exportJournal();
+      break;
+    case 'clear':
+      if (confirm('Vider le journal local ?')) {
+        state.journal = [];
+        saveJournal();
+        render();
+      }
+      break;
+    case 'reset-criteria':
+      state.criteria = { ...CRITERIA_DEFAULT };
+      saveCriteria();
+      render();
+      toast('Seuils par défaut rétablis');
+      break;
+    case 'reload':
+      loadData().then(({ data, source }) => {
+        state.data = data;
+        state.source = source;
+        state.day = dataDays()[0] || todayKey();
+        render();
+      });
+      break;
+    default:
+      break;
+  }
+});
+
+document.addEventListener('input', event => {
+  const target = event.target;
+  if (target.id === 'fq') {
+    state.filters.q = target.value;
+    clearTimeout(document.fqTimer);
+    document.fqTimer = setTimeout(() => {
+      const selection = target.selectionStart;
+      render();
+      const next = el('fq');
+      if (next) { next.focus(); next.setSelectionRange(selection, selection); }
+    }, 220);
+  }
+  if (target.dataset && target.dataset.crit) {
+    // pas de re-rendu pendant la frappe : on enregistre, le « change » applique les bornes
+    state.criteria = normalizeCriteria({ ...state.criteria, [target.dataset.crit]: target.value });
+    saveCriteria();
+  }
+  if (target.closest('#manualBlock')) {
+    readManualInputs();
+    const box = el('manualResult');
+    if (box) box.innerHTML = manualResultHtml();
+  }
+});
+
+document.addEventListener('change', event => {
+  const target = event.target;
+  if (target.id === 'fleague') { state.filters.league = target.value; render(); }
+  if (target.id === 'fstatus') { state.filters.status = target.value; render(); }
+  if (target.id === 'importJson' && target.files?.[0]) importSnapshot(target.files[0]);
+  if (target.dataset && target.dataset.crit) {
+    state.criteria = normalizeCriteria({ ...state.criteria, [target.dataset.crit]: target.value });
+    saveCriteria();
+    render();
+  }
+});
+
+document.addEventListener('toggle', event => {
+  if (event.target.id === 'manualBlock') {
+    state.manualOpen = event.target.open;
+    readManualInputs();
+    const box = el('manualResult');
+    if (box) box.innerHTML = manualResultHtml();
+  }
+}, true);
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  const button = el('install');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    button.hidden = true;
+    event.prompt();
+  }, { once: true });
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* hors ligne indisponible */ });
+  });
+}
+
+/* ---------------- démarrage ---------------- */
+
+(async function init() {
+  render();
+  const { data, source } = await loadData();
+  state.data = data;
+  state.source = source;
+  const days = dataDays();
+  state.day = days.includes(todayKey()) ? todayKey() : (days[0] || todayKey());
+  render();
+})();
