@@ -1227,31 +1227,38 @@ def collect(
             "des CSV de saison alimentent les affiches à venir."
         )
 
+    def collect_safely(league: dict[str, str], provider: str, runner: Callable[[], dict[str, Any]]) -> None:
+        """Une division qui échoue ne doit pas emporter toute la collecte."""
+        try:
+            result = runner()
+        except Exception as error:  # pragma: no cover - dépend de la source
+            message = f"{type(error).__name__} : {error}"
+            print(f"[ERREUR] {provider} · {league['id']} : {message}", file=sys.stderr)
+            warnings.append(f"{league['name']} ({league['id']}) : {message}")
+            result = {"status": "error", "detail": message, "matches": []}
+        leagues.append(coverage_entry(league, provider, result))
+        matches.extend(result.get("matches") or [])
+        pause(0.05)
+
     for league in FD_MAIN_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_fd_main(fetch, league, now, days, seasons=seasons,
-                                 fixtures_by_division=fixtures_by_division,
-                                 omd_fixtures=omd_index.get(league["id"]))
-        leagues.append(coverage_entry(league, "football-data.co.uk", result))
-        matches.extend(result["matches"])
-        pause(0.05)
+        collect_safely(league, "football-data.co.uk", lambda league=league: collect_fd_main(
+            fetch, league, now, days, seasons=seasons,
+            fixtures_by_division=fixtures_by_division,
+            omd_fixtures=omd_index.get(league["id"])))
 
     for league in FD_NEW_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_fd_new(fetch, league, now, days, omd_fixtures=omd_index.get(league["id"]))
-        leagues.append(coverage_entry(league, "football-data.co.uk", result))
-        matches.extend(result["matches"])
-        pause(0.05)
+        collect_safely(league, "football-data.co.uk", lambda league=league: collect_fd_new(
+            fetch, league, now, days, omd_fixtures=omd_index.get(league["id"])))
 
     for league in OMD_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_omd_league(fetch, league, now, days)
-        leagues.append(coverage_entry(league, "open-matchday", result))
-        matches.extend(result["matches"])
-        pause(0.05)
+        collect_safely(league, "open-matchday", lambda league=league: collect_omd_league(
+            fetch, league, now, days))
 
     api_requested = [l for l in API_LEAGUES if not only or l["id"] in only]
     if api_key:

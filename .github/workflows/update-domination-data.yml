@@ -49,6 +49,7 @@ jobs:
           node-version: '22'
 
       - name: Tests du moteur et du collecteur
+        id: tests
         run: |
           node --test tests/domination-engine.test.mjs
           python3 -m unittest tests.test_domination_collector
@@ -113,13 +114,17 @@ jobs:
             echo "Instantané inchangé — pas de commit."
           fi
 
+      # La publication de l'application ne dépend pas du succès de la collecte :
+      # une source en panne ne doit pas empêcher une nouvelle version de l'app de sortir.
       - name: Checkout de la branche publiée (gh-pages)
+        if: always() && steps.tests.outcome == 'success'
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: .deploy
 
       - name: Publier l'app sur /domination/
+        if: always() && steps.tests.outcome == 'success'
         run: |
           set -e
           cd .deploy
@@ -132,7 +137,13 @@ jobs:
           # moteur de lecture local (OCR) : gros fichiers binaires, servis tels quels
           rm -rf domination/vendor
           cp -r ../domination/vendor domination/vendor
-          cp ../data/domination.json domination/data/domination.json
+          # Un instantané corrompu par une collecte interrompue ne doit jamais être publié :
+          # on garde alors la dernière version déjà en ligne.
+          if python3 -c "import json,sys;json.load(open('../data/domination.json'))" 2>/dev/null; then
+            cp ../data/domination.json domination/data/domination.json
+          else
+            echo "::warning::instantané illisible — la version publiée est conservée"
+          fi
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -152,6 +163,7 @@ jobs:
           fi
 
       - name: Résumé de publication
+        if: always() && steps.tests.outcome == 'success'
         run: |
           echo "Publié sur https://bilama54-a11y.github.io/Bilama54/domination/" >> "$GITHUB_STEP_SUMMARY"
           echo "Instantané : data/domination.json — $(date -u +%Y-%m-%dT%H:%MZ)" >> "$GITHUB_STEP_SUMMARY"
