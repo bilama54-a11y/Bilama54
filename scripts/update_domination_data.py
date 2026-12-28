@@ -128,7 +128,7 @@ FD_NEW_LEAGUES: list[dict[str, str]] = [
     {"code": "CHN", "id": "chn.1", "name": "Chinese Super League", "country": "Chine", "tier": "D1", "confederation": "AFC"},
     # Europe : D1 sans fichier « main » chez football-data (fichiers « new/ »)
     {"code": "AUT", "id": "aut.1", "name": "Bundesliga", "country": "Autriche", "tier": "D1", "confederation": "UEFA"},
-    {"code": "DEN", "id": "den.1", "name": "Superliga", "country": "Danemark", "tier": "D1", "confederation": "UEFA"},
+    {"code": "DNK", "id": "den.1", "name": "Superliga", "country": "Danemark", "tier": "D1", "confederation": "UEFA"},
     {"code": "FIN", "id": "fin.1", "name": "Veikkausliiga", "country": "Finlande", "tier": "D1", "confederation": "UEFA"},
     {"code": "IRL", "id": "irl.1", "name": "Premier Division", "country": "Irlande", "tier": "D1", "confederation": "UEFA"},
     {"code": "NOR", "id": "nor.1", "name": "Eliteserien", "country": "Norvège", "tier": "D1", "confederation": "UEFA"},
