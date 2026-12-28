@@ -199,9 +199,13 @@ indépendantes (formatrices, sans déclencher de pari).
 
 - **Affichage épuré** : tableau Clubs à 6 colonnes (`#`, `Club`, `J`, `CS`, `BM/m`, `Forme`),
   une seule ligne par affiche, deux encarts de paris (`R1/R2` et `R3/R4`), 4 onglets visibles.
+- **Choix des équipes dans l'analyseur** : séquence « 1 · Championnat (filtre des équipes) →
+  2 · Domicile (recevant) → 3 · Extérieur (visiteur) » ; les listes déroulantes ne contiennent que les
+  équipes du championnat sélectionné (`analyseLeague` mémorisé dans `t10ce_prefs_v1`), et un tap sur une
+  affiche présélectionne automatiquement son championnat.
 - **Identité distincte** : palette bordeaux/or, manifest
-  `/Bilama54/top10-classic-equilibre/` (nom court « CS & Forme »), cache SW `t10ce-v4`,
-  APK `v1.2.0` (`versionCode 4`).
+  `/Bilama54/top10-classic-equilibre/` (nom court « CS & Forme »), cache SW `t10ce-v5`,
+  APK `v1.2.1` (`versionCode 5`).
 - **Stockage isolé** (`t10ce_*`) : aucun partage avec l'ancienne version cages seules (`t10c_*`)
   ni avec l'app corrigée (`t10_*`).
 - **APK séparé** `Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk`
