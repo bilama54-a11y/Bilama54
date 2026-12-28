@@ -95,18 +95,21 @@ elle ne peut pas proposer plus de matchs qu’il n’en existe.
 
 * un CSV par championnat et par saison — **résultats** : le classement (3 / 1 / 0) et les confrontations
   directes (3 saisons) sont reconstruits à partir de ces résultats. Les lignes sans score de ces CSV
-  servent aussi d'affiches de secours.
+  servent aussi d'affiches de secours. Les fichiers pays qui mélangent deux divisions (Mexique, Russie…)
+  sont ramenés à leur division principale : sans cela, le classement croiserait deux échelons.
 
 ### open-matchday — calendrier, gratuit (dépôt GitHub)
 
 `https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/<LIGUE>/fixtures_2627.csv`
-fournit le **calendrier complet** des 27 championnats collectés (Angleterre D1→D5, Écosse D1→D4,
-Allemagne, Italie, Espagne, France D1/D2, Pays-Bas, Belgique, Portugal, Turquie, Grèce, Argentine,
-Brésil, Mexique, Japon, Chine). C'est la source principale des affiches du jour : le `fixtures.csv` de
+fournit le **calendrier complet** de 37 des 38 championnats collectés (Angleterre D1→D5, Écosse D1→D4,
+Allemagne, Italie, Espagne, France D1/D2, Pays-Bas, Belgique, Portugal, Turquie, Grèce, Autriche, Danemark,
+Finlande, Norvège, Pologne, Roumanie, Russie, Suède, Suisse, États-Unis, Argentine, Brésil, Mexique, Japon,
+Chine — l'Irlande n'a pas de dossier dans le dépôt). C'est la source principale des affiches du jour : le `fixtures.csv` de
 football-data.co.uk ne couvre qu'un horizon très court et parfois deux divisions seulement.
 
 Les noms d'équipes diffèrent entre les deux sources : ils sont rapprochés du classement collecté
-(normalisation, alias connus comme « Man City »/« Manchester City », puis similarité ≥ 0,88 avec un
+(normalisation accents/translittération, alias connus comme « Man City »/« Manchester City » ou
+« FC Copenhagen »/« FC København », inclusion des jetons significatifs, puis similarité ≥ 0,88 avec un
 candidat **unique**). Une affiche dont une équipe n'est pas reconnue est **ignorée** — jamais devinée.
 La provenance de chaque affiche est visible (`football-data.co.uk+open-matchday`).
 

@@ -37,6 +37,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -111,6 +112,11 @@ OMD_SLUGS: dict[str, str] = {
     "arg.1": "ARG_1_liga-profesional", "bra.1": "BRA_1_serie-a",
     "mex.1": "MEX_1_liga-mx", "jpn.1": "JPN_1_j1-league",
     "chn.1": "CHN_1_super-league",
+    "aut.1": "AUT_1_bundesliga", "den.1": "DEN_1_superliga",
+    "fin.1": "FIN_1_veikkausliiga", "nor.1": "NOR_1_eliteserien",
+    "pol.1": "POL_1_ekstraklasa", "rou.1": "ROU_1_liga-1",
+    "rus.1": "RUS_1_premier-liga", "swe.1": "SWE_1_allsvenskan",
+    "swz.1": "SUI_1_super-league", "usa.1": "USA_1_mls",
 }
 
 FD_NEW_LEAGUES: list[dict[str, str]] = [
@@ -120,6 +126,18 @@ FD_NEW_LEAGUES: list[dict[str, str]] = [
     {"code": "MEX", "id": "mex.1", "name": "Liga MX", "country": "Mexique", "tier": "D1", "confederation": "CONCACAF"},
     {"code": "JPN", "id": "jpn.1", "name": "J1 League", "country": "Japon", "tier": "D1", "confederation": "AFC"},
     {"code": "CHN", "id": "chn.1", "name": "Chinese Super League", "country": "Chine", "tier": "D1", "confederation": "AFC"},
+    # Europe : D1 sans fichier « main » chez football-data (fichiers « new/ »)
+    {"code": "AUT", "id": "aut.1", "name": "Bundesliga", "country": "Autriche", "tier": "D1", "confederation": "UEFA"},
+    {"code": "DEN", "id": "den.1", "name": "Superliga", "country": "Danemark", "tier": "D1", "confederation": "UEFA"},
+    {"code": "FIN", "id": "fin.1", "name": "Veikkausliiga", "country": "Finlande", "tier": "D1", "confederation": "UEFA"},
+    {"code": "IRL", "id": "irl.1", "name": "Premier Division", "country": "Irlande", "tier": "D1", "confederation": "UEFA"},
+    {"code": "NOR", "id": "nor.1", "name": "Eliteserien", "country": "Norvège", "tier": "D1", "confederation": "UEFA"},
+    {"code": "POL", "id": "pol.1", "name": "Ekstraklasa", "country": "Pologne", "tier": "D1", "confederation": "UEFA"},
+    {"code": "ROU", "id": "rou.1", "name": "Liga 1", "country": "Roumanie", "tier": "D1", "confederation": "UEFA"},
+    {"code": "RUS", "id": "rus.1", "name": "Premier Liga", "country": "Russie", "tier": "D1", "confederation": "UEFA"},
+    {"code": "SWE", "id": "swe.1", "name": "Allsvenskan", "country": "Suède", "tier": "D1", "confederation": "UEFA"},
+    {"code": "SWZ", "id": "swz.1", "name": "Super League", "country": "Suisse", "tier": "D1", "confederation": "UEFA"},
+    {"code": "USA", "id": "usa.1", "name": "MLS", "country": "États-Unis", "tier": "D1", "confederation": "CONCACAF"},
 ]
 
 # API-Football : résolution par nom (l'identifiant numérique est découvert et mis en cache)
@@ -161,10 +179,17 @@ STATUS_LABELS = {
 # --------------------------------------------------------------------------- #
 
 
-ACCENTS = str.maketrans(
-    "àâäáãåçéèêëíìîïñóòôöõúùûüýÿœæ",
-    "aaaaaaceeeeiiiinooooouuuuyyoa",
-)
+ACCENTS = str.maketrans({
+    "à": "a", "â": "a", "ä": "a", "á": "a", "ã": "a", "å": "a", "ą": "a", "ă": "a",
+    "ç": "c", "ć": "c", "č": "c", "ș": "s", "ş": "s", "ß": "s", "ś": "s", "š": "s",
+    "é": "e", "è": "e", "ê": "e", "ë": "e", "ę": "e", "ě": "e", "è": "e",
+    "í": "i", "ì": "i", "î": "i", "ï": "i", "ı": "i", "į": "i",
+    "ñ": "n", "ń": "n", "ň": "n",
+    "ó": "o", "ò": "o", "ô": "o", "ö": "o", "õ": "o", "ø": "o", "ő": "o", "œ": "o",
+    "ú": "u", "ù": "u", "û": "u", "ü": "u", "ů": "u", "ű": "u",
+    "ý": "y", "ÿ": "y", "ğ": "g", "ł": "l", "đ": "d", "ð": "d", "þ": "t",
+    "æ": "a", "ț": "t", "ţ": "t", "ř": "r", "ž": "z", "ź": "z", "ż": "z",
+})
 
 
 def _plain(name: str) -> str:
@@ -366,6 +391,20 @@ def _row_get(row: dict[str, str], *keys: str) -> str:
     return ""
 
 
+def dominant_division(rows: Iterable[dict[str, str]]) -> str | None:
+    """Division principale d'un fichier « new » qui mélange plusieurs divisions.
+
+    Certains fichiers pays (Mexique, Russie…) contiennent la D1 et la D2 dans le
+    même CSV : garder les deux fausserait le classement. On retient la division
+    la plus représentée ; un fichier mono-division n'est pas modifié.
+    """
+    counts = Counter(_row_get(row, "League", "Div") for row in rows)
+    counts.pop("", None)
+    if len(counts) <= 1:
+        return None
+    return counts.most_common(1)[0][0]
+
+
 def parse_fd_rows(rows: Iterable[dict[str, str]], assume_tz: str = "Europe/London") -> list[dict[str, Any]]:
     """Normalise les lignes d'un CSV football-data.co.uk (format main ou new)."""
     parsed = []
@@ -505,6 +544,8 @@ def _alias(name: str) -> str:
         ("wolverhamptonwanderers", "wolves"), ("wolverhampton", "wolves"),
         ("tottenhamhotspur", "tottenham"), ("brightonhovealbion", "brighton"),
         ("westbromwichalbion", "westbrom"), ("huddersfieldtown", "huddersfield"),
+        ("kobenhavn", "copenhagen"), ("lagalaxy", "losangelesgalaxy"),
+        ("lafc", "losangelesfc"),
         ("parissg", "psg"), ("splisbon", "sportingcp"), ("sportinglisbon", "sportingcp"),
         ("municipal", "muni"),
     )
@@ -714,7 +755,11 @@ def collect_fd_new(
     text = decode(http_get(fetch, url))
     if not text:
         return {"status": "error", "matches": [], "teamCount": 0, "season": None, "detail": "CSV inaccessible"}
-    parsed = parse_fd_rows(_csv_rows(text))
+    raw_rows = _csv_rows(text)
+    division = dominant_division(raw_rows)
+    if division:
+        raw_rows = [row for row in raw_rows if _row_get(row, "League", "Div") == division]
+    parsed = parse_fd_rows(raw_rows)
     if not parsed:
         return {"status": "error", "matches": [], "teamCount": 0, "season": None, "detail": "CSV illisible"}
 
@@ -745,7 +790,8 @@ def collect_fd_new(
     return {
         "status": "ok" if matches else "no-fixtures", "matches": matches,
         "teamCount": len(table), "season": latest,
-        "detail": f"{len(results)} résultats · {len(fixtures)} affiche(s)",
+        "detail": f"{len(results)} résultats · {len(fixtures)} affiche(s)"
+                  + (f" · division « {division} »" if division else ""),
     }
 
 
