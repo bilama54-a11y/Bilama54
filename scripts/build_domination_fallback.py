@@ -6,7 +6,7 @@ par l'application quand aucun instantané réel n'est disponible : il est alors
 affiché avec le bandeau « DÉMONSTRATION » et chaque affiche porte `simulated: true`.
 
 La démonstration est construite pour illustrer tous les verdicts :
-signaux conformes (≥ 5 par jour), conditions partielles, conflit H2H/classement,
+matchs éligibles, conditions partielles, conflit H2H/classement,
 données insuffisantes. Les championnats et clubs sont réels, mais les
 classements, confrontations et affiches sont générés : rien n'est publiable
 comme un relevé réel (voir `validate_snapshot` du collecteur).
@@ -37,7 +37,6 @@ CRITERIA_DEFAULTS = {
     "minMeetings": 4,
     "pointsGapMin": 10,
     "minPlayed": 5,
-    "dailyQuota": 5,
 }
 
 # Championnats (réels) et clubs (réels) utilisés comme décor de la démonstration.

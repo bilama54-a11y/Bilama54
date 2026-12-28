@@ -57,7 +57,6 @@ SIGNAL_CRITERIA = {
     "minMeetings": 4,
     "pointsGapMin": 10,
     "minPlayed": 5,
-    "dailyQuota": 5,
 }
 
 # --------------------------------------------------------------------------- #

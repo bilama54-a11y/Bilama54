@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   CRITERIA_DEFAULT, normalizeCriteria, slug, dayKeyOf, shiftDayKey,
   h2hStats, rankingStats, dominationScore, evaluateMatch,
-  dailyTarget, selectDay, matchesForDay, availableDays,
+  eligibleMatches, eligibleByDay, selectDay, matchesForDay, availableDays,
   doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario
 } from '../domination/engine.mjs';
 
@@ -58,19 +58,18 @@ test('critères par défaut conformes à l’énoncé (4 victoires, 2 récentes,
   assert.equal(CRITERIA_DEFAULT.recentWinsMin, 2);
   assert.equal(CRITERIA_DEFAULT.recentWindow, 5);
   assert.equal(CRITERIA_DEFAULT.pointsGapMin, 10);
-  assert.equal(CRITERIA_DEFAULT.dailyQuota, 5);
+  assert.equal('dailyQuota' in CRITERIA_DEFAULT, false, 'aucun quota dans les critères');
 });
 
 test('normalizeCriteria borne, arrondit et répare les saisies incohérentes', () => {
   const c = normalizeCriteria({
-    h2hGapMin: '6', pointsGapMin: 999, recentWindow: 2, recentWinsMin: 9, dailyQuota: 0, minPlayed: -4
+    h2hGapMin: '6', pointsGapMin: 999, recentWindow: 2, recentWinsMin: 9, minPlayed: -4, dailyQuota: 0
   });
   assert.equal(c.h2hGapMin, 6);
   assert.equal(c.pointsGapMin, 40); // borne haute
   assert.equal(c.recentWinsMin, 2); // borné par la fenêtre
-  assert.equal(c.dailyQuota, 1);
   assert.equal(c.minPlayed, 0);
-  assert.equal(normalizeCriteria({ dailyQuota: 'abc' }).dailyQuota, 5);
+  assert.equal('dailyQuota' in c, false, 'un réglage obsolète est ignoré');
 });
 
 test('slug et clés de jour tolèrent accents et décalages horaires', () => {
@@ -252,13 +251,29 @@ test('l’indice de domination reste borné et croît avec les écarts', () => {
 /* quota et sélection du jour                                          */
 /* ------------------------------------------------------------------ */
 
-test('objectif du jour : 5 signaux dès 5 affiches analysées, jamais plus que les affiches', () => {
-  assert.equal(dailyTarget(0), 0);
-  assert.equal(dailyTarget(3), 3);
-  assert.equal(dailyTarget(5), 5);
-  assert.equal(dailyTarget(20), 5);
-  assert.equal(dailyTarget(400), 5);
-  assert.equal(dailyTarget(400, { dailyQuota: 7 }), 7);
+test('eligibleMatches ne renvoie que les matchs qui valident les deux conditions', () => {
+  const matches = [
+    match({ id: 'ok', kickoff: day(0) }),
+    match({ id: 'near', kickoff: day(0), standings: { away: { rank: 4, points: 41 } } }),
+    match({ id: 'sans-h2h', kickoff: day(0), h2h: { meetings: [] } })
+  ];
+  const eligible = eligibleMatches(matches);
+  assert.deepEqual(eligible.map(row => row.match.id), ['ok']);
+  assert.equal(eligible[0].verdict.status, 'signal');
+  assert.deepEqual(eligibleMatches([]), []);
+});
+
+test('eligibleByDay groupe par jour sans créer de journée vide', () => {
+  const matches = [
+    match({ id: 'a', kickoff: day(0) }),
+    match({ id: 'b', kickoff: day(1) }),
+    match({ id: 'c', kickoff: day(1), standings: { away: { rank: 4, points: 44 } } })
+  ];
+  const groups = eligibleByDay(matches);
+  assert.equal(groups.length, 2);
+  assert.deepEqual(groups.map(group => group.day), [dayKeyOf(day(0)), dayKeyOf(day(1))]);
+  assert.deepEqual(groups.map(group => group.matches.length), [1, 1]);
+  assert.deepEqual(eligibleByDay([matches[2]]), [], 'aucun jour éligible → liste vide');
 });
 
 test('selectDay garde tous les signaux et ne complète jamais avec des non-conformes', () => {
@@ -274,14 +289,12 @@ test('selectDay garde tous les signaux et ne complète jamais avec des non-confo
   assert.deepEqual(result.signals.map(r => r.match.id).sort(), ['m1', 'm2']);
   assert.equal(result.near.length, 2);
   assert.ok(result.near.every(r => r.verdict.status !== 'signal'));
-  assert.equal(result.target, 4);
-  assert.equal(result.quotaMet, false);
-  assert.equal(result.deficit, 2);
+  assert.equal('target' in result, false, 'plus de quota dans le résultat');
   assert.equal(result.counts.signal, 2);
   assert.equal(result.counts.insufficient, 1);
 });
 
-test('selectDay signale un quota non atteint sans tricher', () => {
+test('selectDay ne complète jamais avec des non-conformes, même sur 24 affiches', () => {
   const matches = [
     match({ id: 'ok1' }),
     match({ id: 'x1', standings: { away: { rank: 4, points: 45 } } }),
@@ -292,9 +305,7 @@ test('selectDay signale un quota non atteint sans tricher', () => {
   ];
   const result = selectDay(matches);
   assert.equal(result.signals.length, 1);
-  assert.equal(result.target, 5);
-  assert.equal(result.quotaMet, false);
-  assert.equal(result.deficit, 4);
+  assert.equal(result.analysed, 24);
   assert.equal(result.near.length, 8); // échantillon d'écarts, jamais comptés
 });
 

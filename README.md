@@ -10,9 +10,10 @@ classement**. Si les deux conditions désignent la **même équipe**, le signal 
 (**1X** si elle reçoit, **X2** si elle se déplace) ; si elles désignent deux équipes différentes, c'est
 un **conflit** et aucun pari n'est proposé. Tous les seuils sont visibles et modifiables.
 
-Objectif affiché : **au moins 5 signaux par jour** (`min(5 ; affiches analysées)` — donc 5 dès qu'il y a
-5 matchs) ; quand la journée n'en fournit pas 5, l'app l'écrit et affiche les écarts **marqués non
-conformes** — jamais de match ajouté pour faire le compte.
+Aucun quota : l'app affiche **tous les matchs éligibles** du jour (ceux qui valident les deux conditions) et
+rien d'autre ; s'il n'y en a aucun, elle l'écrit. Les autres matchs n'apparaissent que dans le bloc
+« Écarts du jour », marqués non éligibles — jamais de match ajouté pour faire un compte. Une section
+« Matchs éligibles sur la fenêtre » liste aussi tout ce qui est éligible sur les 7 jours collectés.
 
 Couverture : divisions inférieures d'Europe (Angleterre D1→D5, Écosse D1→D4, 2. Bundesliga, Serie B,
 LaLiga 2, Ligue 2…), D1 d'Autriche, Danemark, Finlande, Irlande, Norvège, Pologne, Roumanie, Russie, Suède,
@@ -29,7 +30,7 @@ node --test tests/domination-engine.test.mjs
 python3 -m unittest tests.test_domination_collector
 ```
 
-Méthode, quota, couverture, schéma JSON et limites : **[`docs/domination.md`](docs/domination.md)**.
+Méthode, éligibilité, couverture, schéma JSON et limites : **[`docs/domination.md`](docs/domination.md)**.
 Aucune garantie de gain, 18+.
 
 ## MatchLab — nouvelle application d’analyse football
@@ -238,8 +239,8 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 ## Outils
 
 - **[`domination/index.html`](domination/index.html)** — **DominaRadar** (déployé sur `/domination/`) :
-  écart H2H ≥ 4 victoires dont 2 récentes + écart de classement ≥ 10 points → 1X / X2, quota adaptatif
-  de signaux par jour, calculateur manuel, journal local, couverture par ligue et statut de collecte.
+  écart H2H ≥ 4 victoires dont 2 récentes + écart de classement ≥ 10 points → 1X / X2, liste des
+  matchs éligibles par jour et sur la fenêtre, calculateur manuel, journal local, couverture par ligue et statut de collecte.
   Doc : [`docs/domination.md`](docs/domination.md).
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
