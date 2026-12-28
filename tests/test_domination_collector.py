@@ -504,6 +504,14 @@ class EuropeanCatalogTests(unittest.TestCase):
                 continue
             self.assertIn(league["id"], collector.OMD_SLUGS, league["id"])
 
+    def test_codes_de_fichiers_football_data(self):
+        # football-data.co.uk abrège le Danemark en DNK (pas DEN) et la Suisse en SWZ
+        codes = {l["id"]: l["code"] for l in collector.FD_NEW_LEAGUES}
+        self.assertEqual(codes["den.1"], "DNK")
+        self.assertEqual(codes["swz.1"], "SWZ")
+        for league_id, code in codes.items():
+            self.assertRegex(code, r"^[A-Z]{3}$", league_id)
+
     def test_division_dominante_d_un_fichier_melange(self):
         rows = [
             {"League": "Liga MX"} for _ in range(4)
