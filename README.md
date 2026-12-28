@@ -1,6 +1,36 @@
 # Bilama54
 Parieur sportif
 
+## DominaRadar — domination H2H + écart au classement
+
+**https://bilama54-a11y.github.io/Bilama54/domination/** — application PWA dans **[`domination/`](domination/)**.
+Elle repère les affiches où une équipe domine son adversaire **d'un écart d'au moins 4 victoires en
+face-à-face, dont 2 sur les dernières confrontations**, **et** le devance d'**au moins 10 points au
+classement**. Si les deux conditions désignent la **même équipe**, le signal est **victoire ou match nul**
+(**1X** si elle reçoit, **X2** si elle se déplace) ; si elles désignent deux équipes différentes, c'est
+un **conflit** et aucun pari n'est proposé. Tous les seuils sont visibles et modifiables.
+
+Objectif affiché : **au moins 5 signaux par jour** (`min(5 ; affiches analysées)` — donc 5 dès qu'il y a
+5 matchs) ; quand la journée n'en fournit pas 5, l'app l'écrit et affiche les écarts **marqués non
+conformes** — jamais de match ajouté pour faire le compte.
+
+Couverture : divisions inférieures d'Europe (Angleterre D1→D5, Écosse D1→D4, 2. Bundesliga, Serie B,
+LaLiga 2, Ligue 2…), D1 d'Argentine, Brésil, Mexique, Japon, Chine via **football-data.co.uk** (gratuit,
+sans clé) ; Afrique (Égypte, Maroc, Tunisie, Afrique du Sud, Algérie, Nigéria, Côte d'Ivoire) et Asie
+(Arabie saoudite, Corée, Qatar, Émirats, Iran, Inde) via **API-Football** (secret optionnel
+`API_FOOTBALL_KEY`). Les ligues non couvertes sont listées avec leur statut, aucun match n'est inventé.
+
+```sh
+python3 scripts/build_domination_fallback.py     # démonstration embarquée (fictive, étiquetée)
+python3 scripts/update_domination_data.py        # collecte réelle (réseau requis)
+python3 scripts/serve_domination.py --port 8000  # puis http://localhost:8000/domination/
+node --test tests/domination-engine.test.mjs
+python3 -m unittest tests.test_domination_collector
+```
+
+Méthode, quota, couverture, schéma JSON et limites : **[`docs/domination.md`](docs/domination.md)**.
+Aucune garantie de gain, 18+.
+
 ## MatchLab — nouvelle application d’analyse football
 
 **Adresse permanente (après déploiement) : https://bilama54-a11y.github.io/Bilama54/matchlab/**
@@ -187,6 +217,11 @@ somme > moyenne : Under 3.5 · somme < : Over 1.5 (sens corrigé le 04/12, audit
 verdicts automatiques des affiches à venir (adversaires inclus), analyseur Poisson/EV/Kelly
 et `Journal_Paris` unifié (badges 🥅 / ⚖️). Doc : [`docs/top10-europe.md`](docs/top10-europe.md)
 
+**https://bilama54-a11y.github.io/Bilama54/domination/** — **DominaRadar** ⚔️
+Domination H2H (≥ 4 victoires d'écart, dont 2 récentes) **+** écart de classement (≥ 10 points) →
+**victoire ou match nul** de l'équipe dominante, sinon conflit = no bet. Europe (divisions inférieures
+incluses), Asie, Afrique, Amérique latine. Doc : [`docs/domination.md`](docs/domination.md)
+
 **https://bilama54-a11y.github.io/Bilama54/h2h/** — **H2H Scanner 2026-27** 🎯
 Registre face-à-face : taux H2H ≥ 50 % + cotes 1X2 FootyStats → **victoire sèche** si la value dépasse
 10 points ; **favori à l'extérieur entre 50 % et 60 %** → **Over 1.5**. Signaux automatiques, calculateur
@@ -201,6 +236,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 
 ## Outils
 
+- **[`domination/index.html`](domination/index.html)** — **DominaRadar** (déployé sur `/domination/`) :
+  écart H2H ≥ 4 victoires dont 2 récentes + écart de classement ≥ 10 points → 1X / X2, quota adaptatif
+  de signaux par jour, calculateur manuel, journal local, couverture par ligue et statut de collecte.
+  Doc : [`docs/domination.md`](docs/domination.md).
 - **[`h2h/index.html`](h2h/index.html)** — **H2H Scanner** : règles R1 (victoire sèche +10 pts de value
   sur un H2H ≥ 50 %) et R2 (Over 1.5 si le favori extérieur est coté 50-60 %), collecteur FootyStats.
 - **[`orientation/index.html`](orientation/index.html)** — **Orientation Europe — buts vs μ & équilibre**
@@ -242,6 +281,7 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
 | Premier League (20 clubs) | [`scripts/update_pl_data.py`](scripts/update_pl_data.py) | [`update-pl-data.yml`](.github/workflows/update-pl-data.yml) | toutes les 6 h | Fantasy Premier League (splits exacts), secours ESPN |
 | Top 10 Europe (16 championnats) + Orientation (15 D1) | [`scripts/update_top10_data.py`](scripts/update_top10_data.py) + [`scripts/build_orientation_fallback.py`](scripts/build_orientation_fallback.py) | [`update-top10-data.yml`](.github/workflows/update-top10-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 | Champions League (36 clubs) | [`scripts/update_ucl_data.py`](scripts/update_ucl_data.py) | [`update-ucl-data.yml`](.github/workflows/update-ucl-data.yml) | toutes les 6 h | ESPN (résultats agrégés match par match) |
+| DominaRadar (Europe D1→D5, Amérique latine, Asie, Afrique) | [`scripts/update_domination_data.py`](scripts/update_domination_data.py) + [`scripts/build_domination_fallback.py`](scripts/build_domination_fallback.py) | [`update-domination-data.yml`](.github/workflows/update-domination-data.yml) | toutes les 6 h | football-data.co.uk (gratuit) + API-Football (clé optionnelle) |
 | GoalRadar + GoalDuel (20 championnats D1 + D2, données partagées) | [`scripts/update_goalradar_data.py`](scripts/update_goalradar_data.py) + [`scripts/build_goalradar_fallback.py`](scripts/build_goalradar_fallback.py) + [`scripts/build_goalduel_fallback.py`](scripts/build_goalduel_fallback.py) | [`update-goalradar-data.yml`](.github/workflows/update-goalradar-data.yml) | toutes les 6 h | open-matchday (GitHub, quotidien), secours football-data.co.uk + miroir CSV |
 
 Chaque exécution valide le JSON (nombre de clubs, `mp = dom + ext`, `ΣGF = ΣGA`, `cs = cs_dom + cs_ext`),

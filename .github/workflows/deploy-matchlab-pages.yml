@@ -6,6 +6,7 @@ on:
     paths:
       - 'matchlab/**'
       - 'h2h-form/**'
+      - 'domination/**'
       - 'orientation/**'
       - 'top10/**'
       - 'top10-classic/**'
@@ -19,6 +20,7 @@ on:
       - 'data/goalradar-europe.json'
       - 'data/xgmatch-europe.json'
       - 'data/nba-hoopradar.json'
+      - 'data/domination.json'
       - 'scripts/build_matchlab_pages.py'
       - 'scripts/update_matchlab_free.py'
       - 'scripts/update_matchlab_goals.py'

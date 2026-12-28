@@ -1,0 +1,143 @@
+name: DominaRadar — domination H2H + publication PWA
+
+on:
+  # décalé des autres collecteurs pour ne pas publier deux fois en même temps
+  schedule:
+    - cron: '50 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'domination/**'
+      - 'scripts/update_domination_data.py'
+      - 'scripts/build_domination_fallback.py'
+      - '.github/workflows/update-domination-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-domination
+  cancel-in-progress: false
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Tests du moteur et du collecteur
+        run: |
+          node --test tests/domination-engine.test.mjs
+          python3 -m unittest tests.test_domination_collector
+
+      - name: Démonstration embarquée (hors-ligne)
+        run: python3 scripts/build_domination_fallback.py --days 3
+
+      - name: Collecte réelle (football-data.co.uk + API-Football si la clé existe)
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 scripts/update_domination_data.py --days 3 --out data/domination.json
+          python3 - <<'PY'
+          import json, pathlib
+          data = json.loads(pathlib.Path('data/domination.json').read_text(encoding='utf-8'))
+          assert data['schemaVersion'] == 1 and data['mode'] == 'live', 'instantané invalide'
+          matches = data.get('matches') or []
+          assert all(m.get('simulated') is False for m in matches), 'simulation interdite en mode réel'
+          days = sorted({m['kickoff'][:10] for m in matches})
+          statuses = {}
+          for league in data.get('leagues') or []:
+              statuses[league['status']] = statuses.get(league['status'], 0) + 1
+          print(f"OK — {len(matches)} affiche(s) · {len(days)} jour(s) · statuts {statuses}")
+          PY
+
+      - name: Conserver les données précédentes si la collecte est vide
+        run: |
+          count=$(python3 -c "import json;print(len(json.load(open('data/domination.json'))['matches']))")
+          if [ "$count" = "0" ] && git cat-file -e HEAD:data/domination.json 2>/dev/null; then
+            echo "::warning::Aucune affiche collectée — l'instantané précédent est conservé."
+            git checkout -- data/domination.json
+          fi
+
+      - name: Résumé des signaux du jour (moteur JS)
+        run: |
+          node --input-type=module - <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { selectDay, matchesForDay, availableDays } from './domination/engine.mjs';
+          const data = JSON.parse(readFileSync('data/domination.json', 'utf8'));
+          const days = availableDays(data.matches);
+          console.log(`### DominaRadar — ${data.matches.length} affiche(s) · MAJ ${data.updatedAt}`);
+          for (const day of days.slice(0, 3)) {
+            const result = selectDay(matchesForDay(data.matches, day));
+            console.log(`- **${day}** : ${result.signals.length} signal(aux) conforme(s) / objectif ${result.target}`
+              + (result.quotaMet ? '' : ' — objectif non atteint'));
+            for (const row of result.signals.slice(0, 6)) {
+              const v = row.verdict;
+              console.log(`  - ${row.match.league.name} · ${row.match.home.name} – ${row.match.away.name}`
+                + ` → **${v.pick}** (indice ${v.score}, H2H ${v.h2h.winsHome}–${v.h2h.winsAway}, ${v.ranking.gap} pts)`);
+            }
+          }
+          JS
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/domination.json domination/fallback.js; then
+            git add data/domination.json domination/fallback.js
+            git commit -m "chore(domination): instantané H2H + classement [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Instantané inchangé — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier l'app sur /domination/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p domination/data
+          cp ../domination/index.html ../domination/style.css ../domination/app.mjs ../domination/engine.mjs \
+             ../domination/fallback.js ../domination/manifest.webmanifest ../domination/sw.js \
+             ../domination/icon.svg ../domination/icon-192.png ../domination/icon-512.png \
+             ../domination/apple-touch-icon.png domination/
+          cp ../data/domination.json domination/data/domination.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(domination): PWA + instantané $(date -u +%Y-%m-%dT%H:%MZ)"
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé de publication
+        run: |
+          echo "Publié sur https://bilama54-a11y.github.io/Bilama54/domination/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Instantané : data/domination.json — $(date -u +%Y-%m-%dT%H:%MZ)" >> "$GITHUB_STEP_SUMMARY"
