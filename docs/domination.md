@@ -55,28 +55,22 @@ Deux lois de Poisson indépendantes, λ = moyenne (attaque de l’équipe, défe
 saison, puis P(1X) et P(X2). Estimation **descriptive**, sans avantage du terrain, sans calibration :
 elle ne constitue pas un conseil de mise et ne prouve aucun « edge ».
 
-## 2. Le quota : au moins 5 matchs par jour, sans tricher
+## 2. Aucun quota : seuls les matchs éligibles sont affichés
 
-La demande est de **5 matchs minimum par jour**, en fonction du nombre d’affiches disponibles.
-L’application affiche un objectif calculé ainsi :
+L’application n’a **pas d’objectif de nombre** à remplir : elle affiche **tous les matchs éligibles**
+de la journée, c’est-à-dire ceux qui valident les deux conditions, et rien d’autre.
 
-```
-objectif du jour = min(5 ; nombre de matchs analysés)
-```
-
-Dès qu’une journée compte 5 affiches, l’objectif est donc bien de **5 signaux conformes** ; en dessous,
-elle ne peut pas proposer plus de matchs qu’il n’en existe.
-
-* Tous les signaux **conformes** sont toujours affichés, même au-delà de l’objectif.
-* Si l’objectif n’est **pas** atteint, l’application l’écrit, indique le déficit, propose d’ouvrir les
-  jours suivants et affiche les matchs les plus proches dans un bloc **« Écarts du jour — non
-  conformes »** : ils ne sont jamais comptés comme signaux.
-* Aucun match n’est ajouté artificiellement pour faire le compte : le quota est un **objectif de
-  lecture**, pas une obligation de résultat.
+* Si trois matchs sont éligibles, trois sont affichés ; s’il n’y en a aucun, l’écran l’écrit
+  (« Aucun match éligible ce jour ») sans proposer de pari.
+* Un match non conforme n’est **jamais** ajouté pour atteindre un compte : il ne peut apparaître que
+  dans le bloc **« Écarts du jour — non éligibles »**, explicitement marqué comme tel.
+* La section **« Matchs éligibles sur la fenêtre »** liste, jour par jour, tout ce qui est éligible
+  dans la fenêtre collectée (7 jours par défaut) ; un clic ouvre la journée correspondante.
 
 ## 3. Écrans
 
-* **Signaux** — navigation par journée (fuseau local), objectif du jour, cartes de signal :
+* **Signaux** — navigation par journée (fuseau local), nombre de matchs éligibles du jour, cartes de
+  signal :
   classement des deux équipes, bilan H2H avec l’écart et les victoires récentes, pari 1X/X2, indice,
   cote juste, détail des confrontations, ajout au journal.
 * **Scanner** — toutes les affiches de la journée avec leur verdict (conforme / conflit / partiel /
@@ -189,7 +183,7 @@ non couvertes.
   "updatedAt": "2026-12-28T06:00:00Z",
   "window": { "days": 3, "from": "2026-12-28", "to": "2026-12-30" },
   "criteriaDefaults": { "h2hGapMin": 4, "recentWindow": 5, "recentWinsMin": 2,
-                        "minMeetings": 4, "pointsGapMin": 10, "minPlayed": 5, "dailyQuota": 5 },
+                        "minMeetings": 4, "pointsGapMin": 10, "minPlayed": 5 },
   "providers": [{ "id": "football-data.co.uk", "status": "ok" }],
   "leagues": [{ "id": "eng.2", "name": "Championship", "country": "Angleterre",
                 "confederation": "UEFA", "tier": "D2", "status": "ok",
@@ -241,8 +235,8 @@ Notes de lecture :
 
 | Fichier | Contenu |
 |---|---|
-| [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 28 tests : seuils, H2H inversé, fenêtre récente, conflits, quota adaptatif, tri, Poisson, CSV, calculateur manuel |
-| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 19 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, collecte simulée football-data + API-Football, validation, démonstration (≥ 5 signaux par jour) |
+| [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 29 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), tri, Poisson, CSV, calculateur manuel |
+| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 32 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh
 node --test tests/domination-engine.test.mjs

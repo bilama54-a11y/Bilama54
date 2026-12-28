@@ -87,8 +87,7 @@ jobs:
           console.log(`### DominaRadar — ${data.matches.length} affiche(s) · MAJ ${data.updatedAt}`);
           for (const day of days.slice(0, 3)) {
             const result = selectDay(matchesForDay(data.matches, day));
-            console.log(`- **${day}** : ${result.signals.length} signal(aux) conforme(s) / objectif ${result.target}`
-              + (result.quotaMet ? '' : ' — objectif non atteint'));
+            console.log(`- **${day}** : ${result.signals.length} match(s) éligible(s) sur ${result.analysed} affiche(s)`);
             for (const row of result.signals.slice(0, 6)) {
               const v = row.verdict;
               console.log(`  - ${row.match.league.name} · ${row.match.home.name} – ${row.match.away.name}`

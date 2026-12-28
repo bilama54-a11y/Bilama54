@@ -140,14 +140,23 @@ button { font: inherit; }
 .daychip.is-active { color: var(--txt); border-color: var(--accent); background: rgba(245, 185, 66, .12); }
 
 /* ---------- quota ---------- */
-.quota { border-radius: var(--radius); padding: 14px; margin: 10px 0 4px; border: 1px solid var(--line); background: var(--card); }
-.quota.met { border-color: rgba(52, 211, 153, .45); }
-.quota.short { border-color: rgba(251, 191, 36, .5); }
-.quota-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.quota-line .big { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
-.bar { height: 8px; border-radius: 999px; background: #0d1524; overflow: hidden; margin: 10px 0 8px; border: 1px solid var(--line); }
-.bar i { display: block; height: 100%; background: linear-gradient(90deg, #34d399, #6ee7b7); }
-.quota.short .bar i { background: linear-gradient(90deg, #f5b942, #fbbf24); }
+.eligible { border-radius: var(--radius); padding: 14px; margin: 10px 0 4px; border: 1px solid var(--line); background: var(--card); }
+.eligible.has { border-color: rgba(52, 211, 153, .45); }
+.eligible.none { border-color: rgba(255, 255, 255, .14); }
+.elig-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.elig-line .big { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; }
+
+/* ---------- liste des matchs éligibles de la fenêtre ---------- */
+.windowlist { margin-top: 12px; }
+.wgroup + .wgroup { margin-top: 12px; }
+.wgroup-head { display: flex; gap: 8px; align-items: baseline; width: 100%; background: none; border: 0; color: var(--txt); padding: 4px 0; cursor: pointer; text-align: left; font-size: 13.5px; }
+.wgroup-head:hover { color: #fff; }
+.wrow { display: grid; grid-template-columns: 46px 1fr auto 34px; gap: 8px; align-items: center; width: 100%; background: #0d1524; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-top: 4px; color: var(--txt); cursor: pointer; font-size: 13px; text-align: left; }
+.wrow:hover { border-color: rgba(52, 211, 153, .45); }
+.wtime { color: var(--muted); font-variant-numeric: tabular-nums; }
+.wteams { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wpick { font-weight: 750; color: var(--ok); }
+.wscore { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- cartes de signal ---------- */
 .signal { border-left: 3px solid var(--ok); }
