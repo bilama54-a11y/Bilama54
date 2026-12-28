@@ -5,7 +5,8 @@ import {
   doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario, squadPairMatch
 } from './engine.mjs';
 import {
-  parseCaptureText, captureOutcomes, buildCaptureMatch, findCaptureContext, CAPTURE_SAMPLE
+  parseCaptureText, captureOutcomes, buildCaptureMatch, findCaptureContext, guessCaptureTeams,
+  CAPTURE_SAMPLE
 } from './capture.mjs';
 
 const STORE_CRITERIA = 'dr_criteria_v1';
@@ -46,13 +47,14 @@ const state = {
   expanded: new Set(),
   manual: { ...MANUAL_DEFAULT },
   manualOpen: false,
-  duel: { home: '', away: '', done: false },
+  duel: { league: '', home: '', away: '', done: false },
   capture: {
     home: '', away: '',
     rows: [],
     standings: { home: { points: '', played: '' }, away: { points: '', played: '' } },
     context: null,
     warnings: [],
+    text: '',
     error: '',
     busy: false,
     done: false,
@@ -532,16 +534,33 @@ function duelResolve(value, leagues) {
   return team ? { league, team } : null;
 }
 
+function duelLeagueOptions(leagues, selected) {
+  const groups = new Map();
+  for (const league of leagues) {
+    const key = league.confederation || 'AUTRE';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(league);
+  }
+  const order = [...CONF_ORDER.filter(conf => groups.has(conf)), ...[...groups.keys()].filter(conf => !CONF_ORDER.includes(conf))];
+  return order.map(conf => `<optgroup label="${esc(conf)}">${groups.get(conf)
+    .sort((a, b) => `${a.country}${a.name}`.localeCompare(`${b.country}${b.name}`, 'fr'))
+    .map(league => `<option value="${esc(league.id)}"${selected === league.id ? ' selected' : ''}>${esc(`${league.country} · ${league.name} · ${league.tier} (${(league.squad?.teams || []).length} équipes)`)}</option>`)
+    .join('')}</optgroup>`).join('');
+}
+
 function duelSelect(id, label, selected, leagues) {
-  const groups = leagues.map(league => {
+  const chosen = state.duel.league;
+  const visible = chosen ? leagues.filter(league => league.id === chosen) : leagues;
+  const groups = visible.map(league => {
     const teams = [...(league.squad?.teams || [])]
       .sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
     return `<optgroup label="${esc(`${league.country} · ${league.name} · ${league.tier}`)}">${teams.map(team =>
       `<option value="${esc(duelKeyOf(league, team))}"${selected === duelKeyOf(league, team) ? ' selected' : ''}>${esc(team.name)}</option>`
     ).join('')}</optgroup>`;
   }).join('');
+  const empty = chosen && !visible.length ? '<option value="">— aucun championnat —</option>' : '';
   return `<label class="field">${esc(label)}
-    <select id="${id}"><option value="">— choisir une équipe —</option>${groups}</select>
+    <select id="${id}"${chosen ? '' : ' disabled'}><option value="">— choisir une équipe —</option>${empty}${groups}</select>
   </label>`;
 }
 
@@ -614,11 +633,20 @@ function viewDuel() {
     </div>`;
   }
 
+  const leagueSelect = `<label class="field">Choisir le championnat
+      <select id="duelLeague"><option value="">— choisir un championnat —</option>${duelLeagueOptions(leagues, state.duel.league)}</select>
+    </label>`;
   const form = `<div class="card">
-    <div class="grid2">
-      ${duelSelect('duelHome', 'Reçoit (domicile)', state.duel.home, leagues)}
-      ${duelSelect('duelAway', 'Se déplace (extérieur)', state.duel.away, leagues)}
-    </div>
+    <h4 class="sub">1. Le championnat</h4>
+    ${leagueSelect}
+    <h4 class="sub">2. Les deux équipes de ce championnat</h4>
+    ${state.duel.league
+      ? `<div class="grid2">
+          ${duelSelect('duelHome', 'Reçoit (domicile)', state.duel.home, leagues)}
+          ${duelSelect('duelAway', 'Se déplace (extérieur)', state.duel.away, leagues)}
+        </div>`
+      : `<p class="tiny muted">Choisis d’abord un championnat : les listes d’équipes sont ensuite limitées à cette division,
+         ce qui évite de chercher un club parmi des centaines.</p>`}
     <div class="btn-row" style="margin-top:10px">
       <button class="btn" type="button" data-act="duel-run"${state.duel.home && state.duel.away ? '' : ' disabled'}>Étudier cette confrontation</button>
       <button class="btn small ghost" type="button" data-act="duel-reset">Effacer</button>
@@ -947,7 +975,6 @@ function captureRowTable() {
 function viewCapture() {
   const c = state.capture;
   const teams = captureTeamNames();
-  const hasWork = c.rows.length > 0 || c.home || c.away;
 
   const intro = `<div class="card">
     <h3>Lire une capture</h3>
@@ -960,19 +987,23 @@ function viewCapture() {
   </div>`;
 
   const picker = `<div class="card">
-    <label class="dropzone" for="captureFile">
+    <label class="dropzone" id="captureDrop" for="captureFile">
       <b>Choisir une capture</b>
-      <span class="tiny muted">PNG ou JPG · appareil photo accepté · plusieurs captures possibles</span>
+      <span class="tiny muted">PNG ou JPG · appareil photo accepté · glisse l’image ici · ou colle-la (Ctrl+V)</span>
+      <input id="captureFile" class="dropzone-input" type="file" accept="image/*" multiple>
     </label>
-    <input id="captureFile" type="file" accept="image/*" multiple hidden>
     <div class="btn-row" style="margin-top:10px">
+      <button class="btn small" type="button" data-act="capture-pick">Parcourir mes fichiers</button>
+      <button class="btn small ghost" type="button" data-act="capture-manual">Saisir à la main</button>
       <button class="btn small ghost" type="button" data-act="capture-sample">Essayer avec un exemple</button>
       <button class="btn small ghost" type="button" data-act="capture-reset">Tout effacer</button>
     </div>
     ${c.busy ? `<div class="progress" role="status" aria-live="polite"><div id="captureProgress" class="tiny">${esc(c.progress || 'Lecture…')}</div></div>` : ''}
+    <p class="tiny muted" style="margin-top:8px">Si la lecture échoue, tu n’es pas bloqué : « Saisir à la main » ouvre
+      le tableau vide et tout se calcule de la même façon.</p>
   </div>`;
 
-  const review = hasWork ? `<div class="card">
+  const review = `<div class="card">
     <h3>Ce que l’application a compris</h3>
     <p class="tiny muted">Corrige ce qui est faux : l’OCR se trompe parfois sur les noms ou les scores.
       Les points du classement sont repris de l’instantané publié quand les deux clubs y figurent.</p>
@@ -1009,8 +1040,10 @@ function viewCapture() {
       <button class="btn primary" type="button" data-act="capture-run">Calculer le verdict</button>
     </div>
     ${captureAttention(c.warnings || [])}
+    ${c.text ? `<details class="rawtext"><summary>Texte lu sur l’image (${nf.format(c.text.length)} caractères)</summary>
+      <pre>${esc(c.text)}</pre></details>` : ''}
   </div>
-  <div id="captureResult" class="manual-result">${captureResultHtml()}</div>` : '';
+  <div id="captureResult" class="manual-result">${captureResultHtml()}</div>`;
 
   return `${intro}${picker}${review}`;
 }
@@ -1073,10 +1106,10 @@ function captureLoadRows(rows, warnings) {
   c.warnings = warnings || [];
   c.done = false;
   c.error = '';
-  const first = rows.find(row => row.homeName && row.awayName);
-  if (first) {
-    c.home = first.homeName;
-    c.away = first.awayName;
+  const guessed = guessCaptureTeams(rows);
+  if (guessed) {
+    c.home = guessed.home;
+    c.away = guessed.away;
   }
 }
 
@@ -1091,19 +1124,47 @@ async function handleCaptureFiles(files) {
   const texts = [];
   try {
     const { readImage } = await import('./ocr.mjs');
-    for (const [index, file] of list.entries()) {
-      const { text } = await readImage(file, {
-        onProgress: value => {
-          const label = `${value.phase || 'lecture'} · ${Math.round((value.ratio || 0) * 100)} %`
-            + (list.length > 1 ? ` · capture ${index + 1}/${list.length}` : '');
-          c.progress = label;
-          const node = el('captureProgress');
-          if (node) node.textContent = label;
-        }
-      });
-      texts.push(text);
+    const read = async (psm, passLabel) => {
+      const found = [];
+      for (const [index, file] of list.entries()) {
+        const { text } = await readImage(file, {
+          psm,
+          onProgress: value => {
+            const label = `${passLabel} · ${value.phase || 'lecture'} · ${Math.round((value.ratio || 0) * 100)} %`
+              + (list.length > 1 ? ` · capture ${index + 1}/${list.length}` : '');
+            c.progress = label;
+            const node = el('captureProgress');
+            if (node) node.textContent = label;
+          }
+        });
+        found.push(text);
+      }
+      return found;
+    };
+
+    /* Une seule lecture ne suffit pas : le mode « bloc » lit mieux les noms,
+       le mode « texte épars » rattrape les lignes avec logos. On garde la
+       lecture qui permet de rattacher le plus de lignes aux deux équipes. */
+    const quality = rows => {
+      const guessed = guessCaptureTeams(rows);
+      if (!guessed) return 0;
+      return captureOutcomes(rows, guessed.home, guessed.away).total;
+    };
+
+    texts.push(...await read('6', 'lecture'));
+    let parsed = parseCaptureText(texts.join('\n'));
+    let score = quality(parsed.rows);
+    if (score < 3) {
+      const second = await read('11', 'seconde lecture');
+      const merged = parseCaptureText([...texts, ...second].join('\n'));
+      const mergedScore = quality(merged.rows);
+      if (mergedScore > score) {
+        texts.push(...second);
+        parsed = merged;
+        score = mergedScore;
+      }
     }
-    const parsed = parseCaptureText(texts.join('\n'));
+    state.capture.text = texts.join('\n');
     captureLoadRows(parsed.rows, parsed.warnings);
     if (parsed.rows.length) {
       captureAutofill();
@@ -1311,7 +1372,7 @@ document.addEventListener('click', event => {
       render();
       break;
     case 'duel-reset':
-      state.duel = { home: '', away: '', done: false };
+      state.duel = { league: '', home: '', away: '', done: false };
       render();
       break;
     case 'capture-run':
@@ -1335,6 +1396,18 @@ document.addEventListener('click', event => {
       render();
       break;
     }
+    case 'capture-pick': {
+      const input = el('captureFile');
+      if (input) input.click();
+      break;
+    }
+    case 'capture-manual':
+      state.capture.rows = [...state.capture.rows, { date: '', homeName: '', awayName: '', homeGoals: '', awayGoals: '' }];
+      state.capture.done = false;
+      state.tab = 'capture';
+      render();
+      toast('Ligne ajoutée : saisis les deux équipes et le score');
+      break;
     case 'capture-sample': {
       const parsed = parseCaptureText(CAPTURE_SAMPLE);
       captureLoadRows(parsed.rows, parsed.warnings);
@@ -1345,7 +1418,7 @@ document.addEventListener('click', event => {
     }
     case 'capture-reset':
       state.capture = {
-        home: '', away: '', rows: [], context: null, warnings: [], error: '',
+        home: '', away: '', rows: [], context: null, warnings: [], text: '', error: '',
         busy: false, done: false, progress: '',
         standings: { home: { points: '', played: '' }, away: { points: '', played: '' } }
       };
@@ -1424,6 +1497,10 @@ document.addEventListener('input', event => {
 document.addEventListener('change', event => {
   const target = event.target;
   if (target.id === 'fleague') { state.filters.league = target.value; render(); }
+  if (target.id === 'duelLeague') {
+    state.duel = { league: target.value, home: '', away: '', done: false };
+    render();
+  }
   if (target.id === 'duelHome') { state.duel = { ...state.duel, home: target.value, done: false }; render(); }
   if (target.id === 'duelAway') { state.duel = { ...state.duel, away: target.value, done: false }; render(); }
   if (target.id === 'fstatus') { state.filters.status = target.value; render(); }
@@ -1434,6 +1511,35 @@ document.addEventListener('change', event => {
     saveCriteria();
     render();
   }
+});
+
+document.addEventListener('dragover', event => {
+  if (!event.target.closest || !event.target.closest('#captureDrop')) return;
+  event.preventDefault();
+  event.target.closest('#captureDrop').classList.add('is-over');
+});
+
+document.addEventListener('dragleave', event => {
+  const zone = event.target.closest && event.target.closest('#captureDrop');
+  if (zone) zone.classList.remove('is-over');
+});
+
+document.addEventListener('drop', event => {
+  const zone = event.target.closest && event.target.closest('#captureDrop');
+  if (!zone) return;
+  event.preventDefault();
+  zone.classList.remove('is-over');
+  const files = [...(event.dataTransfer?.files || [])].filter(file => file.type.startsWith('image/'));
+  if (files.length) handleCaptureFiles(files);
+  else toast('Dépose une image (PNG ou JPG)');
+});
+
+document.addEventListener('paste', event => {
+  if (state.tab !== 'capture') return;
+  const files = [...(event.clipboardData?.files || [])].filter(file => file.type.startsWith('image/'));
+  if (!files.length) return;
+  event.preventDefault();
+  handleCaptureFiles(files);
 });
 
 document.addEventListener('toggle', event => {

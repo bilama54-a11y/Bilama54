@@ -77,21 +77,74 @@ async function loadWorker(onProgress) {
   return worker;
 }
 
+/* Prépare l'image avant lecture : agrandissement, niveaux de gris, inversion
+   des thèmes sombres, contraste. Sans cela, une capture FotMob sombre et dense
+   donne un texte inutilisable (logos, notes en petits caractères). */
+export async function prepareImage(source, { width = 1600, contrast = 1.45 } = {}) {
+  if (typeof document === 'undefined' || typeof createImageBitmap !== 'function') return source;
+  const bitmap = await createImageBitmap(source);
+  const ratio = Math.max(1, width / bitmap.width);
+  const w = Math.round(bitmap.width * ratio);
+  const h = Math.round(bitmap.height * ratio);
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(bitmap, 0, 0, w, h);
+  const image = context.getImageData(0, 0, w, h);
+  const data = image.data;
+  const pixels = w * h;
+  const gray = new Float32Array(pixels);
+  let total = 0;
+  for (let index = 0, pixel = 0; index < data.length; index += 4, pixel += 1) {
+    const value = 0.299 * data[index] + 0.587 * data[index + 1] + 0.114 * data[index + 2];
+    gray[pixel] = value;
+    total += value;
+  }
+  const dark = (total / pixels) < 118;
+  for (let pixel = 0; pixel < pixels; pixel += 1) {
+    let value = dark ? 255 - gray[pixel] : gray[pixel];
+    value = (value - 128) * contrast + 128;
+    value = value < 0 ? 0 : value > 255 ? 255 : value;
+    const index = pixel * 4;
+    data[index] = value;
+    data[index + 1] = value;
+    data[index + 2] = value;
+    data[index + 3] = 255;
+  }
+  context.putImageData(image, 0, 0);
+  return canvas;
+}
+
 /**
  * Lit une image et renvoie le texte reconnu.
  * @param {File|Blob|string} image
  * @param {{onProgress?: (value: {phase: string, ratio: number}) => void}} options
  * @returns {Promise<{text: string, stub: boolean}>}
  */
-export async function readImage(image, { onProgress } = {}) {
+export async function readImage(image, { onProgress, psm = '6' } = {}) {
   if (typeof window !== 'undefined' && typeof window.__dominaOcr === 'string') {
     onProgress?.({ phase: 'lecture', ratio: 1 });
     return { text: window.__dominaOcr, stub: true };
   }
   if (!ocrSupported()) throw new Error('OCR indisponible dans ce navigateur');
   const instance = await loadWorker(onProgress);
+  onProgress?.({ phase: 'préparation de l’image', ratio: 0.82 });
+  let prepared = image;
+  try {
+    prepared = await prepareImage(image);
+  } catch {
+    prepared = image;
+  }
+  try {
+    /* PSM 6 : un bloc de texte homogène — c'est la forme d'une liste de
+       confrontations, et c'est ce qui lit le mieux les captures denses. */
+    await instance.setParameters({ tessedit_pageseg_mode: String(psm), preserve_interword_spaces: '1' });
+  } catch { /* paramètres facultatifs */ }
   onProgress?.({ phase: 'lecture', ratio: 0.85 });
-  const result = await instance.recognize(image);
+  const result = await instance.recognize(prepared);
   onProgress?.({ phase: 'lecture', ratio: 1 });
   return { text: result?.data?.text || '', stub: false };
 }
