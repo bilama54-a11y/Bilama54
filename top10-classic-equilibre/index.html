@@ -140,12 +140,12 @@
   <section id="tab-clubs">
     <div class="card">
       <h2><span class="step">⭐</span>Top 10 UEFA — données utiles</h2>
-      <p class="sub">CS (R1/R2/R4) · BM/m (R4) · Forme des 5 derniers matchs (R3)</p>
+      <p class="sub">CS (R1/R2/R4) · BM/m &amp; BE/m (R4) · Forme des 5 derniers matchs (R3)</p>
       <div class="field"><label>Championnat</label><select id="clubLeague"></select></div>
       <div class="tblwrap">
         <table>
           <thead>
-            <tr><th>#</th><th>Club</th><th>J</th><th>CS</th><th>BM/m</th><th>Forme</th></tr>
+            <tr><th>#</th><th>Club</th><th>J</th><th>CS</th><th>BM/m</th><th>BE/m</th><th>Forme</th></tr>
           </thead>
           <tbody id="clubsBody"></tbody>
         </table>
@@ -160,7 +160,7 @@
       <p><b>R1</b> : somme des cleansheets <b>bruts</b> de la saison <code>&gt; 12</code> et projection de buts <code>≤ 2,5</code> → <b>Under 3.5</b>.</p>
       <p><b>R2</b> : somme des cleansheets <b>bruts</b> <code>&lt; 7</code> et projection <code>≥ 3</code> → <b>Over 1.5</b>.</p>
       <p><b>R3</b> : une équipe a <code>2 défaites</code> de suite (<code>LL</code>) et l'adversaire <code>2 victoires</code> de suite (<code>WW</code>) → <b>1X / X2</b> pour l'équipe en victoires.</p>
-      <p><b>R4</b> : écart de cleansheets <b>≥ 4</b> et l'équipe avec le plus de CS a un <b>BM/m &gt; de 0,5</b> à l'autre → <b>1X / X2</b> pour cette équipe.</p>
+      <p><b>R4</b> : écart de cleansheets <b>≥ 5</b> et <code>BM/m (club au CS le plus élevé) ÷ BE/m (club au CS le plus faible) &gt; 0,6</code> → <b>1X / X2</b> pour le club au CS le plus élevé.</p>
       <p>Aucune autre règle : si aucune condition n'est remplie, l'app affiche <b>NO BET</b>. R3 est prioritaire sur R4 si les deux se déclenchent. Modèles descriptifs, cotes saisies manuellement, aucune garantie de gain.</p>
     </details>
   </section>
@@ -179,7 +179,7 @@
   <section id="tab-analyse" class="hidden">
     <div class="card">
       <h2><span class="step">🥅⚡</span>Analyseur — règles R1–R4</h2>
-      <p class="sub">Uniquement CS bruts, projection de buts, BM/m et forme</p>
+      <p class="sub">Uniquement CS bruts, projection de buts, BM/m, BE/m et forme</p>
       <div class="field" style="margin-top:10px">
         <label>1 · Championnat (filtre des équipes)</label>
         <select id="analyseLeague"></select>
@@ -359,7 +359,7 @@ function lineOf(t, mode) {
   return (s && s.mp) ? s : null;
 }
 
-/* Appariement recevant + visiteur : uniquement CS, projection, BM/m et forme. */
+/* Appariement recevant + visiteur : uniquement CS, projection, BM/m, BE/m et forme. */
 function pairInfo(domId, extId) {
   if (!hasData()) return null;
   const H = teamById(domId), A = teamById(extId);
@@ -448,15 +448,14 @@ function formCsSignal(H, A) {
       reason: `${H.name} : 2 victoires de suite (${fH}) vs ${A.name} : 2 défaites de suite (${fA})` };
   }
   const csH = Number(H.cs), csA = Number(A.cs);
-  if (isFinite(csH) && isFinite(csA) && Math.abs(csH - csA) >= 4 && H.mp > 0 && A.mp > 0) {
-    const bmH = H.gf / H.mp, bmA = A.gf / A.mp;
-    if (csH > csA && bmH - bmA > 0.5) {
-      return { pick: '1X', team: H, rule: 'R4',
-        reason: `Écart CS = ${csH}−${csA} (≥ 4) et BM/m ${fmt2(bmH)} vs ${fmt2(bmA)} (> +0,5)` };
-    }
-    if (csA > csH && bmA - bmH > 0.5) {
-      return { pick: 'X2', team: A, rule: 'R4',
-        reason: `Écart CS = ${csA}−${csH} (≥ 4) et BM/m ${fmt2(bmA)} vs ${fmt2(bmH)} (> +0,5)` };
+  if (isFinite(csH) && isFinite(csA) && Math.abs(csH - csA) >= 5 && H.mp > 0 && A.mp > 0) {
+    const hi = csH > csA ? H : A, lo = csH > csA ? A : H;
+    const bmHi = hi.gf / hi.mp, beLo = lo.ga / lo.mp;
+    const ratio = beLo > 0 ? bmHi / beLo : (bmHi > 0 ? Infinity : null);
+    if (ratio != null && ratio > 0.6) {
+      return { pick: hi === H ? '1X' : 'X2', team: hi, rule: 'R4', ratio,
+        reason: `Écart CS = ${csH}−${csA} (≥ 5) · rapport BM/m ${fmt2(bmHi)} ÷ BE/m ${fmt2(beLo)} = ` +
+          (isFinite(ratio) ? fmt2(ratio) : '∞') + ' (> 0,6)' };
     }
   }
   return null;
@@ -465,7 +464,7 @@ function formCsSignal(H, A) {
 /* ----------------------- rendu : clubs ----------------------- */
 function renderClubsTable() {
   const body = $('#clubsBody');
-  if (!hasData()) { body.innerHTML = '<tr><td colspan="6" class="empty">Chargement… — touchez « Sync »</td></tr>'; return; }
+  if (!hasData()) { body.innerHTML = '<tr><td colspan="7" class="empty">Chargement… — touchez « Sync »</td></tr>'; return; }
   const rowHtml = t => '<tr>' +
     '<td><span class="pos">' + (t.rank != null ? t.rank : '·') + '</span></td>' +
     '<td><div class="club">' + (t.rank != null ? '<span class="star">⭐</span>' : '') + esc(t.name) +
@@ -473,18 +472,19 @@ function renderClubsTable() {
     '<td>' + t.mp + '</td>' +
     '<td><b>' + (t.cs == null ? '—' : t.cs) + '</b></td>' +
     '<td><b>' + (t.mp ? fmt2(t.gf / t.mp) : '—') + '</b></td>' +
+    '<td><b>' + (t.mp ? fmt2(t.ga / t.mp) : '—') + '</b></td>' +
     '<td>' + esc(t.form || '—') + '</td>' +
     '</tr>';
   if (state.clubLeague && (state.data.leagues || {})[state.clubLeague]) {
     const rows = state.data.teams.filter(t => t.league === state.clubLeague)
       .sort((a, b) => (b.cs / Math.max(1, b.mp)) - (a.cs / Math.max(1, a.mp)) || a.name.localeCompare(b.name, 'fr'));
     body.innerHTML = rows.length ? rows.map(rowHtml).join('')
-      : '<tr><td colspan="6" class="empty">Aucune équipe pour ce championnat.</td></tr>';
+      : '<tr><td colspan="7" class="empty">Aucune équipe pour ce championnat.</td></tr>';
     return;
   }
   const clubs = state.data.teams.filter(t => t.rank != null).sort((a, b) => a.rank - b.rank);
   body.innerHTML = clubs.length ? clubs.map(rowHtml).join('')
-    : '<tr><td colspan="6" class="empty">Aucun club du top 10 dans cet instantané — synchronisez.</td></tr>';
+    : '<tr><td colspan="7" class="empty">Aucun club du top 10 dans cet instantané — synchronisez.</td></tr>';
 }
 
 /* ----------------------- verdict d'une affiche ----------------------- */
@@ -675,7 +675,7 @@ function renderBalanceSection(p) {
   $('#balLabel').textContent = pick ? `⚡ ${sig.rule} · ${sig.team.name} — ${pick}` : '⚡ Forme / CS — NO BET';
   $('#balAdvice').textContent = pick
     ? `${sig.reason} · P(${pick}) ${fmtPct(pPick)} · cote juste ${fmt2(fair)}`
-    : 'Aucun signal R3 (LL vs WW) ni R4 (écart CS ≥ 4 et BM/m > +0,5)';
+    : 'Aucun signal R3 (LL vs WW) ni R4 (écart CS ≥ 5 et rapport BM/m ÷ BE/m > 0,6)';
   $('#balScore').textContent = pPick != null ? fmtPct(pPick) : '—';
   $('#balPick').textContent = pick || 'NO BET';
 
@@ -683,8 +683,12 @@ function renderBalanceSection(p) {
     '<div class="kv"><span>CS ' + esc(H.name) + ' vs ' + esc(A.name) + '</span><b>' + H.cs + ' · ' + A.cs + '</b></div>' +
     '<div class="kv"><span>BM/m ' + esc(H.name) + ' vs ' + esc(A.name) + '</span><b>' +
       fmt2(H.mp ? H.gf / H.mp : null) + ' · ' + fmt2(A.mp ? A.gf / A.mp : null) + '</b></div>' +
+    '<div class="kv"><span>BE/m ' + esc(H.name) + ' vs ' + esc(A.name) + '</span><b>' +
+      fmt2(H.mp ? H.ga / H.mp : null) + ' · ' + fmt2(A.mp ? A.ga / A.mp : null) + '</b></div>' +
     '<div class="kv"><span>Forme (5 derniers)</span><b>' + esc(H.form || '—') + ' · ' + esc(A.form || '—') + '</b></div>' +
     (sig ? '<div class="kv"><span>Signal déclenché</span><b style="color:#fde68a">' + sig.rule + ' · ' + esc(sig.reason) + '</b></div>' : '') +
+    (sig && sig.rule === 'R4' ? '<div class="kv"><span>Rapport BM/m ÷ BE/m (R4)</span><b>' +
+      (isFinite(sig.ratio) ? fmt2(sig.ratio) : '∞') + ' (> 0,6)</b></div>' : '') +
     (p.p ? '<div class="kv"><span>1X · X2 (Poisson projection)</span><b>' +
       fmtPct(p.p.p1x) + ' · ' + fmtPct(p.p.px2) + '</b></div>' : '');
 
@@ -701,7 +705,7 @@ function renderBalanceSection(p) {
     '<div class="metric"><div class="k">Mise conseillée (Kelly ¼)</div><div class="v">' +
       (k != null ? nf2.format(k * state.dcStake) + ' € sur ' + fmt2(state.dcStake) + ' €' : '—') + '</div></div>'
     : '<div class="metric" style="grid-column:1/-1"><div class="k">Lecture</div><div class="v" style="font-size:12px">' +
-      'Aucun signal 1X / X2 : ni R3 (2 défaites vs 2 victoires), ni R4 (écart CS ≥ 4 avec +0,5 BM/m).</div></div>';
+      'Aucun signal 1X / X2 : ni R3 (2 défaites vs 2 victoires), ni R4 (écart CS ≥ 5 avec rapport BM/m ÷ BE/m > 0,6).</div></div>';
 }
 
 function renderBetMetrics(p) {

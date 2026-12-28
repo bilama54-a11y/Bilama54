@@ -218,10 +218,10 @@ statistiques automatiquement** dès que le téléphone retrouve Internet.
   APK séparé `com.bilama54.top10classic` installable à côté de l'app corrigée.
 - **[`top10-classic-equilibre/index.html`](top10-classic-equilibre/index.html)** — **Top 10 Europe — Règles CS & Forme (R1–R4)** (déployé sur `/top10-classic-equilibre/`) :
   affichage épuré ne conservant que les **4 règles R1–R4** (CS bruts + projection → U3.5 / O1.5,
-  forme `LL`/`WW` & écart CS `≥ 4` → 1X / X2, signal `✦`, sinon `NO BET`) ; ancien modèle cages et module
+  forme `LL`/`WW` & écart CS `≥ 5` + rapport `BM/m ÷ BE/m > 0,6` → 1X / X2, signal `✦`, sinon `NO BET`) ; ancien modèle cages et module
   ⚖️ Équilibre (μ) biffés, l'ancienne version cages seules restant disponible dans `/top10-classic/` :
   design bordeaux/or, stockage `t10ce_*` isolé, journal unifié avec colonne `Strategie`,
-  APK séparé `com.bilama54.top10classicequilibre` (v1.2.1), sélecteur de championnat en 1er dans l'analyseur.
+  APK séparé `com.bilama54.top10classicequilibre` (v1.3.0), sélecteur de championnat en 1er dans l'analyseur.
 - **[`paliers/index.html`](paliers/index.html)** — **Paliers & Cages Europe 15 D1** (sélecteur de championnat, analyse 1X2 équilibre + Poisson) : modèle à seuils absolus
   (1,40 / 1,00) + module cages inviolées (somme CS/m vs 0,554 CS/match → somme > moyenne : U3.5 · somme < : O1.5),
   verdicts automatiques par journée, projection Poisson, EV/Kelly, `Journal_Paris`.

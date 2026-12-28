@@ -99,17 +99,17 @@ jobs:
               gh release upload apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" --clobber
           } || {
             gh release create apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" \
-              --title "Top 10 Europe — Règles CS & Forme — APK v1.2.1 (R1–R4 + filtre championnat)" \
+              --title "Top 10 Europe — Règles CS & Forme — APK v1.3.0 (R4 révisée : écart CS ≥ 5 + rapport BM/m ÷ BE/m > 0,6)" \
               --notes "APK Android (debug signé) de « Top 10 Europe — Règles CS & Forme » : affichage épuré, uniquement les 4 règles R1–R4.
 
           - R1 : somme CS bruts > 12 et projection ≤ 2,5 → Under 3.5
           - R2 : somme CS bruts < 7 et projection ≥ 3 → Over 1.5
           - R3 : forme LL vs WW → 1X / X2 pour l'équipe à WW
-          - R4 : écart CS ≥ 4 et BM/m du club au plus de CS > +0,5 → 1X / X2 pour ce club
+          - R4 : écart CS ≥ 5 et BM/m (club au CS haut) ÷ BE/m (club au CS bas) > 0,6 → 1X / X2 pour le club au CS haut
           - Aucun ancien modèle cages ni module Équilibre : si aucune règle ne se déclenche → NO BET
           - L'ancienne version cages seules reste disponible sous /top10-classic/ (package com.bilama54.top10classic)
           - Analyse réorganisée : 1 · Championnat (filtre des équipes) → 2 · Domicile → 3 · Extérieur
-          - Stockage et cache isolés (t10ce_*, t10ce-v5), 16 championnats, données mises à jour toutes les 6 h
+          - Stockage et cache isolés (t10ce_*, t10ce-v6), 16 championnats, données mises à jour toutes les 6 h
 
           Installation : télécharger, autoriser « Installer des applis inconnues », installer.
           Peut être installée À CÔTÉ de l'ancienne version cages seules et de l'app corrigée (3 packages distincts)." \
