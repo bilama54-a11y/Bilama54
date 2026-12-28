@@ -1,8 +1,8 @@
 {
   "id": "/Bilama54/top10-classic-equilibre/",
-  "name": "Top 10 Cages Ancien + Équilibre — CS & Forme",
-  "short_name": "Cages Ancien + Éq.",
-  "description": "Version comparative « Cages Ancien + Equilibre » : regle cages ancienne + nouvelles regles CS/projection (Under 3.5 / Over 1.5) et forme/CS (1X / X2) (regle d'avant audit 04/12/2026 : somme CS/m < moyenne -> Under 3.5 ; somme > moyenne -> Over 1.5) + module Equilibre (faces vs mu -> 1X / X2). Memes donnees que l'app corrigee, verdicts cages opposes.",
+  "name": "Top 10 Europe — Règles CS & Forme (R1–R4)",
+  "short_name": "CS & Forme",
+  "description": "4 règles sur cleansheets bruts, projection de buts, forme et écart de CS : Under 3.5 / Over 1.5 et 1X / X2. Aucun ancien modèle ni module d'équilibre.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

@@ -1,4 +1,4 @@
-name: APK — Top 10 Cages Ancien + Équilibre (comparaison, Android)
+name: APK — Top 10 Europe Règles CS & Forme (Android)
 
 on:
   workflow_dispatch:
@@ -58,18 +58,19 @@ jobs:
                 f"{len(d['fixtures'])} affiches embarquées")
           PY
 
-      - name: Vérifier que l'app embarquée est bien « ANCIEN + ÉQUILIBRE »
+      - name: Vérifier que l'app embarquée ne contient QUE les règles R1–R4
         run: |
           python3 - <<'PY'
           import pathlib
           html = pathlib.Path('android-top10-classic-equilibre/app/src/main/assets/www/index.html').read_text(encoding='utf-8')
-          assert "if (sum < avg) return { key: 'under'" in html, 'règle ancienne absente !'
-          assert "if (sum > avg) return { key: 'under'" not in html, 'règle corrigée présente par erreur !'
-          assert 'classicBanner' in html and 'MODÈLE ANCIEN' in html, 'bandeau de comparaison absent'
-          assert "t10ce_journal_v1" in html, 'stockage journal séparé absent'
-          assert "BALANCE_EPS" in html and "oneXtwo" in html, 'module Équilibre absent'
+          html_no_data = html.replace(html[html.index('const FALLBACK_DATA = {'):html.index('const DATA_URLS = [')], '')
           assert "function newCagesVerdict" in html and "function formCsSignal" in html, 'règles R1–R4 absentes'
-          print("OK — règle ancienne + Équilibre + R1–R4 + bandeau de comparaison + stockage t10ce_* isolé")
+          assert "t10ce_journal_v1" in html, 'stockage journal séparé absent'
+          assert "function verdictOf" not in html_no_data, 'ancienne règle cages encore présente'
+          assert "BALANCE_EPS" not in html_no_data and "function balanceInfo" not in html_no_data, 'module Équilibre encore présent'
+          for old in ('classicBanner', 'MODÈLE ANCIEN', 'cagesMode', 'renderLeaguesCard', 'mixWarn'):
+              assert old not in html_no_data, f'résidu ancien modèle : {old}'
+          print("OK — R1–R4 uniquement, sans ancien modèle ni module Équilibre, stockage t10ce_* isolé")
           PY
 
       - name: Construire l'APK (debug, signé)
@@ -98,16 +99,16 @@ jobs:
               gh release upload apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" --clobber
           } || {
             gh release create apk-top10-classic-equilibre-v1.0.0 "dist/Top10-Europe-Cages-Ancien-Equilibre-2026-27.apk" \
-              --title "Top 10 Cages Ancien + Équilibre — APK v1.1.1 (règles CS & Forme, R4 ≥ 4)" \
-              --notes "APK Android (debug signé) de la version COMPARATIVE « Top 10 Cages Ancien + Équilibre » : règle cages d'avant audit + module ⚖️ Équilibre.
+              --title "Top 10 Europe — Règles CS & Forme — APK v1.2.0 (R1–R4 uniquement)" \
+              --notes "APK Android (debug signé) de « Top 10 Europe — Règles CS & Forme » : affichage épuré, uniquement les 4 règles R1–R4.
 
-          - ⚠️ Règle ANCIENNE (conservée telle quelle pour comparaison A/B) : somme CS/m < moyenne → Under 3.5 · somme > moyenne → Over 1.5
-          - L'app corrigée (somme > moyenne → Under 3.5) est dans « Top 10 Cages » (package com.bilama54.top10)
-          - Mêmes données (16 championnats, mises à jour toutes les 6 h), verdicts opposés
-          - Nouvelles règles R1–R4 (CS bruts + projection → U3.5 / O1.5, forme LL/WW & écart CS ≥ 4 → 1X / X2, signal ✦)
-          - Module ⚖️ Équilibre identique à Orientation : μ par ligue, 1X / X2, journal unifié avec colonne Strategie
-          - Journal et préférences stockés séparément (t10ce_*) — aucune confusion avec l'ancienne version cages seules (t10c_*) ni l'app corrigée
-          - Design bordeaux/or distinct + bandeau permanent « MODÈLE ANCIEN »
+          - R1 : somme CS bruts > 12 et projection ≤ 2,5 → Under 3.5
+          - R2 : somme CS bruts < 7 et projection ≥ 3 → Over 1.5
+          - R3 : forme LL vs WW → 1X / X2 pour l'équipe à WW
+          - R4 : écart CS ≥ 4 et BM/m du club au plus de CS > +0,5 → 1X / X2 pour ce club
+          - Aucun ancien modèle cages ni module Équilibre : si aucune règle ne se déclenche → NO BET
+          - L'ancienne version cages seules reste disponible sous /top10-classic/ (package com.bilama54.top10classic)
+          - Stockage et cache isolés (t10ce_*, t10ce-v4), 16 championnats, données mises à jour toutes les 6 h
 
           Installation : télécharger, autoriser « Installer des applis inconnues », installer.
           Peut être installée À CÔTÉ de l'ancienne version cages seules et de l'app corrigée (3 packages distincts)." \
