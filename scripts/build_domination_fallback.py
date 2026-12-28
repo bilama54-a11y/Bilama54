@@ -285,6 +285,51 @@ def pick_pair(rng: random.Random, table: list[dict[str, Any]], wide: bool) -> tu
     return top, bottom
 
 
+def build_squad(league: dict[str, Any], table: list[dict[str, Any]],
+                matches: list[dict[str, Any]], recent_window: int = 5) -> dict[str, Any]:
+    """Classe + face-à-face synthétiques, au même format que le collecteur.
+
+    Permet de tester l'étude manuelle d'une confrontation hors ligne, sur les
+    seules paires réellement présentes dans la démonstration.
+    """
+    teams = [{
+        "id": normalize(row["name"]), "name": row["name"], "rank": row["rank"],
+        "points": row["points"], "played": row["played"], "gf": row["gf"], "ga": row["ga"],
+    } for row in table]
+    index = {team["id"]: position for position, team in enumerate(teams)}
+    pairs: dict[tuple[int, int], dict[str, Any]] = {}
+    played = 0
+    for match in matches:
+        if match["league"]["id"] != league["id"]:
+            continue
+        for meeting in match.get("h2h", {}).get("meetings", []):
+            home_id, away_id = meeting.get("homeId"), meeting.get("awayId")
+            hg, ag = meeting.get("homeGoals"), meeting.get("awayGoals")
+            if home_id not in index or away_id not in index or hg is None or ag is None:
+                continue
+            if index[home_id] == index[away_id]:
+                continue
+            played += 1
+            first, second = sorted((index[home_id], index[away_id]))
+            flip = index[home_id] != first
+            if hg > ag:
+                outcome = "A" if flip else "H"
+            elif ag > hg:
+                outcome = "H" if flip else "A"
+            else:
+                outcome = "D"
+            entry = pairs.setdefault((first, second), {"h": 0, "a": 0, "d": 0, "recent": [], "last": ""})
+            entry["h" if outcome == "H" else "a" if outcome == "A" else "d"] += 1
+            entry["recent"].insert(0, outcome)
+            del entry["recent"][recent_window:]
+            entry["last"] = str(meeting.get("date") or "")[:10]
+    return {
+        "seasons": None, "played": played, "recentWindow": recent_window, "teams": teams,
+        "pairs": [[first, second, e["h"], e["a"], e["d"], "".join(e["recent"]), e["last"]]
+                  for (first, second), e in sorted(pairs.items())],
+    }
+
+
 def build_demo(start: date | None = None, days: int = 3) -> dict[str, Any]:
     start = start or datetime.now(timezone.utc).date()
     tables = {league["id"]: build_season(league) for league in LEAGUES}
@@ -351,6 +396,7 @@ def build_demo(start: date | None = None, days: int = 3) -> dict[str, Any]:
             "matches": sum(1 for m in matches if m["league"]["id"] == league["id"]),
             "teamCount": len(league["teams"]), "season": f"{start.year}-{start.year + 1}",
             "signalCapable": True,
+            "squad": build_squad(league, tables[league["id"]], matches),
         })
     return {
         "schemaVersion": 1,

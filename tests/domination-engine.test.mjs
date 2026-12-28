@@ -4,6 +4,7 @@ import {
   CRITERIA_DEFAULT, normalizeCriteria, slug, dayKeyOf, shiftDayKey,
   h2hStats, rankingStats, dominationScore, evaluateMatch,
   eligibleMatches, eligibleByDay, selectDay, matchesForDay, availableDays,
+  h2hFromSummary, squadPairMatch, findSquadTeam,
   doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario
 } from '../domination/engine.mjs';
 
@@ -405,4 +406,79 @@ test('le calculateur manuel borne les saisies incohérentes', () => {
   assert.ok(verdict.h2h.recent.played <= 5);
   assert.equal(verdict.ranking.pointsHome, 0);
   assert.equal(verdict.ranking.pointsAway, 200);
+});
+
+/* ------------------------------------------------------------------ */
+/* étude d'une confrontation saisie à la main                          */
+/* ------------------------------------------------------------------ */
+
+const SQUAD = {
+  teams: [
+    { id: 'rangers', name: 'Rangers', rank: 1, points: 45, played: 18, gf: 40, ga: 12 },
+    { id: 'dundee', name: 'Dundee', rank: 9, points: 20, played: 19, gf: 18, ga: 31 }
+  ],
+  // i = rangers (index 0), j = dundee (index 1) : 4 victoires de Rangers, 0 de Dundee,
+  // 3 nuls, et « HHHDH » = 5 dernières, la plus récente en tête.
+  pairs: [[0, 1, 4, 0, 3, 'HHHDH', '2026-11-02']]
+};
+
+test('h2hFromSummary recompte les mêmes chiffres que les rencontres', () => {
+  const h2h = h2hFromSummary({ winsHome: 4, winsAway: 0, draws: 3, recent: ['H', 'H', 'H', 'D', 'H'] });
+  assert.equal(h2h.total, 7);
+  assert.equal(h2h.winsHome, 4);
+  assert.equal(h2h.winsAway, 0);
+  assert.equal(h2h.draws, 3);
+  assert.equal(h2h.gap, 4);
+  assert.equal(h2h.dominantSide, 'home');
+  assert.equal(h2h.recent.winsHome, 4);
+  assert.equal(h2h.recent.played, 5);
+  assert.equal(h2h.ok, true);
+  assert.deepEqual(h2hFromSummary({}).missing, ['aucune confrontation directe']);
+});
+
+test('squadPairMatch construit l’affiche et respecte le sens demandé', () => {
+  const direct = squadPairMatch(SQUAD, 'rangers', 'dundee', { league: { id: 'sco.1' } });
+  assert.equal(direct.match.home.name, 'Rangers');
+  assert.equal(direct.match.away.name, 'Dundee');
+  assert.equal(direct.match.h2hSummary.winsHome, 4);
+  assert.deepEqual(direct.match.h2hSummary.recent, ['H', 'H', 'H', 'D', 'H']);
+  assert.equal(direct.match.provider, 'manuel');
+  assert.equal(direct.match.standings.home.points, 45);
+
+  const flipped = squadPairMatch(SQUAD, 'dundee', 'rangers');
+  assert.equal(flipped.match.h2hSummary.winsHome, 0);
+  assert.equal(flipped.match.h2hSummary.winsAway, 4);
+  assert.deepEqual(flipped.match.h2hSummary.recent, ['A', 'A', 'A', 'D', 'A'], 'série inversée');
+
+  const verdict = evaluateMatch(direct.match);
+  assert.equal(verdict.status, 'signal');
+  assert.equal(verdict.pick, '1X');
+  assert.equal(evaluateMatch(flipped.match).pick, 'X2');
+
+  assert.equal(squadPairMatch(SQUAD, 'rangers', 'rangers').error, 'same-team');
+  assert.equal(squadPairMatch(SQUAD, 'rangers', 'celtic').error, 'unknown-team');
+  assert.equal(findSquadTeam(SQUAD, 'Rangers').id, 'rangers');
+});
+
+test('une paire jamais rencontrée reste non évaluable, sans invention', () => {
+  const squad = { teams: SQUAD.teams, pairs: [] };
+  const { match } = squadPairMatch(squad, 'rangers', 'dundee');
+  const verdict = evaluateMatch(match);
+  assert.equal(verdict.status, 'insufficient');
+  assert.equal(verdict.h2h.total, 0);
+  assert.ok(verdict.h2h.missing.includes('aucune confrontation directe'), verdict.h2h.missing.join(' | '));
+  assert.equal(verdict.status, 'insufficient');
+});
+
+test('un conflit face-à-face / classement reste un conflit en mode manuel', () => {
+  const squad = {
+    teams: [
+      { id: 'a', name: 'A', rank: 1, points: 50, played: 20, gf: 40, ga: 10 },
+      { id: 'b', name: 'B', rank: 10, points: 20, played: 20, gf: 18, ga: 30 }
+    ],
+    pairs: [[0, 1, 0, 5, 1, 'AAAAD', '2026-11-02']]
+  };
+  const verdict = evaluateMatch(squadPairMatch(squad, 'a', 'b').match);
+  assert.equal(verdict.status, 'conflit');
+  assert.equal(verdict.pick, null);
 });

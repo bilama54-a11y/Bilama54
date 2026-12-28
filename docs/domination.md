@@ -67,12 +67,34 @@ de la journée, c’est-à-dire ceux qui valident les deux conditions, et rien d
 * La section **« Matchs éligibles sur la fenêtre »** liste, jour par jour, tout ce qui est éligible
   dans la fenêtre collectée (7 jours par défaut) ; un clic ouvre la journée correspondante.
 
-## 3. Écrans
+## 3. Étudier une confrontation saisie à la main
+
+L’onglet **Ma confrontation** applique **exactement** les mêmes conditions à une affiche de ton choix,
+même si elle ne figure pas au calendrier :
+
+1. tu choisis l’équipe qui reçoit, puis celle qui se déplace (liste des 38 championnats collectés) ;
+2. l’app reconstruit le face-à-face et le classement des deux équipes, puis rend le verdict
+   (éligible / conflit / non éligible) avec les deux conditions chiffrées et les raisons d’un refus.
+
+Données publiées pour cela, par championnat, dans `leagues[].squad` de l’instantané :
+
+* `teams` — le classement courant (`id`, `name`, `rank`, `points`, `played`, `gf`, `ga`) ;
+* `pairs` — pour chaque paire réellement rencontrée : `[i, j, victoires_i, victoires_j, nuls,
+  "HDA…", dernière_date]`, avec `i < j` (indices de `teams`) et les lettres vues de l’équipe `i`
+  (`H` = victoire de `i`, `A` = victoire de `j`, `D` = nul), la plus récente en tête.
+
+Aucune donnée n’est inventée : une paire jamais rencontrée donne un face-à-face vide, donc
+« non évaluable ». Deux équipes de championnats différents sont refusées (l’écart de points n’aurait
+aucun sens). Les championnats couverts seulement par API-Football (clé absente) ne proposent pas de
+squad tant que la clé n’est pas fournie.
+
+## 4. Écrans
 
 * **Signaux** — navigation par journée (fuseau local), nombre de matchs éligibles du jour, cartes de
   signal :
   classement des deux équipes, bilan H2H avec l’écart et les victoires récentes, pari 1X/X2, indice,
   cote juste, détail des confrontations, ajout au journal.
+* **Ma confrontation** — étude d’une affiche choisie à la main (voir section 3).
 * **Scanner** — toutes les affiches de la journée avec leur verdict (conforme / conflit / partiel /
   données insuffisantes), recherche, filtres par championnat et par verdict, et **calculateur manuel**
   (saisie libre des victoires H2H, des victoires récentes, des points et des matchs joués).
@@ -83,7 +105,7 @@ de la journée, c’est-à-dire ceux qui valident les deux conditions, et rien d
 * **Journal** — paris ajoutés, résultats (en attente / gagné / perdu / annulé), export CSV, stockage
   local uniquement.
 
-## 4. Couverture réelle
+## 5. Couverture réelle
 
 ### football-data.co.uk — gratuit, sans clé
 
@@ -142,7 +164,7 @@ les classements, confrontations et affiches sont **générés**. Elle sert uniqu
 fonctionnement quand aucune donnée réelle n’est disponible ; le bandeau et les étiquettes `SIMULÉ` le
 rappellent, et le collecteur refuse de publier une simulation en mode réel.
 
-## 5. Collecte et publication
+## 6. Collecte et publication
 
 ```sh
 # Europe + Argentine/Brésil/Mexique/Japon/Chine (gratuit)
@@ -173,7 +195,7 @@ non couvertes.
 * une démonstration non marquée comme simulée ;
 * toute chaîne ressemblant à une clé API dans les données (`x-apisports-key`, `apiKey`, …).
 
-## 6. Schéma de `data/domination.json`
+## 7. Schéma de `data/domination.json`
 
 ```jsonc
 {
@@ -218,7 +240,7 @@ Notes de lecture :
 * les points de classement sont reconstruits (3 / 1 / 0) : forfaits et pénalités ne sont pas connus de
   ces sources.
 
-## 7. Limites et transparence
+## 8. Limites et transparence
 
 * **Aucune garantie de gain.** Un écart de 10 points et un H2H favorable ne garantissent ni la
   victoire ni le nul ; le pari « double chance » réduit le risque, il ne l’annule pas.
@@ -231,12 +253,12 @@ Notes de lecture :
   comparer vous-même.
 * 18+. Le jeu peut créer une dépendance : fixez une limite avant de parier.
 
-## 8. Tests
+## 9. Tests
 
 | Fichier | Contenu |
 |---|---|
-| [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 29 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), tri, Poisson, CSV, calculateur manuel |
-| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 32 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, collecte simulée football-data + API-Football, validation, démonstration |
+| [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 33 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), étude manuelle d’une paire, tri, Poisson, CSV, calculateur manuel |
+| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 36 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh
 node --test tests/domination-engine.test.mjs
