@@ -50,6 +50,10 @@ DEFAULT_OUT = REPO_ROOT / "data" / "domination.json"
 CACHE_DIR = REPO_ROOT / ".cache" / "domination"
 
 SCHEMA_VERSION = 1
+
+# Nombre de saisons chargées pour l'historique (face-à-face et paires publiées).
+# Le classement, lui, reste calculé sur la saison en cours.
+HISTORY_SEASONS = 8
 SIGNAL_CRITERIA = {
     "h2hGapMin": 4,
     "recentWindow": 5,
@@ -768,7 +772,7 @@ def collect_fd_main(
     league: dict[str, str],
     now: datetime,
     days: int,
-    seasons: int = 3,
+    seasons: int = HISTORY_SEASONS,
     fixtures_by_division: dict[str, list[dict[str, Any]]] | None = None,
     omd_fixtures: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -1191,6 +1195,7 @@ def collect(
     max_api_calls: int = 80,
     only: set[str] | None = None,
     pause: Callable[[float], None] = time.sleep,
+    seasons: int = HISTORY_SEASONS,
 ) -> dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     fetch = fetch or make_fetcher()
@@ -1225,7 +1230,7 @@ def collect(
     for league in FD_MAIN_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_fd_main(fetch, league, now, days,
+        result = collect_fd_main(fetch, league, now, days, seasons=seasons,
                                  fixtures_by_division=fixtures_by_division,
                                  omd_fixtures=omd_index.get(league["id"]))
         leagues.append(coverage_entry(league, "football-data.co.uk", result))
@@ -1389,6 +1394,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--date", help="jour de départ AAAA-MM-JJ (défaut : aujourd'hui UTC)")
     parser.add_argument("--leagues", help="liste d'identifiants séparés par des virgules (filtre)")
     parser.add_argument("--max-api-calls", type=int, default=80)
+    parser.add_argument("--seasons", type=int, default=HISTORY_SEASONS,
+                        help=f"profondeur d'historique en saisons (défaut {HISTORY_SEASONS})")
     parser.add_argument("--require-data", action="store_true", help="code de sortie 1 si aucune affiche collectée")
     parser.add_argument("--dry-run", action="store_true", help="affiche le résumé sans écrire")
     options = parser.parse_args(argv)
@@ -1402,12 +1409,15 @@ def main(argv: list[str] | None = None) -> int:
         now = datetime(start.year, start.month, start.day, 6, 0, tzinfo=timezone.utc)
     if options.days < 1 or options.days > 14:
         parser.error("--days doit être entre 1 et 14")
+    if options.seasons < 1 or options.seasons > 20:
+        parser.error("--seasons doit être entre 1 et 20")
 
     api_key = (os.environ.get("API_FOOTBALL_KEY") or "").strip() or None
     only = {x.strip() for x in (options.leagues or "").split(",") if x.strip()} or None
 
     snapshot = collect(now=now, days=options.days, api_key=api_key,
-                       max_api_calls=options.max_api_calls, only=only)
+                       max_api_calls=options.max_api_calls, only=only,
+                       seasons=max(1, options.seasons))
 
     counting: dict[str, int] = {}
     for match in snapshot["matches"]:

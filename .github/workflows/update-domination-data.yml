@@ -11,6 +11,11 @@ on:
         required: false
         default: '7'
         type: string
+      seasons:
+        description: 'Profondeur d''historique en saisons (1 à 20)'
+        required: false
+        default: '8'
+        type: string
   push:
     branches: [main]
     paths:
@@ -55,7 +60,7 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
-          python3 scripts/update_domination_data.py --days "${{ inputs.days || 7 }}" --out data/domination.json
+          python3 scripts/update_domination_data.py --days "${{ inputs.days || 7 }}" --seasons "${{ inputs.seasons || 8 }}" --out data/domination.json
           python3 - <<'PY'
           import json, pathlib
           data = json.loads(pathlib.Path('data/domination.json').read_text(encoding='utf-8'))

@@ -109,8 +109,9 @@ squad tant que la clé n’est pas fournie.
 
 ### football-data.co.uk — gratuit, sans clé
 
-* un CSV par championnat et par saison — **résultats** : le classement (3 / 1 / 0) et les confrontations
-  directes (3 saisons) sont reconstruits à partir de ces résultats. Les lignes sans score de ces CSV
+* un CSV par championnat et par saison — **résultats** : le classement (3 / 1 / 0) est reconstruit sur la
+  saison en cours, les confrontations directes sur les **8 dernières saisons** (`--seasons`, 8 par défaut).
+  Les archives sont les mêmes URLs (`mmz4281/<saison>/<division>.csv`) : aucune source supplémentaire. Les lignes sans score de ces CSV
   servent aussi d'affiches de secours. Les fichiers pays qui mélangent deux divisions (Mexique, Russie…)
   sont ramenés à leur division principale : sans cela, le classement croiserait deux échelons.
 
