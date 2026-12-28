@@ -2,7 +2,7 @@
 import {
   CRITERIA_DEFAULT, CRITERIA_BOUNDS, normalizeCriteria, dayKeyOf,
   matchesForDay, availableDays, evaluateMatch, selectDay, eligibleByDay,
-  doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario
+  doubleChanceModel, toCsv, JOURNAL_COLUMNS, manualScenario, squadPairMatch
 } from './engine.mjs';
 
 const STORE_CRITERIA = 'dr_criteria_v1';
@@ -42,7 +42,8 @@ const state = {
   filters: { q: '', league: 'all', status: 'all' },
   expanded: new Set(),
   manual: { ...MANUAL_DEFAULT },
-  manualOpen: false
+  manualOpen: false,
+  duel: { home: '', away: '', done: false }
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -205,7 +206,7 @@ function signalCard(row) {
   return `<article class="card signal" data-id="${esc(match.id)}">
     <div class="card-top">
       ${leagueLine(match)}
-      <span class="kick">${esc(timeLabel(match.kickoff, match.timeKnown))}</span>
+      <span class="kick">${match.manual ? 'analyse à la demande' : esc(timeLabel(match.kickoff, match.timeKnown))}</span>
     </div>
     <div class="teams">
       <div class="team home">
@@ -236,7 +237,7 @@ function signalCard(row) {
     </div>
     ${open ? `<div class="detail">
       <h4>Confrontations directes (${verdict.h2h.total})</h4>
-      ${meetingsList(match)}
+      ${match.manual ? (duelSeries(match) || '<p class="muted tiny">Aucune confrontation directe disponible.</p>') : meetingsList(match)}
       <p class="verdict-note">
         Indice de domination ${verdict.score}/100 — il sert uniquement à trier les signaux, jamais à déclarer un match conforme.
         Probabilités descriptives${model ? ` : λ ${nf2.format(model.lambdaHome)} – ${nf2.format(model.lambdaAway)},
@@ -500,6 +501,133 @@ function manualResultHtml() {
   </div>`;
 }
 
+function duelLeagues() {
+  return (state.data?.leagues || [])
+    .filter(league => Array.isArray(league?.squad?.teams) && league.squad.teams.length > 1);
+}
+
+function duelKeyOf(league, team) {
+  return `${league.id}|${team.id}`;
+}
+
+function duelResolve(value, leagues) {
+  const [leagueId, teamId] = String(value || '').split('|');
+  const league = leagues.find(entry => entry.id === leagueId);
+  if (!league) return null;
+  const team = (league.squad?.teams || []).find(entry => entry.id === teamId);
+  return team ? { league, team } : null;
+}
+
+function duelSelect(id, label, selected, leagues) {
+  const groups = leagues.map(league => {
+    const teams = [...(league.squad?.teams || [])]
+      .sort((a, b) => (Number(a.rank) || 99) - (Number(b.rank) || 99));
+    return `<optgroup label="${esc(`${league.country} · ${league.name} · ${league.tier}`)}">${teams.map(team =>
+      `<option value="${esc(duelKeyOf(league, team))}"${selected === duelKeyOf(league, team) ? ' selected' : ''}>${esc(team.name)}</option>`
+    ).join('')}</optgroup>`;
+  }).join('');
+  return `<label class="field">${esc(label)}
+    <select id="${id}"><option value="">— choisir une équipe —</option>${groups}</select>
+  </label>`;
+}
+
+function duelSeries(match) {
+  const recent = Array.isArray(match?.h2hSummary?.recent) ? match.h2hSummary.recent : [];
+  if (!recent.length) return '';
+  const label = letter => (letter === 'H' ? match.home.name : letter === 'A' ? match.away.name : 'nul');
+  return `<div class="series"><span class="tiny muted">Dernières confrontations :</span>
+    ${recent.map(letter => `<span class="chip ${letter === 'D' ? 'short' : 'ok'}" title="${esc(label(letter))}">${letter === 'D' ? 'N' : (letter === 'H' ? 'V' : 'D')}</span>`).join('')}
+    ${match.h2hSummary.lastDate ? `<span class="tiny muted">dernière le ${esc(String(match.h2hSummary.lastDate).split('-').reverse().join('/'))}</span>` : ''}
+  </div>`;
+}
+
+function duelResultHtml(home, away) {
+  const built = squadPairMatch(home.league.squad, home.team.id, away.team.id, { league: home.league });
+  if (built.error) {
+    return `<div class="card empty"><p><b>Confrontation non analysable.</b></p>
+      <p class="tiny">${built.error === 'same-team' ? 'Les deux équipes sont identiques.' : 'Équipe introuvable dans la classe publiée.'}</p></div>`;
+  }
+  const match = built.match;
+  const verdict = evaluateMatch(match, state.criteria);
+  const status = STATUS[verdict.status] || STATUS.partial;
+  if (verdict.status === 'signal') {
+    return `<div class="callout ok"><b>Éligible.</b> Les deux conditions désignent la même équipe :
+      pari <b>${esc(verdict.pick)}</b> sur ${esc(verdict.h2h.dominantSide === 'home' ? match.home.name : match.away.name)}.</div>
+      ${signalCard({ match, verdict })}
+      ${duelSeries(match) ? `<div class="card">${duelSeries(match)}</div>` : ''}`;
+  }
+  const reasons = verdict.reasons.length ? verdict.reasons : ['Conditions non réunies.'];
+  return `<div class="card">
+    <div class="card-top">
+      <span class="chip ${status.cls}">${esc(status.label)}</span>
+      <span class="tiny muted">${esc(home.league.country)} · ${esc(home.league.name)}</span>
+    </div>
+    <div class="teams">
+      <div class="team home"><span class="name">${esc(match.home.name)}</span>${teamMeta(match.standings.home)}</div>
+      <div class="vs">reçoit</div>
+      <div class="team away"><span class="name">${esc(match.away.name)}</span>${teamMeta(match.standings.away)}</div>
+    </div>
+    <p class="verdict-note"><b>Aucun pari proposé</b> : les deux conditions ne sont pas validées par la même équipe.</p>
+    <ul class="checks">
+      <li><b>Face-à-face</b><span>${esc(h2hSentence(verdict))}</span></li>
+      <li><b>Classement</b><span>${rankingSentence(verdict)}</span></li>
+    </ul>
+    <ul class="reasons">${reasons.map(reason => `<li>${esc(reason)}</li>`).join('')}</ul>
+    ${duelSeries(match)}
+  </div>`;
+}
+
+function viewDuel() {
+  const c = state.criteria;
+  const leagues = duelLeagues();
+  const intro = `<div class="card">
+    <h3>Étudier une confrontation</h3>
+    <p class="tiny muted">Choisis les deux équipes : l’application applique <b>exactement</b> les mêmes conditions que
+      pour le reste — face-à-face avec un écart ≥ ${c.h2hGapMin} victoires dont ≥ ${c.recentWinsMin} sur les
+      ${c.recentWindow} dernières, et écart de classement ≥ ${c.pointsGapMin} points, les deux désignant
+      <b>la même équipe</b>. La confrontation n’a pas besoin de figurer au calendrier : elle est étudiée à la demande.</p>
+    <p class="tiny muted">Données employées : classement actuel du championnat et confrontations réellement jouées
+      (3 saisons pour les championnats européens, saison en cours pour les autres). Rien n’est inventé : sans
+      confrontation connue, la condition face-à-face est jugée <b>non évaluable</b>.</p>
+  </div>`;
+
+  if (!leagues.length) {
+    return `${intro}<div class="card empty"><div class="big">◌</div>
+      <p><b>Classes indisponibles dans cet instantané.</b></p>
+      <p class="tiny">L’étude manuelle s’appuie sur les classements et l’historique publiés. En mode démonstration,
+      ou avec un instantané antérieur, ces données ne sont pas présentes. Utilise le calculateur de chiffres
+      (onglet Scanner) en attendant la prochaine collecte.</p>
+    </div>`;
+  }
+
+  const form = `<div class="card">
+    <div class="grid2">
+      ${duelSelect('duelHome', 'Reçoit (domicile)', state.duel.home, leagues)}
+      ${duelSelect('duelAway', 'Se déplace (extérieur)', state.duel.away, leagues)}
+    </div>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn" type="button" data-act="duel-run"${state.duel.home && state.duel.away ? '' : ' disabled'}>Étudier cette confrontation</button>
+      <button class="btn small ghost" type="button" data-act="duel-reset">Effacer</button>
+    </div>
+  </div>`;
+
+  let result = '';
+  const home = duelResolve(state.duel.home, leagues);
+  const away = duelResolve(state.duel.away, leagues);
+  if (state.duel.done) {
+    if (!home || !away) {
+      result = `<div class="card empty"><p><b>Choisis deux équipes.</b></p></div>`;
+    } else if (home.league.id !== away.league.id) {
+      result = `<div class="callout"><b>Championnats différents.</b>
+        ${esc(home.team.name)} (${esc(home.league.name)}) et ${esc(away.team.name)} (${esc(away.league.name)})
+        n’évoluent pas dans la même division : l’écart de points n’aurait aucun sens. Choisis deux équipes du même championnat.</div>`;
+    } else {
+      result = duelResultHtml(home, away);
+    }
+  }
+  return `${intro}${form}${result}`;
+}
+
 function viewCoverage() {
   const leagues = (state.data?.leagues || []).slice();
   const groups = new Map();
@@ -703,6 +831,7 @@ function render() {
   const renderers = {
     signals: viewSignals,
     scanner: viewScanner,
+    duel: viewDuel,
     coverage: viewCoverage,
     method: viewMethod,
     journal: viewJournal
@@ -858,6 +987,15 @@ document.addEventListener('click', event => {
     case 'journal':
       addToJournal(target.dataset.id);
       break;
+    case 'duel-run':
+      state.duel = { ...state.duel, done: true };
+      state.tab = 'duel';
+      render();
+      break;
+    case 'duel-reset':
+      state.duel = { home: '', away: '', done: false };
+      render();
+      break;
     case 'result':
       state.journal = state.journal.map(entry => entry.id === target.dataset.id
         ? { ...entry, result: target.dataset.result } : entry);
@@ -925,6 +1063,8 @@ document.addEventListener('input', event => {
 document.addEventListener('change', event => {
   const target = event.target;
   if (target.id === 'fleague') { state.filters.league = target.value; render(); }
+  if (target.id === 'duelHome') { state.duel = { ...state.duel, home: target.value, done: false }; render(); }
+  if (target.id === 'duelAway') { state.duel = { ...state.duel, away: target.value, done: false }; render(); }
   if (target.id === 'fstatus') { state.filters.status = target.value; render(); }
   if (target.id === 'importJson' && target.files?.[0]) importSnapshot(target.files[0]);
   if (target.dataset && target.dataset.crit) {
