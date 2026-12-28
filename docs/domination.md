@@ -295,7 +295,7 @@ Notes de lecture :
 | Fichier | Contenu |
 |---|---|
 | [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 33 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), étude manuelle d’une paire, tri, Poisson, CSV, calculateur manuel |
-| [`tests/domination-capture.test.mjs`](../tests/domination-capture.test.mjs) | 11 tests : similarité des noms, dates françaises/numériques/ISO, scores (tiret, demi-cadratin, deux-points), mise en page verticale, en-têtes de compétition écartés, comptage dans les deux sens, capture FotMob 9-2-0 → `1X`, classement repris de l’instantané |
+| [`tests/domination-capture.test.mjs`](../tests/domination-capture.test.mjs) | 12 tests : similarité des noms, dates françaises/numériques/ISO, scores (tiret, demi-cadratin, deux-points), mise en page verticale, en-têtes de compétition écartés, comptage dans les deux sens, capture FotMob 9-2-0 → `1X`, classement repris de l’instantané, moteur OCR réellement branché (export par défaut + binaire présent) |
 | [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 40 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh

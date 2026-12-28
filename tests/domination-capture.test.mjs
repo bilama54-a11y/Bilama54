@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import {
   similarity, matchTeam, parseDateFrom, parseScoreFrom, parseCaptureText,
@@ -157,6 +158,21 @@ test('sans classement, la capture reste non évaluable', () => {
   const { match } = buildCaptureMatch({ homeName: 'AFC Fylde', awayName: 'Gateshead FC', rows });
   const verdict = evaluateMatch(match);
   assert.equal(verdict.status, 'insufficient');
+});
+
+test('le moteur OCR embarqué est bien branché (bundle ESM, binaire présent)', async () => {
+  globalThis.self = globalThis;
+  const module = await import('../domination/vendor/tesseract/tesseract.esm.min.js');
+  const engine = typeof module.createWorker === 'function' ? module : module.default;
+  assert.equal(typeof engine.createWorker, 'function', 'createWorker exposé');
+
+  const ocr = await import('../domination/ocr.mjs');
+  const core = ocr.coreFilePath();
+  assert.match(core, /tesseract-core-(simd-)?lstm\.wasm\.js$/);
+  assert.ok(existsSync(fileURLToPath(core)), `binaire absent : ${core}`);
+  assert.ok(existsSync(new URL('../domination/vendor/tesseract/worker.min.js', import.meta.url)));
+  assert.ok(existsSync(new URL('../domination/vendor/tesseract/lang/fra.traineddata.gz', import.meta.url)));
+  assert.equal(typeof ocr.simdSupported(), 'boolean');
 });
 
 test('les points sont repris de l’instantané quand les deux clubs y figurent', () => {
