@@ -260,3 +260,22 @@ label.field input, label.field select { margin-top: 4px; }
   padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow); z-index: 50; max-width: 92vw;
 }
 .hidden { display: none !important; }
+
+/* ---------- fenêtre de plusieurs jours ---------- */
+.window { margin: 8px 0 2px; }
+.window-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--muted); flex-wrap: wrap;
+}
+.windowbar { display: flex; gap: 6px; overflow-x: auto; padding: 7px 0 2px; scrollbar-width: none; }
+.windowbar::-webkit-scrollbar { display: none; }
+.wday {
+  flex: 0 0 auto; min-width: 68px; padding: 7px 9px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.wday b { font-size: 17px; line-height: 1; color: #cfd9ea; }
+.wday small { font-size: 9.5px; text-transform: uppercase; letter-spacing: .3px; }
+.wday.has { border-color: rgba(52, 211, 153, .45); }
+.wday.has b { color: var(--ok); }
+.wday.is-active { border-color: var(--accent); background: rgba(245, 185, 66, .12); color: var(--txt); }

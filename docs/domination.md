@@ -93,13 +93,22 @@ elle ne peut pas proposer plus de matchs qu’il n’en existe.
 
 ### football-data.co.uk — gratuit, sans clé
 
-Deux fichiers complémentaires :
-
-* `https://www.football-data.co.uk/fixtures.csv` — **calendrier des affiches à venir** de toutes les
-  divisions couvertes (source principale des matchs du jour) ;
 * un CSV par championnat et par saison — **résultats** : le classement (3 / 1 / 0) et les confrontations
   directes (3 saisons) sont reconstruits à partir de ces résultats. Les lignes sans score de ces CSV
-  servent de secours si le calendrier est indisponible.
+  servent aussi d'affiches de secours.
+
+### open-matchday — calendrier, gratuit (dépôt GitHub)
+
+`https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/<LIGUE>/fixtures_2627.csv`
+fournit le **calendrier complet** des 27 championnats collectés (Angleterre D1→D5, Écosse D1→D4,
+Allemagne, Italie, Espagne, France D1/D2, Pays-Bas, Belgique, Portugal, Turquie, Grèce, Argentine,
+Brésil, Mexique, Japon, Chine). C'est la source principale des affiches du jour : le `fixtures.csv` de
+football-data.co.uk ne couvre qu'un horizon très court et parfois deux divisions seulement.
+
+Les noms d'équipes diffèrent entre les deux sources : ils sont rapprochés du classement collecté
+(normalisation, alias connus comme « Man City »/« Manchester City », puis similarité ≥ 0,88 avec un
+candidat **unique**). Une affiche dont une équipe n'est pas reconnue est **ignorée** — jamais devinée.
+La provenance de chaque affiche est visible (`football-data.co.uk+open-matchday`).
 
 | Zone | Championnats |
 |---|---|

@@ -28,6 +28,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import sys
@@ -88,6 +89,28 @@ FD_MAIN_LEAGUES: list[dict[str, str]] = [
 ]
 
 FD_FIXTURES_URL = "https://www.football-data.co.uk/fixtures.csv"
+OMD_BASE = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data"
+
+# Calendriers open-matchday (dépôt GitHub, gratuit) — un dossier par compétition.
+# Les noms d'équipes y diffèrent parfois de football-data : ils sont rapprochés
+# du classement collecté, et toute affiche non reconnue est ignorée.
+OMD_SLUGS: dict[str, str] = {
+    "eng.1": "ENG_1_premier-league", "eng.2": "ENG_2_championship",
+    "eng.3": "ENG_3_league-one", "eng.4": "ENG_4_league-two",
+    "eng.5": "ENG_5_national-league",
+    "sco.1": "SCO_1_premiership", "sco.2": "SCO_2_championship",
+    "sco.3": "SCO_3_league-one", "sco.4": "SCO_4_league-two",
+    "ger.1": "GER_1_bundesliga", "ger.2": "GER_2_2-bundesliga",
+    "ita.1": "ITA_1_serie-a", "ita.2": "ITA_2_serie-b",
+    "esp.1": "ESP_1_la-liga", "esp.2": "ESP_2_segunda-division",
+    "fra.1": "FRA_1_ligue-1", "fra.2": "FRA_2_ligue-2",
+    "ned.1": "NED_1_eredivisie", "bel.1": "BEL_1_pro-league",
+    "por.1": "POR_1_primeira-liga", "tur.1": "TUR_1_super-lig",
+    "gre.1": "GRE_1_super-league",
+    "arg.1": "ARG_1_liga-profesional", "bra.1": "BRA_1_serie-a",
+    "mex.1": "MEX_1_liga-mx", "jpn.1": "JPN_1_j1-league",
+    "chn.1": "CHN_1_super-league",
+}
 
 FD_NEW_LEAGUES: list[dict[str, str]] = [
     # Amérique latine et Asie — un fichier par pays, toutes saisons
@@ -396,6 +419,126 @@ def build_fixture_index(
     return index
 
 
+def parse_any_date(text: str) -> date | None:
+    """jj/mm/aaaa, jj/mm/aa ou AAAA-MM-JJ (open-matchday mélange les formats)."""
+    raw = (text or "").strip()
+    if not raw:
+        return None
+    iso = parse_fd_date(raw)
+    if iso:
+        return iso
+    try:
+        return datetime.strptime(raw[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def build_omd_index(
+    fetch: Callable[..., bytes | None],
+    now: datetime,
+    days: int,
+    season: str,
+    only: set[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Calendrier à venir d'open-matchday, par identifiant de championnat.
+
+    Renvoie des affiches avec les noms **bruts** de la source : ils seront
+    rapprochés du classement de football-data avant publication.
+    """
+    start = now.date()
+    end = start + timedelta(days=max(0, days - 1))
+    index: dict[str, list[dict[str, Any]]] = {}
+    for league_id, slug in OMD_SLUGS.items():
+        if only and league_id not in only:
+            continue
+        text = decode(http_get(fetch, f"{OMD_BASE}/{slug}/fixtures_{season}.csv"))
+        if not text:
+            continue
+        rows = []
+        for row in _csv_rows(text):
+            home = _row_get(row, "home", "Home", "HomeTeam")
+            away = _row_get(row, "away", "Away", "AwayTeam")
+            day = parse_any_date(_row_get(row, "date", "Date"))
+            if not home or not away or day is None or not start <= day <= end:
+                continue
+            time_text = _row_get(row, "time", "Time")
+            if len(time_text) >= 5:
+                kickoff, time_known = to_utc_iso(day, time_text, "UTC")
+            else:
+                kickoff, time_known = to_utc_iso(day, None, "UTC")
+            if not kickoff:
+                continue
+            rows.append({"home": home, "away": away, "date": day.isoformat(),
+                         "kickoff": kickoff, "timeKnown": time_known})
+        if rows:
+            index[league_id] = rows
+    return index
+
+
+def _alias(name: str) -> str:
+    """Normalisations courantes entre open-matchday et football-data."""
+    text = norm_team(name)
+    replacements = (
+        ("manchester", "man"), ("nottingham", "nottm"), ("wolverhampton", "wolves"),
+        ("tottenhamhotspur", "tottenham"), ("brightonandhovealbion", "brighton"),
+        ("westbromwichalbion", "westbrom"), ("queensparkrangers", "qpr"),
+        ("sheffieldwednesday", "sheffwed"), ("sheffieldunited", "sheffutd"),
+        ("newcastleunited", "newcastle"), ("leicestercity", "leicester"),
+        ("leedsunited", "leeds"), ("norwichcity", "norwich"),
+        ("psg", "parissaintgermain"), ("parisstgermain", "parissaintgermain"),
+        ("bayernmunich", "bayernmunchen"), ("intermilan", "inter"),
+        ("internazionale", "inter"), ("acmilan", "milan"),
+    )
+    for source, target in replacements:
+        if source in text:
+            text = text.replace(source, target)
+    return text
+
+
+def reconcile_team(name: str, table: list[dict[str, Any]]) -> str | None:
+    """Retrouve le nom d'équipe de football-data correspondant à un nom open-matchday."""
+    if not name:
+        return None
+    key = _alias(name)
+    exact = {row["id"]: row for row in table}
+    straightforward = {row["id"]: row for row in table}
+    if key in straightforward:
+        return straightforward[key]["name"]
+    aliased = {_alias(row["name"]): row for row in table}
+    if key in aliased:
+        return aliased[key]["name"]
+    # rapprochement prudent : un seul candidat crédible, jamais d'invention
+    close = difflib.get_close_matches(key, list(aliased), n=2, cutoff=0.88)
+    if len(close) == 1:
+        return aliased[close[0]]["name"]
+    if len(close) == 2 and difflib.SequenceMatcher(None, key, close[0]).ratio() > 0.94:
+        return aliased[close[0]]["name"]
+    _ = exact
+    return None
+
+
+def merge_fixtures(
+    declared: list[dict[str, Any]],
+    extra: list[dict[str, Any]],
+    table: list[dict[str, Any]],
+    label: str,
+) -> list[dict[str, Any]]:
+    """Ajoute des affiches d'une autre source après rapprochement des noms."""
+    merged = list(declared)
+    seen = {(norm_team(item["home"]), norm_team(item["away"]), item["date"]) for item in merged}
+    for item in extra:
+        home = reconcile_team(item["home"], table)
+        away = reconcile_team(item["away"], table)
+        if not home or not away:
+            continue
+        key = (norm_team(home), norm_team(away), item["date"])
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append({**item, "home": home, "away": away, "source": label})
+    return merged
+
+
 def split_results_fixtures(
     parsed: Iterable[dict[str, Any]],
     now: datetime,
@@ -463,6 +606,7 @@ def collect_fd_main(
     days: int,
     seasons: int = 3,
     fixtures_by_division: dict[str, list[dict[str, Any]]] | None = None,
+    omd_fixtures: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     codes = fd_season_codes(season_start_year(now), seasons)
     all_results: list[dict[str, Any]] = []
@@ -498,16 +642,17 @@ def collect_fd_main(
             continue
         declared.append(fixture)
         seen.add(key)
-    fixtures = declared
+    fixtures = merge_fixtures(declared, omd_fixtures or [], table, "open-matchday")
 
     matches = []
     for fixture in fixtures:
         kickoff = fixture.get("kickoff")
         if not kickoff:
             continue
+        provider = "football-data.co.uk+open-matchday" if fixture.get("source") == "open-matchday" else "football-data.co.uk"
         matches.append(make_match(
             league, fixture["home"], fixture["away"], kickoff, table, history,
-            "football-data.co.uk", fixture.get("timeKnown", False)
+            provider, fixture.get("timeKnown", False)
         ))
     status = "ok" if matches else "no-fixtures"
     return {
@@ -521,6 +666,7 @@ def collect_fd_new(
     league: dict[str, str],
     now: datetime,
     days: int,
+    omd_fixtures: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     url = f"https://www.football-data.co.uk/new/{league['code']}.csv"
     text = decode(http_get(fetch, url))
@@ -544,13 +690,15 @@ def collect_fd_new(
 
     table = build_table(results)
     _, fixtures = split_results_fixtures(season_rows, now, days)
+    fixtures = merge_fixtures(fixtures, omd_fixtures or [], table, "open-matchday")
     matches = []
     for fixture in fixtures:
         if not fixture.get("kickoff"):
             continue
+        provider = "football-data.co.uk+open-matchday" if fixture.get("source") == "open-matchday" else "football-data.co.uk"
         matches.append(make_match(
             league, fixture["home"], fixture["away"], fixture["kickoff"], table, results,
-            "football-data.co.uk", fixture.get("timeKnown", False)
+            provider, fixture.get("timeKnown", False)
         ))
     return {
         "status": "ok" if matches else "no-fixtures", "matches": matches,
@@ -808,6 +956,17 @@ def collect(
     leagues: list[dict[str, Any]] = []
     matches: list[dict[str, Any]] = []
 
+    season_code = f"{season_start_year(now) % 100:02d}{(season_start_year(now) + 1) % 100:02d}"
+    omd_index = build_omd_index(fetch, now, days, season_code, only)
+    omd_total = sum(len(rows) for rows in omd_index.values())
+    if omd_total:
+        print(f"  calendrier open-matchday : {len(omd_index)} championnat(s) · {omd_total} affiche(s)")
+    else:
+        warnings.append(
+            "Calendrier open-matchday indisponible : seules les affiches du calendrier "
+            "football-data.co.uk sont proposées."
+        )
+
     fixtures_by_division = build_fixture_index(fetch, now, days)
     calendar_total = sum(len(rows) for rows in fixtures_by_division.values())
     if fixtures_by_division:
@@ -823,7 +982,9 @@ def collect(
     for league in FD_MAIN_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_fd_main(fetch, league, now, days, fixtures_by_division=fixtures_by_division)
+        result = collect_fd_main(fetch, league, now, days,
+                                 fixtures_by_division=fixtures_by_division,
+                                 omd_fixtures=omd_index.get(league["id"]))
         leagues.append(coverage_entry(league, "football-data.co.uk", result))
         matches.extend(result["matches"])
         pause(0.05)
@@ -831,7 +992,7 @@ def collect(
     for league in FD_NEW_LEAGUES:
         if only and league["id"] not in only:
             continue
-        result = collect_fd_new(fetch, league, now, days)
+        result = collect_fd_new(fetch, league, now, days, omd_fixtures=omd_index.get(league["id"]))
         leagues.append(coverage_entry(league, "football-data.co.uk", result))
         matches.extend(result["matches"])
         pause(0.05)
@@ -892,6 +1053,16 @@ def collect(
     snapshot = {
         "schemaVersion": SCHEMA_VERSION,
         "mode": "live",
+        "diagnostics": {
+            "calendar": {
+                "total": calendar_total,
+                "divisions": {div: len(rows) for div, rows in sorted(fixtures_by_division.items())},
+            },
+            "openMatchday": {
+                "total": omd_total,
+                "leagues": {league_id: len(rows) for league_id, rows in sorted(omd_index.items())},
+            },
+        },
         "status": status,
         "updatedAt": now.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "window": {"days": days, "from": now.date().isoformat(), "to": (now.date() + timedelta(days=days - 1)).isoformat()},

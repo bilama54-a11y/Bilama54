@@ -196,6 +196,56 @@ class CollectorUnitTests(unittest.TestCase):
         self.assertEqual([f["date"] for f in fixtures], ["2026-12-29"])
 
 
+class OpenMatchdayTests(unittest.TestCase):
+    def table(self, *names):
+        return collector.build_table([
+            {"home": names[0], "away": names[1], "homeGoals": 1, "awayGoals": 0}
+        ]) + [{"name": n, "id": collector.norm_team(n), "played": 1, "won": 0, "drawn": 0,
+               "lost": 1, "gf": 0, "ga": 1, "points": 0, "gd": -1, "rank": i + 2}
+              for i, n in enumerate(names[2:])]
+
+    def test_rapprochement_des_noms(self):
+        table = self.table("Manchester City", "Arsenal", "Nottingham Forest", "Wolves", "QPR")
+        self.assertEqual(collector.reconcile_team("Manchester City", table), "Manchester City")
+        self.assertEqual(collector.reconcile_team("Man City", table), "Manchester City")
+        self.assertEqual(collector.reconcile_team("Nott'm Forest", table), "Nottingham Forest")
+        self.assertEqual(collector.reconcile_team("Wolverhampton", table), "Wolves")
+        self.assertEqual(collector.reconcile_team("Queens Park Rangers", table), "QPR")
+        self.assertIsNone(collector.reconcile_team("Équipe inconnue", table))
+
+    def test_index_open_matchday_lit_les_deux_formats_de_date(self):
+        pages = {
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_2_championship/fixtures_2627.csv":
+                b"gw,date,time,home,away\n12,29/12/2026,19:45,Man City,Arsenal\n"
+                b"13,2027-01-02,15:00,Wolves,QPR\n14,15/03/2027,15:00,Arsenal,Wolves\n",
+        }
+        index = collector.build_omd_index(FakeFetch(pages), NOW, days=7, season="2627", only={"eng.2"})
+        self.assertEqual(list(index), ["eng.2"])
+        rows = index["eng.2"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["kickoff"], "2026-12-29T19:45:00Z")
+        self.assertEqual(rows[1]["date"], "2027-01-02")
+        self.assertFalse(index.get("eng.1"))
+
+    def test_fusion_ajoute_les_affiches_reconnues_et_ignore_les_autres(self):
+        table = self.table("Manchester City", "Arsenal")
+        declared = [{"home": "Manchester City", "away": "Arsenal", "date": "2026-12-29",
+                     "kickoff": "2026-12-29T20:00:00Z", "timeKnown": True}]
+        extra = [
+            {"home": "Man City", "away": "Arsenal", "date": "2026-12-29",
+             "kickoff": "2026-12-29T19:45:00Z", "timeKnown": True},       # doublon
+            {"home": "Arsenal", "away": "Manchester City", "date": "2027-01-02",
+             "kickoff": "2027-01-02T15:00:00Z", "timeKnown": True},       # nouveau
+            {"home": "Club Fantôme", "away": "Arsenal", "date": "2027-01-03",
+             "kickoff": "2027-01-03T15:00:00Z", "timeKnown": True},       # inconnu
+        ]
+        merged = collector.merge_fixtures(declared, extra, table, "open-matchday")
+        self.assertEqual(len(merged), 2)
+        self.assertEqual(merged[1]["source"], "open-matchday")
+        self.assertEqual(merged[1]["home"], "Arsenal")
+        self.assertEqual(merged[1]["away"], "Manchester City")
+
+
 class FixtureCalendarTests(unittest.TestCase):
     def test_index_du_calendrier_filtre_la_fenetre(self):
         text = (
