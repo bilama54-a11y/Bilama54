@@ -2,7 +2,7 @@
   "name": "matchlab-browser-checks",
   "private": true,
   "scripts": {
-    "test": "node check.cjs"
+    "test": "node check.cjs && node domination.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.2",

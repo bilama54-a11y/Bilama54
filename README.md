@@ -10,13 +10,15 @@ classement**. Si les deux conditions désignent la **même équipe**, le signal 
 (**1X** si elle reçoit, **X2** si elle se déplace) ; si elles désignent deux équipes différentes, c'est
 un **conflit** et aucun pari n'est proposé. Tous les seuils sont visibles et modifiables.
 
-**Ma confrontation** : tu choisis deux équipes de ton choix (38 championnats), l'app applique les mêmes
+**Ma confrontation** : tu choisis d'abord le **championnat**, puis deux équipes de cette division (38 championnats), l'app applique les mêmes
 deux conditions sur les données réelles — classement actuel et confrontations déjà jouées — et rend un
 verdict (éligible / conflit / non éligible). La confrontation n'a pas besoin d'être au calendrier.
 
 **Capture** : tu déposes une capture d'écran (FotMob, FlashScore…) ; l'OCR embarqué la lit **sur ton
-appareil** (aucune image envoyée, aucune clé), l'app affiche un tableau corrigeable des confrontations,
-préremplit le classement depuis l'instantané publié, puis applique les mêmes deux conditions.
+appareil** (aucune image envoyée, aucune clé), après préparation de l'image et deux lectures
+complémentaires. L'app affiche un tableau **toujours corrigeable** (et « Saisir à la main » si la
+lecture échoue), montre le texte réellement lu, préremplit le classement depuis l'instantané publié,
+puis applique les mêmes deux conditions.
 
 Aucun quota : l'app affiche **tous les matchs éligibles** du jour (ceux qui valident les deux conditions) et
 rien d'autre ; s'il n'y en a aucun, elle l'écrit. Les autres matchs n'apparaissent que dans le bloc

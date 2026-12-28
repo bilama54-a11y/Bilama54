@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 import {
   similarity, matchTeam, parseDateFrom, parseScoreFrom, parseCaptureText,
-  captureOutcomes, buildCaptureMatch, findCaptureContext, normalizeName
+  captureOutcomes, buildCaptureMatch, findCaptureContext, normalizeName,
+  cleanName, isHeaderLine, guessCaptureTeams
 } from '../domination/capture.mjs';
 import { evaluateMatch } from '../domination/engine.mjs';
 
@@ -183,4 +184,78 @@ test('les points sont repris de l’instantané quand les deux clubs y figurent'
   assert.equal(context.standings.home.points, 39);
   assert.equal(context.standings.away.points, 11);
   assert.equal(findCaptureContext(snapshot.leagues, 'Ville A', 'Ville B'), null);
+});
+
+
+/* Texte réellement produit par l'OCR (Chromium, modèle français, PSM 6) sur la
+   capture FotMob de l'utilisateur : thème sombre, logos, notes de match. */
+const OCR_FOTMOB = `Matchs précédents
+sam. 1 mars 2025                             NATIONAL LEAGUE
+Gateshead FC ve)  Te  [= AFC Fylde
+sam. 9 nov. 2024                                NATIONAL LEAGUE
+AFC Fylde  [=   3-0   Ve)  Gateshead FC
+FM
+jeu. 11 avr. 2024                            NATIONAL LEAGUE
+AFC Fylde  [=   2-0   ge)  Gateshead FC
+FM
+sam. 28 oct. 2023                                NATIONAL LEAGUE
+Gateshead FC  ve)   0-4   [=  AFC Fylde
+FM
+sam. 5 févr. 2022                         NATIONAL LEAGUE NORTH
+Gateshead FC  Ve)   0-3   [=  AFC Fylde
+FM
+sam. 30 oct. 2021                         NATIONAL LEAGUE NORTH
+=                 O                 q`;
+
+test('nettoyage des noms : logos, artefacts et vraies particules', () => {
+  assert.equal(cleanName('AFC Fylde  [= '), 'AFC Fylde');
+  assert.equal(cleanName('Ve)  Gateshead FC'), 'Gateshead FC');
+  assert.equal(cleanName('Gateshead FC ve)  Te  [= AFC Fylde'), 'Gateshead FC AFC Fylde');
+  assert.equal(cleanName('St Albans City FC'), 'St Albans City FC');
+  assert.equal(cleanName('Dagenham & Redbridge'), 'Dagenham Redbridge');
+  assert.equal(cleanName('@) Gateshead FC (5)'), 'Gateshead FC');
+  assert.equal(cleanName('[=   Ve)  '), '');
+});
+
+test('les en-têtes ne deviennent jamais des équipes', () => {
+  assert.equal(isHeaderLine('Matchs précédents (11)'), true);
+  assert.equal(isHeaderLine('Équipe vs équipe'), true);
+  assert.equal(isHeaderLine('Victoires 9'), true);
+  assert.equal(isHeaderLine('11 matchs'), true);
+  assert.equal(isHeaderLine('AFC Fylde'), false);
+  assert.equal(isHeaderLine('Gateshead FC'), false);
+});
+
+test('les dates et les bilans ne sont pas pris pour des scores', () => {
+  assert.equal(parseScoreFrom('2021-10-30'), null);
+  assert.equal(parseScoreFrom('9 - 2 - 0'), null);
+  assert.equal(parseScoreFrom('14 - 40'), null);
+  assert.equal(parseScoreFrom('AFC Fylde 3-0 Gateshead FC').homeGoals, 3);
+});
+
+test('la capture FotMob sombre de l’utilisateur donne quatre lignes propres', () => {
+  const { rows } = parseCaptureText(OCR_FOTMOB);
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows.map(row => row.date), ['2024-11-09', '2024-04-11', '2023-10-28', '2022-02-05']);
+  assert.deepEqual(rows.map(row => `${row.homeName} ${row.homeGoals}-${row.awayGoals} ${row.awayName}`), [
+    'AFC Fylde 3-0 Gateshead FC',
+    'AFC Fylde 2-0 Gateshead FC',
+    'Gateshead FC 0-4 AFC Fylde',
+    'Gateshead FC 0-3 AFC Fylde'
+  ]);
+  const guessed = guessCaptureTeams(rows);
+  assert.deepEqual(guessed, { home: 'AFC Fylde', away: 'Gateshead FC' });
+  const { summary } = captureOutcomes(rows, guessed.home, guessed.away);
+  assert.equal(summary.winsHome, 4);
+  assert.equal(summary.winsAway, 0);
+  assert.deepEqual(summary.recent, ['H', 'H', 'H', 'H']);
+});
+
+test('les deux équipes sont déduites de la fréquence, pas de la première ligne', () => {
+  const rows = [
+    { date: null, homeName: 'Matchs précédents', awayName: 'AFC Fylde', homeGoals: 1, awayGoals: 0 },
+    { date: '2024-01-01', homeName: 'Gateshead FC', awayName: 'AFC Fylde', homeGoals: 0, awayGoals: 2 },
+    { date: '2023-01-01', homeName: 'AFC Fylde', awayName: 'Gateshead FC', homeGoals: 1, awayGoals: 1 }
+  ];
+  assert.deepEqual(guessCaptureTeams(rows), { home: 'AFC Fylde', away: 'Gateshead FC' });
 });

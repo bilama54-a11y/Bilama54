@@ -97,6 +97,16 @@ les affiche dans un tableau **modifiable**, puis applique les mêmes conditions 
   embarqué dans `domination/vendor/tesseract/` (Apache-2.0) : aucune image n’est envoyée, aucun
   serveur, aucune clé. Le moteur (≈ 4,7 Mo la première fois, modèle français inclus) n’est téléchargé
   qu’à la première capture, puis conservé par le service worker.
+* **L’image est préparée avant lecture** (`prepareImage`) : agrandissement à 1 600 px, niveaux de gris,
+  inversion des thèmes sombres (captures FotMob), contraste. Sans cela, une liste dense avec logos
+  donne un texte inexploitable.
+* **Deux lectures, la meilleure gagne.** Mode bloc (PSM 6) d’abord, qui lit bien les noms ; si moins de
+  trois lignes se rattachent aux deux équipes, second passage en texte épars (PSM 11), qui rattrape les
+  lignes encombrées de logos. La lecture retenue est celle qui rattache le plus de confrontations.
+* **Le bruit est écarté** : en-têtes (« Matchs précédents (11) », « Équipe vs équipe », « Victoires 9 »),
+  intitulés de compétition, artefacts de logos (« [= », « Ve) », « @) »), dates prises pour des scores
+  (`2021-10-30`), bilans à trois nombres (`9 - 2 - 0`) et scores invraisemblables (`14-40`).
+* **Les deux équipes sont déduites de la fréquence**, pas de la première ligne — souvent un en-tête.
 * **Rien n’est deviné sans contrôle.** La lecture produit un tableau *date · recevant · score ·
   visiteur* que l’on corrige (noms, scores, lignes manquantes) avant de cliquer sur
   « Calculer le verdict ». Les en-têtes de compétition (« NATIONAL LEAGUE NORTH »), les dates
@@ -106,6 +116,9 @@ les affiche dans un tableau **modifiable**, puis applique les mêmes conditions 
   condition classement reste **non évaluable** et l’application le dit.
 * **Traçabilité.** La carte de verdict rappelle que les données viennent d’une capture corrigée à la
   main, donc hors collecte automatique : ni vérifiées, ni archivées.
+* **Jamais bloquant.** Le tableau de correction est **toujours** affiché, même sans capture ; « Saisir
+  à la main » ajoute une ligne vide ; un bloc « Texte lu sur l’image » repliable montre ce que l’OCR a
+  réellement lu, pour comprendre un échec. Dépôt par sélection de fichier, glisser-déposer ou collage (Ctrl+V).
 * Module pur testé hors navigateur : `domination/capture.mjs` (`parseCaptureText`,
   `captureOutcomes`, `buildCaptureMatch`, `findCaptureContext`).
 
@@ -115,7 +128,9 @@ les affiche dans un tableau **modifiable**, puis applique les mêmes conditions 
   signal :
   classement des deux équipes, bilan H2H avec l’écart et les victoires récentes, pari 1X/X2, indice,
   cote juste, détail des confrontations, ajout au journal.
-* **Ma confrontation** — étude d’une affiche choisie à la main (voir section 3).
+* **Ma confrontation** — étude d’une affiche choisie à la main, en deux temps : on choisit d’abord le
+  **championnat**, et les deux listes d’équipes se limitent à cette division (24 clubs au lieu de
+  plusieurs centaines).
 * **Capture** — lire une capture d’écran (FotMob, FlashScore…) et en tirer un verdict (voir section 3 bis).
 * **Scanner** — toutes les affiches de la journée avec leur verdict (conforme / conflit / partiel /
   données insuffisantes), recherche, filtres par championnat et par verdict, et **calculateur manuel**
@@ -295,10 +310,12 @@ Notes de lecture :
 | Fichier | Contenu |
 |---|---|
 | [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 33 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), étude manuelle d’une paire, tri, Poisson, CSV, calculateur manuel |
-| [`tests/domination-capture.test.mjs`](../tests/domination-capture.test.mjs) | 12 tests : similarité des noms, dates françaises/numériques/ISO, scores (tiret, demi-cadratin, deux-points), mise en page verticale, en-têtes de compétition écartés, comptage dans les deux sens, capture FotMob 9-2-0 → `1X`, classement repris de l’instantané, moteur OCR réellement branché (export par défaut + binaire présent) |
-| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 40 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
+| [`tests/domination-capture.test.mjs`](../tests/domination-capture.test.mjs) | 17 tests : similarité des noms, dates françaises/numériques/ISO, scores (tiret, demi-cadratin, deux-points), mise en page verticale, en-têtes de compétition écartés, comptage dans les deux sens, capture FotMob 9-2-0 → `1X`, classement repris de l’instantané, moteur OCR réellement branché (export par défaut + binaire présent), nettoyage des noms et artefacts de logo, en-têtes écartés, dates et bilans non pris pour des scores, texte OCR réel d’une capture FotMob sombre → 4 lignes propres et `1X`, déduction des équipes par fréquence |
+| [`tests/browser/domination.cjs`](../tests/browser/domination.cjs) | Navigateur réel (Chromium portable) : filtre par championnat dans « Ma confrontation », OCR sur une capture sombre fabriquée pour le test, correction, saisie manuelle, verdict — sans erreur JS |
+| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 41 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh
 node --test tests/domination-engine.test.mjs tests/domination-capture.test.mjs
 python3 -m unittest tests.test_domination_collector
+DOMINATION_PORTABLE_CHROMIUM=1 npm test --prefix tests/browser   # navigateur réel
 ```
