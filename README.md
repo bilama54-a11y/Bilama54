@@ -22,7 +22,9 @@ rien d'autre ; s'il n'y en a aucun, elle l'écrit. Les autres matchs n'apparaiss
 Couverture : divisions inférieures d'Europe (Angleterre D1→D5, Écosse D1→D4, 2. Bundesliga, Serie B,
 LaLiga 2, Ligue 2…), D1 d'Autriche, Danemark, Finlande, Irlande, Norvège, Pologne, Roumanie, Russie, Suède,
 Suisse, États-Unis, Argentine, Brésil, Mexique, Japon, Chine via **football-data.co.uk** (résultats, gratuit,
-sans clé — **38 championnats**), calendrier de 37 d'entre eux via **open-matchday** (GitHub, gratuit) ; Afrique (Égypte, Maroc, Tunisie, Afrique du Sud, Algérie, Nigéria, Côte d'Ivoire) et Asie
+sans clé — **38 championnats**), calendrier de 37 d'entre eux via **open-matchday** (GitHub, gratuit) ;
+divisions anglaises basses D6/D7 (National League North/South, Isthmian, Northern Premier, Southern
+Premier Central/South) servies entièrement par **open-matchday** (résultats + calendrier, saison en cours) ; Afrique (Égypte, Maroc, Tunisie, Afrique du Sud, Algérie, Nigéria, Côte d'Ivoire) et Asie
 (Arabie saoudite, Corée, Qatar, Émirats, Iran, Inde) via **API-Football** (secret optionnel
 `API_FOOTBALL_KEY`). Les ligues non couvertes sont listées avec leur statut, aucun match n'est inventé.
 

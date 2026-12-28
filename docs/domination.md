@@ -114,10 +114,24 @@ squad tant que la clé n’est pas fournie.
   servent aussi d'affiches de secours. Les fichiers pays qui mélangent deux divisions (Mexique, Russie…)
   sont ramenés à leur division principale : sans cela, le classement croiserait deux échelons.
 
+### open-matchday — divisions anglaises basses (D6/D7), gratuit
+
+Six divisions anglaises absentes de football-data.co.uk sont couvertes **entièrement** par
+open-matchday (résultats **et** calendrier) : National League North, National League South,
+Isthmian Premier Division, Northern Premier League, Southern Premier Central, Southern Premier South.
+
+* Le classement est reconstruit à partir des résultats publiés — mais open-matchday ne conserve que
+  **la saison en cours** (couverture démarrée fin octobre 2026) : le `detail` de chaque ligue indique
+  la date du premier résultat, et le classement porte donc sur l'échantillon réellement disponible.
+* Conséquence assumée : le face-à-face de ces divisions compte souvent 0 à 2 rencontres, donc la
+  condition « au moins 4 confrontations » n'est pas encore évaluable. L'application l'écrit
+  (« données insuffisantes ») au lieu de valider une condition qu'elle ne peut pas juger.
+* Les horaires de ces divisions sont ceux d'open-matchday, à ±1 h : ils n'entrent dans aucun critère.
+
 ### open-matchday — calendrier, gratuit (dépôt GitHub)
 
 `https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/<LIGUE>/fixtures_2627.csv`
-fournit le **calendrier complet** de 37 des 38 championnats collectés (Angleterre D1→D5, Écosse D1→D4,
+fournit le **calendrier complet** de 37 des 38 championnats collectés par football-data (Angleterre D1→D5, Écosse D1→D4,
 Allemagne, Italie, Espagne, France D1/D2, Pays-Bas, Belgique, Portugal, Turquie, Grèce, Autriche, Danemark,
 Finlande, Norvège, Pologne, Roumanie, Russie, Suède, Suisse, États-Unis, Argentine, Brésil, Mexique, Japon,
 Chine — l'Irlande n'a pas de dossier dans le dépôt). C'est la source principale des affiches du jour : le `fixtures.csv` de
@@ -258,7 +272,7 @@ Notes de lecture :
 | Fichier | Contenu |
 |---|---|
 | [`tests/domination-engine.test.mjs`](../tests/domination-engine.test.mjs) | 33 tests : seuils, H2H inversé, fenêtre récente, conflits, matchs éligibles (sans quota), étude manuelle d’une paire, tri, Poisson, CSV, calculateur manuel |
-| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 36 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
+| [`tests/test_domination_collector.py`](../tests/test_domination_collector.py) | 38 tests : parsing CSV (formats « main » et « new »), fuseau Europe/London, classement, H2H, classes publiées (`squad`), collecte simulée football-data + API-Football, validation, démonstration |
 
 ```sh
 node --test tests/domination-engine.test.mjs
