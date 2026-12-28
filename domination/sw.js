@@ -1,6 +1,9 @@
-/* Service Worker DominaRadar — données réseau d'abord (repli cache),
-   coquille de l'application en cache-first rafraîchie en arrière-plan. */
-const VERSION = 'dominaradar-v6';
+/* Service Worker DominaRadar — coquille de l'application en « réseau d'abord »
+   (repli cache), ressources lourdes (moteur OCR, icônes) en cache d'abord.
+
+   Objectif : une nouvelle version publiée doit être visible au rechargement
+   suivant, même si le navigateur garde d'anciens fichiers en cache HTTP. */
+const VERSION = 'dominaradar-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -17,52 +20,80 @@ const ASSETS = [
   './apple-touch-icon.png'
 ];
 const DATA_RE = /domination(?:-demo)?\.json$/;
+const FRESH_EXT = /\.(?:mjs|js|css|html|webmanifest)$/;
+
+/* Préchargement volontairement « réseau pur » : `cache: 'reload'` contourne le
+   cache HTTP du navigateur. Sans cela, une nouvelle version pouvait être mise
+   en cache… avec les anciens fichiers. */
+async function precache() {
+  const cache = await caches.open(VERSION);
+  await Promise.all(ASSETS.map(async asset => {
+    try {
+      const response = await fetch(new Request(asset, { cache: 'reload' }));
+      if (response && response.ok) await cache.put(asset, response);
+    } catch {
+      /* hors ligne : on conserve ce qui existe déjà */
+    }
+  }));
+}
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(VERSION)
-      .then(cache => cache.addAll(ASSETS).catch(() => undefined))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== VERSION).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
+
+function wantsFresh(request) {
+  if (request.mode === 'navigate') return true;
+  if (FRESH_EXT.test(new URL(request.url).pathname)) return true;
+  return DATA_RE.test(new URL(request.url).pathname);
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(VERSION);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) cache.put(request, response.clone()).catch(() => undefined);
+    return response;
+  } catch {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (request.mode === 'navigate') {
+      const shell = await caches.match('./index.html');
+      if (shell) return shell;
+    }
+    return Response.error();
+  }
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response && response.ok) {
+    const copy = response.clone();
+    caches.open(VERSION).then(cache => cache.put(request, copy)).catch(() => undefined);
+  }
+  return response;
+}
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
+  event.respondWith(wantsFresh(event.request) ? networkFirst(event.request) : cacheFirst(event.request));
+});
 
-  if (DATA_RE.test(url.pathname)) {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(VERSION).then(cache => cache.put(event.request, copy)).catch(() => undefined);
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      const network = fetch(event.request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(VERSION).then(cache => cache.put(event.request, copy)).catch(() => undefined);
-          }
-          return response;
-        })
-        .catch(() => cached || caches.match('./index.html'));
-      return cached || network;
-    })
-  );
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'force-update') return;
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map(key => caches.delete(key)));
+    await self.skipWaiting();
+  })());
 });
