@@ -809,6 +809,11 @@ def collect(
     matches: list[dict[str, Any]] = []
 
     fixtures_by_division = build_fixture_index(fetch, now, days)
+    calendar_total = sum(len(rows) for rows in fixtures_by_division.values())
+    if fixtures_by_division:
+        print(f"  calendrier football-data : {len(fixtures_by_division)} division(s) · "
+              f"{calendar_total} affiche(s) sur la fenêtre")
+        print("   " + ", ".join(f"{div}:{len(rows)}" for div, rows in sorted(fixtures_by_division.items())))
     if not fixtures_by_division:
         warnings.append(
             "Calendrier football-data.co.uk (fixtures.csv) indisponible : seules les lignes sans score "
@@ -932,7 +937,8 @@ def snapshot_for_demo(snapshot: dict[str, Any]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--days", type=int, default=2, help="nombre de jours collectés à partir d'aujourd'hui (défaut 2)")
+    parser.add_argument("--days", type=int, default=7,
+                        help="nombre de jours collectés à partir d'aujourd'hui (défaut 7)")
     parser.add_argument("--date", help="jour de départ AAAA-MM-JJ (défaut : aujourd'hui UTC)")
     parser.add_argument("--leagues", help="liste d'identifiants séparés par des virgules (filtre)")
     parser.add_argument("--max-api-calls", type=int, default=80)
@@ -960,7 +966,8 @@ def main(argv: list[str] | None = None) -> int:
     for match in snapshot["matches"]:
         key = match["kickoff"][:10]
         counting[key] = counting.get(key, 0) + 1
-    print(f"DominaRadar — {len(snapshot['matches'])} affiche(s) · {len(snapshot['leagues'])} championnat(s)")
+    print(f"DominaRadar — {len(snapshot['matches'])} affiche(s) · {len(snapshot['leagues'])} championnat(s) "
+          f"· fenêtre {snapshot['window']['from']} → {snapshot['window']['to']}")
     for day, count in sorted(counting.items()):
         print(f"  {day} : {count} affiche(s)")
     by_status: dict[str, int] = {}

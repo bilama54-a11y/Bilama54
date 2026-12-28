@@ -5,6 +5,12 @@ on:
   schedule:
     - cron: '50 */6 * * *'
   workflow_dispatch:
+    inputs:
+      days:
+        description: 'Fenêtre de collecte en jours (1 à 14)'
+        required: false
+        default: '7'
+        type: string
   push:
     branches: [main]
     paths:
@@ -49,7 +55,7 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
-          python3 scripts/update_domination_data.py --days 3 --out data/domination.json
+          python3 scripts/update_domination_data.py --days "${{ inputs.days || 7 }}" --out data/domination.json
           python3 - <<'PY'
           import json, pathlib
           data = json.loads(pathlib.Path('data/domination.json').read_text(encoding='utf-8'))
