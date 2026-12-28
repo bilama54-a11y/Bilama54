@@ -31,6 +31,9 @@ const COMPETITION_WORDS = [
   'primeira', 'scottish', 'english', 'wales', 'ireland', 'friendlies'
 ];
 
+/* En-têtes d'interface qui ne sont jamais des noms de club. */
+const HEADER = /^(?:é?quipes?\s*(?:vs\.?|contre|\/|-)\s*é?quipes?|matchs?\s+(?:pr[ée]c[ée]dents?|a\s+venir|[àa]\s+venir)|previous\s+matches?|upcoming\s+matches?|victoires?|nuls?|d[ée]faites?|classement|forme|statistiques|r[ée]sum[ée]|comparaison|head\s*to\s*head)$/i;
+
 /* Fragments d'interface que l'OCR attrape au passage. */
 const NOISE = /^(fm|an|ko|ht|ft|aet|pen|pen\.|vs|v|•|·|\||-|—|plus|moins)$/i;
 
@@ -139,13 +142,20 @@ export function parseDateFrom(line) {
 }
 
 export function parseScoreFrom(line) {
-  const text = String(line ?? '');
-  const match = text.match(/(?:^|[^\d])(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?![\d])/);
+  let text = String(line ?? '');
+  /* Les dates (2021-10-30) et les bilans à trois nombres (9 - 2 - 0) ne sont
+     pas des scores : on les masque avant de chercher. */
+  text = text.replace(/\d{4}-\d{2}-\d{2}/g, match => ' '.repeat(match.length));
+  text = text.replace(/\b\d{1,2}\s*[-–—]\s*\d{1,2}\s*[-–—]\s*\d{1,2}\b/g, match => ' '.repeat(match.length));
+  const match = text.match(/(?:^|[^\d])(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?![\d-–—])/);
   if (!match) return null;
   const start = text.indexOf(match[0]);
+  const homeGoals = Number(match[1]);
+  const awayGoals = Number(match[2]);
+  if (!plausibleScore(homeGoals, awayGoals)) return null;
   return {
-    homeGoals: Number(match[1]),
-    awayGoals: Number(match[2]),
+    homeGoals,
+    awayGoals,
     before: text.slice(0, start).trim(),
     after: text.slice(start + match[0].length).trim()
   };
@@ -153,6 +163,16 @@ export function parseScoreFrom(line) {
 
 function lettersOnly(value) {
   return stripAccents(value).replace(/[^A-Za-z]/g, '');
+}
+
+export function isHeaderLine(line) {
+  const text = String(line ?? '').replace(/\(\s*\d+\s*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text) return true;
+  if (HEADER.test(text)) return true;
+  /* « Matches précédents (11) », « 11 matchs », « Victoires 9 · Nuls 2 » */
+  if (/^(?:\d+\s*)?(?:matchs?|matches?|confrontations?|rencontres?)\b/i.test(text) && !/\d\s*[-–—]\s*\d/.test(text)) return true;
+  if (/\b(?:victoires?|nuls?|d[ée]faites?)\b/i.test(text) && /\d/.test(text) && !text.includes(' fc')) return true;
+  return false;
 }
 
 export function isCompetitionLine(line) {
@@ -176,6 +196,37 @@ function isNoise(line) {
 
 const WEEKDAY = /^(lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun)\.?$/i;
 
+/* Jetons de deux lettres qu'on garde (vrais mots de club). */
+const SHORT_OK = new Set(['st', 'fc', 'cf', 'sc', 'ac', 'as', 'us', 'cd', 'utd', 'de', 'du', 'la', 'le', 'el', 'al', 'bk', 'if']);
+
+/**
+ * Nettoie un nom lu par l'OCR : logos (« [= », « Ve) », « @) »), notes de match,
+ * ponctuation parasite. Garde les accents, les « & » et les tirets des vrais noms.
+ */
+export function cleanName(value) {
+  let text = String(value ?? '')
+    .replace(/[|¦]/g, ' ')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[^0-9A-Za-zÀ-ÿ&'.\- ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const tokens = text.split(' ').filter(token => {
+    const letters = token.replace(/[^A-Za-zÀ-ÿ]/g, '');
+    if (letters.length >= 3) return true;
+    if (letters.length === 0) return false;
+    /* Deux lettres : seulement si c'est un vrai mot de club (FC, St, AC…).
+       Sinon c'est un artefact de logo (« Ve », « ge », « Te »). */
+    return SHORT_OK.has(letters.toLowerCase());
+  });
+  return tokens.join(' ').trim();
+}
+
+function plausibleScore(homeGoals, awayGoals) {
+  return Number.isInteger(homeGoals) && Number.isInteger(awayGoals)
+    && homeGoals >= 0 && awayGoals >= 0 && homeGoals <= 9 && awayGoals <= 9
+    && homeGoals + awayGoals <= 12;
+}
+
 function cleanLine(line) {
   return String(line ?? '')
     .replace(/\u00a0/g, ' ')
@@ -193,16 +244,26 @@ export function parseCaptureText(text) {
   const lines = String(text ?? '').split(/\r?\n/).map(cleanLine).filter(line => !isNoise(line));
   const rows = [];
   const warnings = [];
+  const seen = new Set();
   let pendingDate = null;
   let names = [];          /* noms lus avant le score */
   let afterNames = [];     /* noms lus après le score (mise en page verticale) */
   let score = null;
 
+  const remember = row => {
+    const key = [row.date || '', normalizeName(row.homeName), normalizeName(row.awayName), row.homeGoals, row.awayGoals].join('|');
+    if (seen.has(key)) return;
+    seen.add(key);
+    rows.push(row);
+  };
+
   const flush = () => {
     if (!score) { names = []; afterNames = []; return; }
-    const homeName = (score.before || names.shift() || '').replace(/\s*[-–—:]\s*$/, '').trim();
-    const awayName = (score.after || afterNames.shift() || names.shift() || '').replace(/^\s*[-–—:]\s*/, '').trim();
-    rows.push({
+    let homeName = cleanName(score.before);
+    let awayName = cleanName(score.after);
+    if (!homeName) homeName = cleanName(names.shift() || '');
+    if (!awayName) awayName = cleanName(afterNames.shift() || names.shift() || '');
+    remember({
       date: pendingDate,
       homeName,
       awayName,
@@ -215,21 +276,26 @@ export function parseCaptureText(text) {
   };
 
   for (const line of lines) {
-    if (isCompetitionLine(line)) { continue; }
-
+    /* La date d'abord : une ligne « sam. 1 mars 2025 · NATIONAL LEAGUE » contient
+       un nom de compétition, mais c'est bien une date qu'il faut retenir. */
     const date = parseDateFrom(line);
     if (date.date || date.day) {
       if (score) flush();
       pendingDate = date.date || pendingDate;
       const rest = cleanLine(date.rest)
         .split(/\s+/).filter(word => word && !WEEKDAY.test(word)).join(' ').trim();
-      if (rest) {
+      if (rest && !isCompetitionLine(rest) && !isHeaderLine(rest)) {
         const inRest = parseScoreFrom(rest);
         if (inRest) score = inRest;
-        else if (lettersOnly(rest).length >= 3) names.push(rest);
+        else {
+          const cleaned = cleanName(rest);
+          if (cleaned) names.push(cleaned);
+        }
       }
       continue;
     }
+
+    if (isCompetitionLine(line) || isHeaderLine(line)) { continue; }
 
     const found = parseScoreFrom(line);
     if (found) {
@@ -238,16 +304,18 @@ export function parseCaptureText(text) {
       continue;
     }
 
+    const cleaned = cleanName(line);
+    if (!cleaned) continue;
     if (score) {
-      if (afterNames.length < 2) afterNames.push(line);
+      if (afterNames.length < 2) afterNames.push(cleaned);
     } else if (names.length < 2) {
-      names.push(line);
+      names.push(cleaned);
     }
   }
   if (score) flush();
 
   if (!rows.length) {
-    warnings.push('Aucun score reconnu : ajoute les lignes à la main ou réessaie avec une capture plus nette.');
+    warnings.push('Aucun score reconnu : tu peux ajouter les lignes à la main, ou réessayer avec une capture plus nette.');
   }
   const incomplete = rows.filter(row => !row.homeName || !row.awayName).length;
   if (incomplete) {
@@ -319,6 +387,31 @@ export function captureOutcomes(rows, homeName, awayName) {
     total: enriched.length,
     warnings
   };
+}
+
+/**
+ * Devine les deux équipes étudiées : celles qui reviennent le plus souvent
+ * dans les lignes lues (l'ordre de la première ligne est souvent un en-tête).
+ */
+export function guessCaptureTeams(rows = []) {
+  const counts = new Map();
+  for (const row of rows || []) {
+    for (const name of [row?.homeName, row?.awayName]) {
+      const key = normalizeName(name);
+      if (!key || key.length < 3) continue;
+      const entry = counts.get(key) || { name: String(name).trim(), count: 0 };
+      entry.count += 1;
+      counts.set(key, entry);
+    }
+  }
+  const ranked = [...counts.values()].sort((a, b) => b.count - a.count);
+  if (ranked.length < 2) return null;
+  const first = normalizeName(ranked[0].name);
+  const second = normalizeName(ranked[1].name);
+  const row = (rows || []).find(item => normalizeName(item.homeName) === first && normalizeName(item.awayName) === second)
+    || (rows || []).find(item => normalizeName(item.homeName) === second && normalizeName(item.awayName) === first);
+  if (!row) return null;
+  return { home: row.homeName, away: row.awayName };
 }
 
 /**
