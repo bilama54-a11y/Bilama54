@@ -484,5 +484,73 @@ class DemoSnapshotTests(unittest.TestCase):
             self.assertIn("FALLBACK_META", text)
 
 
+class EuropeanCatalogTests(unittest.TestCase):
+    """Championnats européens ajoutés via les fichiers « new/ » de football-data."""
+
+    NEW_IDS = ["aut.1", "den.1", "fin.1", "irl.1", "nor.1", "pol.1", "rou.1",
+               "rus.1", "swe.1", "swz.1", "usa.1"]
+
+    def test_catalogue_complet_et_sans_doublon(self):
+        for league_id in self.NEW_IDS:
+            self.assertIn(league_id, [l["id"] for l in collector.FD_NEW_LEAGUES], league_id)
+        ids = ([l["id"] for l in collector.FD_MAIN_LEAGUES]
+               + [l["id"] for l in collector.FD_NEW_LEAGUES]
+               + [l["id"] for l in collector.API_LEAGUES])
+        self.assertEqual(len(ids), len(set(ids)), "identifiants de championnat dupliqués")
+        # chaque championnat gratuit dispose d'un calendrier open-matchday, sauf l'Irlande
+        for league in collector.FD_MAIN_LEAGUES + collector.FD_NEW_LEAGUES:
+            if league["id"] == "irl.1":
+                self.assertNotIn("irl.1", collector.OMD_SLUGS)
+                continue
+            self.assertIn(league["id"], collector.OMD_SLUGS, league["id"])
+
+    def test_division_dominante_d_un_fichier_melange(self):
+        rows = [
+            {"League": "Liga MX"} for _ in range(4)
+        ] + [
+            {"League": "Ascenso MX"} for _ in range(2)
+        ]
+        self.assertEqual(collector.dominant_division(rows), "Liga MX")
+        self.assertIsNone(collector.dominant_division([{"League": "Liga MX"}] * 3))
+        self.assertIsNone(collector.dominant_division([{"Date": "01/08/2026"}]))
+
+    def test_collecte_new_ignore_la_seconde_division(self):
+        header = "Country,League,Season,Date,Time,Home,Away,HG,AG,Res\n"
+        rows = []
+        for index in range(6):
+            day = 1 + index * 7
+            rows.append(f"Austria,Bundesliga,2026,{day:02d}/08/2026,18:00,Alpha,Delta,2,0,H")
+            rows.append(f"Austria,Bundesliga,2026,{day:02d}/08/2026,18:00,Epsilon,Gamma,1,0,H")
+            rows.append(f"Austria,2. Liga,2026,{day:02d}/08/2026,18:00,Zeta,Eta,1,0,H")
+        rows.append("Austria,Bundesliga,2026,29/12/2026,18:00,Alpha,Gamma,,")
+        csv = (header + "\n".join(rows) + "\n").encode()
+        fetch = FakeFetch({"https://www.football-data.co.uk/new/AUT.csv": csv})
+        league = next(l for l in collector.FD_NEW_LEAGUES if l["id"] == "aut.1")
+        result = collector.collect_fd_new(fetch, league, NOW, days=7)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["teamCount"], 4)  # Zeta et Eta (2. Liga) écartés
+        self.assertIn("division « Bundesliga »", result["detail"])
+        self.assertEqual([m["home"]["name"] for m in result["matches"]], ["Alpha"])
+
+    def test_rapprochement_des_noms_europeens(self):
+        names = ["Red Bull Salzburg", "FC København", "Rosenborg", "Young Boys",
+                 "Los Angeles Galaxy", "Legia Warszawa", "Ferencváros"]
+        table = collector.build_table([
+            {"home": names[0], "away": names[1], "homeGoals": 1, "awayGoals": 0}
+        ]) + [{"name": n, "id": collector.norm_team(n), "played": 1, "won": 0, "drawn": 0,
+               "lost": 1, "gf": 0, "ga": 1, "points": 0, "gd": -1, "rank": i + 2}
+              for i, n in enumerate(names[2:])]
+        cases = {
+            "Salzburg": "Red Bull Salzburg",
+            "FC Copenhagen": "FC København",
+            "Rosenborg BK": "Rosenborg",
+            "BSC Young Boys": "Young Boys",
+            "LA Galaxy": "Los Angeles Galaxy",
+            "Legia Warsaw": "Legia Warszawa",
+        }
+        for source, expected in cases.items():
+            self.assertEqual(collector.reconcile_team(source, table), expected, source)
+
+
 if __name__ == "__main__":
     unittest.main()
