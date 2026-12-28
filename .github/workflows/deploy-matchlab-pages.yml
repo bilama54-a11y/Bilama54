@@ -39,6 +39,7 @@ on:
       - 'H2H Scanner — cotes FootyStats + publication PWA'
       - 'H2H × Forme Récente — collecte + publication PWA'
       - 'HoopRadar — NBA + publication PWA (MAJ auto)'
+      - 'DominaRadar — domination H2H + publication PWA'
     types: [completed]
     branches: [main]
 
@@ -106,6 +107,21 @@ jobs:
           if [ -f data/h2h-form.json ]; then
             mkdir -p "$RUNNER_TEMP/public-site/data"
             cp data/h2h-form.json "$RUNNER_TEMP/public-site/data/h2h-form.json"
+          fi
+      # Le site publié est reconstruit à partir de l'artefact gh-pages *précédent* :
+      # sans cette copie, une nouvelle version de DominaRadar attendait le prochain
+      # déploiement planifié (jusqu'à 6 h). On repart donc de main.
+      - name: Copier DominaRadar à jour directement depuis main
+        run: |
+          if [ -d domination ]; then
+            rm -rf "$RUNNER_TEMP/public-site/domination"
+            cp -r domination "$RUNNER_TEMP/public-site/domination"
+            mkdir -p "$RUNNER_TEMP/public-site/domination/data"
+            if [ -f data/domination.json ]; then
+              cp data/domination.json "$RUNNER_TEMP/public-site/domination/data/domination.json"
+            fi
+            echo "DominaRadar copié depuis main ($(grep -o 'dominaradar-v[0-9]*' domination/sw.js | head -1))"
+            ls "$RUNNER_TEMP/public-site/domination" | head -20
           fi
       - name: Vérifier la source Pages sans modifier les réglages du dépôt
         id: settings

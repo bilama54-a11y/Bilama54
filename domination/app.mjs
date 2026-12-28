@@ -9,7 +9,10 @@ import {
   CAPTURE_SAMPLE
 } from './capture.mjs';
 
+const APP_VERSION = 'v7';
+const APP_BUILD = '2026-12-28 · 17:50 UTC';
 const STORE_CRITERIA = 'dr_criteria_v1';
+const STORE_RELOAD = 'dr_reload_version';
 const STORE_JOURNAL = 'dr_journal_v1';
 const nf = new Intl.NumberFormat('fr-FR');
 const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1224,6 +1227,10 @@ function render() {
   const manual = el('manualResult');
   if (manual) manual.innerHTML = manualResultHtml();
   renderBanner();
+  const version = el('foot-version');
+  if (version) {
+    version.textContent = `Version ${APP_VERSION} · ${APP_BUILD} · données et interface vérifiées à chaque chargement`;
+  }
   const source = el('foot-source');
   if (source) {
     const data = state.data;
@@ -1561,11 +1568,48 @@ window.addEventListener('beforeinstallprompt', event => {
   }, { once: true });
 });
 
+/* Vide caches et service workers, puis recharge avec un paramètre unique :
+   la sortie de secours si une ancienne version s'accroche. */
+async function forceUpdate() {
+  toast('Mise à jour forcée — rechargement…');
+  try {
+    const registrations = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];
+    await Promise.all(registrations.map(registration => registration.unregister()));
+  } catch { /* rien à désinscrire */ }
+  try {
+    const keys = await caches.keys();
+    await Promise.all(keys.map(key => caches.delete(key)));
+  } catch { /* pas de cache accessible */ }
+  const url = new URL(location.href);
+  url.searchParams.set('maj', String(Date.now()));
+  location.replace(url.href);
+}
+
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => { /* hors ligne indisponible */ });
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js');
+      registration.update().catch(() => undefined);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update().catch(() => undefined);
+      });
+      /* Une nouvelle version prend la main → un seul rechargement, une seule fois. */
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || reloading) return;
+        if (sessionStorage.getItem(STORE_RELOAD) === APP_VERSION) return;
+        reloading = true;
+        sessionStorage.setItem(STORE_RELOAD, APP_VERSION);
+        toast(`Nouvelle version ${APP_VERSION} — rechargement`);
+        setTimeout(() => location.reload(), 500);
+      });
+    } catch { /* hors ligne : l'application fonctionne sans service worker */ }
   });
 }
+
+const updateButton = el('forceUpdate');
+if (updateButton) updateButton.addEventListener('click', forceUpdate);
 
 /* ---------------- démarrage ---------------- */
 
