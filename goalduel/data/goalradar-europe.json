@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-28T07:23:24Z",
+  "updatedAt": "2026-12-29T07:39:54Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -88,11 +88,11 @@
       "country": "Portugal",
       "tier": "D1",
       "teamsCount": 18,
-      "matchesPlayed": 135,
-      "totalGoals": 379,
-      "totalCleanSheets": 71,
-      "csPerMatch": 0.5259,
-      "mu": 1.4037,
+      "matchesPlayed": 138,
+      "totalGoals": 387,
+      "totalCleanSheets": 72,
+      "csPerMatch": 0.5217,
+      "mu": 1.4022,
       "source": "open-matchday"
     },
     "bel.1": {
@@ -10928,21 +10928,21 @@
       "name": "FC Porto",
       "csvName": "FC Porto",
       "rank": null,
-      "mp": 15,
-      "w": 14,
+      "mp": 16,
+      "w": 15,
       "d": 1,
       "l": 0,
-      "gf": 38,
-      "ga": 12,
-      "pts": 43,
+      "gf": 41,
+      "ga": 13,
+      "pts": 46,
       "cs": 7,
       "home": {
-        "mp": 7,
-        "w": 7,
+        "mp": 8,
+        "w": 8,
         "d": 0,
         "l": 0,
-        "gf": 18,
-        "ga": 4,
+        "gf": 21,
+        "ga": 5,
         "pts": 0,
         "cs": 4
       },
@@ -10956,7 +10956,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WWDWW"
+      "form": "WDWWW"
     },
     {
       "id": "sporting-cp",
@@ -11072,14 +11072,14 @@
       "name": "SC Braga",
       "csvName": "SC Braga",
       "rank": null,
-      "mp": 15,
-      "w": 7,
+      "mp": 16,
+      "w": 8,
       "d": 3,
       "l": 5,
-      "gf": 22,
+      "gf": 24,
       "ga": 19,
-      "pts": 24,
-      "cs": 5,
+      "pts": 27,
+      "cs": 6,
       "home": {
         "mp": 7,
         "w": 5,
@@ -11091,16 +11091,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 8,
-        "w": 2,
+        "mp": 9,
+        "w": 3,
         "d": 3,
         "l": 3,
-        "gf": 9,
+        "gf": 11,
         "ga": 10,
         "pts": 0,
-        "cs": 2
+        "cs": 3
       },
-      "form": "WDWLW"
+      "form": "DWLWW"
     },
     {
       "id": "fc-alverca",
@@ -11252,13 +11252,13 @@
       "name": "FC Arouca",
       "csvName": "FC Arouca",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 6,
-      "d": 5,
+      "d": 6,
       "l": 4,
-      "gf": 17,
-      "ga": 13,
-      "pts": 23,
+      "gf": 18,
+      "ga": 14,
+      "pts": 24,
       "cs": 7,
       "home": {
         "mp": 7,
@@ -11271,16 +11271,16 @@
         "cs": 4
       },
       "away": {
-        "mp": 8,
+        "mp": 9,
         "w": 2,
-        "d": 3,
+        "d": 4,
         "l": 3,
-        "gf": 7,
-        "ga": 9,
+        "gf": 8,
+        "ga": 10,
         "pts": 0,
         "cs": 3
       },
-      "form": "LDLDD"
+      "form": "DLDDD"
     },
     {
       "id": "cd-nacional",
@@ -11288,12 +11288,12 @@
       "name": "CD Nacional",
       "csvName": "CD Nacional",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 5,
       "d": 2,
-      "l": 8,
-      "gf": 15,
-      "ga": 25,
+      "l": 9,
+      "gf": 16,
+      "ga": 28,
       "pts": 17,
       "cs": 4,
       "home": {
@@ -11307,16 +11307,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 7,
+        "mp": 8,
         "w": 2,
         "d": 1,
-        "l": 4,
-        "gf": 7,
-        "ga": 10,
+        "l": 5,
+        "gf": 8,
+        "ga": 13,
         "pts": 0,
         "cs": 1
       },
-      "form": "WWLWD"
+      "form": "WLWDL"
     },
     {
       "id": "gil-vicente-fc",
@@ -11324,21 +11324,21 @@
       "name": "Gil Vicente FC",
       "csvName": "Gil Vicente FC",
       "rank": null,
-      "mp": 15,
+      "mp": 16,
       "w": 7,
-      "d": 3,
+      "d": 4,
       "l": 5,
-      "gf": 15,
-      "ga": 14,
-      "pts": 24,
+      "gf": 16,
+      "ga": 15,
+      "pts": 25,
       "cs": 6,
       "home": {
-        "mp": 8,
+        "mp": 9,
         "w": 3,
-        "d": 2,
+        "d": 3,
         "l": 3,
-        "gf": 8,
-        "ga": 8,
+        "gf": 9,
+        "ga": 9,
         "pts": 0,
         "cs": 3
       },
@@ -11352,43 +11352,7 @@
         "pts": 0,
         "cs": 3
       },
-      "form": "WWLLW"
-    },
-    {
-      "id": "maritimo",
-      "league": "por.1",
-      "name": "Marítimo",
-      "csvName": "Marítimo",
-      "rank": null,
-      "mp": 14,
-      "w": 2,
-      "d": 3,
-      "l": 9,
-      "gf": 14,
-      "ga": 29,
-      "pts": 9,
-      "cs": 1,
-      "home": {
-        "mp": 7,
-        "w": 1,
-        "d": 1,
-        "l": 5,
-        "gf": 6,
-        "ga": 13,
-        "pts": 0,
-        "cs": 1
-      },
-      "away": {
-        "mp": 7,
-        "w": 1,
-        "d": 2,
-        "l": 4,
-        "gf": 8,
-        "ga": 16,
-        "pts": 0,
-        "cs": 0
-      },
-      "form": "LLLLD"
+      "form": "WLLWD"
     },
     {
       "id": "rio-ave-fc",
@@ -11461,6 +11425,42 @@
         "cs": 2
       },
       "form": "LDDWD"
+    },
+    {
+      "id": "maritimo",
+      "league": "por.1",
+      "name": "Marítimo",
+      "csvName": "Marítimo",
+      "rank": null,
+      "mp": 15,
+      "w": 2,
+      "d": 3,
+      "l": 10,
+      "gf": 14,
+      "ga": 31,
+      "pts": 9,
+      "cs": 1,
+      "home": {
+        "mp": 8,
+        "w": 1,
+        "d": 1,
+        "l": 6,
+        "gf": 6,
+        "ga": 15,
+        "pts": 0,
+        "cs": 1
+      },
+      "away": {
+        "mp": 7,
+        "w": 1,
+        "d": 2,
+        "l": 4,
+        "gf": 8,
+        "ga": 16,
+        "pts": 0,
+        "cs": 0
+      },
+      "form": "LLLDL"
     },
     {
       "id": "casa-pia-ac",
@@ -13444,39 +13444,6 @@
     }
   ],
   "fixtures": [
-    {
-      "date": "2026-12-28",
-      "time": "19:00",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Marítimo",
-      "away": "SC Braga",
-      "homeId": "maritimo",
-      "awayId": "sc-braga"
-    },
-    {
-      "date": "2026-12-28",
-      "time": "19:45",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Gil Vicente FC",
-      "away": "FC Arouca",
-      "homeId": "gil-vicente-fc",
-      "awayId": "fc-arouca"
-    },
-    {
-      "date": "2026-12-28",
-      "time": "21:45",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "FC Porto",
-      "away": "CD Nacional",
-      "homeId": "fc-porto",
-      "awayId": "cd-nacional"
-    },
     {
       "date": "2026-12-29",
       "time": "19:00",
@@ -15610,6 +15577,50 @@
       "away": "Estoril Praia",
       "homeId": "estrela-amadora",
       "awayId": "estoril-praia"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "18:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "RB Leipzig",
+      "away": "VfB Stuttgart",
+      "homeId": "rb-leipzig",
+      "awayId": "vfb-stuttgart"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "1. FC Köln",
+      "away": "Borussia Dortmund",
+      "homeId": "1-fc-koln",
+      "awayId": "borussia-dortmund"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "1. FSV Mainz 05",
+      "away": "TSG Hoffenheim",
+      "homeId": "1-fsv-mainz-05",
+      "awayId": "tsg-hoffenheim"
+    },
+    {
+      "date": "2027-01-12",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "FC Augsburg",
+      "away": "Borussia Mönchengladbach",
+      "homeId": "fc-augsburg",
+      "awayId": "borussia-monchengladbach"
     }
   ]
 }
