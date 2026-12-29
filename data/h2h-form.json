@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T22:43:16Z",
-  "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB · 2642 paires H2H (40 CSV football-data)",
+  "updatedAt": "2026-12-29T07:25:13Z",
+  "source": "17 championnats D1/D2 (298 équipes) — top10-europe.json + OpenLigaDB · 2647 paires H2H (40 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
     "formDefault": 0.35,
@@ -4990,24 +4990,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 5,
       "d": 2,
-      "l": 8,
-      "gf": 15,
-      "ga": 25,
+      "l": 9,
+      "gf": 16,
+      "ga": 28,
       "pts": 17,
-      "ppg": 1.13,
+      "ppg": 1.06,
       "gfAvg": 1.0,
-      "gaAvg": 1.67,
+      "gaAvg": 1.75,
       "homePpg": 1.25,
-      "awayPpg": 1.0,
+      "awayPpg": 0.88,
       "form": [
-        "W",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -5125,22 +5125,22 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 6,
-      "d": 5,
+      "d": 6,
       "l": 4,
-      "gf": 17,
-      "ga": 13,
-      "pts": 23,
-      "ppg": 1.53,
-      "gfAvg": 1.13,
-      "gaAvg": 0.87,
+      "gf": 18,
+      "ga": 14,
+      "pts": 24,
+      "ppg": 1.5,
+      "gfAvg": 1.12,
+      "gaAvg": 0.88,
       "homePpg": 2.0,
-      "awayPpg": 1.12,
+      "awayPpg": 1.11,
       "form": [
-        "L",
         "D",
         "L",
+        "D",
         "D",
         "D"
       ]
@@ -5179,22 +5179,22 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
-      "w": 14,
+      "mp": 16,
+      "w": 15,
       "d": 1,
       "l": 0,
-      "gf": 38,
-      "ga": 12,
-      "pts": 43,
-      "ppg": 2.87,
-      "gfAvg": 2.53,
-      "gaAvg": 0.8,
+      "gf": 41,
+      "ga": 13,
+      "pts": 46,
+      "ppg": 2.88,
+      "gfAvg": 2.56,
+      "gaAvg": 0.81,
       "homePpg": 3.0,
       "awayPpg": 2.75,
       "form": [
         "W",
-        "W",
         "D",
+        "W",
         "W",
         "W"
       ]
@@ -5206,24 +5206,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 7,
-      "d": 3,
+      "d": 4,
       "l": 5,
-      "gf": 15,
-      "ga": 14,
-      "pts": 24,
-      "ppg": 1.6,
+      "gf": 16,
+      "ga": 15,
+      "pts": 25,
+      "ppg": 1.56,
       "gfAvg": 1.0,
-      "gaAvg": 0.93,
-      "homePpg": 1.38,
+      "gaAvg": 0.94,
+      "homePpg": 1.33,
       "awayPpg": 1.86,
       "form": [
         "W",
+        "L",
+        "L",
         "W",
-        "L",
-        "L",
-        "W"
+        "D"
       ]
     },
     {
@@ -5233,24 +5233,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 14,
+      "mp": 15,
       "w": 2,
       "d": 3,
-      "l": 9,
+      "l": 10,
       "gf": 14,
-      "ga": 29,
+      "ga": 31,
       "pts": 9,
-      "ppg": 0.64,
-      "gfAvg": 1.0,
+      "ppg": 0.6,
+      "gfAvg": 0.93,
       "gaAvg": 2.07,
-      "homePpg": 0.57,
+      "homePpg": 0.5,
       "awayPpg": 0.71,
       "form": [
         "L",
         "L",
         "L",
-        "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -5314,23 +5314,23 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
-      "w": 7,
+      "mp": 16,
+      "w": 8,
       "d": 3,
       "l": 5,
-      "gf": 22,
+      "gf": 24,
       "ga": 19,
-      "pts": 24,
-      "ppg": 1.6,
-      "gfAvg": 1.47,
-      "gaAvg": 1.27,
+      "pts": 27,
+      "ppg": 1.69,
+      "gfAvg": 1.5,
+      "gaAvg": 1.19,
       "homePpg": 2.14,
-      "awayPpg": 1.12,
+      "awayPpg": 1.33,
       "form": [
-        "W",
         "D",
         "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -9244,6 +9244,76 @@
       1,
       2,
       21,
+      7
+    ],
+    "eng.1|astonvilla|leeds": [
+      2,
+      1,
+      0,
+      7,
+      3
+    ],
+    "eng.1|everton|sunderland": [
+      0,
+      1,
+      2,
+      8,
+      3
+    ],
+    "eng.1|brighton|fulham": [
+      2,
+      2,
+      3,
+      21,
+      7
+    ],
+    "eng.1|brentford|ipswich": [
+      2,
+      1,
+      0,
+      8,
+      3
+    ],
+    "eng.1|bournemouth|tottenham": [
+      3,
+      1,
+      3,
+      18,
+      7
+    ],
+    "eng.1|hull|liverpool": [
+      0,
+      1,
+      0,
+      2,
+      1
+    ],
+    "eng.1|mancity|newcastle": [
+      5,
+      1,
+      1,
+      21,
+      7
+    ],
+    "eng.1|chelsea|coventry": [
+      1,
+      0,
+      0,
+      4,
+      1
+    ],
+    "eng.1|manunited|nottmforest": [
+      3,
+      1,
+      3,
+      25,
+      7
+    ],
+    "eng.1|arsenal|crystalpalace": [
+      5,
+      2,
+      0,
+      22,
       7
     ],
     "esp.1|alaves|getafe": [
@@ -15315,6 +15385,34 @@
       22,
       7
     ],
+    "por.1|estrela|santaclara": [
+      1,
+      2,
+      2,
+      6,
+      5
+    ],
+    "por.1|maritimo|spbraga": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "por.1|arouca|gilvicente": [
+      2,
+      5,
+      0,
+      21,
+      7
+    ],
+    "por.1|nacional|porto": [
+      1,
+      0,
+      4,
+      11,
+      5
+    ],
     "bel.1|clubbrugge|kortrijk": [
       2,
       2,
@@ -16259,6 +16357,69 @@
       1,
       32,
       9
+    ],
+    "bel.1|charleroi|clubbrugge": [
+      0,
+      2,
+      5,
+      27,
+      7
+    ],
+    "bel.1|cerclebrugge|kortrijk": [
+      2,
+      2,
+      3,
+      18,
+      7
+    ],
+    "bel.1|oudheverleeleuven|westerlo": [
+      1,
+      6,
+      6,
+      29,
+      13
+    ],
+    "bel.1|beveren|raallalouviere": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "bel.1|standard|stgilloise": [
+      0,
+      2,
+      5,
+      15,
+      7
+    ],
+    "bel.1|anderlecht|sttruiden": [
+      6,
+      2,
+      1,
+      26,
+      9
+    ],
+    "bel.1|genk|lommelsk": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "bel.1|antwerp|gent": [
+      2,
+      3,
+      4,
+      19,
+      9
+    ],
+    "bel.1|mechelen|waregem": [
+      2,
+      1,
+      0,
+      8,
+      3
     ],
     "tur.1|corum|galatasaray": [
       0,
@@ -17905,13 +18066,6 @@
       26,
       13
     ],
-    "eng.1|brighton|fulham": [
-      1,
-      2,
-      3,
-      17,
-      6
-    ],
     "eng.1|sunderland|westham": [
       1,
       0,
@@ -17974,13 +18128,6 @@
       2,
       12,
       4
-    ],
-    "eng.1|bournemouth|tottenham": [
-      3,
-      1,
-      2,
-      17,
-      6
     ],
     "eng.1|everton|wolves": [
       2,
@@ -18157,13 +18304,6 @@
       22,
       6
     ],
-    "eng.1|arsenal|crystalpalace": [
-      5,
-      1,
-      0,
-      20,
-      6
-    ],
     "eng.1|burnley|wolves": [
       1,
       2,
@@ -18192,13 +18332,6 @@
       21,
       6
     ],
-    "eng.1|manunited|nottmforest": [
-      2,
-      1,
-      3,
-      23,
-      6
-    ],
     "eng.1|astonvilla|liverpool": [
       1,
       2,
@@ -18212,13 +18345,6 @@
       2,
       22,
       6
-    ],
-    "eng.1|everton|sunderland": [
-      0,
-      1,
-      1,
-      6,
-      2
     ],
     "eng.1|burnley|westham": [
       0,
@@ -18261,20 +18387,6 @@
       0,
       22,
       6
-    ],
-    "eng.1|mancity|newcastle": [
-      4,
-      1,
-      1,
-      18,
-      6
-    ],
-    "eng.1|astonvilla|leeds": [
-      1,
-      1,
-      0,
-      5,
-      2
     ],
     "eng.1|brentford|burnley": [
       3,
@@ -20691,13 +20803,6 @@
       8,
       2
     ],
-    "por.1|estrela|santaclara": [
-      1,
-      2,
-      1,
-      2,
-      4
-    ],
     "por.1|alverca|tondela": [
       1,
       1,
@@ -20718,13 +20823,6 @@
       2,
       18,
       6
-    ],
-    "por.1|nacional|porto": [
-      1,
-      0,
-      3,
-      7,
-      4
     ],
     "por.1|avs|benfica": [
       0,
@@ -20915,13 +21013,6 @@
       7,
       2
     ],
-    "por.1|arouca|gilvicente": [
-      2,
-      4,
-      0,
-      19,
-      6
-    ],
     "por.1|avs|porto": [
       1,
       0,
@@ -20957,13 +21048,6 @@
       9,
       6
     ],
-    "bel.1|mechelen|waregem": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
     "bel.1|dender|standard": [
       0,
       3,
@@ -20977,13 +21061,6 @@
       2,
       16,
       4
-    ],
-    "bel.1|standard|stgilloise": [
-      0,
-      2,
-      4,
-      12,
-      6
     ],
     "bel.1|anderlecht|dender": [
       1,
@@ -21034,13 +21111,6 @@
       8,
       4
     ],
-    "bel.1|antwerp|gent": [
-      2,
-      3,
-      3,
-      16,
-      8
-    ],
     "bel.1|dender|gent": [
       1,
       1,
@@ -21069,13 +21139,6 @@
       11,
       4
     ],
-    "bel.1|oudheverleeleuven|westerlo": [
-      1,
-      5,
-      6,
-      29,
-      12
-    ],
     "bel.1|cerclebrugge|genk": [
       1,
       4,
@@ -21089,13 +21152,6 @@
       4,
       27,
       6
-    ],
-    "bel.1|anderlecht|sttruiden": [
-      6,
-      1,
-      1,
-      22,
-      8
     ],
     "bel.1|dender|westerlo": [
       2,
@@ -21124,13 +21180,6 @@
       3,
       21,
       8
-    ],
-    "bel.1|charleroi|clubbrugge": [
-      0,
-      1,
-      5,
-      23,
-      6
     ],
     "bel.1|antwerp|dender": [
       1,
@@ -21808,13 +21857,6 @@
       0,
       1,
       1,
-      8,
-      2
-    ],
-    "eng.1|brentford|ipswich": [
-      2,
-      0,
-      0,
       8,
       2
     ],
@@ -23602,13 +23644,6 @@
       2,
       8,
       2
-    ],
-    "bel.1|cerclebrugge|kortrijk": [
-      1,
-      2,
-      3,
-      17,
-      6
     ],
     "bel.1|dender|kortrijk": [
       2,
@@ -26623,142 +26658,7 @@
   },
   "matches": [
     {
-      "id": "fx-0-mariti-sc-bra",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-28",
-      "home": "Marítimo",
-      "away": "SC Braga",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.91,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 14,
-        "form": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 0.64,
-        "gfAvg": 1.0,
-        "gaAvg": 2.07
-      },
-      "awayForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "L",
-          "W"
-        ],
-        "ppg": 1.6,
-        "gfAvg": 1.47,
-        "gaAvg": 1.27
-      }
-    },
-    {
-      "id": "fx-1-gil-vi-fc-aro",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-28",
-      "home": "Gil Vicente FC",
-      "away": "FC Arouca",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 1.97,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "W",
-          "L",
-          "L",
-          "W"
-        ],
-        "ppg": 1.6,
-        "gfAvg": 1.0,
-        "gaAvg": 0.93
-      },
-      "awayForm": {
-        "mp": 15,
-        "form": [
-          "L",
-          "D",
-          "L",
-          "D",
-          "D"
-        ],
-        "ppg": 1.53,
-        "gfAvg": 1.13,
-        "gaAvg": 0.87
-      }
-    },
-    {
-      "id": "fx-2-fc-por-cd-nac",
-      "league": "Primeira Liga",
-      "leagueSlug": "por.1",
-      "division": "D1",
-      "kickoff": "2026-12-28",
-      "home": "FC Porto",
-      "away": "CD Nacional",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 3.0,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "W",
-          "D",
-          "W",
-          "W"
-        ],
-        "ppg": 2.87,
-        "gfAvg": 2.53,
-        "gaAvg": 0.8
-      },
-      "awayForm": {
-        "mp": 15,
-        "form": [
-          "W",
-          "W",
-          "L",
-          "W",
-          "D"
-        ],
-        "ppg": 1.13,
-        "gfAvg": 1.0,
-        "gaAvg": 1.67
-      }
-    },
-    {
-      "id": "fx-3-casa-p-fc-fam",
+      "id": "fx-0-casa-p-fc-fam",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -26803,7 +26703,7 @@
       }
     },
     {
-      "id": "fx-4-hull-leeds",
+      "id": "fx-1-hull-leeds",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -26848,7 +26748,7 @@
       }
     },
     {
-      "id": "fx-5-spurs-bright",
+      "id": "fx-2-spurs-bright",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -26893,7 +26793,7 @@
       }
     },
     {
-      "id": "fx-7-sl-ben-sporti",
+      "id": "fx-4-sl-ben-sporti",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -26938,7 +26838,7 @@
       }
     },
     {
-      "id": "fx-8-covent-brentf",
+      "id": "fx-5-covent-brentf",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -26983,7 +26883,7 @@
       }
     },
     {
-      "id": "fx-9-crysta-bourne",
+      "id": "fx-6-crysta-bourne",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27028,7 +26928,7 @@
       }
     },
     {
-      "id": "fx-10-fulham-arsena",
+      "id": "fx-7-fulham-arsena",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27073,7 +26973,7 @@
       }
     },
     {
-      "id": "fx-11-man-ut-sunder",
+      "id": "fx-8-man-ut-sunder",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27118,7 +27018,7 @@
       }
     },
     {
-      "id": "fx-12-newcas-nott-m",
+      "id": "fx-9-newcas-nott-m",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27163,7 +27063,7 @@
       }
     },
     {
-      "id": "fx-13-aston--liverp",
+      "id": "fx-10-aston--liverp",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27208,7 +27108,7 @@
       }
     },
     {
-      "id": "fx-14-ipswic-chelse",
+      "id": "fx-11-ipswic-chelse",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27253,7 +27153,7 @@
       }
     },
     {
-      "id": "fx-15-estori-fc-alv",
+      "id": "fx-12-estori-fc-alv",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -27298,7 +27198,7 @@
       }
     },
     {
-      "id": "fx-16-leeds-everto",
+      "id": "fx-13-leeds-everto",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27343,7 +27243,7 @@
       }
     },
     {
-      "id": "fx-17-caglia-genoa",
+      "id": "fx-14-caglia-genoa",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -27388,7 +27288,7 @@
       }
     },
     {
-      "id": "fx-18-bright-man-ut",
+      "id": "fx-15-bright-man-ut",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27433,7 +27333,7 @@
       }
     },
     {
-      "id": "fx-20-fioren-lazio",
+      "id": "fx-17-fioren-lazio",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -27478,7 +27378,7 @@
       }
     },
     {
-      "id": "fx-21-torino-venezi",
+      "id": "fx-18-torino-venezi",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -27523,7 +27423,7 @@
       }
     },
     {
-      "id": "fx-22-arsena-ipswic",
+      "id": "fx-19-arsena-ipswic",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27568,7 +27468,7 @@
       }
     },
     {
-      "id": "fx-23-brentf-crysta",
+      "id": "fx-20-brentf-crysta",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -27610,6 +27510,141 @@
         "ppg": 0.76,
         "gfAvg": 1.35,
         "gaAvg": 2.29
+      }
+    },
+    {
+      "id": "fx-21-liverp-covent",
+      "league": "Premier League",
+      "leagueSlug": "eng.1",
+      "division": "D1",
+      "kickoff": "2027-01-02",
+      "home": "Liverpool",
+      "away": "Coventry",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.83,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 17,
+        "form": [
+          "W",
+          "L",
+          "D",
+          "W",
+          "D"
+        ],
+        "ppg": 1.76,
+        "gfAvg": 1.41,
+        "gaAvg": 1.0
+      },
+      "awayForm": {
+        "mp": 17,
+        "form": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "ppg": 0.94,
+        "gfAvg": 1.06,
+        "gaAvg": 2.18
+      }
+    },
+    {
+      "id": "fx-22-nott-m-fulham",
+      "league": "Premier League",
+      "leagueSlug": "eng.1",
+      "division": "D1",
+      "kickoff": "2027-01-02",
+      "home": "Nott'm Forest",
+      "away": "Fulham",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.41,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 17,
+        "form": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.06,
+        "gfAvg": 1.0,
+        "gaAvg": 1.35
+      },
+      "awayForm": {
+        "mp": 17,
+        "form": [
+          "D",
+          "D",
+          "L",
+          "L",
+          "L"
+        ],
+        "ppg": 0.76,
+        "gfAvg": 0.88,
+        "gaAvg": 1.59
+      }
+    },
+    {
+      "id": "fx-23-sunder-hull",
+      "league": "Premier League",
+      "leagueSlug": "eng.1",
+      "division": "D1",
+      "kickoff": "2027-01-02",
+      "home": "Sunderland",
+      "away": "Hull",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.38,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 17,
+        "form": [
+          "L",
+          "W",
+          "D",
+          "D",
+          "W"
+        ],
+        "ppg": 1.0,
+        "gfAvg": 0.94,
+        "gaAvg": 1.47
+      },
+      "awayForm": {
+        "mp": 17,
+        "form": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "D"
+        ],
+        "ppg": 1.47,
+        "gfAvg": 1.35,
+        "gaAvg": 1.0
       }
     },
     {
