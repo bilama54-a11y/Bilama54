@@ -7,8 +7,10 @@
 
    Le balayage de 864 variantes (scripts/verify_hypothese_variantes.py) a montré
    qu'aucune combinaison n'atteint 75 % ; la plus proche est la variante stricte
-   ci-dessous, qui ressort à 74,3 % sur 1947-2025 (n = 4 241), 72,4 % sur
-   2000-2025, 71,0 % sur 2010-2025. C'est cette variante que le moteur implémente.
+   ci-dessous, qui ressort à 74,0 % sur 1947-2025 (n = 9 045), 71,3 % sur
+   2000-2025, 70,9 % sur 2010-2025. C'est cette variante que le moteur implémente
+   (seuil de rang défensif relevé de < 5 à < 13 sur demande : quasi même taux,
+   deux fois plus de matchs).
 
    Pour chaque équipe (saison en cours) :
    - P  = points marqués par match        (PF / GP)
@@ -20,7 +22,7 @@
    Règles du signal (toutes doivent être vraies) :
    - T_domicile < 227
    - T_visiteur < 220
-   - rang défensif domicile < 5   (parmi les 4 meilleures défenses)
+   - rang défensif domicile < 13  (parmi les 12 meilleures défenses)
    - écart de rang défensif ≥ 8   (rangDef_visiteur - rangDef_domicile ≥ 8)
 
    Quand le signal est vrai, l'équipe la mieux placée pour gagner est le DOMICILE.
@@ -32,7 +34,7 @@
 
 export const T_HOME_LIMIT = 227;   // T domicile < 227
 export const T_AWAY_LIMIT = 220;   // T visiteur < 220
-export const DEF_RANK_LIMIT = 5;   // rang défensif domicile < 5 (top 4)
+export const DEF_RANK_LIMIT = 13;  // rang défensif domicile < 13 (top 12)
 export const MIN_RANK_GAP = 8;     // écart de rang défensif ≥ 8
 export const SAMPLE_OK = 8;        // ≥ 8 matchs : échantillon « solide » (indicatif)
 

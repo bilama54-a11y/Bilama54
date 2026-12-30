@@ -15,15 +15,15 @@ function prof(id, gp, pf, pa, rankDef) {
   };
 }
 
-test('constantes : variante la plus proche de 75 % (74,3 % sur 1947-2025)', () => {
+test('constantes : variante la plus proche de 75 % (74,0 % sur 1947-2025)', () => {
   assert.equal(T_HOME_LIMIT, 227);
   assert.equal(T_AWAY_LIMIT, 220);
-  assert.equal(DEF_RANK_LIMIT, 5);
+  assert.equal(DEF_RANK_LIMIT, 13);
   assert.equal(MIN_RANK_GAP, 8);
 });
 
 test('signal : les 4 conditions remplies -> pick = domicile', () => {
-  const home = prof('HOM', 30, 3300, 3100, 3);   // T = 213,3 < 227, rang 3 < 5
+  const home = prof('HOM', 30, 3300, 3100, 3);   // T = 213,3 < 227, rang 3 < 13
   const away = prof('AWY', 30, 3200, 3150, 11);  // T = 211,7 < 220, écart = 8
   const s = domSignal(home, away, LG);
   assert.equal(s.signal, true);
@@ -50,12 +50,13 @@ test('pas de signal si T visiteur >= 220 (borne stricte)', () => {
   assert.equal(s.conditions.find(c => c.id === 'tAway').ok, false);
 });
 
-test('pas de signal si rang défensif domicile >= 5 (borne stricte)', () => {
-  const home = prof('HOM', 30, 3300, 3100, 5);   // rang 5, pas < 5
-  const away = prof('AWY', 30, 3200, 3150, 13);
+test('pas de signal si rang défensif domicile >= 13 (borne stricte)', () => {
+  const home = prof('HOM', 30, 3300, 3100, 13);  // rang 13, pas < 13
+  const away = prof('AWY', 30, 3200, 3150, 21);  // écart = 8 (les 3 autres conditions passent)
   const s = domSignal(home, away, LG);
   assert.equal(s.signal, false);
   assert.equal(s.conditions.find(c => c.id === 'rankHome').ok, false);
+  assert.equal(s.passed, 3);
 });
 
 test('pas de signal si écart de rang < 8 (borne stricte)', () => {
@@ -66,9 +67,9 @@ test('pas de signal si écart de rang < 8 (borne stricte)', () => {
   assert.equal(s.conditions.find(c => c.id === 'gap').ok, false);
 });
 
-test('bornes exactes acceptées : rang 4, écart 8, T juste sous les seuils', () => {
-  const home = prof('HOM', 30, 3300, 3100, 4);   // rang 4 < 5
-  const away = prof('AWY', 30, 3200, 3150, 12);  // écart = 8
+test('bornes exactes acceptées : rang 12, écart 8, T juste sous les seuils', () => {
+  const home = prof('HOM', 30, 3300, 3100, 12);  // rang 12 < 13
+  const away = prof('AWY', 30, 3200, 3150, 20);  // écart = 8
   const s = domSignal(home, away, LG);
   assert.equal(s.signal, true);
   assert.equal(s.pick.id, 'HOM');
