@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#07141a" />
-  <meta name="description" content="HoopDom — détection du signal « domicile » NBA : quand l'équipe qui reçoit a un total P+PE < 227, un total visiteur < 220, un rang défensif < 13 et un écart de rang défensif ≥ 8, elle est l'équipe la mieux placée pour gagner (74,0 % historique sur 1947-2025). Affiches à venir, classements, duel manuel et journal." />
+  <meta name="description" content="HoopDom — détection du signal « domicile » NBA : quand l'équipe qui reçoit a un total P+PE < 227, un rang défensif < 13, un écart de rang défensif ≥ 8 et un visiteur à T < 220 (ou T ≥ 228 avec rang défensif ≥ 21), elle est l'équipe la mieux placée pour gagner (73,2 % historique sur 1947-2025). Affiches à venir, classements, duel manuel et journal." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HoopDom — Signal domicile NBA</title>
@@ -69,7 +69,7 @@
 
     <!-- ============ CLASSEMENTS (défensif / offensif) ============ -->
     <section id="tab-classements" class="panel" role="tabpanel">
-      <p class="hint">Pour chaque équipe : <strong>P</strong> = points marqués/match, <strong>PE</strong> = points encaissés/match, <strong>T = P+PE</strong>. Le <strong>rang défensif (x-)</strong> est un rang de compétition sur PE croissant (1- = moins de points encaissés). Le signal exige un rang défensif domicile &lt; 13 et un écart de rang ≥ 8 avec le visiteur.</p>
+      <p class="hint">Pour chaque équipe : <strong>P</strong> = points marqués/match, <strong>PE</strong> = points encaissés/match, <strong>T = P+PE</strong>. Le <strong>rang défensif (x-)</strong> est un rang de compétition sur PE croissant (1- = moins de points encaissés). Le signal exige un rang défensif domicile &lt; 13, un écart de rang ≥ 8 avec le visiteur, et un visiteur à T &lt; 220 (ou T ≥ 228 avec rang défensif ≥ 21).</p>
       <div class="controls">
         <label>Trier par
           <select id="rankSort">
@@ -85,7 +85,7 @@
 
     <!-- ============ DUEL (sélection manuelle) ============ -->
     <section id="tab-duel" class="panel" role="tabpanel">
-      <p class="hint">Choisis les <strong>deux équipes</strong> à analyser et touche <strong>Analyser</strong> : mêmes critères que les affiches automatiques. Le <strong>signal</strong> est vrai si <strong>T domicile &lt; 227</strong>, <strong>T visiteur &lt; 220</strong>, <strong>rang défensif domicile &lt; 13</strong> et <strong>écart de rang défensif ≥ 8</strong>. Quand il est vrai, le <strong>domicile</strong> est l'équipe la mieux placée pour gagner ; sinon, aucun signal.</p>
+      <p class="hint">Choisis les <strong>deux équipes</strong> à analyser et touche <strong>Analyser</strong> : mêmes critères que les affiches automatiques. Le <strong>signal</strong> est vrai si <strong>T domicile &lt; 227</strong>, <strong>rang défensif domicile &lt; 13</strong>, <strong>écart de rang défensif ≥ 8</strong> et un <strong>visiteur à T &lt; 220</strong> (ou <strong>T ≥ 228 avec rang défensif ≥ 21</strong>). Quand il est vrai, le <strong>domicile</strong> est l'équipe la mieux placée pour gagner ; sinon, aucun signal.</p>
       <div class="controls">
         <label>Équipe A (reçoit)
           <select id="duelHome">
@@ -125,9 +125,9 @@
           <h2>Le signal « domicile »</h2>
           <ul class="rules">
             <li><strong>P</strong> = points marqués/match · <strong>PE</strong> = points encaissés/match · <strong>T = P+PE</strong> · rang défensif = rang de compétition sur PE croissant (1- = meilleure défense).</li>
-            <li><strong>Signal vrai</strong> si les <strong>4 conditions</strong> sont réunies : <strong>T domicile &lt; 227</strong> · <strong>T visiteur &lt; 220</strong> · <strong>rang défensif domicile &lt; 13</strong> · <strong>écart de rang défensif ≥ 8</strong>.</li>
+            <li><strong>Signal vrai</strong> si les <strong>4 conditions</strong> sont réunies : <strong>T domicile &lt; 227</strong> · <strong>rang défensif domicile &lt; 13</strong> · <strong>écart de rang défensif ≥ 8</strong> · <strong>visiteur à T &lt; 220</strong> (ou <strong>T ≥ 228 avec rang défensif ≥ 21</strong>).</li>
             <li>Quand le signal est vrai, le <strong>domicile</strong> est l'équipe la mieux placée pour gagner. Sinon : <strong>aucun signal</strong>, pas de pick.</li>
-            <li>Cette variante est la plus proche des 75 % parmi 864 testées : <strong>74,0 %</strong> sur 1947-2025 (n = 9 045), 71,3 % sur 2000-2025, 70,9 % sur 2010-2025. Aucune variante n'atteint 75 %.</li>
+            <li>Union des profils visiteur : <strong>73,2 %</strong> sur 1947-2025 (n = 10 577), 70,8 % sur 2000-2025, 70,0 % sur 2010-2025 — quasi le taux de la variante stricte (74,0 %) avec davantage de matchs. Aucune variante n'atteint 75 %.</li>
           </ul>
           <p class="muted">Modèle descriptif fondé sur les moyennes de saison, non calibré sur les cotes. Aucune garantie de gain — jouez responsable.</p>
         </article>
