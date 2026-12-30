@@ -204,6 +204,29 @@ node --test tests/hoopradar2-engine.test.mjs    # tests V2 (dont l'exemple disco
 python3 -m http.server 8000                     # puis http://localhost:8000/hoopradar2/
 ```
 
+## HoopDom — signal « domicile » NBA
+
+**https://bilama54-a11y.github.io/Bilama54/hoopdom/** — application PWA dans **[`hoopdom/`](hoopdom/)**
+qui détecte le **signal « domicile »** issu de la vérification de l'hypothèse
+([`analyses/2026-12-30_hypothese-domicile-t227-rangdef.md`](analyses/2026-12-30_hypothese-domicile-t227-rangdef.md)) :
+sur 75 482 matchs (1946→2025), l'hypothèse de départ (> 75 %) n'est **pas
+vérifiée** (69,3 %), et aucun des 864 variantes testées n'atteint 75 % — la plus
+proche est la **variante stricte** : **T domicile < 227**, **T visiteur < 220**,
+**rang défensif domicile < 5**, **écart de rang défensif ≥ 8** → **74,3 %**
+historique (n = 4 241). Quand le signal est vrai, le **domicile** est l'équipe la
+mieux placée pour gagner ; sinon, aucun signal. Affiches à venir détectées
+automatiquement (7/14 jours, heures UTC), classements défensif/offensif, **duel
+manuel** (sélection des deux équipes), journal local exportable, mise à jour
+**automatique dès connexion** (données régénérées toutes les 6 h, mêmes sources
+que HoopRadar). Méthode et limites : **[`docs/hoopdom.md`](docs/hoopdom.md)**.
+
+```sh
+python3 scripts/update_hoopdom_data.py
+python3 scripts/build_hoopdom_fallback.py
+node --test tests/hoopdom-engine.test.mjs     # 12 tests (seuils et bornes du signal)
+python3 -m http.server 8000                   # puis http://localhost:8000/hoopdom/
+```
+
 ## Apps en ligne (Android / PWA)
 
 **https://bilama54-a11y.github.io/Bilama54/ucl/** — **UCL Over/Under & Cages 2026-27** 🏆🥅
