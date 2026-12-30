@@ -115,6 +115,18 @@ select {
 .chip.warn { background: rgba(251, 191, 36, .15); color: #fbbf24; }
 .chip.off { background: rgba(45, 212, 191, .15); color: var(--accent); }
 .chip.def { background: rgba(34, 211, 238, .15); color: #22d3ee; }
+.chip.prox { background: rgba(251, 191, 36, .16); color: #fbbf24; }
+.card.sig-prox { border-left-color: #fbbf24; }
+.pick.prox-pick {
+  font-size: 14px; margin: 6px 0 2px; color: #fbbf24;
+  background: rgba(251, 191, 36, .10); border-radius: 10px; padding: 6px 10px;
+}
+button.pill.prox {
+  font: 700 12px system-ui; padding: 4px 10px; border-radius: 999px;
+  background: rgba(251, 191, 36, .14); color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, .3); cursor: pointer;
+}
+button.pill.prox.on { background: #fbbf24; color: #1a1405; border-color: transparent; }
 .conds { font-size: 13.5px; margin: 6px 0; }
 .ok { color: var(--sig); font-weight: 700; }
 .no { color: var(--danger); font-weight: 700; }

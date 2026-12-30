@@ -16,7 +16,7 @@ const DATA_URLS = [
 const state = {
   raw: null, prep: null, tab: 'signaux',
   signalFilter: 'signals', signalStrongOnly: false,
-  fixtureWindow: 14, rankSort: 'def',
+  fixtureWindow: 14, rankSort: 'def', proximityFilter: 'all',
   duelHome: '', duelAway: '',
   journal: [], canInstall: false, origin: 'fallback', lastLoad: 0
 };
@@ -42,6 +42,15 @@ function signalChip(s) {
   return `<span class="chip n">AUCUN SIGNAL · ${s.passed}/4</span>`;
 }
 
+/* Condition manquante (pour le mode proximité : matchs à 3/4). */
+const FAIL_LABEL = {
+  tHome: `T domicile ≥ ${T_HOME_LIMIT}`,
+  tAway: 'profil visiteur non rempli',
+  rankHome: `rang déf. domicile ≥ ${DEF_RANK_LIMIT}`,
+  gap: `écart de rang < ${MIN_RANK_GAP}`,
+};
+const failingOf = s => s.conditions.find(c => !c.ok) || null;
+
 let toastTimer = 0;
 function toast(msg, isErr) {
   let t = $('#toast');
@@ -55,7 +64,7 @@ function toast(msg, isErr) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
 }
-const TABS = ['signaux', 'matchs', 'classements', 'duel', 'journal', 'install'];
+const TABS = ['signaux', 'matchs', 'proximite', 'classements', 'duel', 'journal', 'install'];
 function showTab(tab) {
   state.tab = tab;
   TABS.forEach(t => {
@@ -66,14 +75,15 @@ function showTab(tab) {
   savePrefs();
 }
 function savePrefs() {
-  const { signalFilter, signalStrongOnly, fixtureWindow, rankSort, duelHome, duelAway, tab } = state;
-  try { localStorage.setItem(LS.prefs, JSON.stringify({ signalFilter, signalStrongOnly, fixtureWindow, rankSort, duelHome, duelAway, tab })); } catch { }
+  const { signalFilter, signalStrongOnly, fixtureWindow, rankSort, proximityFilter, duelHome, duelAway, tab } = state;
+  try { localStorage.setItem(LS.prefs, JSON.stringify({ signalFilter, signalStrongOnly, fixtureWindow, rankSort, proximityFilter, duelHome, duelAway, tab })); } catch { }
 }
 function loadPrefs() {
   try { Object.assign(state, JSON.parse(localStorage.getItem(LS.prefs) || '{}')); } catch { }
   if (!['signals', 'all'].includes(state.signalFilter)) state.signalFilter = 'signals';
   if (![7, 14].includes(Number(state.fixtureWindow))) state.fixtureWindow = 14;
   if (!['def', 'att', 'tot', 'name'].includes(state.rankSort)) state.rankSort = 'def';
+  if (!['all', 'tHome', 'tAway', 'rankHome', 'gap'].includes(state.proximityFilter)) state.proximityFilter = 'all';
 }
 function saveJournal() {
   try { localStorage.setItem(LS.journal, JSON.stringify(state.journal)); } catch { }
@@ -210,6 +220,65 @@ function renderFixtures() {
   bindJournalButtons('#fixturesList');
 }
 
+/* ----------------------- rendu : proximité (matchs à 3/4) ----------------------- */
+function proximityCard(f, s, manual) {
+  const key = manual ? 'manuel' : `${f.homeId}|${f.awayId}|${f.date}`;
+  const fail = failingOf(s);
+  const inJournal = state.journal.some(j => j.key === key);
+  return `
+  <article class="card signal sig-prox">
+    <div class="sig-head">
+      <span class="chip prox">PROXIMITÉ · 3/4</span>
+      <span class="sig-when">${manual ? 'Duel manuel' : esc(fixtureWhen(f))}</span>
+      ${s.lowSample ? '<span class="chip warn">échantillon &lt; 8</span>' : ''}
+    </div>
+    <h3>${esc(f.home)} <span class="vs">–</span> ${esc(f.away)}</h3>
+    <p class="pick prox-pick">Manque : <b>${esc(FAIL_LABEL[fail.id])}</b> — si remplie, pick = <b>${esc(f.home)}</b> (domicile)</p>
+    <p class="sig-league">NBA ${esc(state.raw.season || '')} · moyenne des totaux <b>${fmt1(s.lg.muTotal)}</b></p>
+    <ul class="conds">${conditionsHtml(s)}</ul>
+    <div class="sig-actions">
+      <button class="ghost-btn ${inJournal ? 'done' : ''}" data-prox="${esc(key)}" ${inJournal ? 'disabled' : ''}>
+        ${inJournal ? '✓ Dans le journal' : '＋ Journal'}
+      </button>
+    </div>
+  </article>`;
+}
+function renderProximity() {
+  const all = upcomingFixtures();
+  const prox = all.filter(({ s }) => !s.signal && s.passed === 3);
+  const byFail = {};
+  for (const { s } of prox) {
+    const id = failingOf(s).id;
+    byFail[id] = (byFail[id] || 0) + 1;
+  }
+  const filter = state.proximityFilter;
+  const list = filter === 'all' ? prox : prox.filter(({ s }) => failingOf(s).id === filter);
+  const pills = Object.entries(byFail).map(([id, n]) =>
+    `<button class="pill prox ${filter === id ? 'on' : ''}" data-prox-filter="${id}">${esc(FAIL_LABEL[id])} · ${n}</button>`).join('');
+  $('#proximitySummary').innerHTML = `<button class="pill prox ${filter === 'all' ? 'on' : ''}" data-prox-filter="all">PROXIMITÉ 3/4 · ${prox.length}</button>${pills}
+    <span class="muted">${list.length} affiché(s) sur ${all.length} match(s) examinés — touche un pastille pour filtrer par condition manquante</span>`;
+  $('#proximityList').innerHTML = list.length
+    ? list.map(({ f, s }) => proximityCard(f, s, false)).join('')
+    : '<p class="empty">Aucun match à 3/4 conditions sur cette fenêtre.</p>';
+  bindProxButtons('#proximityList');
+  $$('#proximitySummary [data-prox-filter]').forEach(b => {
+    b.onclick = () => { state.proximityFilter = b.dataset.proxFilter; savePrefs(); renderProximity(); };
+  });
+}
+function bindProxButtons(scope) {
+  $$(`${scope} [data-prox]`).forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.prox;
+      const [homeId, awayId, date] = key.split('|');
+      const f = state.prep.fixtures.find(x => x.homeId === homeId && x.awayId === awayId && x.date === date);
+      if (!f) return;
+      const s = domSignal(state.prep.teamsById[f.homeId], state.prep.teamsById[f.awayId], state.prep.lg);
+      if (!s || s.signal || s.passed !== 3) return;
+      addJournal(f, s, false);
+    };
+  });
+}
+
 /* ----------------------- rendu : classements ----------------------- */
 function renderRankings() {
   const { prep } = state;
@@ -273,6 +342,7 @@ function renderDuel() {
 
 /* ----------------------- journal ----------------------- */
 function addJournal(f, s, manual) {
+  const fail = failingOf(s);
   const entry = {
     ts: new Date().toISOString(),
     key: manual ? 'manuel' : `${f.homeId}|${f.awayId}|${f.date}`,
@@ -281,18 +351,20 @@ function addJournal(f, s, manual) {
     signal: s.signal,
     pick: s.pick ? s.pick.name : '',
     passed: s.passed,
+    failing: fail ? fail.id : '',
     tHome: s.tHome, tAway: s.tAway,
     rankDefHome: s.rankDefHome, rankDefAway: s.rankDefAway, gap: s.gap,
     muTotal: s.lg.muTotal,
     lowSample: s.lowSample
   };
-  if (!state.journal.some(j => j.key === entry.key && j.signal)) {
+  if (!state.journal.some(j => j.key === entry.key)) {
     state.journal.unshift(entry);
     saveJournal();
-    toast('Ajouté au journal');
+    toast(s.signal ? 'Ajouté au journal' : 'Proximité ajoutée au journal');
     renderJournal();
     renderSignals();
     renderFixtures();
+    renderProximity();
     renderDuel();
   }
 }
@@ -322,25 +394,34 @@ function bindJournalButtons(scope) {
 function renderJournal() {
   const el = $('#journalList');
   if (!state.journal.length) {
-    el.innerHTML = '<p class="empty">Journal vide. Ajoute des matchs avec signal depuis les onglets Signaux, Matchs ou Duel (stocké sur l\'appareil).</p>';
+    el.innerHTML = '<p class="empty">Journal vide. Ajoute des matchs avec signal (onglets Signaux, Matchs, Duel) ou à 3/4 conditions (onglet Proximité) — stocké sur l\'appareil.</p>';
     return;
   }
-  el.innerHTML = state.journal.map((j, i) => `
-    <article class="card">
+  el.innerHTML = state.journal.map((j, i) => {
+    const isProx = !j.signal;
+    const chip = isProx
+      ? `<span class="chip prox">PROXIMITÉ · ${j.passed}/4</span>`
+      : `<span class="chip sig">SIGNAL · ${esc(j.pick || '')}</span>`;
+    const detail = isProx
+      ? `Manque : <b>${esc(FAIL_LABEL[j.failing] || j.failing || '—')}</b>`
+      : `Victoire : <b>${esc(j.pick)}</b> (domicile)`;
+    return `
+    <article class="card ${isProx ? 'sig-prox' : ''}">
       <div class="sig-head">
-        <span class="chip sig">SIGNAL · ${esc(j.pick || '')}</span>
+        ${chip}
         <span class="sig-when">${j.date ? fmtDate(j.date) + (j.time ? ' · ' + esc(j.time) + ' UTC' : '') : 'Duel manuel'}</span>
         <button class="ghost-btn danger" data-del="${i}" title="Retirer">✕</button>
       </div>
       <h3>${esc(j.home)} <span class="vs">–</span> ${esc(j.away)}</h3>
       <p class="sig-league">Moyenne NBA des totaux : ${fmt1(j.muTotal)} · T domicile ${fmt1(j.tHome)} · T visiteur ${fmt1(j.tAway)}</p>
-      <p class="prob">Rang déf. domicile <b>${j.rankDefHome}</b> · visiteur <b>${j.rankDefAway}</b> · écart <b>+${j.gap}</b> · conditions ${j.passed}/4</p>
+      <p class="prob">${detail} · rang déf. domicile <b>${j.rankDefHome}</b> · visiteur <b>${j.rankDefAway}</b> · écart <b>+${j.gap}</b></p>
       <p class="muted">Noté le ${new Date(j.ts).toLocaleString('fr-FR')}</p>
-    </article>`).join('');
+    </article>`;
+  }).join('');
   $$('#journalList [data-del]').forEach(b => {
     b.onclick = () => {
       state.journal.splice(Number(b.dataset.del), 1);
-      saveJournal(); renderJournal(); renderSignals(); renderFixtures();
+      saveJournal(); renderJournal(); renderSignals(); renderFixtures(); renderProximity();
     };
   });
 }
@@ -376,6 +457,7 @@ function renderAll() {
   fillDuelSelects();
   renderSignals();
   renderFixtures();
+  renderProximity();
   renderRankings();
   renderDuel();
   renderJournal();
@@ -422,7 +504,7 @@ function init() {
   $('#journalExportCsv').onclick = exportCsv;
   $('#journalClear').onclick = () => {
     if (state.journal.length && confirm('Vider tout le journal ?')) {
-      state.journal = []; saveJournal(); renderJournal(); renderSignals(); renderFixtures();
+      state.journal = []; saveJournal(); renderJournal(); renderSignals(); renderFixtures(); renderProximity();
     }
   };
   initInstall();
