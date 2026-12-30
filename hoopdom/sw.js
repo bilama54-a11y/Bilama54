@@ -1,6 +1,6 @@
 /* Service Worker HoopDom — mise à jour auto à chaque ouverture :
    données réseau d'abord (repli cache), assets en cache-first rafraîchis en arrière-plan. */
-const VERSION = 'hoopdom-v2';
+const VERSION = 'hoopdom-v3';
 const ASSETS = [
   './',
   './index.html',

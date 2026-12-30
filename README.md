@@ -211,9 +211,10 @@ qui détecte le **signal « domicile »** issu de la vérification de l'hypothè
 ([`analyses/2026-12-30_hypothese-domicile-t227-rangdef.md`](analyses/2026-12-30_hypothese-domicile-t227-rangdef.md)) :
 sur 75 482 matchs (1946→2025), l'hypothèse de départ (> 75 %) n'est **pas
 vérifiée** (69,3 %), et aucun des 864 variantes testées n'atteint 75 % — la plus
-proche est la **variante stricte** : **T domicile < 227**, **T visiteur < 220**,
-**rang défensif domicile < 13**, **écart de rang défensif ≥ 8** → **74,0 %**
-historique (n = 9 045). Quand le signal est vrai, le **domicile** est l'équipe la
+proche est la **variante stricte** : **T domicile < 227**, **rang défensif
+domicile < 13**, **écart de rang défensif ≥ 8**, et un **visiteur à T < 220**
+(ou **T ≥ 228 avec rang défensif ≥ 21**) → **73,2 %** historique (n = 10 577,
+union des profils visiteur). Quand le signal est vrai, le **domicile** est l'équipe la
 mieux placée pour gagner ; sinon, aucun signal. Affiches à venir détectées
 automatiquement (7/14 jours, heures UTC), classements défensif/offensif, **duel
 manuel** (sélection des deux équipes), journal local exportable, mise à jour

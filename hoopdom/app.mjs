@@ -133,7 +133,12 @@ function conditionsHtml(s) {
   const bits = [teamLine(home), teamLine(away),
     `Moyenne NBA des totaux (P+PE) : <b>${fmt1(s.lg.muTotal)}</b>`];
   for (const c of s.conditions) {
-    const val = c.id === 'gap' ? (c.value > 0 ? '+' + c.value : c.value) : fmt1(c.value);
+    let val;
+    if (c.id === 'gap') val = c.value > 0 ? '+' + c.value : c.value;
+    else if (c.id === 'tAway') {
+      const prof = s.awayProfile === 'low' ? ' (profil bas)' : s.awayProfile === 'high-bad' ? ' (profil haut + mauvaise déf.)' : '';
+      val = `${fmt1(c.value)} · rang déf. ${s.rankDefAway}${prof}`;
+    } else val = fmt1(c.value);
     bits.push(`${esc(c.label)} : ${ok(c.ok)} <b>${val}</b>`);
   }
   if (s.signal) {

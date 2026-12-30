@@ -1,7 +1,7 @@
 /* Tests du moteur HoopDom — signal « domicile » (variante la plus proche de 75 %). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { T_HOME_LIMIT, T_AWAY_LIMIT, DEF_RANK_LIMIT, MIN_RANK_GAP, leagueStats, prepare, domSignal } from '../hoopdom/engine.mjs';
+import { T_HOME_LIMIT, T_AWAY_LIMIT, T_AWAY_HIGH_MIN, AWAY_RANK_DEF_MIN, DEF_RANK_LIMIT, MIN_RANK_GAP, leagueStats, prepare, domSignal } from '../hoopdom/engine.mjs';
 
 const LG = { totalGP: 900, totalPF: 100000, totalPA: 100000, muTotal: 222.2, name: 'NBA' };
 
@@ -15,9 +15,11 @@ function prof(id, gp, pf, pa, rankDef) {
   };
 }
 
-test('constantes : variante la plus proche de 75 % (74,0 % sur 1947-2025)', () => {
+test('constantes : union (profil visiteur bas OU haut+mauvaise défense)', () => {
   assert.equal(T_HOME_LIMIT, 227);
-  assert.equal(T_AWAY_LIMIT, 220);
+  assert.equal(T_AWAY_LIMIT, 220);        // profil bas : T < 220
+  assert.equal(T_AWAY_HIGH_MIN, 228);     // profil haut : T >= 228
+  assert.equal(AWAY_RANK_DEF_MIN, 21);    // profil haut : rang déf. >= 21
   assert.equal(DEF_RANK_LIMIT, 13);
   assert.equal(MIN_RANK_GAP, 8);
 });
@@ -42,12 +44,47 @@ test('pas de signal si T domicile >= 227 (borne stricte)', () => {
   assert.equal(s.passed, 3);
 });
 
-test('pas de signal si T visiteur >= 220 (borne stricte)', () => {
+test('pas de signal si T visiteur = 220 (ni profil bas < 220, ni profil haut >= 228)', () => {
   const home = prof('HOM', 30, 3300, 3100, 3);
   const away = prof('AWY', 30, 3300, 3300, 11);  // T = 220,0 exactement
   const s = domSignal(home, away, LG);
   assert.equal(s.signal, false);
+  assert.equal(s.awayProfile, null);
   assert.equal(s.conditions.find(c => c.id === 'tAway').ok, false);
+});
+
+test('union : profil visiteur haut + mauvaise défense -> signal', () => {
+  const home = prof('HOM', 30, 3300, 3100, 3);    // T = 213,3 < 227, rang 3 < 13
+  const away = prof('AWY', 30, 3450, 3400, 24);   // T = 228,3 >= 228, rang 24 >= 21, écart = 21
+  const s = domSignal(home, away, LG);
+  assert.equal(s.signal, true);
+  assert.equal(s.pick.id, 'HOM');
+  assert.equal(s.awayProfile, 'high-bad');
+});
+
+test('union : profil haut exige T >= 228 ET rang déf. >= 21 (les deux)', () => {
+  const home = prof('HOM', 30, 3300, 3100, 3);
+  const away = prof('AWY', 30, 3450, 3400, 20);   // T = 228,3 >= 228 mais rang 20 < 21
+  const s = domSignal(home, away, LG);
+  assert.equal(s.signal, false);
+  assert.equal(s.awayProfile, null);
+  assert.equal(s.conditions.find(c => c.id === 'tAway').ok, false);
+});
+
+test('union : T visiteur dans [220, 228) -> aucun profil', () => {
+  const home = prof('HOM', 30, 3300, 3100, 3);
+  const away = prof('AWY', 30, 3350, 3350, 25);   // T = 223,3, ni < 220 ni >= 228
+  const s = domSignal(home, away, LG);
+  assert.equal(s.signal, false);
+  assert.equal(s.awayProfile, null);
+});
+
+test('union : profil bas (T < 220) toujours accepté', () => {
+  const home = prof('HOM', 30, 3300, 3100, 3);
+  const away = prof('AWY', 30, 3200, 3150, 11);   // T = 211,7 < 220
+  const s = domSignal(home, away, LG);
+  assert.equal(s.signal, true);
+  assert.equal(s.awayProfile, 'low');
 });
 
 test('pas de signal si rang défensif domicile >= 13 (borne stricte)', () => {
