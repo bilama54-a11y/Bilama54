@@ -12,6 +12,13 @@
    (seuil de rang défensif relevé de < 5 à < 13 sur demande : quasi même taux,
    deux fois plus de matchs).
 
+   UNION (option C, sur demande) : le profil visiteur accepte deux cas —
+   T visiteur < 220 (profil bas) OU (T visiteur >= 228 ET rang défensif visiteur
+   >= 21) (profil haut + mauvaise défense). Cette union ressort à 73,2 % sur
+   1947-2025 (n = 10 577), 70,8 % sur 2000-2025 : quasi le taux de la variante
+   stricte, avec davantage de matchs (notamment des signaux sur le snapshot
+   actuel où le profil bas seul n'en donne aucun).
+
    Pour chaque équipe (saison en cours) :
    - P  = points marqués par match        (PF / GP)
    - PE = points encaissés par match      (PA / GP)
@@ -21,9 +28,10 @@
 
    Règles du signal (toutes doivent être vraies) :
    - T_domicile < 227
-   - T_visiteur < 220
    - rang défensif domicile < 13  (parmi les 12 meilleures défenses)
    - écart de rang défensif ≥ 8   (rangDef_visiteur - rangDef_domicile ≥ 8)
+   - profil visiteur : T_visiteur < 220  (profil bas)
+     OU (T_visiteur >= 228 ET rang défensif visiteur >= 21)  (profil haut + mauvaise défense)
 
    Quand le signal est vrai, l'équipe la mieux placée pour gagner est le DOMICILE.
    Sinon : aucun signal (pas de pick). Modèle descriptif, non calibré sur les
@@ -32,11 +40,13 @@
    Comparaisons exactes sur les compteurs entiers (produits croisés), comme
    dans HoopRadar : aucun arrondi des moyennes dans les décisions. */
 
-export const T_HOME_LIMIT = 227;   // T domicile < 227
-export const T_AWAY_LIMIT = 220;   // T visiteur < 220
-export const DEF_RANK_LIMIT = 13;  // rang défensif domicile < 13 (top 12)
-export const MIN_RANK_GAP = 8;     // écart de rang défensif ≥ 8
-export const SAMPLE_OK = 8;        // ≥ 8 matchs : échantillon « solide » (indicatif)
+export const T_HOME_LIMIT = 227;       // T domicile < 227
+export const T_AWAY_LIMIT = 220;       // profil visiteur A : T visiteur < 220
+export const T_AWAY_HIGH_MIN = 228;    // profil visiteur B : T visiteur >= 228
+export const AWAY_RANK_DEF_MIN = 21;   // profil visiteur B : rang défensif visiteur >= 21
+export const DEF_RANK_LIMIT = 13;      // rang défensif domicile < 13 (top 12)
+export const MIN_RANK_GAP = 8;         // écart de rang défensif ≥ 8
+export const SAMPLE_OK = 8;            // ≥ 8 matchs : échantillon « solide » (indicatif)
 
 const cmpFrac = (an, ad, bn, bd) => {
   const l = an * bd, r = bn * ad;
@@ -108,13 +118,19 @@ export function domSignal(home, away, lg) {
 
   // Comparaisons exactes sur les compteurs entiers (pas d'arrondi).
   const tHomeOk = cmpFrac(home.pf + home.pa, home.gp, T_HOME_LIMIT, 1) < 0;
-  const tAwayOk = cmpFrac(away.pf + away.pa, away.gp, T_AWAY_LIMIT, 1) < 0;
   const rankHomeOk = rankDefHome < DEF_RANK_LIMIT;
   const gapOk = gap >= MIN_RANK_GAP;
 
+  // Profil visiteur (union) : bas total (< 220) OU haut total (>= 228) + mauvaise défense (>= 21)
+  const awayLowOk = cmpFrac(away.pf + away.pa, away.gp, T_AWAY_LIMIT, 1) < 0;
+  const awayHighBadOk = cmpFrac(away.pf + away.pa, away.gp, T_AWAY_HIGH_MIN, 1) >= 0
+    && rankDefAway >= AWAY_RANK_DEF_MIN;
+  const tAwayOk = awayLowOk || awayHighBadOk;
+  const awayProfile = awayLowOk ? 'low' : awayHighBadOk ? 'high-bad' : null;
+
   const conditions = [
     { id: 'tHome', label: `T domicile < ${T_HOME_LIMIT}`, ok: tHomeOk, value: tHome },
-    { id: 'tAway', label: `T visiteur < ${T_AWAY_LIMIT}`, ok: tAwayOk, value: tAway },
+    { id: 'tAway', label: `Profil visiteur : T < ${T_AWAY_LIMIT}, ou T ≥ ${T_AWAY_HIGH_MIN} + rang déf. ≥ ${AWAY_RANK_DEF_MIN}`, ok: tAwayOk, value: tAway },
     { id: 'rankHome', label: `Rang déf. domicile < ${DEF_RANK_LIMIT}`, ok: rankHomeOk, value: rankDefHome },
     { id: 'gap', label: `Écart de rang déf. ≥ ${MIN_RANK_GAP}`, ok: gapOk, value: gap },
   ];
@@ -129,6 +145,7 @@ export function domSignal(home, away, lg) {
     passed,                       // nombre de conditions remplies (0..4)
     tHome, tAway,
     rankDefHome, rankDefAway, gap,
+    awayProfile,                  // 'low' | 'high-bad' | null (profil visiteur retenu)
     lowSample: home.lowSample || away.lowSample,
   };
 }

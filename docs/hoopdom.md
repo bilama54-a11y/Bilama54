@@ -23,6 +23,13 @@ qui ressort à **74,0 %** sur 1947-2025 (n = 9 045), 71,3 % sur 2000-2025,
 (seuil de rang défensif relevé de < 5 à < 13 sur demande : quasi même taux,
 deux fois plus de matchs).
 
+**Union (option C, sur demande)** : le profil visiteur accepte deux cas —
+T visiteur < 220 (profil bas) **OU** (T visiteur ≥ 228 **ET** rang défensif
+visiteur ≥ 21) (profil haut + mauvaise défense). Cette union ressort à
+**73,2 %** sur 1947-2025 (n = 10 577), 70,8 % sur 2000-2025 : quasi le taux
+de la variante stricte, avec davantage de matchs (notamment des signaux sur
+le snapshot actuel où le profil bas seul n'en donne aucun).
+
 ## Les règles du signal (`hoopdom/engine.mjs`)
 
 Pour chaque équipe (saison en cours) :
@@ -39,9 +46,9 @@ Le **signal est vrai** si les **4 conditions** sont réunies :
 | Condition | Seuil | Constante |
 |---|---|---|
 | T domicile | < 227 | `T_HOME_LIMIT` |
-| T visiteur | < 220 | `T_AWAY_LIMIT` |
 | Rang défensif domicile | < 13 (top 12) | `DEF_RANK_LIMIT` |
 | Écart de rang défensif | ≥ 8 | `MIN_RANK_GAP` |
+| Profil visiteur | T < 220 **OU** (T ≥ 228 **ET** rang déf. ≥ 21) | `T_AWAY_LIMIT` / `T_AWAY_HIGH_MIN` + `AWAY_RANK_DEF_MIN` |
 
 Quand le signal est vrai, **l'équipe la mieux placée pour gagner est le
 domicile**. Sinon : **aucun signal**, pas de pick — le match ne respecte
@@ -85,8 +92,8 @@ python3 -m http.server 8000                    # puis http://localhost:8000/hoop
 - Le signal reste **sélectif** (4 conditions) : l'onglet Signaux peut être
   vide sur une fenêtre donnée — c'est normal, hors critères on ne joue pas.
   Le Duel permet toujours d'évaluer une confrontation précise.
-- Le taux de 74,0 % est une **moyenne historique** (1947-2025) ; sur la
-  période récente il est plus faible (~71-72 %). Un taux de réussite ne
+- Le taux de 73,2 % (union) est une **moyenne historique** (1947-2025) ; sur
+  la période récente il est plus faible (~70 %). Un taux de réussite ne
   signifie pas un pari rentable sans tenir compte des cotes du bookmaker.
 - Les rangs sont calculés sur le snapshot de la saison en cours ; en début
   de saison (peu de matchs joués) ils sont plus bruités.
