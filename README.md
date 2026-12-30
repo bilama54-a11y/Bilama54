@@ -217,14 +217,16 @@ domicile < 13**, **écart de rang défensif ≥ 8**, et un **visiteur à T < 220
 union des profils visiteur). Quand le signal est vrai, le **domicile** est l'équipe la
 mieux placée pour gagner ; sinon, aucun signal. Affiches à venir détectées
 automatiquement (7/14 jours, heures UTC), classements défensif/offensif, **duel
-manuel** (sélection des deux équipes), journal local exportable, mise à jour
-**automatique dès connexion** (données régénérées toutes les 6 h, mêmes sources
-que HoopRadar). Méthode et limites : **[`docs/hoopdom.md`](docs/hoopdom.md)**.
+manuel** (sélection des deux équipes), **mode proximité** (matchs à 3/4
+conditions, filtrables et notables au journal pour le bilan), journal local
+exportable, mise à jour **automatique dès connexion** (données régénérées toutes
+les 6 h, mêmes sources que HoopRadar). Méthode et limites :
+**[`docs/hoopdom.md`](docs/hoopdom.md)**.
 
 ```sh
 python3 scripts/update_hoopdom_data.py
 python3 scripts/build_hoopdom_fallback.py
-node --test tests/hoopdom-engine.test.mjs     # 12 tests (seuils et bornes du signal)
+node --test tests/hoopdom-engine.test.mjs     # 16 tests (seuils et bornes du signal)
 python3 -m http.server 8000                   # puis http://localhost:8000/hoopdom/
 ```
 
