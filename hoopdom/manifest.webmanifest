@@ -2,7 +2,7 @@
   "id": "/Bilama54/hoopdom/",
   "name": "HoopDom — Signal domicile NBA",
   "short_name": "HoopDom",
-  "description": "Détection du signal « domicile » NBA : quand l'équipe qui reçoit a un total P+PE < 227, un total visiteur < 220, un rang défensif < 5 et un écart de rang défensif ≥ 8, elle est l'équipe la mieux placée pour gagner (74,3 % historique sur 1947-2025). Affiches à venir, classements, duel manuel et journal.",
+  "description": "Détection du signal « domicile » NBA : quand l'équipe qui reçoit a un total P+PE < 227, un total visiteur < 220, un rang défensif < 13 et un écart de rang défensif ≥ 8, elle est l'équipe la mieux placée pour gagner (74,0 % historique sur 1947-2025). Affiches à venir, classements, duel manuel et journal.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
