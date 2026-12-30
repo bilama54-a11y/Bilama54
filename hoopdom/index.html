@@ -28,6 +28,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab active" data-tab="signaux" role="tab">Signaux</button>
     <button class="tab" data-tab="matchs" role="tab">Matchs</button>
+    <button class="tab" data-tab="proximite" role="tab">Proximité</button>
     <button class="tab" data-tab="classements" role="tab">Classements</button>
     <button class="tab" data-tab="duel" role="tab">Duel</button>
     <button class="tab" data-tab="journal" role="tab">Journal</button>
@@ -65,6 +66,13 @@
       </div>
       <div id="fixturesSummary" class="summary"></div>
       <div id="fixturesList" class="cards"></div>
+    </section>
+
+    <!-- ============ PROXIMITÉ (matchs à 3/4 conditions) ============ -->
+    <section id="tab-proximite" class="panel" role="tabpanel">
+      <p class="hint">Matchs des 14 prochains jours qui remplissent <strong>3 des 4 conditions</strong> du signal — le <strong>domicile</strong> serait le pick si la condition manquante était remplie. Touche un pastille pour filtrer par condition manquante et faire le bilan.</p>
+      <div id="proximitySummary" class="summary"></div>
+      <div id="proximityList" class="cards"></div>
     </section>
 
     <!-- ============ CLASSEMENTS (défensif / offensif) ============ -->

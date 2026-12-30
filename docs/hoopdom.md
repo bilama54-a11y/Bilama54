@@ -57,6 +57,15 @@ pas la configuration.
 Les comparaisons sont faites sur les **compteurs entiers** (produits
 croisés), sans arrondi — même exigence que HoopRadar.
 
+### Mode proximité (matchs à 3/4)
+
+L'onglet **Proximité** liste les affiches des 14 prochains jours qui
+remplissent **3 des 4 conditions** : le **domicile** serait le pick si la
+condition manquante était remplie. Les pastilles filtrent par condition
+manquante (T domicile ≥ 227, profil visiteur non rempli, rang déf. domicile
+≥ 13, écart < 8), et chaque carte peut être notée au journal (marquée
+« PROXIMITÉ ») pour le bilan.
+
 ## Données
 
 `data/nba-hoopdom.json` (30 équipes : `gp`, `pf`, `pa`, `w`, `l` ; affiches :
