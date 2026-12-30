@@ -18,8 +18,10 @@ stats recalculées à chaque match sur la saison en cours :
 jamais atteint. Le balayage de **864 variantes**
 (`scripts/verify_hypothese_variantes.py`) montre qu'aucune combinaison
 n'atteint 75 % ; la plus proche est la **variante stricte** ci-dessous,
-qui ressort à **74,3 %** sur 1947-2025 (n = 4 241), 72,4 % sur 2000-2025,
-71,0 % sur 2010-2025. C'est cette variante que l'application implémente.
+qui ressort à **74,0 %** sur 1947-2025 (n = 9 045), 71,3 % sur 2000-2025,
+70,9 % sur 2010-2025. C'est cette variante que l'application implémente
+(seuil de rang défensif relevé de < 5 à < 13 sur demande : quasi même taux,
+deux fois plus de matchs).
 
 ## Les règles du signal (`hoopdom/engine.mjs`)
 
@@ -38,7 +40,7 @@ Le **signal est vrai** si les **4 conditions** sont réunies :
 |---|---|---|
 | T domicile | < 227 | `T_HOME_LIMIT` |
 | T visiteur | < 220 | `T_AWAY_LIMIT` |
-| Rang défensif domicile | < 5 (top 4) | `DEF_RANK_LIMIT` |
+| Rang défensif domicile | < 13 (top 12) | `DEF_RANK_LIMIT` |
 | Écart de rang défensif | ≥ 8 | `MIN_RANK_GAP` |
 
 Quand le signal est vrai, **l'équipe la mieux placée pour gagner est le
@@ -80,11 +82,11 @@ python3 -m http.server 8000                    # puis http://localhost:8000/hoop
 
 ## Limites
 
-- Le signal est **rare par construction** (filtre strict) : l'onglet Signaux
-  peut être vide sur une fenêtre donnée — c'est normal, hors critères on ne
-  joue pas. Le Duel permet toujours d'évaluer une confrontation précise.
-- Le taux de 74,3 % est une **moyenne historique** (1947-2025) ; sur la
-  période récente il est plus faible (~71-73 %). Un taux de réussite ne
+- Le signal reste **sélectif** (4 conditions) : l'onglet Signaux peut être
+  vide sur une fenêtre donnée — c'est normal, hors critères on ne joue pas.
+  Le Duel permet toujours d'évaluer une confrontation précise.
+- Le taux de 74,0 % est une **moyenne historique** (1947-2025) ; sur la
+  période récente il est plus faible (~71-72 %). Un taux de réussite ne
   signifie pas un pari rentable sans tenir compte des cotes du bookmaker.
 - Les rangs sont calculés sur le snapshot de la saison en cours ; en début
   de saison (peu de matchs joués) ils sont plus bruités.

@@ -113,6 +113,11 @@ règles se situe autour de **70-74 %**, jamais 75 %. Sur la période récente
 (2020-2025), même les conditions les plus strictes plafonnent à ~73 % sur un
 petit échantillon (n = 320).
 
+> **Ajustement de l'application (30/12/2026)** : l'app HoopDom déployée utilise
+> le seuil de rang défensif **< 13** (au lieu de < 5), sur demande — quasi même
+> taux mais deux fois plus de matchs : **74,0 %** sur 1947-2025 (n = 9 045),
+> 71,3 % sur 2000-2025, 70,9 % sur 2010-2025, 72,0 % sur 2020-2025 (n = 225).
+
 ## 7. Limites
 
 - Les rangs sont recalculés match par match sur la saison en cours : en début
