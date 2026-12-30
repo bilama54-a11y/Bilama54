@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-29T07:44:50Z",
+  "updatedAt": "2026-12-30T07:24:39Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -14178,193 +14178,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-29",
-      "time": "19:00",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Wrexham",
-      "away": "Blackburn Rovers",
-      "homeId": "wrexham",
-      "awayId": "blackburn-rovers"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "19:45",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Casa Pia AC",
-      "away": "FC Famalicão",
-      "homeId": "casa-pia-ac",
-      "awayId": "fc-famalicao"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Hull",
-      "away": "Leeds",
-      "homeId": "hull",
-      "awayId": "leeds"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Spurs",
-      "away": "Brighton",
-      "homeId": "spurs",
-      "awayId": "brighton"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Bristol City",
-      "away": "Stoke City",
-      "homeId": "bristol-city",
-      "awayId": "stoke-city"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Burnley",
-      "away": "Lincoln City",
-      "homeId": "burnley",
-      "awayId": "lincoln-city"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Derby County",
-      "away": "Sheffield United",
-      "homeId": "derby-county",
-      "awayId": "sheffield-united"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Middlesbrough",
-      "away": "Bolton Wanderers",
-      "homeId": "middlesbrough",
-      "awayId": "bolton-wanderers"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Millwall",
-      "away": "Portsmouth",
-      "homeId": "millwall",
-      "awayId": "portsmouth"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Norwich City",
-      "away": "Charlton Athletic",
-      "homeId": "norwich-city",
-      "awayId": "charlton-athletic"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Swansea City",
-      "away": "Queens Park Rangers",
-      "homeId": "swansea-city",
-      "awayId": "queens-park-rangers"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Watford",
-      "away": "Wolverhampton Wanderers",
-      "homeId": "watford",
-      "awayId": "wolverhampton-wanderers"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "20:45",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "West Bromwich Albion",
-      "away": "Preston North End",
-      "homeId": "west-bromwich-albion",
-      "awayId": "preston-north-end"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "21:00",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Birmingham City",
-      "away": "Cardiff City",
-      "homeId": "birmingham-city",
-      "awayId": "cardiff-city"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "21:15",
-      "round": "J24",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "home": "Southampton",
-      "away": "West Ham United",
-      "homeId": "southampton",
-      "awayId": "west-ham-united"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "21:15",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Everton",
-      "away": "Man City",
-      "homeId": "everton",
-      "awayId": "man-city"
-    },
-    {
-      "date": "2026-12-29",
-      "time": "21:45",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "SL Benfica",
-      "away": "Sporting CP",
-      "homeId": "sl-benfica",
-      "awayId": "sporting-cp"
-    },
-    {
       "date": "2026-12-30",
       "time": "20:30",
       "round": "J18",
@@ -16464,6 +16277,50 @@
       "away": "Borussia Mönchengladbach",
       "homeId": "fc-augsburg",
       "awayId": "borussia-monchengladbach"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "18:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "SV 07 Elversberg",
+      "away": "Eintracht Frankfurt",
+      "homeId": "sv-07-elversberg",
+      "awayId": "eintracht-frankfurt"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "1. FC Union Berlin",
+      "away": "SC Paderborn 07",
+      "homeId": "1-fc-union-berlin",
+      "awayId": "sc-paderborn-07"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "FC Bayern München",
+      "away": "Bayer 04 Leverkusen",
+      "homeId": "fc-bayern-munchen",
+      "awayId": "bayer-04-leverkusen"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "SC Freiburg",
+      "away": "Hamburger SV",
+      "homeId": "sc-freiburg",
+      "awayId": "hamburger-sv"
     }
   ]
 }
