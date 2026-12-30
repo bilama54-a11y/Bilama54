@@ -1,0 +1,90 @@
+# HoopDom — signal « domicile » NBA
+
+**https://bilama54-a11y.github.io/Bilama54/hoopdom/** — application PWA dans
+[`hoopdom/`](../hoopdom/) qui détecte le **signal « domicile »** : quand
+l'équipe qui reçoit remplit les critères de l'hypothèse vérifiée dans
+[`analyses/2026-12-30_hypothese-domicile-t227-rangdef.md`](../analyses/2026-12-30_hypothese-domicile-t227-rangdef.md),
+elle est désignée comme **l'équipe la mieux placée pour gagner**.
+
+## L'hypothèse et sa vérification
+
+Hypothèse de départ : « En NBA, lorsque l'équipe qui reçoit a un total
+P+PE < 227, un rang défensif < 17 et un rang défensif inférieur à celui de
+l'équipe visiteuse, l'équipe qui reçoit gagne dans plus de 75 % des cas. »
+
+Vérification sur **75 482 matchs** (1946→2025, archive FiveThirtyeight),
+stats recalculées à chaque match sur la saison en cours :
+**69,3 %** sur 1947-2025, **64,1 %** sur 2020-2025 — le seuil de 75 % n'est
+jamais atteint. Le balayage de **864 variantes**
+(`scripts/verify_hypothese_variantes.py`) montre qu'aucune combinaison
+n'atteint 75 % ; la plus proche est la **variante stricte** ci-dessous,
+qui ressort à **74,3 %** sur 1947-2025 (n = 4 241), 72,4 % sur 2000-2025,
+71,0 % sur 2010-2025. C'est cette variante que l'application implémente.
+
+## Les règles du signal (`hoopdom/engine.mjs`)
+
+Pour chaque équipe (saison en cours) :
+
+- **P** = points marqués par match (PF / GP) ;
+- **PE** = points encaissés par match (PA / GP) ;
+- **T = P + PE** (le « total ») ;
+- **rang défensif** = rang de compétition sur PE croissant (1 + nombre
+  d'équipes strictement meilleures ; 1- = meilleure défense), même
+  convention que `hoopradar/engine.mjs`.
+
+Le **signal est vrai** si les **4 conditions** sont réunies :
+
+| Condition | Seuil | Constante |
+|---|---|---|
+| T domicile | < 227 | `T_HOME_LIMIT` |
+| T visiteur | < 220 | `T_AWAY_LIMIT` |
+| Rang défensif domicile | < 5 (top 4) | `DEF_RANK_LIMIT` |
+| Écart de rang défensif | ≥ 8 | `MIN_RANK_GAP` |
+
+Quand le signal est vrai, **l'équipe la mieux placée pour gagner est le
+domicile**. Sinon : **aucun signal**, pas de pick — le match ne respecte
+pas la configuration.
+
+Les comparaisons sont faites sur les **compteurs entiers** (produits
+croisés), sans arrondi — même exigence que HoopRadar.
+
+## Données
+
+`data/nba-hoopdom.json` (30 équipes : `gp`, `pf`, `pa`, `w`, `l` ; affiches :
+`homeId`, `awayId`, `date`, `time` **UTC**), régénéré toutes les 6 h par
+`scripts/update_hoopdom_data.py` avec la même cascade de sources que
+HoopRadar (NBA officiel `stats.nba.com`/CDN, replis Basketball-Reference/ESPN —
+logique réutilisée depuis `scripts/update_hoopradar_data.py`).
+
+## Application
+
+Onglets : **Signaux** (matchs avec signal sur les 14 prochains jours),
+**Matchs** (toutes les affiches avec leur statut signal / sans signal et le
+détail des 4 conditions), **Classements** (P, PE, T et rangs des 30 équipes,
+tri défense/attaque/total), **Duel** (sélection manuelle des deux équipes →
+même évaluation), **Journal** (local, exports JSON/CSV), **Install**
+(installation PWA). Les heures affichées sont en **UTC**.
+
+Auto-mise à jour : le service worker sert les données **réseau d'abord** et
+l'app se resynchronise à chaque retour au premier plan (si l'instantané a
+plus de 10 min) ; données régénérées toutes les 6 h par GitHub Actions.
+
+## Installation & développement
+
+```sh
+python3 scripts/update_hoopdom_data.py       # collecte réelle (réseau nécessaire)
+python3 scripts/build_hoopdom_fallback.py    # instantané hors-ligne
+node --test tests/hoopdom-engine.test.mjs    # 12 tests (seuils et bornes du signal)
+python3 -m http.server 8000                    # puis http://localhost:8000/hoopdom/
+```
+
+## Limites
+
+- Le signal est **rare par construction** (filtre strict) : l'onglet Signaux
+  peut être vide sur une fenêtre donnée — c'est normal, hors critères on ne
+  joue pas. Le Duel permet toujours d'évaluer une confrontation précise.
+- Le taux de 74,3 % est une **moyenne historique** (1947-2025) ; sur la
+  période récente il est plus faible (~71-73 %). Un taux de réussite ne
+  signifie pas un pari rentable sans tenir compte des cotes du bookmaker.
+- Les rangs sont calculés sur le snapshot de la saison en cours ; en début
+  de saison (peu de matchs joués) ils sont plus bruités.
