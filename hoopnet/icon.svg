@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#07141a"/>
+  <circle cx="256" cy="256" r="174" fill="#38d9a9"/>
+  <path d="M82 256h348M256 82v348M132 132c74 54 174 54 248 0M132 380c74-54 174-54 248 0" fill="none" stroke="#07141a" stroke-width="18" stroke-linecap="round" opacity=".32"/>
+  <text x="256" y="315" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="154" font-weight="700" letter-spacing="-8" fill="#07141a">HN</text>
+</svg>
