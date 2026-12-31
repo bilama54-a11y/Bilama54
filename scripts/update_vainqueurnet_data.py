@@ -229,7 +229,7 @@ def fetch_league(meta: tuple, previous_by_espn: dict, used_ids: set,
     slug = meta[0]
     standings_url = f"{ESPN_BASE}/v2/sports/soccer/{slug}/standings"
     teams = parse_standings(fetch_json(standings_url), slug, previous_by_espn, used_ids)
-    if len(teams) < 16:
+    if len(teams) < 10:  # certaines D1 n'ont que 12 clubs (Suisse, Autriche…)
         raise RuntimeError(f"{slug} : seulement {len(teams)} équipes au classement ESPN")
     team_by_espn = {t["espnId"]: t for t in teams if t["espnId"]}
     fixtures: dict[str, dict] = {}
@@ -246,6 +246,15 @@ def fetch_league(meta: tuple, previous_by_espn: dict, used_ids: set,
         except Exception as exc:  # noqa: BLE001
             print(f"[WARN] {slug} calendrier {day}->{end} : {exc}", file=sys.stderr)
         day = end + timedelta(days=1)
+    # Secours éprouvé (même appel que le collecteur PL du dépôt) : le scoreboard
+    # sans paramètre de dates renvoie la prochaine journée complète de la ligue.
+    try:
+        default_url = f"{ESPN_BASE}/site/v2/sports/soccer/{slug}/scoreboard?limit=500"
+        for fx in parse_fixtures(fetch_json(default_url, timeout=35), slug, team_by_espn):
+            if fx["date"] and fx["date"] <= end_all.isoformat():
+                fixtures[fx["id"] or f"{fx['homeId']}-{fx['awayId']}-{fx['date']}"] = fx
+    except Exception as exc:  # noqa: BLE001
+        print(f"[WARN] {slug} calendrier (journée par défaut) : {exc}", file=sys.stderr)
     fixtures_list = [f for f in fixtures.values() if f["date"]]
     fixtures_list.sort(key=lambda f: (f["date"], f["time"]))
     return teams, fixtures_list
