@@ -51,6 +51,14 @@ jobs:
              vainqueur-net/icon-192.png vainqueur-net/icon-512.png \
              vainqueur-net/apple-touch-icon.png android-vainqueurnet/app/src/main/assets/www/
           cp -r vainqueur-net/vendor android-vainqueurnet/app/src/main/assets/www/vendor
+          # AAPT décompresse les assets .gz au packaging et retire l'extension :
+          # fra.traineddata.gz deviendrait fra.traineddata dans l'APK, introuvable
+          # par le chargeur Tesseract. On pré-gzippe donc le fichier (.gz.gz) :
+          # l'APK contiendra exactement fra.traineddata.gz (octets gzip d'origine).
+          lang_dir=android-vainqueurnet/app/src/main/assets/www/vendor/tesseract/lang
+          gzip -c "$lang_dir/fra.traineddata.gz" > /tmp/fra.traineddata.gz.gz
+          mv /tmp/fra.traineddata.gz.gz "$lang_dir/fra.traineddata.gz.gz"
+          rm "$lang_dir/fra.traineddata.gz"
           cp data/vainqueurnet-europe.json android-vainqueurnet/app/src/main/assets/www/data/
           cp data/vainqueurnet-europe.json android-vainqueurnet/app/src/main/assets/www/data.json
           ls -la android-vainqueurnet/app/src/main/assets/www
@@ -65,7 +73,7 @@ jobs:
                        'data/vainqueurnet-europe.json', 'data.json',
                        'vendor/tesseract/tesseract.esm.min.js',
                        'vendor/tesseract/worker.min.js',
-                       'vendor/tesseract/lang/fra.traineddata.gz',
+                       'vendor/tesseract/lang/fra.traineddata.gz.gz',
                        'vendor/tesseract/core/tesseract-core-lstm.wasm.js',
                        'vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js'):
               assert (root / name).is_file(), f"asset manquant : {name}"
@@ -86,6 +94,20 @@ jobs:
           cp android-vainqueurnet/app/build/outputs/apk/debug/app-debug.apk \
              "dist/VainqueurNet-22championnats-2026-27.apk"
           ls -la dist
+
+      - name: Vérifier le modèle OCR dans l'APK final (.gz préservé)
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          path = 'dist/VainqueurNet-22championnats-2026-27.apk'
+          with zipfile.ZipFile(path) as z:
+              names = z.namelist()
+              entry = 'assets/www/vendor/tesseract/lang/fra.traineddata.gz'
+              assert entry in names, f"modele OCR absent sous le nom attendu : {[n for n in names if 'traineddata' in n]}"
+              magic = z.read(entry)[:2]
+              assert magic == b'\x1f\x8b', f"contenu non gzip (magic {magic!r})"
+          print('OK — fra.traineddata.gz present dans l APK avec ses octets gzip d origine')
+          PY
 
       - name: Artifact (téléchargeable sur le run)
         uses: actions/upload-artifact@v4
