@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07141a" />
+  <meta name="description" content="HoopNet — verdict NBA « Vainqueur Net » depuis l'API gratuite ESPN et la lecture locale d'une capture Sofascore. Journal archivé 7 jours avec purge automatique." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HoopNet — Vainqueur Net NBA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🏀</span>
+      <div class="brand-text">
+        <h1>HoopNet</h1>
+        <p id="dataStatus">Connexion à ESPN…</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="ghost-btn" type="button" title="Recharger les données ESPN">⟳</button>
+  </header>
+
+  <nav class="tabs-nav" aria-label="Sections">
+    <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="verdicts" role="tab">Verdicts</button>
+    <button class="tab" data-tab="capture" role="tab">Capture</button>
+    <button class="tab" data-tab="duel" role="tab">Duel</button>
+    <button class="tab" data-tab="classements" role="tab">Classements</button>
+    <button class="tab" data-tab="journal" role="tab">Journal</button>
+    <button class="tab" data-tab="info" role="tab">Règle</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ VERDICTS (affiches ESPN) ============ -->
+    <section id="tab-verdicts" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Filtre
+          <select id="verdictFilter">
+            <option value="all" selected>Toutes les affiches</option>
+            <option value="GREEN">🟢 Vainqueur Net</option>
+            <option value="RED">🔴 Pas de vainqueur Net</option>
+          </select>
+        </label>
+        <label>Fenêtre
+          <select id="fixtureWindow">
+            <option value="7">7 jours</option>
+            <option value="14" selected>14 jours</option>
+          </select>
+        </label>
+      </div>
+      <div id="verdictSummary" class="summary"></div>
+      <div id="verdictList" class="cards"></div>
+    </section>
+
+    <!-- ============ CAPTURE SOFASCORE ============ -->
+    <section id="tab-capture" class="panel" role="tabpanel">
+      <p class="hint">Dépose une <strong>capture Sofascore</strong> (statistiques de saison : points marqués/match et points encaissés/match). La lecture OCR est <strong>100 % locale</strong> : l'image ne quitte jamais ton appareil. Le tableau reste toujours corrigeable.</p>
+      <div class="card upload-card">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="captureInput" accept="image/*" hidden />
+          <span class="drop-icon">📷</span>
+          <strong>Choisir ou déposer une capture Sofascore</strong>
+          <span class="tiny muted">PNG, JPG, WEBP · lecture locale Tesseract.js</span>
+        </label>
+        <div id="ocrProgress" class="progress" hidden></div>
+        <div class="controls">
+          <button id="captureReadBtn" class="primary-btn" type="button">🔍 Lire la capture</button>
+          <button id="captureManualBtn" class="ghost-btn" type="button">Saisir à la main</button>
+        </div>
+      </div>
+
+      <div class="card" id="captureFormCard">
+        <h2>Deux équipes · P et PE</h2>
+        <p class="tiny muted">P = points marqués par match · PE = points encaissés par match · T = P + PE. Corrige les valeurs lues si besoin.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Statistiques des deux équipes">
+          <table class="capture-table">
+            <thead><tr><th>Équipe</th><th>P (marqués/match)</th><th>PE (encaissés/match)</th><th>T = P + PE</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><select id="capAName" class="team-select" aria-label="Équipe A"></select></td>
+                <td><input id="capAP" type="number" step="0.1" min="80" max="145" inputmode="decimal" placeholder="114.8" aria-label="P équipe A" /></td>
+                <td><input id="capAPE" type="number" step="0.1" min="80" max="145" inputmode="decimal" placeholder="104.2" aria-label="PE équipe A" /></td>
+                <td id="capATotal" class="total-cell">—</td>
+              </tr>
+              <tr>
+                <td><select id="capBName" class="team-select" aria-label="Équipe B"></select></td>
+                <td><input id="capBP" type="number" step="0.1" min="80" max="145" inputmode="decimal" placeholder="117.0" aria-label="P équipe B" /></td>
+                <td><input id="capBPE" type="number" step="0.1" min="80" max="145" inputmode="decimal" placeholder="117.5" aria-label="PE équipe B" /></td>
+                <td id="capBTotal" class="total-cell">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="controls">
+          <button id="captureVerdictBtn" class="primary-btn" type="button">✅ Livrer le verdict</button>
+          <button id="captureJournalBtn" class="ghost-btn" type="button" disabled>＋ Archiver</button>
+        </div>
+        <div id="captureWarnings" class="warnings"></div>
+        <details id="ocrRawBox" hidden>
+          <summary>Texte réellement lu par l'OCR</summary>
+          <pre id="ocrRawText"></pre>
+        </details>
+      </div>
+      <div id="captureVerdictBox" class="cards"></div>
+    </section>
+
+    <!-- ============ DUEL MANUEL ============ -->
+    <section id="tab-duel" class="panel" role="tabpanel">
+      <p class="hint">Choisis deux franchises NBA : les <strong>mêmes 6 conditions</strong> que pour les affiches ESPN et la capture sont appliquées aux statistiques ESPN de la saison en cours.</p>
+      <div class="controls">
+        <label>Équipe A
+          <select id="duelHome" class="team-select"></select>
+        </label>
+        <label>Équipe B
+          <select id="duelAway" class="team-select"></select>
+        </label>
+        <button id="duelBtn" class="primary-btn" type="button" disabled>🔍 Analyser</button>
+      </div>
+      <div id="duelResult" class="cards"></div>
+    </section>
+
+    <!-- ============ CLASSEMENTS ============ -->
+    <section id="tab-classements" class="panel" role="tabpanel">
+      <p class="hint">Profil ESPN : <strong>P</strong> = points marqués/match · <strong>PE</strong> = points encaissés/match · <strong>T = P + PE</strong>. Les pastilles indiquent les profils éligibles comme vainqueur (<strong>T &lt; 228</strong> et <strong>PE ≤ 111,5</strong>) ou comme adversaire (<strong>T &gt; 228</strong> et <strong>PE ≥ 114,5</strong>).</p>
+      <div class="controls">
+        <label>Trier par
+          <select id="rankSort">
+            <option value="pe" selected>Défense (PE croissant)</option>
+            <option value="total">Total T (croissant)</option>
+            <option value="p">Attaque (P décroissant)</option>
+            <option value="name">Nom</option>
+          </select>
+        </label>
+      </div>
+      <div id="rankingsCard" class="card"></div>
+    </section>
+
+    <!-- ============ JOURNAL ============ -->
+    <section id="tab-journal" class="panel" role="tabpanel">
+      <p class="hint">Journal local des rencontres évaluées et de leurs résultats : <strong>conservation 7 jours</strong>, puis <strong>suppression automatique</strong> à chaque ouverture et chaque heure. Les résultats ESPN complètent automatiquement les affiches déjà archivées.</p>
+      <div id="journalSummary" class="summary"></div>
+      <div class="controls">
+        <button id="journalExportJson" class="ghost-btn" type="button">Exporter JSON</button>
+        <button id="journalExportCsv" class="ghost-btn" type="button">Exporter CSV</button>
+        <button id="journalClear" class="ghost-btn danger" type="button">Vider</button>
+      </div>
+      <div id="journalList" class="cards"></div>
+    </section>
+
+    <!-- ============ RÈGLE & SOURCES ============ -->
+    <section id="tab-info" class="panel" role="tabpanel">
+      <div class="cards">
+        <article class="card">
+          <h2>La règle « Vainqueur Net »</h2>
+          <p>Pour une affiche NBA A – B, on teste les <strong>deux sens</strong>. Un candidat <strong>W</strong> face à son adversaire <strong>L</strong> donne un verdict <span class="verdict green">VERT</span> si les <strong>6 conditions</strong> sont simultanément vraies :</p>
+          <ul class="rules">
+            <li><strong>T<sub>W</sub> &lt; T<sub>L</sub></strong> (total P+PE plus faible que l'adversaire)</li>
+            <li><strong>T<sub>W</sub> &lt; 228</strong></li>
+            <li><strong>PE<sub>W</sub> &lt; PE<sub>L</sub></strong> (meilleure performance défensive)</li>
+            <li><strong>PE<sub>W</sub> ≤ 111,5</strong></li>
+            <li><strong>T<sub>L</sub> &gt; 228</strong></li>
+            <li><strong>PE<sub>L</sub> ≥ 114,5</strong></li>
+          </ul>
+          <p>Si oui : <strong>on joue la victoire de W</strong> (l'équipe au total &lt; 228 et aux points encaissés ≤ 111,5), affichée en <strong>vert</strong>. Sinon : <span class="verdict red">ROUGE</span> avec la mention <strong>« Pas de vainqueur Net »</strong>.</p>
+          <p class="tiny muted">Comparaisons exactes sur les compteurs entiers (PF, PA, GP) ou les dixièmes lus sur la capture : aucun arrondi ne peut inverser un verdict sur une ligne de seuil.</p>
+        </article>
+        <article class="card">
+          <h2>Connexion automatique ESPN</h2>
+          <p>Les statistiques des 30 équipes et le calendrier proviennent de l'<strong>API publique gratuite ESPN</strong> (standings + scoreboard, sans clé ni compte). L'instantané <code>data/nba-hoopnet.json</code> est régénéré <strong>toutes les 6 heures</strong> par GitHub Actions et publié sur GitHub Pages.</p>
+          <p>L'application recharge automatiquement ces données <strong>à chaque ouverture</strong>, toutes les <strong>10 minutes</strong> et au retour de l'onglet ; hors ligne, elle utilise le cache puis l'instantané embarqué.</p>
+          <p id="infoSource" class="tiny muted"></p>
+        </article>
+        <article class="card">
+          <h2>Capture Sofascore & confidentialité</h2>
+          <p>L'OCR (Tesseract.js + modèle français) tourne <strong>localement dans ton navigateur</strong> : aucune capture n'est envoyée sur un serveur. Les noms et les moyennes reconnues sont affichés dans un tableau modifiable avant tout verdict.</p>
+        </article>
+        <article class="card">
+          <h2>Journal & rétention</h2>
+          <p>Les rencontres et résultats sont archivés dans le stockage local du navigateur pendant <strong>7 jours</strong>. Passé ce délai, les entrées sont <strong>supprimées automatiquement</strong> à l'ouverture, au retour de l'onglet et à chaque contrôle horaire. Le JSON publié contient lui aussi au plus 7 jours de résultats. Export JSON/CSV disponible avant purge.</p>
+          <p class="tiny muted">Modèle descriptif fondé sur des moyennes de saison, non calibré sur les cotes. Aucune garantie de gain — réservé aux adultes, jouez responsable.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span id="footStatus"></span></footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
