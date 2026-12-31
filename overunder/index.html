@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over/Under NBA &amp; Euroligue — moyenne &amp; rangs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Over / Under · NBA &amp; Euroligue</h1>
+  <p class="intro">Les données se mettent à jour automatiquement quand vous êtes connecté. Choisissez les deux équipes : leurs moyennes et rangs sont remplis, et vous pouvez toujours les corriger à la main.</p>
+
+  <section class="data">
+    <div class="row">
+      <label>Ligue
+        <select id="league"></select>
+      </label>
+      <button type="button" id="refresh" class="ghost">Actualiser</button>
+    </div>
+    <p id="status" class="status" aria-live="polite">Chargement…</p>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <fieldset class="wide">
+      <legend>Opposition</legend>
+      <label>Équipe A (reçoit)
+        <select id="teamA"></select>
+      </label>
+      <label>Moyennes de A
+        <select id="splitA">
+          <option value="domicile">À domicile</option>
+          <option value="saison">Saison entière</option>
+        </select>
+      </label>
+      <label>Équipe B (se déplace)
+        <select id="teamB"></select>
+      </label>
+      <label>Moyennes de B
+        <select id="splitB">
+          <option value="extérieur">À l'extérieur</option>
+          <option value="saison">Saison entière</option>
+        </select>
+      </label>
+      <div id="notes" class="wide"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Championnat</legend>
+      <label>Nombre d'équipes
+        <input id="teams" type="number" min="2" max="60" step="1" required>
+      </label>
+      <label>Seuil de somme des rangs
+        <input id="threshold" type="number" min="2" step="1" required>
+      </label>
+      <label class="wide">C · total moyen d'un match
+        <input id="c" name="c" type="text" inputmode="decimal" placeholder="calculé automatiquement" required>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Équipe A</legend>
+      <label>Am · pts marqués
+        <input id="Am" name="am" type="text" inputmode="decimal" required>
+      </label>
+      <label>Ae · pts encaissés
+        <input id="Ae" name="ae" type="text" inputmode="decimal" required>
+      </label>
+      <label>X+ · rang attaque
+        <input id="xp" name="xp" type="number" min="1" step="1" required>
+      </label>
+      <label>X- · rang défense
+        <input id="xm" name="xm" type="number" min="1" step="1" required>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Équipe B</legend>
+      <label>Bm · pts marqués
+        <input id="Bm" name="bm" type="text" inputmode="decimal" required>
+      </label>
+      <label>Be · pts encaissés
+        <input id="Be" name="be" type="text" inputmode="decimal" required>
+      </label>
+      <label>Y+ · rang attaque
+        <input id="yp" name="yp" type="number" min="1" step="1" required>
+      </label>
+      <label>Y- · rang défense
+        <input id="ym" name="ym" type="number" min="1" step="1" required>
+      </label>
+    </fieldset>
+
+    <button type="submit">Calculer</button>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+  <p class="note">Rang 1 = meilleur de la ligue. Sources : ESPN (NBA) et Euroligue officielle, non officielles et susceptibles de changer. Aide à l'analyse, sans garantie de gain. Jeu responsable.</p>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

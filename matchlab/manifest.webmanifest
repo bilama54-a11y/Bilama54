@@ -1,0 +1,12 @@
+{
+  "name": "MatchLab — Football Intelligence",
+  "short_name": "MatchLab",
+  "lang": "fr",
+  "description": "Analyse pré-match et comparaison probabiliste de marchés football.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#087f60",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

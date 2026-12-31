@@ -1,0 +1,120 @@
+name: APK — Orientation Europe 15 D1 (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'orientation/**'
+      - 'android-orientation/**'
+      - 'data/top10-europe.json'
+      - '.github/workflows/build-apk-orientation.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-orientation
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Préparer les assets embarqués (repli hors-ligne 15 ligues)
+        run: |
+          mkdir -p android-orientation/app/src/main/assets/www/data
+          cp orientation/index.html orientation/app.mjs orientation/engine.mjs \
+             orientation/fallback.js orientation/manifest.webmanifest orientation/sw.js \
+             orientation/icon-192.png orientation/icon-512.png \
+             orientation/apple-touch-icon.png android-orientation/app/src/main/assets/www/
+          cp data/top10-europe.json android-orientation/app/src/main/assets/www/data/
+          ls -la android-orientation/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (15 ligues D1)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-orientation/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
+                       'manifest.webmanifest', 'data/top10-europe.json'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/top10-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) >= 15, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['teams']) >= 240, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} équipes · "
+                f"{len(d['fixtures'])} affiches embarquées + instantané hors-ligne")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-orientation assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-orientation/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/Orientation-Europe-15D1-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-orientation-15d1
+          path: dist/Orientation-Europe-15D1-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-orientation-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-orientation-v1.0.0 "dist/Orientation-Europe-15D1-2026-27.apk" --clobber
+          } || {
+            gh release create apk-orientation-v1.0.0 "dist/Orientation-Europe-15D1-2026-27.apk" \
+              --title "Orientation Europe — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA Orientation Europe — buts vs μ & équilibre 2026-27 (15 championnats D1).
+
+          - 📊 15 championnats D1 : chaque équipe comparée à μ = ΣBM ÷ ΣMJ de sa ligue
+          - 🔵 Over 2,5 / Under 3,5 / No Bet selon les 4 faces vs μ et la projection Poisson vs 2μ
+          - ⚖️ Équipe la plus équilibrée → 1X / X2 (Poisson 1X2), cotes justes, edge, Kelly ¼
+          - 📅 Affiches sur 14 jours, contrôles split Dom/Ext et cages inviolées
+          - 📒 Journal local, winrate, ROI, export CSV/JSON
+          - Mises à jour automatiques toutes les 6 h via GitHub Pages ; repli hors-ligne embarqué (15 ligues)
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-orientation (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/Orientation-Europe-15D1-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-orientation
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/Orientation-Europe-15D1-2026-27.apk .
+          git add Orientation-Europe-15D1-2026-27.apk
+          git commit -m "apk(orientation): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-orientation

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DominaRadar — domination H2H + écart au classement</title>
+<meta name="description" content="DominaRadar repère les matchs où une équipe domine son adversaire d’au moins 4 victoires en face-à-face (dont 2 des dernières confrontations) et le devance d’au moins 10 points au classement : le signal est alors victoire ou match nul.">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#view">Aller au contenu</a>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div class="brand-text">
+        <h1>DominaRadar</h1>
+        <p>Domination H2H&nbsp;+ écart au classement · victoire ou nul</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="forceUpdate" class="ghost small" type="button" title="Vider le cache et recharger la dernière version">Mettre à jour</button>
+      <button id="install" class="ghost" type="button" hidden>Installer</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab is-active" type="button" role="tab" data-tab="signals" aria-selected="true">Signaux</button>
+    <button class="tab" type="button" role="tab" data-tab="scanner" aria-selected="false">Scanner</button>
+    <button class="tab" type="button" role="tab" data-tab="duel" aria-selected="false">Ma confrontation</button>
+    <button class="tab" type="button" role="tab" data-tab="capture" aria-selected="false">Capture</button>
+    <button class="tab" type="button" role="tab" data-tab="coverage" aria-selected="false">Couverture</button>
+    <button class="tab" type="button" role="tab" data-tab="method" aria-selected="false">Méthode</button>
+    <button class="tab" type="button" role="tab" data-tab="journal" aria-selected="false">Journal</button>
+  </nav>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p><b>Aucune garantie de gain.</b> Application d’analyse statistique, réservée aux adultes (18+).
+      Les paris comportent un risque de perte : ne jouez que ce que vous pouvez perdre.</p>
+    <p class="muted" id="foot-source">Chargement des données…</p>
+    <p class="muted tiny" id="foot-version">DominaRadar</p>
+  </footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

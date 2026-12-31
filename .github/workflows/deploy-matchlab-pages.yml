@@ -1,0 +1,165 @@
+name: Site permanent — MatchLab et applications existantes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'matchlab/**'
+      - 'h2h-form/**'
+      - 'domination/**'
+      - 'orientation/**'
+      - 'top10/**'
+      - 'top10-classic/**'
+      - 'top10-classic-equilibre/**'
+      - 'goalradar/**'
+      - 'goalduel/**'
+      - 'xgmatch/**'
+      - 'hoopradar/**'
+      - 'hoopradar2/**'
+      - 'data/top10-europe.json'
+      - 'data/goalradar-europe.json'
+      - 'data/xgmatch-europe.json'
+      - 'data/nba-hoopradar.json'
+      - 'data/domination.json'
+      - 'scripts/build_matchlab_pages.py'
+      - 'scripts/update_matchlab_free.py'
+      - 'scripts/update_matchlab_goals.py'
+      - '.github/workflows/deploy-matchlab-pages.yml'
+  schedule:
+    - cron: '43 */6 * * *'
+  workflow_dispatch:
+  # Les collecteurs existants continuent à alimenter gh-pages. Après leur
+  # publication, reconstruire l'artifact complet en y conservant MatchLab.
+  workflow_run:
+    workflows:
+      - 'PL 2026-27 — stats auto + publication PWA'
+      - 'UCL 2026-27 — stats auto + publication PWA'
+      - 'Top 10 Europe — cages championnats + publication PWA'
+      - 'GoalRadar — 20 championnats + publication PWA (MAJ auto)'
+      - 'H2H Scanner — cotes FootyStats + publication PWA'
+      - 'H2H × Forme Récente — collecte + publication PWA'
+      - 'HoopRadar — NBA + publication PWA (MAJ auto)'
+      - 'DominaRadar — domination H2H + publication PWA'
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: permanent-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages-ready: ${{ steps.settings.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier le modèle et la construction du site
+        run: |
+          node --test tests/matchlab-*.test.mjs
+          python3 -m unittest discover -s tests -p 'test_matchlab*.py'
+      - name: Restaurer le dernier instantané réel (jamais de clé dans le cache)
+        uses: actions/cache@v4
+        with:
+          path: .cache/matchlab-free
+          key: matchlab-free-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: matchlab-free-v1-
+      - name: Collecter les sources gratuites (OpenLigaDB sans clé, Football-Data.org en option)
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 scripts/update_matchlab_free.py
+      - name: Restaurer les classements attaque–défense
+        uses: actions/cache@v4
+        with:
+          path: .cache/matchlab-goals
+          key: matchlab-goals-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: matchlab-goals-v2-
+      - name: Collecter les classements et calendriers attaque–défense
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python3 scripts/update_matchlab_goals.py
+      - name: Lire le site déjà publié (aucun push ni changement de branche)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${GITHUB_REPOSITORY}/tarball/gh-pages" > "$RUNNER_TEMP/published-site.tar.gz"
+      - name: Préserver les applications existantes et ajouter MatchLab
+        run: python3 scripts/build_matchlab_pages.py "$RUNNER_TEMP/published-site.tar.gz" "$RUNNER_TEMP/public-site" --free-data .cache/matchlab-free/free.json --goals-data .cache/matchlab-goals/goals.json
+      - name: Copier h2h-form à jour directement depuis main
+        run: |
+          if [ -d h2h-form ]; then
+            rm -rf "$RUNNER_TEMP/public-site/h2h-form"
+            cp -r h2h-form "$RUNNER_TEMP/public-site/h2h-form"
+          fi
+          if [ -f data/h2h-form.json ]; then
+            mkdir -p "$RUNNER_TEMP/public-site/data"
+            cp data/h2h-form.json "$RUNNER_TEMP/public-site/data/h2h-form.json"
+          fi
+      # Le site publié est reconstruit à partir de l'artefact gh-pages *précédent* :
+      # sans cette copie, une nouvelle version de DominaRadar attendait le prochain
+      # déploiement planifié (jusqu'à 6 h). On repart donc de main.
+      - name: Copier DominaRadar à jour directement depuis main
+        run: |
+          if [ -d domination ]; then
+            rm -rf "$RUNNER_TEMP/public-site/domination"
+            cp -r domination "$RUNNER_TEMP/public-site/domination"
+            mkdir -p "$RUNNER_TEMP/public-site/domination/data"
+            if [ -f data/domination.json ]; then
+              cp data/domination.json "$RUNNER_TEMP/public-site/domination/data/domination.json"
+            fi
+            echo "DominaRadar copié depuis main ($(grep -o 'dominaradar-v[0-9]*' domination/sw.js | head -1))"
+            ls "$RUNNER_TEMP/public-site/domination" | head -20
+          fi
+      - name: Vérifier la source Pages sans modifier les réglages du dépôt
+        id: settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')
+          if [ "$source" = "workflow" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            {
+              echo '## Configuration Pages nécessaire'
+              echo 'Le site existant reste inchangé. Le déploiement MatchLab est suspendu.'
+              echo "1. https://github.com/${GITHUB_REPOSITORY}/settings/pages : choisir GitHub Actions comme source."
+              echo "2. https://github.com/${GITHUB_REPOSITORY}/settings/environments : autoriser main dans github-pages."
+              echo '3. Relancer ce workflow avec Run workflow sur main.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public-site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages-ready == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier le site permanent
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Afficher le lien MatchLab
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: echo "MatchLab — données gratuites et démonstration — ${PAGE_URL%/}/matchlab/" >> "$GITHUB_STEP_SUMMARY"

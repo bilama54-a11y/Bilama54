@@ -1,0 +1,124 @@
+name: APK — HoopRadar 2 NBA (Android, rang utilisateur)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hoopradar2/**'
+      - 'android-hoopradar2/**'
+      - 'data/nba-hoopradar.json'
+      - '.github/workflows/build-apk-hoopradar2.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-hoopradar2
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur V2 (rang utilisateur, captures + discordance)
+        run: node --test tests/hoopradar2-engine.test.mjs
+
+      - name: Préparer les assets embarqués (repli hors-ligne NBA)
+        run: |
+          mkdir -p android-hoopradar2/app/src/main/assets/www/data
+          cp hoopradar2/index.html hoopradar2/app.mjs hoopradar2/engine.mjs \
+             hoopradar2/fallback.js hoopradar2/manifest.webmanifest hoopradar2/sw.js \
+             hoopradar2/style.css \
+             hoopradar2/icon-192.png hoopradar2/icon-512.png \
+             hoopradar2/apple-touch-icon.png android-hoopradar2/app/src/main/assets/www/
+          cp data/nba-hoopradar.json android-hoopradar2/app/src/main/assets/www/data/
+          ls -la android-hoopradar2/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (30 équipes)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-hoopradar2/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'fallback.js', 'sw.js',
+                       'style.css', 'manifest.webmanifest', 'data/nba-hoopradar.json'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/nba-hoopradar.json').read_text(encoding='utf-8'))
+          assert len(d['teams']) == 30, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — 30 équipes · {len(d['fixtures'])} affiches embarquées + instantané hors-ligne")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-hoopradar2 assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-hoopradar2/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/HoopRadar2-NBA-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-hoopradar2
+          path: dist/HoopRadar2-NBA-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-hoopradar2-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-hoopradar2-v1.0.0 "dist/HoopRadar2-NBA-2026-27.apk" --clobber
+          } || {
+            gh release create apk-hoopradar2-v1.0.0 "dist/HoopRadar2-NBA-2026-27.apk" \
+              --title "HoopRadar 2 — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA HoopRadar 2 — version comparée fondée sur le rang de l'utilisateur (rang de vocation).
+
+          - 🏀 Les 30 équipes NBA, moyennes de saison P (marqués) et PE (encaissés)
+          - 🟢 OVER jouable : les deux totaux P+PE au-dessus de la moyenne NBA ET rangs d'attaque < 16 (vs ligne du bookmaker)
+          - 🔵 VICTOIRE jouable : les deux totaux sous la moyenne NBA -> victoire uniquement si plus petit total ET plus petit rang (défense) désignent la même équipe (concordance requise, différence avec la V1)
+          - 🔵 VICTOIRE jouable (cas mixte) : une offensive contre une défensive -> victoire du plus grand total si son rang ≤ 12, sinon non jouable
+          - ⏸ NON JOUABLE : configuration non respectée -> rien à jouer
+          - 📅 Affiches à venir détectées automatiquement + classement offensif/défensif + duel manuel
+          - 📒 Journal local, export CSV/JSON
+          - Mises à jour automatiques dès connexion (PWA fraîche + données régénérées toutes les 6 h) ; repli hors-ligne embarqué
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-hoopradar2 (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/HoopRadar2-NBA-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-hoopradar2
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/HoopRadar2-NBA-2026-27.apk .
+          git add HoopRadar2-NBA-2026-27.apk
+          git commit -m "apk(hoopradar2): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-hoopradar2

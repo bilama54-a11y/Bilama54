@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "model": "attack-defense",
+  "updatedAt": null,
+  "sources": {
+    "openligadb": {
+      "name": "OpenLigaDB",
+      "attribution": "OpenLigaDB — ODbL 1.0",
+      "url": "https://www.openligadb.de/",
+      "terms": "https://www.openligadb.de/lizenz"
+    },
+    "football-data.org": {
+      "name": "Football-Data.org",
+      "attribution": "Football data provided by the Football-Data.org API",
+      "url": "https://www.football-data.org/",
+      "terms": "https://www.football-data.org/terms"
+    },
+    "api-football": {
+      "name": "API-Football / API-Sports",
+      "attribution": "Données API-Football / API-Sports",
+      "url": "https://www.api-football.com/",
+      "terms": "https://www.api-football.com/terms"
+    }
+  },
+  "leagues": [
+    {
+      "id": "eng.1",
+      "name": "Premier League",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "esp.1",
+      "name": "LaLiga",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "ita.1",
+      "name": "Serie A",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "ger.1",
+      "name": "Bundesliga",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "fra.1",
+      "name": "Ligue 1",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "por.1",
+      "name": "Primeira Liga",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "ned.1",
+      "name": "Eredivisie",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "bel.1",
+      "name": "Pro League",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "tur.1",
+      "name": "Süper Lig",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    },
+    {
+      "id": "gre.1",
+      "name": "Super League (Grèce)",
+      "season": null,
+      "sourceId": null,
+      "collectedAt": null,
+      "status": "unavailable",
+      "complete": false,
+      "basis": "season-total",
+      "issues": [
+        "Source non configurée ou inaccessible pour cette compétition."
+      ],
+      "standings": [],
+      "fixtures": []
+    }
+  ]
+}

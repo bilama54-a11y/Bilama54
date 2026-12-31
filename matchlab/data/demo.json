@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "source": "Démonstration : affiches et historiques fictifs. Seules les statistiques du match terminé proviennent des captures.",
+  "updatedAt": null,
+  "fixtures": [
+    {
+      "id": "demo-0",
+      "home": "Toulouse",
+      "away": "Rennes",
+      "league": "Ligue 1",
+      "date": "2026-12-05T20:00:00Z",
+      "status": "NS",
+      "simulated": true,
+      "history": {
+        "home": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 3,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          }
+        ],
+        "away": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 3,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          }
+        ]
+      },
+      "stats": {},
+      "statsBasis": "Aucune statistique réelle pour cette simulation."
+    },
+    {
+      "id": "demo-1",
+      "home": "Arsenal",
+      "away": "Chelsea",
+      "league": "Premier League",
+      "date": "2026-12-05T20:00:00Z",
+      "status": "NS",
+      "simulated": true,
+      "history": {
+        "home": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 3,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 3,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          }
+        ],
+        "away": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 2
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 2
+          }
+        ]
+      },
+      "stats": {},
+      "statsBasis": "Aucune statistique réelle pour cette simulation."
+    },
+    {
+      "id": "demo-2",
+      "home": "Inter",
+      "away": "Napoli",
+      "league": "Serie A",
+      "date": "2026-12-05T20:00:00Z",
+      "status": "NS",
+      "simulated": true,
+      "history": {
+        "home": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 0
+          }
+        ],
+        "away": [
+          {
+            "date": "2026-11-28T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-25T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-22T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-19T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-16T19:00:00Z",
+            "status": "FT",
+            "gf": 2,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-13T19:00:00Z",
+            "status": "FT",
+            "gf": 0,
+            "ga": 1
+          },
+          {
+            "date": "2026-11-10T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 0
+          },
+          {
+            "date": "2026-11-07T19:00:00Z",
+            "status": "FT",
+            "gf": 1,
+            "ga": 1
+          }
+        ]
+      },
+      "stats": {},
+      "statsBasis": "Aucune statistique réelle pour cette simulation."
+    },
+    {
+      "id": "capture",
+      "home": "Toulouse",
+      "away": "Rennes",
+      "league": "Ligue 1",
+      "date": null,
+      "status": "FT",
+      "score": [
+        3,
+        2
+      ],
+      "history": {},
+      "stats": {
+        "possession": [
+          38,
+          62
+        ],
+        "xg": [
+          2.38,
+          1.83
+        ],
+        "shots": [
+          9,
+          22
+        ],
+        "onTarget": [
+          4,
+          7
+        ],
+        "boxTouches": [
+          11,
+          37
+        ],
+        "bigChances": [
+          5,
+          2
+        ],
+        "bigMissed": [
+          2,
+          1
+        ],
+        "passesAccurate": [
+          "349 (84 %)",
+          "587 (90 %)"
+        ],
+        "fouls": [
+          12,
+          11
+        ],
+        "offsides": [
+          1,
+          2
+        ],
+        "corners": [
+          2,
+          10
+        ],
+        "offTarget": [
+          3,
+          4
+        ],
+        "blockedShots": [
+          2,
+          11
+        ],
+        "woodwork": [
+          1,
+          0
+        ],
+        "insideBox": [
+          9,
+          10
+        ],
+        "outsideBox": [
+          0,
+          12
+        ],
+        "xgOpen": [
+          0.7,
+          0.78
+        ],
+        "xgSet": [
+          0.89,
+          0.26
+        ],
+        "xgPenalty": [
+          0.79,
+          0.79
+        ],
+        "xgot": [
+          2.26,
+          1.71
+        ],
+        "passes": [
+          414,
+          649
+        ],
+        "ownHalf": [
+          245,
+          233
+        ],
+        "oppHalf": [
+          104,
+          354
+        ],
+        "longBalls": [
+          "23 (44 %)",
+          "20 (53 %)"
+        ],
+        "crosses": [
+          "3 (75 %)",
+          "6 (24 %)"
+        ],
+        "throwIns": [
+          11,
+          20
+        ],
+        "tackles": [
+          20,
+          14
+        ],
+        "interceptions": [
+          5,
+          11
+        ],
+        "blocks": [
+          8,
+          2
+        ],
+        "clearances": [
+          42,
+          6
+        ],
+        "saves": [
+          5,
+          1
+        ],
+        "duels": [
+          "45 (52 %)",
+          "42 (48 %)"
+        ],
+        "groundDuels": [
+          "37 (53 %)",
+          "33 (47 %)"
+        ],
+        "aerialDuels": [
+          "8 (47 %)",
+          "9 (53 %)"
+        ],
+        "dribbles": [
+          "6 (46 %)",
+          "8 (44 %)"
+        ]
+      },
+      "statsBasis": "Captures fournies · match terminé · date non fournie",
+      "zones": [
+        [
+          34,
+          24,
+          42
+        ],
+        [
+          28,
+          29,
+          43
+        ]
+      ]
+    }
+  ]
+}

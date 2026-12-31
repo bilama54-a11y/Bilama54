@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07141a" />
+  <meta name="description" content="HoopDom — détection du signal « domicile » NBA : quand l'équipe qui reçoit a un total P+PE < 227, un rang défensif < 13, un écart de rang défensif ≥ 8 et un visiteur à T < 220 (ou T ≥ 228 avec rang défensif ≥ 21), elle est l'équipe la mieux placée pour gagner (73,2 % historique sur 1947-2025). Affiches à venir, classements, duel manuel et journal." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HoopDom — Signal domicile NBA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🏠</span>
+      <div class="brand-text">
+        <h1>HoopDom</h1>
+        <p id="dataStatus">Chargement…</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="ghost-btn" type="button" title="Recharger les données">⟳</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="signaux" role="tab">Signaux</button>
+    <button class="tab" data-tab="matchs" role="tab">Matchs</button>
+    <button class="tab" data-tab="proximite" role="tab">Proximité</button>
+    <button class="tab" data-tab="classements" role="tab">Classements</button>
+    <button class="tab" data-tab="duel" role="tab">Duel</button>
+    <button class="tab" data-tab="journal" role="tab">Journal</button>
+    <button class="tab" data-tab="install" role="tab">Install</button>
+  </nav>
+
+  <main>
+    <!-- ============ SIGNAUX (matchs avec signal) ============ -->
+    <section id="tab-signaux" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Filtre
+          <select id="signalFilter">
+            <option value="signals" selected>Signaux (domicile favori)</option>
+            <option value="all">Tous les matchs (sans signal inclus)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="signalStrongOnly" />
+          Échantillons solides (≥ 8 matchs)
+        </label>
+      </div>
+      <div id="signalsSummary" class="summary"></div>
+      <div id="signalsList" class="cards"></div>
+    </section>
+
+    <!-- ============ MATCHS (affiches à venir) ============ -->
+    <section id="tab-matchs" class="panel" role="tabpanel">
+      <div class="controls">
+        <label>Fenêtre
+          <select id="fixtureWindow">
+            <option value="7">7 jours</option>
+            <option value="14" selected>14 jours</option>
+          </select>
+        </label>
+      </div>
+      <div id="fixturesSummary" class="summary"></div>
+      <div id="fixturesList" class="cards"></div>
+    </section>
+
+    <!-- ============ PROXIMITÉ (matchs à 3/4 conditions) ============ -->
+    <section id="tab-proximite" class="panel" role="tabpanel">
+      <p class="hint">Matchs des 14 prochains jours qui remplissent <strong>3 des 4 conditions</strong> du signal — le <strong>domicile</strong> serait le pick si la condition manquante était remplie. Touche un pastille pour filtrer par condition manquante et faire le bilan.</p>
+      <div id="proximitySummary" class="summary"></div>
+      <div id="proximityList" class="cards"></div>
+    </section>
+
+    <!-- ============ CLASSEMENTS (défensif / offensif) ============ -->
+    <section id="tab-classements" class="panel" role="tabpanel">
+      <p class="hint">Pour chaque équipe : <strong>P</strong> = points marqués/match, <strong>PE</strong> = points encaissés/match, <strong>T = P+PE</strong>. Le <strong>rang défensif (x-)</strong> est un rang de compétition sur PE croissant (1- = moins de points encaissés). Le signal exige un rang défensif domicile &lt; 13, un écart de rang ≥ 8 avec le visiteur, et un visiteur à T &lt; 220 (ou T ≥ 228 avec rang défensif ≥ 21).</p>
+      <div class="controls">
+        <label>Trier par
+          <select id="rankSort">
+            <option value="def" selected>Défense (PE)</option>
+            <option value="att">Attaque (P)</option>
+            <option value="tot">Total (P+PE)</option>
+            <option value="name">Nom</option>
+          </select>
+        </label>
+      </div>
+      <div id="rankingsCard" class="card"></div>
+    </section>
+
+    <!-- ============ DUEL (sélection manuelle) ============ -->
+    <section id="tab-duel" class="panel" role="tabpanel">
+      <p class="hint">Choisis les <strong>deux équipes</strong> à analyser et touche <strong>Analyser</strong> : mêmes critères que les affiches automatiques. Le <strong>signal</strong> est vrai si <strong>T domicile &lt; 227</strong>, <strong>rang défensif domicile &lt; 13</strong>, <strong>écart de rang défensif ≥ 8</strong> et un <strong>visiteur à T &lt; 220</strong> (ou <strong>T ≥ 228 avec rang défensif ≥ 21</strong>). Quand il est vrai, le <strong>domicile</strong> est l'équipe la mieux placée pour gagner ; sinon, aucun signal.</p>
+      <div class="controls">
+        <label>Équipe A (reçoit)
+          <select id="duelHome">
+            <option value="">— choisir —</option>
+          </select>
+        </label>
+        <label>Équipe B (visite)
+          <select id="duelAway">
+            <option value="">— choisir —</option>
+          </select>
+        </label>
+        <button id="duelBtn" class="primary-btn" type="button" disabled>🔍 Analyser</button>
+      </div>
+      <div id="duelResult" class="cards"></div>
+    </section>
+
+    <!-- ============ JOURNAL ============ -->
+    <section id="tab-journal" class="panel" role="tabpanel">
+      <div class="controls">
+        <button id="journalExportJson" class="ghost-btn" type="button">Exporter JSON</button>
+        <button id="journalExportCsv" class="ghost-btn" type="button">Exporter CSV</button>
+        <button id="journalClear" class="ghost-btn danger" type="button">Vider</button>
+      </div>
+      <div id="journalList" class="cards"></div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section id="tab-install" class="panel" role="tabpanel">
+      <div class="cards">
+        <article class="card">
+          <h2>Installer HoopDom</h2>
+          <p>Android : via le menu du navigateur → <strong>« Installer l'app »</strong> (ou le bandeau proposé). L'app s'ouvre en plein écran et se met à jour automatiquement à chaque connexion (données régénérées toutes les 6 h).</p>
+          <p>iPhone/iPad : Partager → <strong>Ajouter à l'écran d'accueil</strong>.</p>
+          <button id="installBtn" class="primary-btn" type="button" hidden>Installer maintenant</button>
+        </article>
+        <article class="card">
+          <h2>Le signal « domicile »</h2>
+          <ul class="rules">
+            <li><strong>P</strong> = points marqués/match · <strong>PE</strong> = points encaissés/match · <strong>T = P+PE</strong> · rang défensif = rang de compétition sur PE croissant (1- = meilleure défense).</li>
+            <li><strong>Signal vrai</strong> si les <strong>4 conditions</strong> sont réunies : <strong>T domicile &lt; 227</strong> · <strong>rang défensif domicile &lt; 13</strong> · <strong>écart de rang défensif ≥ 8</strong> · <strong>visiteur à T &lt; 220</strong> (ou <strong>T ≥ 228 avec rang défensif ≥ 21</strong>).</li>
+            <li>Quand le signal est vrai, le <strong>domicile</strong> est l'équipe la mieux placée pour gagner. Sinon : <strong>aucun signal</strong>, pas de pick.</li>
+            <li>Union des profils visiteur : <strong>73,2 %</strong> sur 1947-2025 (n = 10 577), 70,8 % sur 2000-2025, 70,0 % sur 2010-2025 — quasi le taux de la variante stricte (74,0 %) avec davantage de matchs. Aucune variante n'atteint 75 %.</li>
+          </ul>
+          <p class="muted">Modèle descriptif fondé sur les moyennes de saison, non calibré sur les cotes. Aucune garantie de gain — jouez responsable.</p>
+        </article>
+        <article class="card">
+          <h2>Couverture</h2>
+          <p>Les 30 équipes NBA, saison en cours. Affiches à venir détectées automatiquement (fenêtre 7/14 jours), classements défensif/offensif et duel manuel.</p>
+          <p class="muted" id="installSource"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="footStatus"></span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

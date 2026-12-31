@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/orientation/",
+  "name": "Orientation Europe — Buts vs μ & équilibre 2026-27",
+  "short_name": "Orientation D1",
+  "description": "Analyse des 15 meilleurs championnats D1 européens : chaque équipe comparée à la moyenne de buts par équipe de son championnat (μ) → Over 2.5 / Under 3.5 et équipe la plus équilibrée (1X / X2).",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a1626",
+  "theme_color": "#0a1626",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/top10-classic-equilibre/",
+  "name": "Top 10 Europe — Règles CS & Forme (R1–R4)",
+  "short_name": "CS & Forme",
+  "description": "4 règles sur cleansheets bruts, projection de buts, forme et écart de CS : Under 3.5 / Over 1.5 et 1X / X2. Aucun ancien modèle ni module d'équilibre.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#200a08",
+  "theme_color": "#200a08",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

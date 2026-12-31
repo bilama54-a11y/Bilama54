@@ -1,0 +1,1276 @@
+{
+ "season": "2026-27",
+ "updatedAt": "2026-12-25T15:43:28Z",
+ "source": "NBA 2026-27 — instantané initial Basketball-Reference (PS/G, PA/G, mêmes chiffres que NBA.com) ; collecte automatique toutes les 6 h via scripts/update_hoopradar_data.py (NBA stats/CDN, replis Basketball-Reference/ESPN)",
+ "reference": "P = points marqués par match · PE = points encaissés par match · T = P+PE · moyenne NBA = moyenne des T des 30 équipes",
+ "teams": [
+  {
+   "id": "BOS",
+   "name": "Boston Celtics",
+   "abbr": "BOS",
+   "city": "Boston",
+   "gp": 30,
+   "w": 22,
+   "l": 8,
+   "pf": 3408,
+   "pa": 3135
+  },
+  {
+   "id": "MIA",
+   "name": "Miami Heat",
+   "abbr": "MIA",
+   "city": "Miami",
+   "gp": 30,
+   "w": 20,
+   "l": 10,
+   "pf": 3555,
+   "pa": 3504
+  },
+  {
+   "id": "PHI",
+   "name": "Philadelphia 76ers",
+   "abbr": "PHI",
+   "city": "Philadelphia",
+   "gp": 30,
+   "w": 19,
+   "l": 11,
+   "pf": 3309,
+   "pa": 3372
+  },
+  {
+   "id": "ATL",
+   "name": "Atlanta Hawks",
+   "abbr": "ATL",
+   "city": "Atlanta",
+   "gp": 29,
+   "w": 18,
+   "l": 11,
+   "pf": 3312,
+   "pa": 3231
+  },
+  {
+   "id": "DET",
+   "name": "Detroit Pistons",
+   "abbr": "DET",
+   "city": "Detroit",
+   "gp": 30,
+   "w": 17,
+   "l": 13,
+   "pf": 3339,
+   "pa": 3249
+  },
+  {
+   "id": "ORL",
+   "name": "Orlando Magic",
+   "abbr": "ORL",
+   "city": "Orlando",
+   "gp": 29,
+   "w": 15,
+   "l": 14,
+   "pf": 3178,
+   "pa": 3167
+  },
+  {
+   "id": "NYK",
+   "name": "New York Knicks",
+   "abbr": "NYK",
+   "city": "New York",
+   "gp": 30,
+   "w": 15,
+   "l": 15,
+   "pf": 3276,
+   "pa": 3219
+  },
+  {
+   "id": "CLE",
+   "name": "Cleveland Cavaliers",
+   "abbr": "CLE",
+   "city": "Cleveland",
+   "gp": 31,
+   "w": 14,
+   "l": 17,
+   "pf": 3574,
+   "pa": 3621
+  },
+  {
+   "id": "CHI",
+   "name": "Chicago Bulls",
+   "abbr": "CHI",
+   "city": "Chicago",
+   "gp": 30,
+   "w": 13,
+   "l": 17,
+   "pf": 3477,
+   "pa": 3567
+  },
+  {
+   "id": "IND",
+   "name": "Indiana Pacers",
+   "abbr": "IND",
+   "city": "Indiana",
+   "gp": 30,
+   "w": 13,
+   "l": 17,
+   "pf": 3414,
+   "pa": 3381
+  },
+  {
+   "id": "TOR",
+   "name": "Toronto Raptors",
+   "abbr": "TOR",
+   "city": "Toronto",
+   "gp": 30,
+   "w": 12,
+   "l": 18,
+   "pf": 3339,
+   "pa": 3372
+  },
+  {
+   "id": "CHA",
+   "name": "Charlotte Hornets",
+   "abbr": "CHA",
+   "city": "Charlotte",
+   "gp": 29,
+   "w": 11,
+   "l": 18,
+   "pf": 3039,
+   "pa": 3152
+  },
+  {
+   "id": "BKN",
+   "name": "Brooklyn Nets",
+   "abbr": "BKN",
+   "city": "Brooklyn",
+   "gp": 30,
+   "w": 11,
+   "l": 19,
+   "pf": 3294,
+   "pa": 3426
+  },
+  {
+   "id": "WAS",
+   "name": "Washington Wizards",
+   "abbr": "WAS",
+   "city": "Washington",
+   "gp": 31,
+   "w": 11,
+   "l": 20,
+   "pf": 3376,
+   "pa": 3568
+  },
+  {
+   "id": "MIL",
+   "name": "Milwaukee Bucks",
+   "abbr": "MIL",
+   "city": "Milwaukee",
+   "gp": 32,
+   "w": 5,
+   "l": 27,
+   "pf": 3494,
+   "pa": 3837
+  },
+  {
+   "id": "SAS",
+   "name": "San Antonio Spurs",
+   "abbr": "SAS",
+   "city": "San Antonio",
+   "gp": 32,
+   "w": 26,
+   "l": 6,
+   "pf": 3699,
+   "pa": 3382
+  },
+  {
+   "id": "LAL",
+   "name": "Los Angeles Lakers",
+   "abbr": "LAL",
+   "city": "Los Angeles",
+   "gp": 30,
+   "w": 23,
+   "l": 7,
+   "pf": 3513,
+   "pa": 3372
+  },
+  {
+   "id": "HOU",
+   "name": "Houston Rockets",
+   "abbr": "HOU",
+   "city": "Houston",
+   "gp": 30,
+   "w": 22,
+   "l": 8,
+   "pf": 3546,
+   "pa": 3270
+  },
+  {
+   "id": "MIN",
+   "name": "Minnesota Timberwolves",
+   "abbr": "MIN",
+   "city": "Minnesota",
+   "gp": 31,
+   "w": 21,
+   "l": 10,
+   "pf": 3581,
+   "pa": 3364
+  },
+  {
+   "id": "MEM",
+   "name": "Memphis Grizzlies",
+   "abbr": "MEM",
+   "city": "Memphis",
+   "gp": 32,
+   "w": 21,
+   "l": 11,
+   "pf": 3696,
+   "pa": 3482
+  },
+  {
+   "id": "DAL",
+   "name": "Dallas Mavericks",
+   "abbr": "DAL",
+   "city": "Dallas",
+   "gp": 29,
+   "w": 18,
+   "l": 11,
+   "pf": 3315,
+   "pa": 3245
+  },
+  {
+   "id": "DEN",
+   "name": "Denver Nuggets",
+   "abbr": "DEN",
+   "city": "Denver",
+   "gp": 28,
+   "w": 16,
+   "l": 12,
+   "pf": 3251,
+   "pa": 3217
+  },
+  {
+   "id": "POR",
+   "name": "Portland Trail Blazers",
+   "abbr": "POR",
+   "city": "Portland",
+   "gp": 30,
+   "w": 17,
+   "l": 13,
+   "pf": 3387,
+   "pa": 3312
+  },
+  {
+   "id": "OKC",
+   "name": "Oklahoma City Thunder",
+   "abbr": "OKC",
+   "city": "Oklahoma City",
+   "gp": 30,
+   "w": 16,
+   "l": 14,
+   "pf": 3396,
+   "pa": 3324
+  },
+  {
+   "id": "GSW",
+   "name": "Golden State Warriors",
+   "abbr": "GSW",
+   "city": "Golden State",
+   "gp": 30,
+   "w": 15,
+   "l": 15,
+   "pf": 3396,
+   "pa": 3411
+  },
+  {
+   "id": "PHX",
+   "name": "Phoenix Suns",
+   "abbr": "PHX",
+   "city": "Phoenix",
+   "gp": 30,
+   "w": 15,
+   "l": 15,
+   "pf": 3360,
+   "pa": 3408
+  },
+  {
+   "id": "UTA",
+   "name": "Utah Jazz",
+   "abbr": "UTA",
+   "city": "Utah",
+   "gp": 31,
+   "w": 8,
+   "l": 23,
+   "pf": 3453,
+   "pa": 3636
+  },
+  {
+   "id": "NOP",
+   "name": "New Orleans Pelicans",
+   "abbr": "NOP",
+   "city": "New Orleans",
+   "gp": 32,
+   "w": 8,
+   "l": 24,
+   "pf": 3594,
+   "pa": 3795
+  },
+  {
+   "id": "LAC",
+   "name": "LA Clippers",
+   "abbr": "LAC",
+   "city": "Los Angeles",
+   "gp": 29,
+   "w": 6,
+   "l": 23,
+   "pf": 3141,
+   "pa": 3358
+  },
+  {
+   "id": "SAC",
+   "name": "Sacramento Kings",
+   "abbr": "SAC",
+   "city": "Sacramento",
+   "gp": 29,
+   "w": 4,
+   "l": 25,
+   "pf": 3097,
+   "pa": 3442
+  }
+ ],
+ "fixtures": [
+  {
+   "homeId": "NYK",
+   "awayId": "SAS",
+   "home": "New York Knicks",
+   "away": "San Antonio Spurs",
+   "date": "2026-12-25",
+   "time": "17:00"
+  },
+  {
+   "homeId": "BOS",
+   "awayId": "MIA",
+   "home": "Boston Celtics",
+   "away": "Miami Heat",
+   "date": "2026-12-25",
+   "time": "19:30"
+  },
+  {
+   "homeId": "LAL",
+   "awayId": "PHI",
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-25",
+   "time": "22:00"
+  },
+  {
+   "homeId": "MIN",
+   "awayId": "OKC",
+   "home": "Minnesota Timberwolves",
+   "away": "Oklahoma City Thunder",
+   "date": "2026-12-26",
+   "time": "01:00"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "DEN",
+   "home": "Golden State Warriors",
+   "away": "Denver Nuggets",
+   "date": "2026-12-26",
+   "time": "03:30"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "POR",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "date": "2026-12-26",
+   "time": "18:00"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "CHA",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "date": "2026-12-26",
+   "time": "20:30"
+  },
+  {
+   "homeId": "UTA",
+   "awayId": "IND",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "date": "2026-12-26",
+   "time": "22:00"
+  },
+  {
+   "homeId": "BKN",
+   "awayId": "NOP",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-26",
+   "time": "23:00"
+  },
+  {
+   "homeId": "ORL",
+   "awayId": "TOR",
+   "home": "Orlando Magic",
+   "away": "Toronto Raptors",
+   "date": "2026-12-27",
+   "time": "00:00"
+  },
+  {
+   "homeId": "CHI",
+   "awayId": "DET",
+   "home": "Chicago Bulls",
+   "away": "Detroit Pistons",
+   "date": "2026-12-27",
+   "time": "01:00"
+  },
+  {
+   "homeId": "DAL",
+   "awayId": "PHX",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "date": "2026-12-27",
+   "time": "01:00"
+  },
+  {
+   "homeId": "LAC",
+   "awayId": "MEM",
+   "home": "LA Clippers",
+   "away": "Memphis Grizzlies",
+   "date": "2026-12-27",
+   "time": "03:30"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "OKC",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "date": "2026-12-27",
+   "time": "20:30"
+  },
+  {
+   "homeId": "CLE",
+   "awayId": "WAS",
+   "home": "Cleveland Cavaliers",
+   "away": "Washington Wizards",
+   "date": "2026-12-27",
+   "time": "23:00"
+  },
+  {
+   "homeId": "MIA",
+   "awayId": "CHA",
+   "home": "Miami Heat",
+   "away": "Charlotte Hornets",
+   "date": "2026-12-27",
+   "time": "23:00"
+  },
+  {
+   "homeId": "NYK",
+   "awayId": "BKN",
+   "home": "New York Knicks",
+   "away": "Brooklyn Nets",
+   "date": "2026-12-27",
+   "time": "23:00"
+  },
+  {
+   "homeId": "ORL",
+   "awayId": "MIL",
+   "home": "Orlando Magic",
+   "away": "Milwaukee Bucks",
+   "date": "2026-12-27",
+   "time": "23:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "UTA",
+   "home": "Sacramento Kings",
+   "away": "Utah Jazz",
+   "date": "2026-12-27",
+   "time": "23:00"
+  },
+  {
+   "homeId": "DET",
+   "awayId": "POR",
+   "home": "Detroit Pistons",
+   "away": "Portland Trail Blazers",
+   "date": "2026-12-28",
+   "time": "00:00"
+  },
+  {
+   "homeId": "SAS",
+   "awayId": "ATL",
+   "home": "San Antonio Spurs",
+   "away": "Atlanta Hawks",
+   "date": "2026-12-28",
+   "time": "00:00"
+  },
+  {
+   "homeId": "DEN",
+   "awayId": "IND",
+   "home": "Denver Nuggets",
+   "away": "Indiana Pacers",
+   "date": "2026-12-28",
+   "time": "01:00"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "MIN",
+   "home": "Golden State Warriors",
+   "away": "Minnesota Timberwolves",
+   "date": "2026-12-28",
+   "time": "01:30"
+  },
+  {
+   "homeId": "LAC",
+   "awayId": "PHI",
+   "home": "LA Clippers",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-28",
+   "time": "02:00"
+  },
+  {
+   "homeId": "LAL",
+   "awayId": "MEM",
+   "home": "Los Angeles Lakers",
+   "away": "Memphis Grizzlies",
+   "date": "2026-12-28",
+   "time": "02:00"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "NOP",
+   "home": "Toronto Raptors",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-29",
+   "time": "00:30"
+  },
+  {
+   "homeId": "BOS",
+   "awayId": "CLE",
+   "home": "Boston Celtics",
+   "away": "Cleveland Cavaliers",
+   "date": "2026-12-29",
+   "time": "01:00"
+  },
+  {
+   "homeId": "PHX",
+   "awayId": "GSW",
+   "home": "Phoenix Suns",
+   "away": "Golden State Warriors",
+   "date": "2026-12-29",
+   "time": "02:00"
+  },
+  {
+   "homeId": "DEN",
+   "awayId": "MIN",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "date": "2026-12-29",
+   "time": "03:30"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "CHI",
+   "home": "Atlanta Hawks",
+   "away": "Chicago Bulls",
+   "date": "2026-12-30",
+   "time": "00:00"
+  },
+  {
+   "homeId": "CHA",
+   "awayId": "ORL",
+   "home": "Charlotte Hornets",
+   "away": "Orlando Magic",
+   "date": "2026-12-30",
+   "time": "00:00"
+  },
+  {
+   "homeId": "IND",
+   "awayId": "LAC",
+   "home": "Indiana Pacers",
+   "away": "LA Clippers",
+   "date": "2026-12-30",
+   "time": "00:00"
+  },
+  {
+   "homeId": "DAL",
+   "awayId": "MIA",
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "date": "2026-12-30",
+   "time": "01:00"
+  },
+  {
+   "homeId": "MEM",
+   "awayId": "SAS",
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "date": "2026-12-30",
+   "time": "01:00"
+  },
+  {
+   "homeId": "OKC",
+   "awayId": "MIL",
+   "home": "Oklahoma City Thunder",
+   "away": "Milwaukee Bucks",
+   "date": "2026-12-30",
+   "time": "01:00"
+  },
+  {
+   "homeId": "POR",
+   "awayId": "BKN",
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "date": "2026-12-30",
+   "time": "03:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "PHI",
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-30",
+   "time": "03:00"
+  },
+  {
+   "homeId": "LAL",
+   "awayId": "HOU",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "date": "2026-12-30",
+   "time": "03:30"
+  },
+  {
+   "homeId": "DET",
+   "awayId": "NOP",
+   "home": "Detroit Pistons",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-31",
+   "time": "00:00"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "WAS",
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "date": "2026-12-31",
+   "time": "00:30"
+  },
+  {
+   "homeId": "CHI",
+   "awayId": "BOS",
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "date": "2026-12-31",
+   "time": "01:00"
+  },
+  {
+   "homeId": "PHX",
+   "awayId": "PHI",
+   "home": "Phoenix Suns",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-31",
+   "time": "02:00"
+  },
+  {
+   "homeId": "UTA",
+   "awayId": "NYK",
+   "home": "Utah Jazz",
+   "away": "New York Knicks",
+   "date": "2026-12-31",
+   "time": "02:00"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "HOU",
+   "home": "Golden State Warriors",
+   "away": "Houston Rockets",
+   "date": "2026-12-31",
+   "time": "03:00"
+  },
+  {
+   "homeId": "CHA",
+   "awayId": "SAS",
+   "home": "Charlotte Hornets",
+   "away": "San Antonio Spurs",
+   "date": "2026-12-31",
+   "time": "18:00"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "MIL",
+   "home": "Atlanta Hawks",
+   "away": "Milwaukee Bucks",
+   "date": "2026-12-31",
+   "time": "20:00"
+  },
+  {
+   "homeId": "CLE",
+   "awayId": "LAC",
+   "home": "Cleveland Cavaliers",
+   "away": "LA Clippers",
+   "date": "2026-12-31",
+   "time": "20:00"
+  },
+  {
+   "homeId": "IND",
+   "awayId": "ORL",
+   "home": "Indiana Pacers",
+   "away": "Orlando Magic",
+   "date": "2026-12-31",
+   "time": "20:00"
+  },
+  {
+   "homeId": "MIN",
+   "awayId": "DEN",
+   "home": "Minnesota Timberwolves",
+   "away": "Denver Nuggets",
+   "date": "2026-12-31",
+   "time": "21:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "BKN",
+   "home": "Sacramento Kings",
+   "away": "Brooklyn Nets",
+   "date": "2026-12-31",
+   "time": "23:00"
+  },
+  {
+   "homeId": "NOP",
+   "awayId": "LAL",
+   "home": "New Orleans Pelicans",
+   "away": "Los Angeles Lakers",
+   "date": "2027-01-01",
+   "time": "01:00"
+  },
+  {
+   "homeId": "OKC",
+   "awayId": "MIA",
+   "home": "Oklahoma City Thunder",
+   "away": "Miami Heat",
+   "date": "2027-01-01",
+   "time": "01:00"
+  },
+  {
+   "homeId": "PHX",
+   "awayId": "NYK",
+   "home": "Phoenix Suns",
+   "away": "New York Knicks",
+   "date": "2027-01-01",
+   "time": "02:00"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "SAS",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "date": "2027-01-01",
+   "time": "22:00"
+  },
+  {
+   "homeId": "DET",
+   "awayId": "ORL",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "date": "2027-01-02",
+   "time": "00:30"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "LAC",
+   "home": "Toronto Raptors",
+   "away": "LA Clippers",
+   "date": "2027-01-02",
+   "time": "00:30"
+  },
+  {
+   "homeId": "MIL",
+   "awayId": "PHI",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "date": "2027-01-02",
+   "time": "01:00"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "DAL",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "date": "2027-01-02",
+   "time": "01:30"
+  },
+  {
+   "homeId": "UTA",
+   "awayId": "BOS",
+   "home": "Utah Jazz",
+   "away": "Boston Celtics",
+   "date": "2027-01-02",
+   "time": "02:30"
+  },
+  {
+   "homeId": "CHA",
+   "awayId": "CLE",
+   "home": "Charlotte Hornets",
+   "away": "Cleveland Cavaliers",
+   "date": "2027-01-02",
+   "time": "18:00"
+  },
+  {
+   "homeId": "DEN",
+   "awayId": "NYK",
+   "home": "Denver Nuggets",
+   "away": "New York Knicks",
+   "date": "2027-01-02",
+   "time": "22:00"
+  },
+  {
+   "homeId": "IND",
+   "awayId": "MIN",
+   "home": "Indiana Pacers",
+   "away": "Minnesota Timberwolves",
+   "date": "2027-01-03",
+   "time": "00:00"
+  },
+  {
+   "homeId": "NOP",
+   "awayId": "MIA",
+   "home": "New Orleans Pelicans",
+   "away": "Miami Heat",
+   "date": "2027-01-03",
+   "time": "00:00"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "DAL",
+   "home": "Atlanta Hawks",
+   "away": "Dallas Mavericks",
+   "date": "2027-01-03",
+   "time": "00:30"
+  },
+  {
+   "homeId": "CHI",
+   "awayId": "LAL",
+   "home": "Chicago Bulls",
+   "away": "Los Angeles Lakers",
+   "date": "2027-01-03",
+   "time": "01:00"
+  },
+  {
+   "homeId": "OKC",
+   "awayId": "UTA",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "date": "2027-01-03",
+   "time": "01:00"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "BKN",
+   "home": "Golden State Warriors",
+   "away": "Brooklyn Nets",
+   "date": "2027-01-03",
+   "time": "01:30"
+  },
+  {
+   "homeId": "PHX",
+   "awayId": "SAC",
+   "home": "Phoenix Suns",
+   "away": "Sacramento Kings",
+   "date": "2027-01-03",
+   "time": "02:00"
+  },
+  {
+   "homeId": "POR",
+   "awayId": "BOS",
+   "home": "Portland Trail Blazers",
+   "away": "Boston Celtics",
+   "date": "2027-01-03",
+   "time": "03:00"
+  },
+  {
+   "homeId": "DEN",
+   "awayId": "DET",
+   "home": "Denver Nuggets",
+   "away": "Detroit Pistons",
+   "date": "2027-01-03",
+   "time": "22:00"
+  },
+  {
+   "homeId": "MIL",
+   "awayId": "CHA",
+   "home": "Milwaukee Bucks",
+   "away": "Charlotte Hornets",
+   "date": "2027-01-03",
+   "time": "22:30"
+  },
+  {
+   "homeId": "ORL",
+   "awayId": "MEM",
+   "home": "Orlando Magic",
+   "away": "Memphis Grizzlies",
+   "date": "2027-01-03",
+   "time": "23:00"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "CLE",
+   "home": "Houston Rockets",
+   "away": "Cleveland Cavaliers",
+   "date": "2027-01-04",
+   "time": "00:00"
+  },
+  {
+   "homeId": "MIN",
+   "awayId": "SAS",
+   "home": "Minnesota Timberwolves",
+   "away": "San Antonio Spurs",
+   "date": "2027-01-04",
+   "time": "00:00"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "LAL",
+   "home": "Toronto Raptors",
+   "away": "Los Angeles Lakers",
+   "date": "2027-01-04",
+   "time": "00:00"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "LAC",
+   "home": "Washington Wizards",
+   "away": "LA Clippers",
+   "date": "2027-01-04",
+   "time": "00:00"
+  },
+  {
+   "homeId": "OKC",
+   "awayId": "SAC",
+   "home": "Oklahoma City Thunder",
+   "away": "Sacramento Kings",
+   "date": "2027-01-04",
+   "time": "01:00"
+  },
+  {
+   "homeId": "IND",
+   "awayId": "CHI",
+   "home": "Indiana Pacers",
+   "away": "Chicago Bulls",
+   "date": "2027-01-05",
+   "time": "00:00"
+  },
+  {
+   "homeId": "PHI",
+   "awayId": "ATL",
+   "home": "Philadelphia 76ers",
+   "away": "Atlanta Hawks",
+   "date": "2027-01-05",
+   "time": "00:00"
+  },
+  {
+   "homeId": "NOP",
+   "awayId": "DAL",
+   "home": "New Orleans Pelicans",
+   "away": "Dallas Mavericks",
+   "date": "2027-01-05",
+   "time": "01:00"
+  },
+  {
+   "homeId": "PHX",
+   "awayId": "BOS",
+   "home": "Phoenix Suns",
+   "away": "Boston Celtics",
+   "date": "2027-01-05",
+   "time": "02:00"
+  },
+  {
+   "homeId": "UTA",
+   "awayId": "BKN",
+   "home": "Utah Jazz",
+   "away": "Brooklyn Nets",
+   "date": "2027-01-05",
+   "time": "02:00"
+  },
+  {
+   "homeId": "POR",
+   "awayId": "NYK",
+   "home": "Portland Trail Blazers",
+   "away": "New York Knicks",
+   "date": "2027-01-05",
+   "time": "03:00"
+  },
+  {
+   "homeId": "CHA",
+   "awayId": "ATL",
+   "home": "Charlotte Hornets",
+   "away": "Atlanta Hawks",
+   "date": "2027-01-06",
+   "time": "00:00"
+  },
+  {
+   "homeId": "CLE",
+   "awayId": "TOR",
+   "home": "Cleveland Cavaliers",
+   "away": "Toronto Raptors",
+   "date": "2027-01-06",
+   "time": "00:00"
+  },
+  {
+   "homeId": "ORL",
+   "awayId": "LAC",
+   "home": "Orlando Magic",
+   "away": "LA Clippers",
+   "date": "2027-01-06",
+   "time": "00:00"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "LAL",
+   "home": "Washington Wizards",
+   "away": "Los Angeles Lakers",
+   "date": "2027-01-06",
+   "time": "00:00"
+  },
+  {
+   "homeId": "MIA",
+   "awayId": "MEM",
+   "home": "Miami Heat",
+   "away": "Memphis Grizzlies",
+   "date": "2027-01-06",
+   "time": "00:30"
+  },
+  {
+   "homeId": "CHI",
+   "awayId": "MIL",
+   "home": "Chicago Bulls",
+   "away": "Milwaukee Bucks",
+   "date": "2027-01-06",
+   "time": "01:00"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "MIN",
+   "home": "Houston Rockets",
+   "away": "Minnesota Timberwolves",
+   "date": "2027-01-06",
+   "time": "01:00"
+  },
+  {
+   "homeId": "DEN",
+   "awayId": "PHX",
+   "home": "Denver Nuggets",
+   "away": "Phoenix Suns",
+   "date": "2027-01-06",
+   "time": "03:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "DET",
+   "home": "Sacramento Kings",
+   "away": "Detroit Pistons",
+   "date": "2027-01-06",
+   "time": "03:00"
+  },
+  {
+   "homeId": "BKN",
+   "awayId": "UTA",
+   "home": "Brooklyn Nets",
+   "away": "Utah Jazz",
+   "date": "2027-01-07",
+   "time": "00:30"
+  },
+  {
+   "homeId": "PHI",
+   "awayId": "OKC",
+   "home": "Philadelphia 76ers",
+   "away": "Oklahoma City Thunder",
+   "date": "2027-01-07",
+   "time": "00:30"
+  },
+  {
+   "homeId": "NOP",
+   "awayId": "POR",
+   "home": "New Orleans Pelicans",
+   "away": "Portland Trail Blazers",
+   "date": "2027-01-07",
+   "time": "01:00"
+  },
+  {
+   "homeId": "SAS",
+   "awayId": "IND",
+   "home": "San Antonio Spurs",
+   "away": "Indiana Pacers",
+   "date": "2027-01-07",
+   "time": "01:00"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "NYK",
+   "home": "Golden State Warriors",
+   "away": "New York Knicks",
+   "date": "2027-01-07",
+   "time": "03:00"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "IND",
+   "home": "Atlanta Hawks",
+   "away": "Indiana Pacers",
+   "date": "2027-01-08",
+   "time": "00:00"
+  },
+  {
+   "homeId": "CHA",
+   "awayId": "DEN",
+   "home": "Charlotte Hornets",
+   "away": "Denver Nuggets",
+   "date": "2027-01-08",
+   "time": "00:00"
+  },
+  {
+   "homeId": "ORL",
+   "awayId": "CLE",
+   "home": "Orlando Magic",
+   "away": "Cleveland Cavaliers",
+   "date": "2027-01-08",
+   "time": "00:00"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "OKC",
+   "home": "Washington Wizards",
+   "away": "Oklahoma City Thunder",
+   "date": "2027-01-08",
+   "time": "00:00"
+  },
+  {
+   "homeId": "BKN",
+   "awayId": "MIA",
+   "home": "Brooklyn Nets",
+   "away": "Miami Heat",
+   "date": "2027-01-08",
+   "time": "00:30"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "MIN",
+   "home": "Toronto Raptors",
+   "away": "Minnesota Timberwolves",
+   "date": "2027-01-08",
+   "time": "00:30"
+  },
+  {
+   "homeId": "DAL",
+   "awayId": "POR",
+   "home": "Dallas Mavericks",
+   "away": "Portland Trail Blazers",
+   "date": "2027-01-08",
+   "time": "01:00"
+  },
+  {
+   "homeId": "MIL",
+   "awayId": "LAC",
+   "home": "Milwaukee Bucks",
+   "away": "LA Clippers",
+   "date": "2027-01-08",
+   "time": "01:00"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "MEM",
+   "home": "Houston Rockets",
+   "away": "Memphis Grizzlies",
+   "date": "2027-01-08",
+   "time": "01:30"
+  },
+  {
+   "homeId": "GSW",
+   "awayId": "DET",
+   "home": "Golden State Warriors",
+   "away": "Detroit Pistons",
+   "date": "2027-01-08",
+   "time": "03:00"
+  },
+  {
+   "homeId": "LAL",
+   "awayId": "BOS",
+   "home": "Los Angeles Lakers",
+   "away": "Boston Celtics",
+   "date": "2027-01-08",
+   "time": "03:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "CHI",
+   "home": "Sacramento Kings",
+   "away": "Chicago Bulls",
+   "date": "2027-01-08",
+   "time": "03:00"
+  },
+  {
+   "homeId": "PHI",
+   "awayId": "MIA",
+   "home": "Philadelphia 76ers",
+   "away": "Miami Heat",
+   "date": "2027-01-09",
+   "time": "00:00"
+  },
+  {
+   "homeId": "WAS",
+   "awayId": "MIN",
+   "home": "Washington Wizards",
+   "away": "Minnesota Timberwolves",
+   "date": "2027-01-09",
+   "time": "00:00"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "UTA",
+   "home": "Toronto Raptors",
+   "away": "Utah Jazz",
+   "date": "2027-01-09",
+   "time": "00:30"
+  },
+  {
+   "homeId": "NOP",
+   "awayId": "ORL",
+   "home": "New Orleans Pelicans",
+   "away": "Orlando Magic",
+   "date": "2027-01-09",
+   "time": "01:00"
+  },
+  {
+   "homeId": "SAS",
+   "awayId": "MEM",
+   "home": "San Antonio Spurs",
+   "away": "Memphis Grizzlies",
+   "date": "2027-01-09",
+   "time": "01:00"
+  },
+  {
+   "homeId": "DAL",
+   "awayId": "PHX",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "date": "2027-01-09",
+   "time": "02:30"
+  },
+  {
+   "homeId": "LAL",
+   "awayId": "DET",
+   "home": "Los Angeles Lakers",
+   "away": "Detroit Pistons",
+   "date": "2027-01-09",
+   "time": "03:00"
+  },
+  {
+   "homeId": "SAC",
+   "awayId": "NYK",
+   "home": "Sacramento Kings",
+   "away": "New York Knicks",
+   "date": "2027-01-09",
+   "time": "03:00"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Orientation Europe 2026-27 — buts vs μ & équilibre</title>
+<meta name="description" content="Analyse des 15 meilleurs championnats D1 européens : chaque équipe est comparée à la moyenne de buts par équipe de sa ligue (μ) pour déterminer Over 2.5 / Under 3.5 et l'équipe la plus équilibrée (1X / X2). Mise à jour automatique." />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="theme-color" content="#0a1626" />
+<style>
+  :root{
+    --bg:#0a1626; --card:#101f33; --card2:#0e2233; --line:#25415e;
+    --txt:#e8f0f8; --mut:#8d9bad; --acc:#38bdf8; --ok:#7fe0a2; --bad:#ffb4b4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:76px}
+  .wrap{max-width:680px;margin:0 auto;padding:12px}
+  header.top{display:flex;align-items:center;gap:8px;padding:10px 4px 2px;flex-wrap:wrap}
+  .pill{background:#12314d;color:#7dd3fc;border:1px solid #1d4f78;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.4px}
+  header.top h1{font-size:17px;font-weight:900;flex:1;min-width:180px}
+  header.top h1 small{color:var(--mut);font-weight:700}
+  .net{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mut)}
+  .net i{width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block}
+  .net.ok i{background:var(--ok)} .net.err i{background:var(--bad)} .net.load i{background:#fbbf24}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .btn{background:#16304d;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px}
+  .btn.primary{background:#0c4a6e;border-color:#0ea5e9;color:#e0f2fe}
+  .btn:active{transform:translateY(1px)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+  .card h2{font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+  .card h2 .step{font-size:17px}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .fine{color:var(--mut);font-size:11.5px}
+  .seg{display:flex;background:#0b1a2c;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;margin-top:10px}
+  .seg button{flex:1;padding:7px 4px;border-radius:8px;font-weight:700;font-size:12.5px;color:var(--mut)}
+  .seg button.on{background:#173e63;color:#e0f2fe}
+  .hidden{display:none!important}
+  .tblwrap{overflow-x:auto;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+  th:nth-child(2){text-align:left}
+  td{padding:7px 6px;border-bottom:1px solid #1b2d44;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td:nth-child(2){text-align:left;white-space:normal}
+  tr:last-child td{border-bottom:none}
+  .club{font-weight:700}
+  .lgchip{display:inline-block;background:#12314d;color:#93c5fd;border-radius:6px;padding:0 6px;font-size:10px;font-weight:800;letter-spacing:.3px}
+  .tbadge{display:inline-block;min-width:22px;padding:1px 6px;border-radius:7px;font-size:11px;font-weight:900;text-align:center}
+  .t-up{background:#3a1220;color:#fecaca} .t-dn{background:#12294a;color:#bfdbfe} .t-eq{background:#1c2a3a;color:#9fb2c8}
+  .t-good{background:#0e3a26;color:var(--ok)} .t-weak{background:#3a1220;color:var(--bad)}
+  .t-ouv{background:#3a1220;color:#fecaca} .t-fer{background:#12294a;color:#bfdbfe}
+  .t-dom{background:#0e3a26;color:var(--ok)} .t-sub{background:#38260e;color:#fde68a}
+  .empty{color:var(--mut);text-align:center;padding:14px 6px;font-size:13px}
+  .avgrow{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #1b2d44;gap:8px}
+  .avgrow:last-child{border-bottom:none}
+  .avgrow .nm{font-weight:700;font-size:13.5px;display:flex;gap:6px;align-items:center}
+  .avgrow .dt{color:var(--mut);font-size:11.5px}
+  .avgrow .val{font-weight:900;font-size:15px;color:#bfe4f5;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fx{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #1b2d44;text-align:left;width:100%}
+  .fx:last-child{border-bottom:none}
+  .fx .when{min-width:48px;color:var(--mut);font-size:11px;text-align:center;line-height:1.3}
+  .fx .who{flex:1;font-weight:700;font-size:13.5px;line-height:1.35}
+  .fx .who span{color:var(--mut);font-weight:600;font-size:12px}
+  .fx .when .lg{display:block;color:#93c5fd;font-weight:800;font-size:9.5px}
+  .badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .chip{background:#16304d;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-weight:800;font-size:11.5px;white-space:nowrap}
+  .chip.o{background:#3a1220;border-color:#7f1d1d;color:#fecaca}
+  .chip.u{background:#12294a;border-color:#1d4ed8;color:#bfdbfe}
+  .chip.n{background:#1c2a3a;border-color:#33465c;color:#9fb2c8}
+  .chip.dc{background:#0e3a26;border-color:#166534;color:#bbf7d0}
+  .datehdr{color:#93c5fd;font-weight:900;font-size:12px;letter-spacing:.5px;margin:12px 0 2px}
+  .field{flex:1}
+  .field label{display:block;color:var(--mut);font-size:11px;font-weight:800;margin-bottom:3px}
+  .field input,.field select{width:100%;background:#0b1a2c;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:9px 10px;font:inherit;font-size:14px}
+  select{appearance:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .cboxgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .cbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .cbox .lbl{color:var(--mut);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .cbox .val{font-size:19px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .cbox .meta{color:var(--mut);font-size:11px;margin-top:2px}
+  .gauge{margin-top:14px}
+  .gauge-bar{position:relative;height:12px;background:#0b1a2c;border:1px solid var(--line);border-radius:999px}
+  .gauge-bar i{position:absolute;top:-5px;width:4px;height:22px;background:#fbbf24;border-radius:2px;left:50%;transition:left .3s}
+  .gauge-scale{display:flex;justify-content:space-between;color:var(--mut);font-size:10.5px;margin-top:4px}
+  .verdict{margin-top:12px;border-radius:13px;padding:12px 14px;border:1px solid;position:relative}
+  .verdict .vlabel{font-size:16px;font-weight:900;letter-spacing:.3px}
+  .verdict .vadvice{font-size:12.5px;margin-top:3px;opacity:.92}
+  .verdict .vscore{position:absolute;right:14px;top:12px;font-size:13px;font-weight:900}
+  .v-red{background:#3a1220;border-color:#7f1d1d;color:#fecaca}
+  .v-blue{background:#12294a;border-color:#1d4ed8;color:#bfdbfe}
+  .v-green{background:#0e3a26;border-color:#166534;color:#bbf7d0}
+  .v-yellow{background:#3a2c10;border-color:#92700c;color:#fde68a}
+  .kv{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #1b2d44;font-size:13px}
+  .kv:last-child{border-bottom:none}
+  .kv span:first-child{color:var(--mut)}
+  .kv b{font-variant-numeric:tabular-nums}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .metric{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .metric .k{color:var(--mut);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+  .metric .v{font-size:17px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .betrow{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+  .betrow h3{font-size:13px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .betrow .inline{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions .btn{flex:1;text-align:center}
+  .legend{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:11.5px;margin-top:12px}
+  .legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .note{background:#0e2233;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px;color:#b8c6d6;font-size:12.5px}
+  .note summary{cursor:pointer;font-weight:800;color:#9fc6e0}
+  .note p{margin:7px 0}
+  .note code{background:#0b1a2c;border-radius:5px;padding:0 5px}
+  .jb{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #1b2d44}
+  .jb .l1{flex:1;font-weight:700;font-size:13.5px}
+  .jb .l2{display:flex;gap:10px;color:var(--mut);font-size:11.5px;margin-top:2px;flex-wrap:wrap}
+  .jb .st{min-width:96px;text-align:right}
+  .jbadge{display:inline-block;border-radius:7px;padding:1px 7px;font-size:10.5px;font-weight:900;background:#12294a;color:#bfdbfe}
+  .result-g{color:var(--ok);font-weight:900} .result-p{color:var(--bad);font-weight:900}
+  .result-x{color:#9fb2c8;font-weight:900}
+  .jstat{display:flex;gap:8px;margin-top:10px}
+  .jstat .metric{flex:1}
+  nav.tabbar{position:fixed;bottom:0;left:0;right:0;background:#0b1626f2;border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 6px}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;color:var(--mut);font-size:10.5px;font-weight:700;border-radius:9px}
+  .tabbar button .ico{font-size:17px}
+  .tabbar button.on{color:#7dd3fc;background:#0f2740}
+  footer{color:var(--mut);font-size:11.5px;padding:18px 8px 8px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0c4a6e;color:#e0f2fe;border:1px solid #0ea5e9;padding:9px 16px;border-radius:11px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;max-width:88vw;text-align:center}
+  .toast.show{opacity:1}
+  .toast.err{background:#7f1d1d;border-color:#b91c1c;color:#fee2e2}
+  .warnbox{background:#3a2c10;border:1px solid #92700c;color:#fde68a;border-radius:11px;padding:9px 12px;font-size:12.5px;margin-top:10px;display:none}
+  .warnbox.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="pill">📐 15 D1</span>
+    <h1>Orientation buts <small>2026-27 · vs μ</small></h1>
+    <button class="btn" id="syncBtn" style="padding:6px 10px">Sync</button>
+    <span class="net" id="netUi"><i></i><b id="netTxt">—</b></span>
+  </header>
+
+  <p class="sub" style="padding:2px 4px">Chaque équipe est comparée à <b>μ = buts / équipe / match</b> de son championnat ·
+  majorité de faces sous μ → <b>Under 3,5</b> · au-dessus → <b>Over 2,5</b> · + <b>équipe la plus équilibrée</b> (1X / X2)</p>
+
+  <!-- ================= CLUBS ================= -->
+  <section id="tab-clubs">
+    <div class="card">
+      <h2><span class="step">📊</span>Profil des équipes</h2>
+      <p class="sub">Triangulées par <b>équilibre</b> = la plus faible des deux faces relatives à μ</p>
+      <div class="field"><label>Championnat</label><select id="clubLeague"></select></div>
+      <div class="seg" id="clubMode">
+        <button data-m="total" class="on">Global</button>
+        <button data-m="home">Domicile</button>
+        <button data-m="away">Extérieur</button>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Équipe</th><th>J</th><th>BM/m</th><th>BE/m</th><th>Δ</th><th>Équil.</th><th>Profil</th></tr>
+          </thead>
+          <tbody id="clubsBody"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:#7fe0a2"></i>Équilibre élevé = attaque <b>et</b> défense au-dessus de la norme</span>
+        <span><i class="sw" style="background:#ffb4b4"></i>OUVERTE : BM/m &gt; μ et BE/m &gt; μ · FERMÉE : les deux &lt; μ</span>
+        <span><i class="sw" style="background:#9cc4ff"></i>DOMINANTE : BM/m &gt; μ et BE/m &lt; μ · SUBIE : l'inverse</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">📏</span>Moyennes des 15 championnats</h2>
+      <p class="sub">μ = Σ buts marqués ÷ Σ matchs joués (par équipe) · <b>2μ</b> = buts/match de la ligue</p>
+      <div id="leaguesBox"></div>
+    </div>
+
+    <details class="note">
+      <summary>La méthode (issue de l'analyse Braga – Académico)</summary>
+      <p><b>① Référence du championnat</b> : <code>μ = ΣBM ÷ ΣMJ</code> sur toutes les équipes de la ligue (ex. Primeira Liga : 366 ÷ 264 = <b>1,386</b> but/équipe/match, soit <b>2,773</b> buts/match). Comparaison exacte par produits croisés, sans arrondi.</p>
+      <p><b>② Orientation du match</b> : on compare les <b>4 faces</b> (BM et BE de chaque équipe) à μ. Majorité de faces <code>&lt; μ</code> <b>et</b> projection Poisson <code>λ &lt; 2μ</code> → <b>Under 3,5</b> ; majorité <code>&gt; μ</code> <b>et</b> <code>λ &gt; 2μ</code> → <b>Over 2,5</b> ; sinon <b>Neutre / No Bet</b>. Le mode Split Dom/Ext et les cages inviolées servent de contrôle croisé.</p>
+      <p><b>③ Équipe la plus équilibrée</b> : <code>équilibre = min((BM/m − μ)/μ, (μ − BE/m)/μ)</code> — la plus faible des deux faces relatives à la moyenne. L'équipe au score le plus élevé est désignée « mieux placée pour gagner ou faire match nul » (<b>1X</b> si elle reçoit, <b>X2</b> si elle se déplace), avec probabilité 1X2 Poisson. Écart &lt; 0,03 → pas de dégagement.</p>
+      <p>Modèle descriptif non calibré, sans cotes automatiques, aucune garantie de gain.</p>
+    </details>
+  </section>
+
+  <!-- ================= MATCHS ================= -->
+  <section id="tab-fixtures" class="hidden">
+    <div class="card">
+      <h2><span class="step">📅</span>Prochains matchs — orientation & équilibre</h2>
+      <p class="sub">15 championnats, fenêtre glissante de 14 jours · 1 tap = analyse complète</p>
+      <div class="grid2">
+        <div class="field"><label>Championnat</label><select id="fxLeague"></select></div>
+        <div class="field"><label>Orientation</label><select id="fxOrientation">
+          <option value="">Toutes</option>
+          <option value="OVER25">Over 2,5</option>
+          <option value="UNDER35">Under 3,5</option>
+          <option value="NEUTRE">Neutre</option>
+        </select></div>
+      </div>
+      <div id="fixturesList"></div>
+    </div>
+  </section>
+
+  <!-- ================= ANALYSE ================= -->
+  <section id="tab-analyse" class="hidden">
+    <div class="card">
+      <h2><span class="step">⚖️</span>Analyseur — vs μ du championnat</h2>
+      <p class="sub">Comparaison des 4 faces (BM / BE) à la moyenne par équipe de la ligue</p>
+      <div class="grid2" style="margin-top:10px">
+        <div class="field"><label>Domicile (recevant)</label><select id="selDom"></select></div>
+        <div class="field"><label>Extérieur (visiteur)</label><select id="selExt"></select></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" id="swapBtn" style="flex:0 0 auto">⇄ Inverser</button>
+        <button class="btn" id="resetBet" style="flex:0 0 auto">Réinitialiser</button>
+      </div>
+      <div class="seg" id="analyseMode">
+        <button data-m="global" class="on">Global (référence)</button>
+        <button data-m="split">Split Dom/Ext</button>
+      </div>
+      <div class="warnbox" id="mixWarn">⚠️ Deux championnats différents : la comparaison à μ n'est valable que dans le même championnat.</div>
+      <div class="warnbox" id="sampleWarn">⚠️ Échantillon faible (&lt; 8 matchs) : verdict à prendre avec prudence.</div>
+      <div class="cboxgrid" id="compBox"></div>
+      <div class="gauge">
+        <div class="gauge-bar"><i id="needle"></i></div>
+        <div class="gauge-scale" id="gaugeScale"><span>0</span><span>moy. ligue (2μ)</span><span>5</span></div>
+      </div>
+      <div class="verdict v-yellow" id="verdictBox">
+        <div class="vlabel" id="verdictLabel">—</div>
+        <div class="vadvice" id="verdictAdvice">—</div>
+        <div class="vscore" id="verdictScore">—</div>
+      </div>
+      <div style="margin-top:12px" id="projBox"></div>
+      <div class="verdict v-green" id="balBox" style="margin-top:10px">
+        <div class="vlabel" id="balLabel">—</div>
+        <div class="vadvice" id="balAdvice">—</div>
+        <div class="vscore" id="balScore">—</div>
+      </div>
+      <div style="margin-top:12px" id="balMetrics"></div>
+
+      <div class="betrow">
+        <h3><span>🎯 Pari orientation</span><span class="chip n" id="oriPick">—</span></h3>
+        <div class="inline">
+          <div class="field"><label>Cote</label><input id="inOriOdds" type="number" step="0.05" value="1.90" /></div>
+          <div class="field"><label>Mise (€)</label><input id="inOriStake" type="number" step="1" value="10" /></div>
+          <button class="btn primary" id="saveOriBet">＋</button>
+        </div>
+        <div class="metrics" id="oriMetrics"></div>
+      </div>
+      <div class="betrow">
+        <h3><span>⚖️ Pari équilibre (1X / X2)</span><span class="chip dc" id="dcPick">—</span></h3>
+        <div class="inline">
+          <div class="field"><label>Cote</label><input id="inDcOdds" type="number" step="0.05" value="1.45" /></div>
+          <div class="field"><label>Mise (€)</label><input id="inDcStake" type="number" step="1" value="10" /></div>
+          <button class="btn primary" id="saveDcBet">＋</button>
+        </div>
+        <div class="metrics" id="dcMetrics"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNAL ================= -->
+  <section id="tab-journal" class="hidden">
+    <div class="card">
+      <h2><span class="step">📒</span>Journal des paris</h2>
+      <p class="sub" id="journalCount">—</p>
+      <div id="journalStats" class="jstat"></div>
+      <div id="journalList"></div>
+      <div class="actions">
+        <button class="btn" id="expCsv">⬇ CSV</button>
+        <button class="btn" id="expJson">⬇ JSON</button>
+        <button class="btn" id="clearJournal">Vider</button>
+      </div>
+      <p class="fine">Les paris restent uniquement sur cet appareil (localStorage) — exportez régulièrement.</p>
+    </div>
+  </section>
+
+  <!-- ================= INSTALL ================= -->
+  <section id="tab-install" class="hidden">
+    <div class="card">
+      <h2><span class="step">⬇️</span>Installer l'application</h2>
+      <p class="sub" id="installTxt">Android/Chrome : menu ⋮ → « Installer l'application ».</p>
+      <div class="actions"><button class="btn primary hidden" id="doInstall">Installer l'application</button></div>
+      <p class="fine">Fonctionne hors-ligne : instantané embarqué + cache service worker. Données mises à jour toutes les 6 h.</p>
+    </div>
+  </section>
+
+  <footer id="buildTag">Orientation Europe · 15 D1 · 2026-27</footer>
+</div>
+
+<nav class="tabbar">
+  <div class="tabbar-in">
+    <button data-tab="clubs" class="on"><span class="ico">📊</span>Clubs</button>
+    <button data-tab="fixtures"><span class="ico">📅</span>Matchs</button>
+    <button data-tab="analyse"><span class="ico">⚖️</span>Analyse</button>
+    <button data-tab="journal"><span class="ico">📒</span>Journal</button>
+    <button data-tab="install" class="hidden"><span class="ico">⬇️</span>Installer</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/domination/",
+  "name": "DominaRadar — domination H2H",
+  "short_name": "DominaRadar",
+  "description": "Repère les matchs où une équipe domine son adversaire d’au moins 4 victoires en face-à-face (dont 2 des dernières confrontations) et le devance d’au moins 10 points au classement : signal victoire ou match nul. Europe (divisions inférieures incluses), Asie, Afrique, Amérique latine.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

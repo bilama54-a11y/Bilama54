@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/top10/",
+  "name": "Top 10 Europe — Cages + Équilibre 2026-27",
+  "short_name": "Top 10 Cages+Éq.",
+  "description": "Cages inviolées (CS/m vs moyenne → Under 3.5 / Over 1.5) + module Équilibre (faces vs μ → équipe la plus équilibrée → 1X / X2) sur les 10 meilleurs clubs européens et 16 championnats D1.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0a1626",
+  "theme_color": "#0a1626",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
