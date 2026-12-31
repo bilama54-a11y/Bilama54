@@ -11,6 +11,7 @@ on:
       - 'hoopradar/**'
       - 'hoopradar2/**'
       - 'scripts/update_hoopradar_data.py'
+      - 'tests/test_hoopradar_collector.py'
       - 'scripts/build_hoopradar_fallback.py'
       - 'scripts/build_hoopradar2_fallback.py'
       - '.github/workflows/update-hoopradar-data.yml'
@@ -34,6 +35,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Tests du collecteur (rafraîchissement des affiches même si les stats échouent)
+        run: python3 -m unittest tests/test_hoopradar_collector.py
 
       - name: Collecter NBA (officiel stats.nba.com/CDN, replis BRef/ESPN)
         run: python3 scripts/update_hoopradar_data.py
