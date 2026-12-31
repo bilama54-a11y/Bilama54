@@ -224,7 +224,10 @@ function profilesHtml(result) {
   const cell = (label, v, win) =>
     `<div><span class="stat-v${win ? ' win' : ''}">${fmt2(v)}</span><span class="stat-l">${label}</span></div>`;
   const sideWin = result.winner?.side;
-  return `<div class="stats">
+  const rawLine = `<p class="muted">${esc(h.name)} : ${h.gf} but(s) marqué(s), ${h.ga} encaissé(s) en ${h.mp} match(s) · `
+    + `${esc(a.name)} : ${a.gf} but(s) marqué(s), ${a.ga} encaissé(s) en ${a.mp} match(s). `
+    + `Moyennes exactes (sans arrondi) — FotMob affiche les siennes à 1 décimale.</p>`;
+  return `${rawLine}<div class="stats">
     ${cell(`BM/m ${esc(h.name)}`, h.bm, sideWin === 'home')}
     ${cell(`BE/m ${esc(h.name)}`, h.be, sideWin === 'home')}
     ${cell(`T ${esc(h.name)}`, h.total, sideWin === 'home')}
@@ -440,9 +443,10 @@ async function fetchEspnLeague(slug) {
   state.prep = prepare(state.raw);
   state.raw.teams = old;
   state.espnDirect.add(slug);
+  const nowTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   $('#dataStatus').textContent =
     `ESPN · ${Object.keys(state.prep.leagues).length} championnats · ${state.raw.teams.length} clubs`
-    + ` · ${leagueMeta(slug)?.name || slug} rechargée en direct`;
+    + ` · ${leagueMeta(slug)?.name || slug} rechargée en direct à ${nowTime}`;
 }
 
 /* ------------------------------- journal (rendu) ------------------------------- */
