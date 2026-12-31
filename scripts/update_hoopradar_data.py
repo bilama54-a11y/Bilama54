@@ -416,12 +416,19 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             previous = None
 
+    teams_stale = False
     if teams is None:
         if previous and previous.get("teams"):
-            print("⚠ Aucune source d'équipes disponible : fichier précédent conservé.")
-            return 0
-        print("✗ Aucune donnée d'équipes collectée et aucun fichier précédent.")
-        return 1
+            # Les statistiques d'équipes sont indisponibles, mais les affiches collectées
+            # ci-dessous sont fraîches : on les publie quand même, avec les stats précédentes.
+            teams = previous["teams"]
+            teams_stale = True
+            teams_source = (f"statistiques du {previous.get('updatedAt', 'jour inconnu')} "
+                            "(collecte des équipes en échec)")
+            print("⚠ Aucune source d'équipes disponible : statistiques précédentes conservées, affiches rafraîchies.")
+        else:
+            print("✗ Aucune donnée d'équipes collectée et aucun fichier précédent.")
+            return 1
 
     if fixtures is None:
         if previous and previous.get("fixtures"):
@@ -448,9 +455,12 @@ def main() -> int:
         "reference": "P = points marqués par match · PE = points encaissés par match · T = P+PE · moyenne NBA = moyenne des T des 30 équipes",
         "teams": sorted(teams, key=lambda t: t["name"]),
         "fixtures": fixtures,
+        "teamsStale": teams_stale,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK — {OUT}")
+    if teams_stale:
+        print("::warning::HoopRadar : statistiques d'équipes non rafraîchies, affiches à jour.")
     print(f"  {len(teams)} équipes · {len(fixtures)} affiches à venir ({WINDOW_DAYS} jours)")
     print(f"  Moyenne NBA du total T = {mu_total:.2f} (P moy {total_pf / total_gp:.2f} · PE moy {total_pa / total_gp:.2f})")
     return 0
