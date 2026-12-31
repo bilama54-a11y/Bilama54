@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "updatedAt": "2026-12-31T06:59:00Z",
+ "updatedAt": "2026-12-31T20:03:00Z",
  "source": "Équipes : classement ESPN (points par match × matchs joués) · Affiches : calendrier ESPN (scoreboard public) · Heures en UTC",
  "reference": "P = points marqués par match · PE = points encaissés par match · T = P+PE · moyenne NBA = moyenne des T des 30 équipes",
  "teams": [
@@ -1199,6 +1199,14 @@
    "away": "Los Angeles Lakers",
    "date": "2027-01-14",
    "time": "03:00"
+  },
+  {
+   "homeId": "SAS",
+   "awayId": "NOP",
+   "home": "San Antonio Spurs",
+   "away": "New Orleans Pelicans",
+   "date": "2027-01-14",
+   "time": "19:00"
   }
  ],
  "teamsStale": false
