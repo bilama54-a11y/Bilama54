@@ -30,3 +30,8 @@ android-hoopradar2/app/src/main/assets/www/
 .env.*
 .cache/
 node_modules/
+android-vainqueurnet/.gradle/
+android-vainqueurnet/build/
+android-vainqueurnet/app/build/
+android-vainqueurnet/local.properties
+android-vainqueurnet/app/src/main/assets/www/

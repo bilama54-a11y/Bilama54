@@ -37,6 +37,11 @@ node --test tests/vainqueurnet-engine.test.mjs tests/vainqueurnet-capture.test.m
 python3 -m unittest tests.test_vainqueurnet_collector
 ```
 
+**APK Android** : [`android-vainqueurnet/`](android-vainqueurnet/) (coquille WebView, même modèle que GoalRadar) —
+chaque build sur `main` publie l'APK (debug signé) sur la release **apk-vainqueurnet-v1.0.0** et sur la branche
+`apk-dist-vainqueurnet` (téléchargement direct du fichier `VainqueurNet-22championnats-2026-27.apk`),
+avec repli hors-ligne embarqué (22 ligues + OCR de capture).
+
 Méthode, exemple chiffré, couverture ESPN, schéma JSON et limites : **[`docs/vainqueur-net.md`](docs/vainqueur-net.md)**.
 Aucune garantie de gain, 18+.
 

@@ -150,6 +150,16 @@ aucun split domicile/extérieur n'est requis, la collecte est donc légère
 }
 ```
 
+## APK Android
+
+[`android-vainqueurnet/`](../android-vainqueurnet/) est une coquille WebView (aucune dépendance externe,
+même modèle que GoalRadar) : au lancement elle charge l'URL GitHub Pages de l'app (mise à jour automatique),
+avec repli sur les assets embarqués hors-ligne (app + instantané 22 ligues + moteur OCR).
+Le workflow `.github/workflows/build-apk-vainqueurnet.yml` (manuel ou push sur `main`) lance les tests,
+prépare `assets/www`, construit `VainqueurNet-22championnats-2026-27.apk` (debug signé) et, sur `main`
+uniquement, le publie en pièce jointe de la release **apk-vainqueurnet-v1.0.0** et sur la branche
+orpheline **`apk-dist-vainqueurnet`** (fichier directement téléchargeable).
+
 ## Commandes
 
 ```sh
