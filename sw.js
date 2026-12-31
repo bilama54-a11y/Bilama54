@@ -4,7 +4,7 @@
    - navigation   -> network-first + fallback cache (app shell hors-ligne)
    - assets       -> cache-first + mise à jour en tâche de fond
 */
-const CACHE = 'plou-eu15-v2';
+const CACHE = 'plou-eu15-v3';
 const SHELL = [
   './',
   './index.html',
