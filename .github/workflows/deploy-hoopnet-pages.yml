@@ -51,6 +51,9 @@ jobs:
 
   deploy:
     needs: build
+    # Les branches de session construisent l artefact, mais seul main
+    # peut utiliser l’environnement protégé github-pages.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
