@@ -1,0 +1,136 @@
+name: HoopNet — ESPN NBA + publication PWA
+
+on:
+  # Décalé des autres collecteurs pour limiter les publications simultanées.
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hoopnet/**'
+      - 'scripts/update_hoopnet_data.py'
+      - 'scripts/build_hoopnet_fallback.py'
+      - 'scripts/generate_hoopnet_icons.py'
+      - 'tests/hoopnet/**'
+      - '.github/workflows/update-hoopnet-data.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: deploy-hoopnet
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 et Node 22
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Tests du moteur, de l'OCR et du journal
+        run: node tests/hoopnet/test.mjs
+
+      - name: Vérification syntaxique des scripts
+        run: python3 -m py_compile scripts/update_hoopnet_data.py scripts/build_hoopnet_fallback.py scripts/generate_hoopnet_icons.py
+
+      - name: Tests du collecteur ESPN
+        run: python3 -m unittest tests.test_hoopnet_collector
+
+      - name: Collecte ESPN gratuite (standings + scoreboard)
+        run: python3 scripts/update_hoopnet_data.py --require-data
+
+      - name: Régénérer le repli hors ligne
+        run: python3 scripts/build_hoopnet_fallback.py
+
+      - name: Valider l'instantané ESPN
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          d = json.loads(Path('data/nba-hoopnet.json').read_text(encoding='utf-8'))
+          ids = [t['id'] for t in d['teams']]
+          assert len(ids) == 30 and len(set(ids)) == 30, 'il faut les 30 équipes NBA'
+          assert all(t['gp'] > 0 and t['pf'] > 0 and t['pa'] > 0 for t in d['teams'])
+          known = set(ids)
+          for f in d['fixtures'] + d['results']:
+              assert f['homeId'] in known and f['awayId'] in known
+              assert f['homeId'] != f['awayId']
+              datetime.fromisoformat(f['kickoffUtc'].replace('Z', '+00:00'))
+          cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+          for result in d['results']:
+              assert datetime.fromisoformat(result['kickoffUtc'].replace('Z', '+00:00')) >= cutoff
+          print(f"OK — {len(d['teams'])} équipes · {len(d['fixtures'])} affiches · {len(d['results'])} résultats")
+          PY
+
+      - name: Vérifier le repli généré
+        run: python3 scripts/build_hoopnet_fallback.py --check
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/nba-hoopnet.json hoopnet/fallback.js; then
+            git add data/nba-hoopnet.json hoopnet/fallback.js
+            git commit -m "chore(data): MAJ auto HoopNet ESPN [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Instantané ESPN inchangé — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier HoopNet sur /hoopnet/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p hoopnet/data data
+          cp ../hoopnet/index.html ../hoopnet/style.css ../hoopnet/app.mjs \
+             ../hoopnet/engine.mjs ../hoopnet/capture.mjs ../hoopnet/journal.mjs \
+             ../hoopnet/ocr.mjs ../hoopnet/fallback.js \
+             ../hoopnet/manifest.webmanifest ../hoopnet/sw.js ../hoopnet/icon.svg \
+             ../hoopnet/icon-192.png ../hoopnet/icon-512.png \
+             ../hoopnet/apple-touch-icon.png hoopnet/
+          # Tesseract.js, wasm et modèle français restent servis localement.
+          rm -rf hoopnet/vendor
+          cp -R ../hoopnet/vendor hoopnet/vendor
+          cp ../data/nba-hoopnet.json hoopnet/data/nba-hoopnet.json
+          cp ../data/nba-hoopnet.json data/nba-hoopnet.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(hoopnet): PWA + instantané ESPN $(date -u +%Y-%m-%dT%H:%MZ)"
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1
+                break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé
+        run: |
+          echo "HoopNet publié sur https://bilama54-a11y.github.io/Bilama54/hoopnet/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Instantané ESPN : data/nba-hoopnet.json" >> "$GITHUB_STEP_SUMMARY"

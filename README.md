@@ -390,3 +390,14 @@ Android dans **[`android-xgmatch/`](android-xgmatch/)**. Détection automatique 
 - Collecteur : `python3 scripts/update_xgmatch_data.py` puis `python3 scripts/build_xgmatch_fallback.py`
 - Tests : `node --test tests/xgmatch-engine.test.mjs`
 - Règles, couverture et limites : **[`docs/xgmatch.md`](docs/xgmatch.md)**
+
+## HoopNet — Vainqueur Net NBA
+
+**PWA française dans [`hoopnet/`](hoopnet/)** : pour chaque équipe, `P = PF/GP`, `PE = PA/GP` et `T = P+PE`.
+Elle teste les six conditions de la règle dans les deux sens sur les affiches ESPN, le duel manuel et une capture Sofascore lue localement par OCR. Le tableau des équipes et des moyennes reste corrigeable avant le verdict. Le journal local conserve les rencontres et résultats **7 jours**, avec purge automatique et exports JSON/CSV.
+
+- Collecte gratuite ESPN et publication automatique toutes les 6 h : [`.github/workflows/update-hoopnet-data.yml`](.github/workflows/update-hoopnet-data.yml)
+- Tests : `node tests/hoopnet/test.mjs` et `python3 -m unittest tests.test_hoopnet_collector`
+- Méthode, installation et limites : **[`docs/hoopnet.md`](docs/hoopnet.md)**
+
+Adresse après publication : **https://bilama54-a11y.github.io/Bilama54/hoopnet/**. Modèle descriptif, non calibré, aucune garantie de gain — 18+.

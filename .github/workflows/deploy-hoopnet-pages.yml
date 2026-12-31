@@ -1,0 +1,66 @@
+name: HoopNet — publication GitHub Pages
+
+on:
+  # Déploiement depuis la branche de session, sans pousser gh-pages.
+  push:
+    branches:
+      - arena/41d0e4ac-bilama54
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoopnet-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests HoopNet
+        run: |
+          node tests/hoopnet/test.mjs
+          python3 -m unittest tests.test_hoopnet_collector
+
+      - name: Télécharger le site Pages existant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/gh-pages" > "$RUNNER_TEMP/published-site.tar.gz"
+          mkdir -p "$RUNNER_TEMP/public-site"
+          tar -xzf "$RUNNER_TEMP/published-site.tar.gz" \
+            -C "$RUNNER_TEMP/public-site" --strip-components=1
+
+      - name: Ajouter HoopNet et ses données
+        run: |
+          rm -rf "$RUNNER_TEMP/public-site/hoopnet"
+          cp -R hoopnet "$RUNNER_TEMP/public-site/hoopnet"
+          mkdir -p "$RUNNER_TEMP/public-site/data" \
+            "$RUNNER_TEMP/public-site/hoopnet/data"
+          cp data/nba-hoopnet.json "$RUNNER_TEMP/public-site/data/nba-hoopnet.json"
+          cp data/nba-hoopnet.json "$RUNNER_TEMP/public-site/hoopnet/data/nba-hoopnet.json"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier HoopNet sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Afficher l’URL permanente
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: echo "HoopNet — ${PAGE_URL%/}/hoopnet/" >> "$GITHUB_STEP_SUMMARY"
