@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
- "updatedAt": "2026-12-31T03:36:00Z",
- "source": "ESPN API gratuite — standings (avgPointsFor / avgPointsAgainst × GP) · ESPN API gratuite — scoreboard (instantané initial du 2026-12-31)",
+ "updatedAt": "2026-12-31T19:53:00Z",
+ "source": "ESPN API gratuite — standings (pointsFor / pointsAgainst, repli avgPointsFor / avgPointsAgainst × GP) · ESPN API gratuite — scoreboard (repli jour par jour, heures UTC)",
  "provider": "ESPN (API publique gratuite, sans clé)",
  "reference": "P = points marqués/match · PE = points encaissés/match · T = P+PE",
  "thresholds": {
@@ -143,28 +143,28 @@
    "name": "Golden State Warriors",
    "abbr": "GSW",
    "city": "Golden State",
-   "gp": 33,
-   "w": 16,
+   "gp": 34,
+   "w": 17,
    "l": 17,
-   "pf": 3717,
-   "pa": 3742,
-   "p": 112.636,
-   "pe": 113.394,
-   "total": 226.03
+   "pf": 3823,
+   "pa": 3847,
+   "p": 112.441,
+   "pe": 113.147,
+   "total": 225.588
   },
   {
    "id": "HOU",
    "name": "Houston Rockets",
    "abbr": "HOU",
    "city": "Houston",
-   "gp": 32,
+   "gp": 33,
    "w": 22,
-   "l": 10,
-   "pf": 3762,
-   "pa": 3521,
-   "p": 117.562,
-   "pe": 110.031,
-   "total": 227.594
+   "l": 11,
+   "pf": 3867,
+   "pa": 3627,
+   "p": 117.182,
+   "pe": 109.909,
+   "total": 227.091
   },
   {
    "id": "IND",
@@ -283,14 +283,14 @@
    "name": "New York Knicks",
    "abbr": "NYK",
    "city": "New York",
-   "gp": 32,
-   "w": 16,
+   "gp": 33,
+   "w": 17,
    "l": 16,
-   "pf": 3482,
-   "pa": 3417,
-   "p": 108.812,
-   "pe": 106.781,
-   "total": 215.594
+   "pf": 3597,
+   "pa": 3528,
+   "p": 109.0,
+   "pe": 106.909,
+   "total": 215.909
   },
   {
    "id": "OKC",
@@ -325,28 +325,28 @@
    "name": "Philadelphia 76ers",
    "abbr": "PHI",
    "city": "Philadelphia",
-   "gp": 33,
+   "gp": 34,
    "w": 22,
-   "l": 11,
-   "pf": 3681,
-   "pa": 3677,
-   "p": 111.545,
-   "pe": 111.424,
-   "total": 222.97
+   "l": 12,
+   "pf": 3798,
+   "pa": 3800,
+   "p": 111.706,
+   "pe": 111.765,
+   "total": 223.471
   },
   {
    "id": "PHX",
    "name": "Phoenix Suns",
    "abbr": "PHX",
    "city": "Phoenix",
-   "gp": 32,
-   "w": 16,
+   "gp": 33,
+   "w": 17,
    "l": 16,
-   "pf": 3580,
-   "pa": 3632,
-   "p": 111.875,
-   "pe": 113.5,
-   "total": 225.375
+   "pf": 3703,
+   "pa": 3749,
+   "p": 112.212,
+   "pe": 113.606,
+   "total": 225.818
   },
   {
    "id": "POR",
@@ -409,14 +409,14 @@
    "name": "Utah Jazz",
    "abbr": "UTA",
    "city": "Utah",
-   "gp": 33,
+   "gp": 34,
    "w": 9,
-   "l": 24,
-   "pf": 3688,
-   "pa": 3872,
-   "p": 111.758,
-   "pe": 117.333,
-   "total": 229.091
+   "l": 25,
+   "pf": 3799,
+   "pa": 3987,
+   "p": 111.735,
+   "pe": 117.265,
+   "total": 229.0
   },
   {
    "id": "WAS",
@@ -445,21 +445,21 @@
    "kickoffUtc": "2026-12-31T18:00:00Z"
   },
   {
-   "id": "20261231-MIL@ATL",
-   "homeId": "ATL",
-   "awayId": "MIL",
-   "home": "Atlanta Hawks",
-   "away": "Milwaukee Bucks",
-   "date": "2026-12-31",
-   "time": "20:00",
-   "kickoffUtc": "2026-12-31T20:00:00Z"
-  },
-  {
    "id": "20261231-LAC@CLE",
    "homeId": "CLE",
    "awayId": "LAC",
    "home": "Cleveland Cavaliers",
    "away": "LA Clippers",
+   "date": "2026-12-31",
+   "time": "20:00",
+   "kickoffUtc": "2026-12-31T20:00:00Z"
+  },
+  {
+   "id": "20261231-MIL@ATL",
+   "homeId": "ATL",
+   "awayId": "MIL",
+   "home": "Atlanta Hawks",
+   "away": "Milwaukee Bucks",
    "date": "2026-12-31",
    "time": "20:00",
    "kickoffUtc": "2026-12-31T20:00:00Z"
@@ -535,21 +535,21 @@
    "kickoffUtc": "2027-01-01T22:00:00Z"
   },
   {
-   "id": "20270102-ORL@DET",
-   "homeId": "DET",
-   "awayId": "ORL",
-   "home": "Detroit Pistons",
-   "away": "Orlando Magic",
-   "date": "2027-01-02",
-   "time": "00:30",
-   "kickoffUtc": "2027-01-02T00:30:00Z"
-  },
-  {
    "id": "20270102-LAC@TOR",
    "homeId": "TOR",
    "awayId": "LAC",
    "home": "Toronto Raptors",
    "away": "LA Clippers",
+   "date": "2027-01-02",
+   "time": "00:30",
+   "kickoffUtc": "2027-01-02T00:30:00Z"
+  },
+  {
+   "id": "20270102-ORL@DET",
+   "homeId": "DET",
+   "awayId": "ORL",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
    "date": "2027-01-02",
    "time": "00:30",
    "kickoffUtc": "2027-01-02T00:30:00Z"
@@ -605,21 +605,21 @@
    "kickoffUtc": "2027-01-02T22:00:00Z"
   },
   {
-   "id": "20270103-MIN@IND",
-   "homeId": "IND",
-   "awayId": "MIN",
-   "home": "Indiana Pacers",
-   "away": "Minnesota Timberwolves",
-   "date": "2027-01-03",
-   "time": "00:00",
-   "kickoffUtc": "2027-01-03T00:00:00Z"
-  },
-  {
    "id": "20270103-MIA@NOP",
    "homeId": "NOP",
    "awayId": "MIA",
    "home": "New Orleans Pelicans",
    "away": "Miami Heat",
+   "date": "2027-01-03",
+   "time": "00:00",
+   "kickoffUtc": "2027-01-03T00:00:00Z"
+  },
+  {
+   "id": "20270103-MIN@IND",
+   "homeId": "IND",
+   "awayId": "MIN",
+   "home": "Indiana Pacers",
+   "away": "Minnesota Timberwolves",
    "date": "2027-01-03",
    "time": "00:00",
    "kickoffUtc": "2027-01-03T00:00:00Z"
@@ -725,11 +725,11 @@
    "kickoffUtc": "2027-01-04T00:00:00Z"
   },
   {
-   "id": "20270104-SAS@MIN",
-   "homeId": "MIN",
-   "awayId": "SAS",
-   "home": "Minnesota Timberwolves",
-   "away": "San Antonio Spurs",
+   "id": "20270104-LAC@WAS",
+   "homeId": "WAS",
+   "awayId": "LAC",
+   "home": "Washington Wizards",
+   "away": "LA Clippers",
    "date": "2027-01-04",
    "time": "00:00",
    "kickoffUtc": "2027-01-04T00:00:00Z"
@@ -745,11 +745,11 @@
    "kickoffUtc": "2027-01-04T00:00:00Z"
   },
   {
-   "id": "20270104-LAC@WAS",
-   "homeId": "WAS",
-   "awayId": "LAC",
-   "home": "Washington Wizards",
-   "away": "LA Clippers",
+   "id": "20270104-SAS@MIN",
+   "homeId": "MIN",
+   "awayId": "SAS",
+   "home": "Minnesota Timberwolves",
+   "away": "San Antonio Spurs",
    "date": "2027-01-04",
    "time": "00:00",
    "kickoffUtc": "2027-01-04T00:00:00Z"
@@ -765,21 +765,21 @@
    "kickoffUtc": "2027-01-04T01:00:00Z"
   },
   {
-   "id": "20270105-CHI@IND",
-   "homeId": "IND",
-   "awayId": "CHI",
-   "home": "Indiana Pacers",
-   "away": "Chicago Bulls",
-   "date": "2027-01-05",
-   "time": "00:00",
-   "kickoffUtc": "2027-01-05T00:00:00Z"
-  },
-  {
    "id": "20270105-ATL@PHI",
    "homeId": "PHI",
    "awayId": "ATL",
    "home": "Philadelphia 76ers",
    "away": "Atlanta Hawks",
+   "date": "2027-01-05",
+   "time": "00:00",
+   "kickoffUtc": "2027-01-05T00:00:00Z"
+  },
+  {
+   "id": "20270105-CHI@IND",
+   "homeId": "IND",
+   "awayId": "CHI",
+   "home": "Indiana Pacers",
+   "away": "Chicago Bulls",
    "date": "2027-01-05",
    "time": "00:00",
    "kickoffUtc": "2027-01-05T00:00:00Z"
@@ -795,21 +795,21 @@
    "kickoffUtc": "2027-01-05T01:00:00Z"
   },
   {
-   "id": "20270105-BOS@PHX",
-   "homeId": "PHX",
-   "awayId": "BOS",
-   "home": "Phoenix Suns",
-   "away": "Boston Celtics",
-   "date": "2027-01-05",
-   "time": "02:00",
-   "kickoffUtc": "2027-01-05T02:00:00Z"
-  },
-  {
    "id": "20270105-BKN@UTA",
    "homeId": "UTA",
    "awayId": "BKN",
    "home": "Utah Jazz",
    "away": "Brooklyn Nets",
+   "date": "2027-01-05",
+   "time": "02:00",
+   "kickoffUtc": "2027-01-05T02:00:00Z"
+  },
+  {
+   "id": "20270105-BOS@PHX",
+   "homeId": "PHX",
+   "awayId": "BOS",
+   "home": "Phoenix Suns",
+   "away": "Boston Celtics",
    "date": "2027-01-05",
    "time": "02:00",
    "kickoffUtc": "2027-01-05T02:00:00Z"
@@ -835,16 +835,6 @@
    "kickoffUtc": "2027-01-06T00:00:00Z"
   },
   {
-   "id": "20270106-TOR@CLE",
-   "homeId": "CLE",
-   "awayId": "TOR",
-   "home": "Cleveland Cavaliers",
-   "away": "Toronto Raptors",
-   "date": "2027-01-06",
-   "time": "00:00",
-   "kickoffUtc": "2027-01-06T00:00:00Z"
-  },
-  {
    "id": "20270106-LAC@ORL",
    "homeId": "ORL",
    "awayId": "LAC",
@@ -860,6 +850,16 @@
    "awayId": "LAL",
    "home": "Washington Wizards",
    "away": "Los Angeles Lakers",
+   "date": "2027-01-06",
+   "time": "00:00",
+   "kickoffUtc": "2027-01-06T00:00:00Z"
+  },
+  {
+   "id": "20270106-TOR@CLE",
+   "homeId": "CLE",
+   "awayId": "TOR",
+   "home": "Cleveland Cavaliers",
+   "away": "Toronto Raptors",
    "date": "2027-01-06",
    "time": "00:00",
    "kickoffUtc": "2027-01-06T00:00:00Z"
@@ -895,16 +895,6 @@
    "kickoffUtc": "2027-01-06T01:00:00Z"
   },
   {
-   "id": "20270106-PHX@DEN",
-   "homeId": "DEN",
-   "awayId": "PHX",
-   "home": "Denver Nuggets",
-   "away": "Phoenix Suns",
-   "date": "2027-01-06",
-   "time": "03:00",
-   "kickoffUtc": "2027-01-06T03:00:00Z"
-  },
-  {
    "id": "20270106-DET@SAC",
    "homeId": "SAC",
    "awayId": "DET",
@@ -915,14 +905,14 @@
    "kickoffUtc": "2027-01-06T03:00:00Z"
   },
   {
-   "id": "20270107-UTA@BKN",
-   "homeId": "BKN",
-   "awayId": "UTA",
-   "home": "Brooklyn Nets",
-   "away": "Utah Jazz",
-   "date": "2027-01-07",
-   "time": "00:30",
-   "kickoffUtc": "2027-01-07T00:30:00Z"
+   "id": "20270106-PHX@DEN",
+   "homeId": "DEN",
+   "awayId": "PHX",
+   "home": "Denver Nuggets",
+   "away": "Phoenix Suns",
+   "date": "2027-01-06",
+   "time": "03:00",
+   "kickoffUtc": "2027-01-06T03:00:00Z"
   },
   {
    "id": "20270107-OKC@PHI",
@@ -935,14 +925,14 @@
    "kickoffUtc": "2027-01-07T00:30:00Z"
   },
   {
-   "id": "20270107-POR@NOP",
-   "homeId": "NOP",
-   "awayId": "POR",
-   "home": "New Orleans Pelicans",
-   "away": "Portland Trail Blazers",
+   "id": "20270107-UTA@BKN",
+   "homeId": "BKN",
+   "awayId": "UTA",
+   "home": "Brooklyn Nets",
+   "away": "Utah Jazz",
    "date": "2027-01-07",
-   "time": "01:00",
-   "kickoffUtc": "2027-01-07T01:00:00Z"
+   "time": "00:30",
+   "kickoffUtc": "2027-01-07T00:30:00Z"
   },
   {
    "id": "20270107-IND@SAS",
@@ -950,6 +940,16 @@
    "awayId": "IND",
    "home": "San Antonio Spurs",
    "away": "Indiana Pacers",
+   "date": "2027-01-07",
+   "time": "01:00",
+   "kickoffUtc": "2027-01-07T01:00:00Z"
+  },
+  {
+   "id": "20270107-POR@NOP",
+   "homeId": "NOP",
+   "awayId": "POR",
+   "home": "New Orleans Pelicans",
+   "away": "Portland Trail Blazers",
    "date": "2027-01-07",
    "time": "01:00",
    "kickoffUtc": "2027-01-07T01:00:00Z"
@@ -965,11 +965,11 @@
    "kickoffUtc": "2027-01-07T03:00:00Z"
   },
   {
-   "id": "20270108-IND@ATL",
-   "homeId": "ATL",
-   "awayId": "IND",
-   "home": "Atlanta Hawks",
-   "away": "Indiana Pacers",
+   "id": "20270108-CLE@ORL",
+   "homeId": "ORL",
+   "awayId": "CLE",
+   "home": "Orlando Magic",
+   "away": "Cleveland Cavaliers",
    "date": "2027-01-08",
    "time": "00:00",
    "kickoffUtc": "2027-01-08T00:00:00Z"
@@ -985,11 +985,11 @@
    "kickoffUtc": "2027-01-08T00:00:00Z"
   },
   {
-   "id": "20270108-CLE@ORL",
-   "homeId": "ORL",
-   "awayId": "CLE",
-   "home": "Orlando Magic",
-   "away": "Cleveland Cavaliers",
+   "id": "20270108-IND@ATL",
+   "homeId": "ATL",
+   "awayId": "IND",
+   "home": "Atlanta Hawks",
+   "away": "Indiana Pacers",
    "date": "2027-01-08",
    "time": "00:00",
    "kickoffUtc": "2027-01-08T00:00:00Z"
@@ -1025,21 +1025,21 @@
    "kickoffUtc": "2027-01-08T00:30:00Z"
   },
   {
-   "id": "20270108-POR@DAL",
-   "homeId": "DAL",
-   "awayId": "POR",
-   "home": "Dallas Mavericks",
-   "away": "Portland Trail Blazers",
-   "date": "2027-01-08",
-   "time": "01:00",
-   "kickoffUtc": "2027-01-08T01:00:00Z"
-  },
-  {
    "id": "20270108-LAC@MIL",
    "homeId": "MIL",
    "awayId": "LAC",
    "home": "Milwaukee Bucks",
    "away": "LA Clippers",
+   "date": "2027-01-08",
+   "time": "01:00",
+   "kickoffUtc": "2027-01-08T01:00:00Z"
+  },
+  {
+   "id": "20270108-POR@DAL",
+   "homeId": "DAL",
+   "awayId": "POR",
+   "home": "Dallas Mavericks",
+   "away": "Portland Trail Blazers",
    "date": "2027-01-08",
    "time": "01:00",
    "kickoffUtc": "2027-01-08T01:00:00Z"
@@ -1053,16 +1053,6 @@
    "date": "2027-01-08",
    "time": "01:30",
    "kickoffUtc": "2027-01-08T01:30:00Z"
-  },
-  {
-   "id": "20270108-DET@GSW",
-   "homeId": "GSW",
-   "awayId": "DET",
-   "home": "Golden State Warriors",
-   "away": "Detroit Pistons",
-   "date": "2027-01-08",
-   "time": "03:00",
-   "kickoffUtc": "2027-01-08T03:00:00Z"
   },
   {
    "id": "20270108-BOS@LAL",
@@ -1080,6 +1070,16 @@
    "awayId": "CHI",
    "home": "Sacramento Kings",
    "away": "Chicago Bulls",
+   "date": "2027-01-08",
+   "time": "03:00",
+   "kickoffUtc": "2027-01-08T03:00:00Z"
+  },
+  {
+   "id": "20270108-DET@GSW",
+   "homeId": "GSW",
+   "awayId": "DET",
+   "home": "Golden State Warriors",
+   "away": "Detroit Pistons",
    "date": "2027-01-08",
    "time": "03:00",
    "kickoffUtc": "2027-01-08T03:00:00Z"
@@ -1115,21 +1115,21 @@
    "kickoffUtc": "2027-01-09T00:30:00Z"
   },
   {
-   "id": "20270109-ORL@NOP",
-   "homeId": "NOP",
-   "awayId": "ORL",
-   "home": "New Orleans Pelicans",
-   "away": "Orlando Magic",
-   "date": "2027-01-09",
-   "time": "01:00",
-   "kickoffUtc": "2027-01-09T01:00:00Z"
-  },
-  {
    "id": "20270109-MEM@SAS",
    "homeId": "SAS",
    "awayId": "MEM",
    "home": "San Antonio Spurs",
    "away": "Memphis Grizzlies",
+   "date": "2027-01-09",
+   "time": "01:00",
+   "kickoffUtc": "2027-01-09T01:00:00Z"
+  },
+  {
+   "id": "20270109-ORL@NOP",
+   "homeId": "NOP",
+   "awayId": "ORL",
+   "home": "New Orleans Pelicans",
+   "away": "Orlando Magic",
    "date": "2027-01-09",
    "time": "01:00",
    "kickoffUtc": "2027-01-09T01:00:00Z"
@@ -1235,16 +1235,6 @@
    "kickoffUtc": "2027-01-10T20:00:00Z"
   },
   {
-   "id": "20270110-UTA@DET",
-   "homeId": "DET",
-   "awayId": "UTA",
-   "home": "Detroit Pistons",
-   "away": "Utah Jazz",
-   "date": "2027-01-10",
-   "time": "23:00",
-   "kickoffUtc": "2027-01-10T23:00:00Z"
-  },
-  {
    "id": "20270110-DAL@MEM",
    "homeId": "MEM",
    "awayId": "DAL",
@@ -1285,6 +1275,16 @@
    "kickoffUtc": "2027-01-10T23:00:00Z"
   },
   {
+   "id": "20270110-UTA@DET",
+   "homeId": "DET",
+   "awayId": "UTA",
+   "home": "Detroit Pistons",
+   "away": "Utah Jazz",
+   "date": "2027-01-10",
+   "time": "23:00",
+   "kickoffUtc": "2027-01-10T23:00:00Z"
+  },
+  {
    "id": "20270111-CHI@PHX",
    "homeId": "PHX",
    "awayId": "CHI",
@@ -1305,6 +1305,16 @@
    "kickoffUtc": "2027-01-11T02:00:00Z"
   },
   {
+   "id": "20270112-ATL@WAS",
+   "homeId": "WAS",
+   "awayId": "ATL",
+   "home": "Washington Wizards",
+   "away": "Atlanta Hawks",
+   "date": "2027-01-12",
+   "time": "00:00",
+   "kickoffUtc": "2027-01-12T00:00:00Z"
+  },
+  {
    "id": "20270112-BKN@IND",
    "homeId": "IND",
    "awayId": "BKN",
@@ -1320,16 +1330,6 @@
    "awayId": "DEN",
    "home": "New York Knicks",
    "away": "Denver Nuggets",
-   "date": "2027-01-12",
-   "time": "00:00",
-   "kickoffUtc": "2027-01-12T00:00:00Z"
-  },
-  {
-   "id": "20270112-ATL@WAS",
-   "homeId": "WAS",
-   "awayId": "ATL",
-   "home": "Washington Wizards",
-   "away": "Atlanta Hawks",
    "date": "2027-01-12",
    "time": "00:00",
    "kickoffUtc": "2027-01-12T00:00:00Z"
@@ -1455,21 +1455,21 @@
    "kickoffUtc": "2027-01-14T00:00:00Z"
   },
   {
-   "id": "20270114-NYK@BOS",
-   "homeId": "BOS",
-   "awayId": "NYK",
-   "home": "Boston Celtics",
-   "away": "New York Knicks",
-   "date": "2027-01-14",
-   "time": "00:00",
-   "kickoffUtc": "2027-01-14T00:00:00Z"
-  },
-  {
    "id": "20270114-MIL@IND",
    "homeId": "IND",
    "awayId": "MIL",
    "home": "Indiana Pacers",
    "away": "Milwaukee Bucks",
+   "date": "2027-01-14",
+   "time": "00:00",
+   "kickoffUtc": "2027-01-14T00:00:00Z"
+  },
+  {
+   "id": "20270114-NYK@BOS",
+   "homeId": "BOS",
+   "awayId": "NYK",
+   "home": "Boston Celtics",
+   "away": "New York Knicks",
    "date": "2027-01-14",
    "time": "00:00",
    "kickoffUtc": "2027-01-14T00:00:00Z"
@@ -1513,7 +1513,590 @@
    "date": "2027-01-14",
    "time": "03:00",
    "kickoffUtc": "2027-01-14T03:00:00Z"
+  },
+  {
+   "id": "20270114-NOP@SAS",
+   "homeId": "SAS",
+   "awayId": "NOP",
+   "home": "San Antonio Spurs",
+   "away": "New Orleans Pelicans",
+   "date": "2027-01-14",
+   "time": "19:00",
+   "kickoffUtc": "2027-01-14T19:00:00Z"
   }
  ],
- "results": []
+ "results": [
+  {
+   "id": "20261225-SAS@NYK",
+   "homeId": "NYK",
+   "awayId": "SAS",
+   "home": "New York Knicks",
+   "away": "San Antonio Spurs",
+   "date": "2026-12-25",
+   "time": "17:00",
+   "kickoffUtc": "2026-12-25T17:00:00Z",
+   "homeScore": 91,
+   "awayScore": 93,
+   "winnerId": "SAS"
+  },
+  {
+   "id": "20261225-MIA@BOS",
+   "homeId": "BOS",
+   "awayId": "MIA",
+   "home": "Boston Celtics",
+   "away": "Miami Heat",
+   "date": "2026-12-25",
+   "time": "19:30",
+   "kickoffUtc": "2026-12-25T19:30:00Z",
+   "homeScore": 131,
+   "awayScore": 85,
+   "winnerId": "BOS"
+  },
+  {
+   "id": "20261225-PHI@LAL",
+   "homeId": "LAL",
+   "awayId": "PHI",
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-25",
+   "time": "22:00",
+   "kickoffUtc": "2026-12-25T22:00:00Z",
+   "homeScore": 104,
+   "awayScore": 126,
+   "winnerId": "PHI"
+  },
+  {
+   "id": "20261226-OKC@MIN",
+   "homeId": "MIN",
+   "awayId": "OKC",
+   "home": "Minnesota Timberwolves",
+   "away": "Oklahoma City Thunder",
+   "date": "2026-12-26",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-26T01:00:00Z",
+   "homeScore": 107,
+   "awayScore": 114,
+   "winnerId": "OKC"
+  },
+  {
+   "id": "20261226-DEN@GSW",
+   "homeId": "GSW",
+   "awayId": "DEN",
+   "home": "Golden State Warriors",
+   "away": "Denver Nuggets",
+   "date": "2026-12-26",
+   "time": "03:30",
+   "kickoffUtc": "2026-12-26T03:30:00Z",
+   "homeScore": 108,
+   "awayScore": 116,
+   "winnerId": "DEN"
+  },
+  {
+   "id": "20261226-POR@WAS",
+   "homeId": "WAS",
+   "awayId": "POR",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "date": "2026-12-26",
+   "time": "18:00",
+   "kickoffUtc": "2026-12-26T18:00:00Z",
+   "homeScore": 123,
+   "awayScore": 113,
+   "winnerId": "WAS"
+  },
+  {
+   "id": "20261226-CHA@ATL",
+   "homeId": "ATL",
+   "awayId": "CHA",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "date": "2026-12-26",
+   "time": "20:30",
+   "kickoffUtc": "2026-12-26T20:30:00Z",
+   "homeScore": 107,
+   "awayScore": 111,
+   "winnerId": "CHA"
+  },
+  {
+   "id": "20261226-IND@UTA",
+   "homeId": "UTA",
+   "awayId": "IND",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
+   "date": "2026-12-26",
+   "time": "22:00",
+   "kickoffUtc": "2026-12-26T22:00:00Z",
+   "homeScore": 114,
+   "awayScore": 118,
+   "winnerId": "IND"
+  },
+  {
+   "id": "20261226-NOP@BKN",
+   "homeId": "BKN",
+   "awayId": "NOP",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-26",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-26T23:00:00Z",
+   "homeScore": 113,
+   "awayScore": 110,
+   "winnerId": "BKN"
+  },
+  {
+   "id": "20261227-TOR@ORL",
+   "homeId": "ORL",
+   "awayId": "TOR",
+   "home": "Orlando Magic",
+   "away": "Toronto Raptors",
+   "date": "2026-12-27",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-27T00:00:00Z",
+   "homeScore": 94,
+   "awayScore": 84,
+   "winnerId": "ORL"
+  },
+  {
+   "id": "20261227-DET@CHI",
+   "homeId": "CHI",
+   "awayId": "DET",
+   "home": "Chicago Bulls",
+   "away": "Detroit Pistons",
+   "date": "2026-12-27",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-27T01:00:00Z",
+   "homeScore": 106,
+   "awayScore": 115,
+   "winnerId": "DET"
+  },
+  {
+   "id": "20261227-PHX@DAL",
+   "homeId": "DAL",
+   "awayId": "PHX",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "date": "2026-12-27",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-27T01:00:00Z",
+   "homeScore": 117,
+   "awayScore": 109,
+   "winnerId": "DAL"
+  },
+  {
+   "id": "20261227-MEM@LAC",
+   "homeId": "LAC",
+   "awayId": "MEM",
+   "home": "LA Clippers",
+   "away": "Memphis Grizzlies",
+   "date": "2026-12-27",
+   "time": "03:30",
+   "kickoffUtc": "2026-12-27T03:30:00Z",
+   "homeScore": 100,
+   "awayScore": 122,
+   "winnerId": "MEM"
+  },
+  {
+   "id": "20261227-OKC@HOU",
+   "homeId": "HOU",
+   "awayId": "OKC",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "date": "2026-12-27",
+   "time": "20:30",
+   "kickoffUtc": "2026-12-27T20:30:00Z",
+   "homeScore": 102,
+   "awayScore": 119,
+   "winnerId": "OKC"
+  },
+  {
+   "id": "20261227-BKN@NYK",
+   "homeId": "NYK",
+   "awayId": "BKN",
+   "home": "New York Knicks",
+   "away": "Brooklyn Nets",
+   "date": "2026-12-27",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-27T23:00:00Z",
+   "homeScore": 115,
+   "awayScore": 106,
+   "winnerId": "NYK"
+  },
+  {
+   "id": "20261227-CHA@MIA",
+   "homeId": "MIA",
+   "awayId": "CHA",
+   "home": "Miami Heat",
+   "away": "Charlotte Hornets",
+   "date": "2026-12-27",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-27T23:00:00Z",
+   "homeScore": 123,
+   "awayScore": 129,
+   "winnerId": "CHA"
+  },
+  {
+   "id": "20261227-MIL@ORL",
+   "homeId": "ORL",
+   "awayId": "MIL",
+   "home": "Orlando Magic",
+   "away": "Milwaukee Bucks",
+   "date": "2026-12-27",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-27T23:00:00Z",
+   "homeScore": 113,
+   "awayScore": 92,
+   "winnerId": "ORL"
+  },
+  {
+   "id": "20261227-UTA@SAC",
+   "homeId": "SAC",
+   "awayId": "UTA",
+   "home": "Sacramento Kings",
+   "away": "Utah Jazz",
+   "date": "2026-12-27",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-27T23:00:00Z",
+   "homeScore": 117,
+   "awayScore": 122,
+   "winnerId": "UTA"
+  },
+  {
+   "id": "20261227-WAS@CLE",
+   "homeId": "CLE",
+   "awayId": "WAS",
+   "home": "Cleveland Cavaliers",
+   "away": "Washington Wizards",
+   "date": "2026-12-27",
+   "time": "23:00",
+   "kickoffUtc": "2026-12-27T23:00:00Z",
+   "homeScore": 123,
+   "awayScore": 104,
+   "winnerId": "CLE"
+  },
+  {
+   "id": "20261228-ATL@SAS",
+   "homeId": "SAS",
+   "awayId": "ATL",
+   "home": "San Antonio Spurs",
+   "away": "Atlanta Hawks",
+   "date": "2026-12-28",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-28T00:00:00Z",
+   "homeScore": 132,
+   "awayScore": 96,
+   "winnerId": "SAS"
+  },
+  {
+   "id": "20261228-POR@DET",
+   "homeId": "DET",
+   "awayId": "POR",
+   "home": "Detroit Pistons",
+   "away": "Portland Trail Blazers",
+   "date": "2026-12-28",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-28T00:00:00Z",
+   "homeScore": 104,
+   "awayScore": 97,
+   "winnerId": "DET"
+  },
+  {
+   "id": "20261228-IND@DEN",
+   "homeId": "DEN",
+   "awayId": "IND",
+   "home": "Denver Nuggets",
+   "away": "Indiana Pacers",
+   "date": "2026-12-28",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-28T01:00:00Z",
+   "homeScore": 125,
+   "awayScore": 102,
+   "winnerId": "DEN"
+  },
+  {
+   "id": "20261228-MIN@GSW",
+   "homeId": "GSW",
+   "awayId": "MIN",
+   "home": "Golden State Warriors",
+   "away": "Minnesota Timberwolves",
+   "date": "2026-12-28",
+   "time": "01:30",
+   "kickoffUtc": "2026-12-28T01:30:00Z",
+   "homeScore": 105,
+   "awayScore": 104,
+   "winnerId": "GSW"
+  },
+  {
+   "id": "20261228-MEM@LAL",
+   "homeId": "LAL",
+   "awayId": "MEM",
+   "home": "Los Angeles Lakers",
+   "away": "Memphis Grizzlies",
+   "date": "2026-12-28",
+   "time": "02:00",
+   "kickoffUtc": "2026-12-28T02:00:00Z",
+   "homeScore": 110,
+   "awayScore": 98,
+   "winnerId": "LAL"
+  },
+  {
+   "id": "20261228-PHI@LAC",
+   "homeId": "LAC",
+   "awayId": "PHI",
+   "home": "LA Clippers",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-28",
+   "time": "02:00",
+   "kickoffUtc": "2026-12-28T02:00:00Z",
+   "homeScore": 117,
+   "awayScore": 119,
+   "winnerId": "PHI"
+  },
+  {
+   "id": "20261229-NOP@TOR",
+   "homeId": "TOR",
+   "awayId": "NOP",
+   "home": "Toronto Raptors",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-29",
+   "time": "00:30",
+   "kickoffUtc": "2026-12-29T00:30:00Z",
+   "homeScore": 108,
+   "awayScore": 95,
+   "winnerId": "TOR"
+  },
+  {
+   "id": "20261229-CLE@BOS",
+   "homeId": "BOS",
+   "awayId": "CLE",
+   "home": "Boston Celtics",
+   "away": "Cleveland Cavaliers",
+   "date": "2026-12-29",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-29T01:00:00Z",
+   "homeScore": 134,
+   "awayScore": 120,
+   "winnerId": "BOS"
+  },
+  {
+   "id": "20261229-GSW@PHX",
+   "homeId": "PHX",
+   "awayId": "GSW",
+   "home": "Phoenix Suns",
+   "away": "Golden State Warriors",
+   "date": "2026-12-29",
+   "time": "02:00",
+   "kickoffUtc": "2026-12-29T02:00:00Z",
+   "homeScore": 110,
+   "awayScore": 107,
+   "winnerId": "PHX"
+  },
+  {
+   "id": "20261229-MIN@DEN",
+   "homeId": "DEN",
+   "awayId": "MIN",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "date": "2026-12-29",
+   "time": "03:30",
+   "kickoffUtc": "2026-12-29T03:30:00Z",
+   "homeScore": 101,
+   "awayScore": 113,
+   "winnerId": "MIN"
+  },
+  {
+   "id": "20261230-CHI@ATL",
+   "homeId": "ATL",
+   "awayId": "CHI",
+   "home": "Atlanta Hawks",
+   "away": "Chicago Bulls",
+   "date": "2026-12-30",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-30T00:00:00Z",
+   "homeScore": 112,
+   "awayScore": 111,
+   "winnerId": "ATL"
+  },
+  {
+   "id": "20261230-LAC@IND",
+   "homeId": "IND",
+   "awayId": "LAC",
+   "home": "Indiana Pacers",
+   "away": "LA Clippers",
+   "date": "2026-12-30",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-30T00:00:00Z",
+   "homeScore": 120,
+   "awayScore": 118,
+   "winnerId": "IND"
+  },
+  {
+   "id": "20261230-ORL@CHA",
+   "homeId": "CHA",
+   "awayId": "ORL",
+   "home": "Charlotte Hornets",
+   "away": "Orlando Magic",
+   "date": "2026-12-30",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-30T00:00:00Z",
+   "homeScore": 102,
+   "awayScore": 79,
+   "winnerId": "CHA"
+  },
+  {
+   "id": "20261230-MIA@DAL",
+   "homeId": "DAL",
+   "awayId": "MIA",
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "date": "2026-12-30",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-30T01:00:00Z",
+   "homeScore": 115,
+   "awayScore": 99,
+   "winnerId": "DAL"
+  },
+  {
+   "id": "20261230-MIL@OKC",
+   "homeId": "OKC",
+   "awayId": "MIL",
+   "home": "Oklahoma City Thunder",
+   "away": "Milwaukee Bucks",
+   "date": "2026-12-30",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-30T01:00:00Z",
+   "homeScore": 116,
+   "awayScore": 104,
+   "winnerId": "OKC"
+  },
+  {
+   "id": "20261230-SAS@MEM",
+   "homeId": "MEM",
+   "awayId": "SAS",
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "date": "2026-12-30",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-30T01:00:00Z",
+   "homeScore": 104,
+   "awayScore": 123,
+   "winnerId": "SAS"
+  },
+  {
+   "id": "20261230-BKN@POR",
+   "homeId": "POR",
+   "awayId": "BKN",
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "date": "2026-12-30",
+   "time": "03:00",
+   "kickoffUtc": "2026-12-30T03:00:00Z",
+   "homeScore": 132,
+   "awayScore": 118,
+   "winnerId": "POR"
+  },
+  {
+   "id": "20261230-PHI@SAC",
+   "homeId": "SAC",
+   "awayId": "PHI",
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-30",
+   "time": "03:00",
+   "kickoffUtc": "2026-12-30T03:00:00Z",
+   "homeScore": 85,
+   "awayScore": 128,
+   "winnerId": "PHI"
+  },
+  {
+   "id": "20261230-HOU@LAL",
+   "homeId": "LAL",
+   "awayId": "HOU",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "date": "2026-12-30",
+   "time": "03:30",
+   "kickoffUtc": "2026-12-30T03:30:00Z",
+   "homeScore": 131,
+   "awayScore": 113,
+   "winnerId": "LAL"
+  },
+  {
+   "id": "20261231-NOP@DET",
+   "homeId": "DET",
+   "awayId": "NOP",
+   "home": "Detroit Pistons",
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-31",
+   "time": "00:00",
+   "kickoffUtc": "2026-12-31T00:00:00Z",
+   "homeScore": 115,
+   "awayScore": 97,
+   "winnerId": "DET"
+  },
+  {
+   "id": "20261231-WAS@TOR",
+   "homeId": "TOR",
+   "awayId": "WAS",
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "date": "2026-12-31",
+   "time": "00:30",
+   "kickoffUtc": "2026-12-31T00:30:00Z",
+   "homeScore": 113,
+   "awayScore": 100,
+   "winnerId": "TOR"
+  },
+  {
+   "id": "20261231-BOS@CHI",
+   "homeId": "CHI",
+   "awayId": "BOS",
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "date": "2026-12-31",
+   "time": "01:00",
+   "kickoffUtc": "2026-12-31T01:00:00Z",
+   "homeScore": 100,
+   "awayScore": 115,
+   "winnerId": "BOS"
+  },
+  {
+   "id": "20261231-NYK@UTA",
+   "homeId": "UTA",
+   "awayId": "NYK",
+   "home": "Utah Jazz",
+   "away": "New York Knicks",
+   "date": "2026-12-31",
+   "time": "02:00",
+   "kickoffUtc": "2026-12-31T02:00:00Z",
+   "homeScore": 111,
+   "awayScore": 115,
+   "winnerId": "NYK"
+  },
+  {
+   "id": "20261231-PHI@PHX",
+   "homeId": "PHX",
+   "awayId": "PHI",
+   "home": "Phoenix Suns",
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-31",
+   "time": "02:00",
+   "kickoffUtc": "2026-12-31T02:00:00Z",
+   "homeScore": 123,
+   "awayScore": 117,
+   "winnerId": "PHX"
+  },
+  {
+   "id": "20261231-HOU@GSW",
+   "homeId": "GSW",
+   "awayId": "HOU",
+   "home": "Golden State Warriors",
+   "away": "Houston Rockets",
+   "date": "2026-12-31",
+   "time": "03:00",
+   "kickoffUtc": "2026-12-31T03:00:00Z",
+   "homeScore": 106,
+   "awayScore": 105,
+   "winnerId": "GSW"
+  }
+ ]
 }
