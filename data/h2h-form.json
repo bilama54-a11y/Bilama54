@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T08:25:04Z",
-  "source": "37 championnats D1/D2 (754 équipes) — top10-europe.json + OpenLigaDB + football-data.co.uk · 5477 paires H2H (60 CSV football-data)",
+  "updatedAt": "2026-12-31T20:00:59Z",
+  "source": "37 championnats D1/D2 (754 équipes) — top10-europe.json + OpenLigaDB + football-data.co.uk · 5491 paires H2H (60 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
     "formDefault": 0.35,
@@ -3933,24 +3933,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 11,
+      "mp": 18,
+      "w": 12,
       "d": 5,
       "l": 1,
-      "gf": 29,
-      "ga": 15,
-      "pts": 38,
-      "ppg": 2.24,
-      "gfAvg": 1.71,
-      "gaAvg": 0.88,
+      "gf": 31,
+      "ga": 16,
+      "pts": 41,
+      "ppg": 2.28,
+      "gfAvg": 1.72,
+      "gaAvg": 0.89,
       "homePpg": 2.75,
-      "awayPpg": 1.78,
+      "awayPpg": 1.9,
       "form": [
         "D",
+        "W",
+        "W",
         "D",
-        "W",
-        "W",
-        "D"
+        "W"
       ]
     },
     {
@@ -3960,24 +3960,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 7,
       "d": 7,
-      "l": 3,
-      "gf": 31,
-      "ga": 23,
+      "l": 4,
+      "gf": 33,
+      "ga": 28,
       "pts": 28,
-      "ppg": 1.65,
-      "gfAvg": 1.82,
-      "gaAvg": 1.35,
-      "homePpg": 1.44,
+      "ppg": 1.56,
+      "gfAvg": 1.83,
+      "gaAvg": 1.56,
+      "homePpg": 1.3,
       "awayPpg": 1.88,
       "form": [
-        "W",
         "D",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -3987,24 +3987,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 6,
+      "mp": 18,
+      "w": 7,
       "d": 5,
       "l": 6,
-      "gf": 22,
+      "gf": 24,
       "ga": 23,
-      "pts": 23,
-      "ppg": 1.35,
-      "gfAvg": 1.29,
-      "gaAvg": 1.35,
+      "pts": 26,
+      "ppg": 1.44,
+      "gfAvg": 1.33,
+      "gaAvg": 1.28,
       "homePpg": 1.44,
-      "awayPpg": 1.25,
+      "awayPpg": 1.44,
       "form": [
-        "D",
         "L",
         "L",
         "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -4014,24 +4014,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 6,
+      "mp": 18,
+      "w": 7,
       "d": 8,
       "l": 3,
-      "gf": 29,
-      "ga": 17,
-      "pts": 26,
-      "ppg": 1.53,
-      "gfAvg": 1.71,
+      "gf": 32,
+      "ga": 18,
+      "pts": 29,
+      "ppg": 1.61,
+      "gfAvg": 1.78,
       "gaAvg": 1.0,
       "homePpg": 1.67,
-      "awayPpg": 1.38,
+      "awayPpg": 1.56,
       "form": [
-        "D",
         "D",
         "W",
         "L",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -4041,24 +4041,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 10,
-      "d": 3,
+      "d": 4,
       "l": 4,
-      "gf": 36,
-      "ga": 11,
-      "pts": 33,
-      "ppg": 1.94,
-      "gfAvg": 2.12,
-      "gaAvg": 0.65,
+      "gf": 37,
+      "ga": 12,
+      "pts": 34,
+      "ppg": 1.89,
+      "gfAvg": 2.06,
+      "gaAvg": 0.67,
       "homePpg": 2.38,
-      "awayPpg": 1.56,
+      "awayPpg": 1.5,
       "form": [
         "D",
-        "D",
         "W",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -4068,23 +4068,23 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 8,
+      "mp": 18,
+      "w": 9,
       "d": 2,
       "l": 7,
-      "gf": 33,
+      "gf": 37,
       "ga": 30,
-      "pts": 26,
-      "ppg": 1.53,
-      "gfAvg": 1.94,
-      "gaAvg": 1.76,
+      "pts": 29,
+      "ppg": 1.61,
+      "gfAvg": 2.06,
+      "gaAvg": 1.67,
       "homePpg": 1.78,
-      "awayPpg": 1.25,
+      "awayPpg": 1.44,
       "form": [
-        "W",
         "W",
         "D",
         "L",
+        "W",
         "W"
       ]
     },
@@ -4095,23 +4095,23 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 5,
       "d": 1,
-      "l": 11,
-      "gf": 18,
-      "ga": 37,
+      "l": 12,
+      "gf": 19,
+      "ga": 40,
       "pts": 16,
-      "ppg": 0.94,
+      "ppg": 0.89,
       "gfAvg": 1.06,
-      "gaAvg": 2.18,
-      "homePpg": 1.33,
+      "gaAvg": 2.22,
+      "homePpg": 1.2,
       "awayPpg": 0.5,
       "form": [
-        "W",
         "L",
         "L",
         "D",
+        "L",
         "L"
       ]
     },
@@ -4122,24 +4122,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 3,
       "d": 4,
-      "l": 10,
+      "l": 11,
       "gf": 23,
-      "ga": 39,
+      "ga": 41,
       "pts": 13,
-      "ppg": 0.76,
-      "gfAvg": 1.35,
-      "gaAvg": 2.29,
-      "homePpg": 0.88,
+      "ppg": 0.72,
+      "gfAvg": 1.28,
+      "gaAvg": 2.28,
+      "homePpg": 0.78,
       "awayPpg": 0.67,
       "form": [
-        "L",
         "D",
         "W",
         "D",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -4149,24 +4149,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 4,
-      "d": 6,
+      "d": 7,
       "l": 7,
       "gf": 18,
       "ga": 25,
-      "pts": 18,
+      "pts": 19,
       "ppg": 1.06,
-      "gfAvg": 1.06,
-      "gaAvg": 1.47,
-      "homePpg": 1.5,
+      "gfAvg": 1.0,
+      "gaAvg": 1.39,
+      "homePpg": 1.44,
       "awayPpg": 0.67,
       "form": [
-        "L",
         "D",
         "L",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -4176,21 +4176,21 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 2,
       "d": 7,
-      "l": 8,
-      "gf": 15,
-      "ga": 27,
+      "l": 9,
+      "gf": 16,
+      "ga": 29,
       "pts": 13,
-      "ppg": 0.76,
-      "gfAvg": 0.88,
-      "gaAvg": 1.59,
-      "homePpg": 0.62,
+      "ppg": 0.72,
+      "gfAvg": 0.89,
+      "gaAvg": 1.61,
+      "homePpg": 0.56,
       "awayPpg": 0.89,
       "form": [
         "D",
-        "D",
+        "L",
         "L",
         "L",
         "L"
@@ -4203,24 +4203,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 6,
       "d": 7,
-      "l": 4,
+      "l": 5,
       "gf": 23,
-      "ga": 17,
+      "ga": 22,
       "pts": 25,
-      "ppg": 1.47,
-      "gfAvg": 1.35,
-      "gaAvg": 1.0,
-      "homePpg": 1.67,
+      "ppg": 1.39,
+      "gfAvg": 1.28,
+      "gaAvg": 1.22,
+      "homePpg": 1.5,
       "awayPpg": 1.25,
       "form": [
-        "D",
         "W",
         "W",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -4230,24 +4230,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 3,
       "d": 4,
-      "l": 10,
+      "l": 11,
       "gf": 18,
-      "ga": 35,
+      "ga": 39,
       "pts": 13,
-      "ppg": 0.76,
-      "gfAvg": 1.06,
-      "gaAvg": 2.06,
-      "homePpg": 1.12,
+      "ppg": 0.72,
+      "gfAvg": 1.0,
+      "gaAvg": 2.17,
+      "homePpg": 1.0,
       "awayPpg": 0.44,
       "form": [
         "L",
         "L",
         "L",
-        "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -4257,24 +4257,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 7,
+      "mp": 18,
+      "w": 8,
       "d": 6,
       "l": 4,
-      "gf": 22,
+      "gf": 27,
       "ga": 14,
-      "pts": 27,
-      "ppg": 1.59,
-      "gfAvg": 1.29,
-      "gaAvg": 0.82,
+      "pts": 30,
+      "ppg": 1.67,
+      "gfAvg": 1.5,
+      "gaAvg": 0.78,
       "homePpg": 2.25,
-      "awayPpg": 1.0,
+      "awayPpg": 1.2,
       "form": [
-        "L",
         "W",
         "D",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -4284,24 +4284,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 8,
+      "mp": 18,
+      "w": 9,
       "d": 6,
       "l": 3,
-      "gf": 24,
-      "ga": 17,
-      "pts": 30,
-      "ppg": 1.76,
-      "gfAvg": 1.41,
-      "gaAvg": 1.0,
+      "gf": 29,
+      "ga": 19,
+      "pts": 33,
+      "ppg": 1.83,
+      "gfAvg": 1.61,
+      "gaAvg": 1.06,
       "homePpg": 1.67,
-      "awayPpg": 1.88,
+      "awayPpg": 2.0,
       "form": [
-        "W",
         "L",
         "D",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -4311,23 +4311,23 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
-      "w": 3,
+      "mp": 18,
+      "w": 4,
       "d": 5,
       "l": 9,
-      "gf": 23,
+      "gf": 25,
       "ga": 35,
-      "pts": 14,
-      "ppg": 0.82,
-      "gfAvg": 1.35,
-      "gaAvg": 2.06,
-      "homePpg": 1.38,
+      "pts": 17,
+      "ppg": 0.94,
+      "gfAvg": 1.39,
+      "gaAvg": 1.94,
+      "homePpg": 1.56,
       "awayPpg": 0.33,
       "form": [
-        "L",
         "W",
         "L",
         "L",
+        "W",
         "W"
       ]
     },
@@ -4338,24 +4338,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 10,
-      "d": 4,
+      "d": 5,
       "l": 3,
       "gf": 34,
       "ga": 22,
-      "pts": 34,
-      "ppg": 2.0,
-      "gfAvg": 2.0,
-      "gaAvg": 1.29,
+      "pts": 35,
+      "ppg": 1.94,
+      "gfAvg": 1.89,
+      "gaAvg": 1.22,
       "homePpg": 2.22,
-      "awayPpg": 1.75,
+      "awayPpg": 1.67,
       "form": [
-        "W",
         "D",
         "D",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -4365,24 +4365,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 6,
-      "gf": 26,
-      "ga": 23,
-      "pts": 25,
-      "ppg": 1.47,
-      "gfAvg": 1.53,
-      "gaAvg": 1.35,
+      "gf": 28,
+      "ga": 25,
+      "pts": 26,
+      "ppg": 1.44,
+      "gfAvg": 1.56,
+      "gaAvg": 1.39,
       "homePpg": 1.0,
       "awayPpg": 2.0,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -4392,24 +4392,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 4,
-      "d": 6,
+      "d": 7,
       "l": 7,
-      "gf": 17,
-      "ga": 23,
-      "pts": 18,
+      "gf": 19,
+      "ga": 25,
+      "pts": 19,
       "ppg": 1.06,
-      "gfAvg": 1.0,
-      "gaAvg": 1.35,
+      "gfAvg": 1.06,
+      "gaAvg": 1.39,
       "homePpg": 1.38,
-      "awayPpg": 0.78,
+      "awayPpg": 0.8,
       "form": [
         "D",
         "D",
-        "D",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -4419,24 +4419,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 6,
-      "d": 5,
+      "d": 6,
       "l": 6,
-      "gf": 18,
-      "ga": 17,
-      "pts": 23,
-      "ppg": 1.35,
+      "gf": 19,
+      "ga": 18,
+      "pts": 24,
+      "ppg": 1.33,
       "gfAvg": 1.06,
       "gaAvg": 1.0,
-      "homePpg": 1.67,
+      "homePpg": 1.6,
       "awayPpg": 1.0,
       "form": [
         "D",
-        "D",
         "L",
         "L",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -4446,24 +4446,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 17,
+      "mp": 18,
       "w": 4,
       "d": 5,
-      "l": 8,
+      "l": 9,
       "gf": 16,
-      "ga": 25,
+      "ga": 27,
       "pts": 17,
-      "ppg": 1.0,
-      "gfAvg": 0.94,
-      "gaAvg": 1.47,
+      "ppg": 0.94,
+      "gfAvg": 0.89,
+      "gaAvg": 1.5,
       "homePpg": 1.12,
-      "awayPpg": 0.89,
+      "awayPpg": 0.8,
       "form": [
-        "L",
         "W",
         "D",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -5137,23 +5137,23 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 2,
-      "d": 5,
+      "d": 6,
       "l": 8,
-      "gf": 10,
-      "ga": 25,
-      "pts": 11,
-      "ppg": 0.73,
-      "gfAvg": 0.67,
-      "gaAvg": 1.67,
-      "homePpg": 0.14,
+      "gf": 12,
+      "ga": 27,
+      "pts": 12,
+      "ppg": 0.75,
+      "gfAvg": 0.75,
+      "gaAvg": 1.69,
+      "homePpg": 0.25,
       "awayPpg": 1.25,
       "form": [
         "D",
         "D",
-        "D",
         "L",
+        "D",
         "D"
       ]
     },
@@ -5164,24 +5164,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 14,
+      "mp": 15,
       "w": 1,
-      "d": 3,
+      "d": 4,
       "l": 10,
-      "gf": 9,
-      "ga": 26,
-      "pts": 6,
-      "ppg": 0.43,
-      "gfAvg": 0.64,
-      "gaAvg": 1.86,
-      "homePpg": 0.86,
+      "gf": 10,
+      "ga": 27,
+      "pts": 7,
+      "ppg": 0.47,
+      "gfAvg": 0.67,
+      "gaAvg": 1.8,
+      "homePpg": 0.88,
       "awayPpg": 0.0,
       "form": [
         "L",
-        "L",
         "D",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -5218,24 +5218,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 5,
-      "d": 3,
+      "d": 4,
       "l": 7,
-      "gf": 21,
-      "ga": 21,
-      "pts": 18,
-      "ppg": 1.2,
-      "gfAvg": 1.4,
-      "gaAvg": 1.4,
+      "gf": 22,
+      "ga": 22,
+      "pts": 19,
+      "ppg": 1.19,
+      "gfAvg": 1.38,
+      "gaAvg": 1.38,
       "homePpg": 1.12,
-      "awayPpg": 1.29,
+      "awayPpg": 1.25,
       "form": [
-        "D",
         "W",
         "W",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -5272,24 +5272,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 4,
-      "d": 5,
+      "d": 6,
       "l": 6,
-      "gf": 23,
-      "ga": 25,
-      "pts": 17,
-      "ppg": 1.13,
-      "gfAvg": 1.53,
-      "gaAvg": 1.67,
+      "gf": 25,
+      "ga": 27,
+      "pts": 18,
+      "ppg": 1.12,
+      "gfAvg": 1.56,
+      "gaAvg": 1.69,
       "homePpg": 1.14,
-      "awayPpg": 1.12,
+      "awayPpg": 1.11,
       "form": [
-        "W",
         "L",
         "W",
         "D",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -5461,17 +5461,17 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
-      "w": 13,
+      "mp": 16,
+      "w": 14,
       "d": 1,
       "l": 1,
-      "gf": 46,
-      "ga": 14,
-      "pts": 40,
-      "ppg": 2.67,
-      "gfAvg": 3.07,
-      "gaAvg": 0.93,
-      "homePpg": 2.71,
+      "gf": 49,
+      "ga": 15,
+      "pts": 43,
+      "ppg": 2.69,
+      "gfAvg": 3.06,
+      "gaAvg": 0.94,
+      "homePpg": 2.75,
       "awayPpg": 2.62,
       "form": [
         "W",
@@ -5515,24 +5515,24 @@
       "league": "por.1",
       "leagueName": "Primeira Liga",
       "division": "D1",
-      "mp": 15,
+      "mp": 16,
       "w": 10,
       "d": 3,
-      "l": 2,
-      "gf": 34,
-      "ga": 16,
+      "l": 3,
+      "gf": 35,
+      "ga": 19,
       "pts": 33,
-      "ppg": 2.2,
-      "gfAvg": 2.27,
-      "gaAvg": 1.07,
+      "ppg": 2.06,
+      "gfAvg": 2.19,
+      "gaAvg": 1.19,
       "homePpg": 2.38,
-      "awayPpg": 2.0,
+      "awayPpg": 1.75,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -7783,24 +7783,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 11,
       "d": 6,
-      "l": 6,
-      "gf": 39,
-      "ga": 26,
+      "l": 7,
+      "gf": 42,
+      "ga": 30,
       "pts": 39,
-      "ppg": 1.7,
-      "gfAvg": 1.7,
-      "gaAvg": 1.13,
-      "homePpg": 1.7,
-      "awayPpg": 1.7,
+      "ppg": 1.62,
+      "gfAvg": 1.75,
+      "gaAvg": 1.25,
+      "homePpg": 1.62,
+      "awayPpg": 1.62,
       "form": [
-        "L",
         "D",
         "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -7810,24 +7810,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 8,
+      "mp": 24,
+      "w": 9,
       "d": 5,
       "l": 10,
-      "gf": 31,
+      "gf": 32,
       "ga": 36,
-      "pts": 29,
-      "ppg": 1.26,
-      "gfAvg": 1.35,
-      "gaAvg": 1.57,
-      "homePpg": 1.26,
-      "awayPpg": 1.26,
+      "pts": 32,
+      "ppg": 1.33,
+      "gfAvg": 1.33,
+      "gaAvg": 1.5,
+      "homePpg": 1.33,
+      "awayPpg": 1.33,
       "form": [
-        "L",
         "D",
         "L",
         "L",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -7837,24 +7837,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 10,
       "d": 3,
-      "l": 10,
-      "gf": 36,
-      "ga": 41,
+      "l": 11,
+      "gf": 38,
+      "ga": 44,
       "pts": 33,
-      "ppg": 1.43,
-      "gfAvg": 1.57,
-      "gaAvg": 1.78,
-      "homePpg": 1.43,
-      "awayPpg": 1.43,
+      "ppg": 1.38,
+      "gfAvg": 1.58,
+      "gaAvg": 1.83,
+      "homePpg": 1.38,
+      "awayPpg": 1.38,
       "form": [
         "W",
         "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -7864,24 +7864,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 5,
       "d": 5,
-      "l": 13,
+      "l": 14,
       "gf": 21,
-      "ga": 42,
+      "ga": 45,
       "pts": 20,
-      "ppg": 0.87,
-      "gfAvg": 0.91,
-      "gaAvg": 1.83,
-      "homePpg": 0.87,
-      "awayPpg": 0.87,
+      "ppg": 0.83,
+      "gfAvg": 0.88,
+      "gaAvg": 1.88,
+      "homePpg": 0.83,
+      "awayPpg": 0.83,
       "form": [
         "L",
         "L",
         "L",
-        "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -7891,24 +7891,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 2,
+      "mp": 24,
+      "w": 3,
       "d": 11,
       "l": 10,
-      "gf": 31,
+      "gf": 32,
       "ga": 45,
-      "pts": 17,
-      "ppg": 0.74,
-      "gfAvg": 1.35,
-      "gaAvg": 1.96,
-      "homePpg": 0.74,
-      "awayPpg": 0.74,
+      "pts": 20,
+      "ppg": 0.83,
+      "gfAvg": 1.33,
+      "gaAvg": 1.88,
+      "homePpg": 0.83,
+      "awayPpg": 0.83,
       "form": [
-        "D",
         "D",
         "L",
         "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -7918,24 +7918,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 7,
+      "mp": 24,
+      "w": 8,
       "d": 7,
       "l": 9,
-      "gf": 40,
-      "ga": 42,
-      "pts": 28,
-      "ppg": 1.22,
-      "gfAvg": 1.74,
-      "gaAvg": 1.83,
-      "homePpg": 1.22,
-      "awayPpg": 1.22,
+      "gf": 44,
+      "ga": 45,
+      "pts": 31,
+      "ppg": 1.29,
+      "gfAvg": 1.83,
+      "gaAvg": 1.88,
+      "homePpg": 1.29,
+      "awayPpg": 1.29,
       "form": [
-        "W",
         "D",
         "W",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -7945,24 +7945,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 7,
       "d": 7,
-      "l": 9,
+      "l": 10,
       "gf": 24,
-      "ga": 32,
+      "ga": 33,
       "pts": 28,
-      "ppg": 1.22,
-      "gfAvg": 1.04,
-      "gaAvg": 1.39,
-      "homePpg": 1.22,
-      "awayPpg": 1.22,
+      "ppg": 1.17,
+      "gfAvg": 1.0,
+      "gaAvg": 1.38,
+      "homePpg": 1.17,
+      "awayPpg": 1.17,
       "form": [
-        "W",
         "L",
         "D",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -7972,22 +7972,22 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 4,
-      "d": 8,
+      "d": 9,
       "l": 11,
-      "gf": 21,
-      "ga": 38,
-      "pts": 20,
-      "ppg": 0.87,
-      "gfAvg": 0.91,
-      "gaAvg": 1.65,
-      "homePpg": 0.87,
-      "awayPpg": 0.87,
+      "gf": 23,
+      "ga": 40,
+      "pts": 21,
+      "ppg": 0.88,
+      "gfAvg": 0.96,
+      "gaAvg": 1.67,
+      "homePpg": 0.88,
+      "awayPpg": 0.88,
       "form": [
+        "W",
+        "W",
         "D",
-        "W",
-        "W",
         "D",
         "D"
       ]
@@ -7999,24 +7999,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 5,
       "d": 7,
-      "l": 11,
+      "l": 12,
       "gf": 22,
-      "ga": 37,
+      "ga": 38,
       "pts": 22,
-      "ppg": 0.96,
-      "gfAvg": 0.96,
-      "gaAvg": 1.61,
-      "homePpg": 0.96,
-      "awayPpg": 0.96,
+      "ppg": 0.92,
+      "gfAvg": 0.92,
+      "gaAvg": 1.58,
+      "homePpg": 0.92,
+      "awayPpg": 0.92,
       "form": [
-        "L",
         "W",
         "D",
         "D",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -8026,24 +8026,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 13,
+      "mp": 24,
+      "w": 14,
       "d": 6,
       "l": 4,
-      "gf": 41,
-      "ga": 25,
-      "pts": 45,
-      "ppg": 1.96,
-      "gfAvg": 1.78,
-      "gaAvg": 1.09,
-      "homePpg": 1.96,
-      "awayPpg": 1.96,
+      "gf": 44,
+      "ga": 27,
+      "pts": 48,
+      "ppg": 2.0,
+      "gfAvg": 1.83,
+      "gaAvg": 1.12,
+      "homePpg": 2.0,
+      "awayPpg": 2.0,
       "form": [
-        "D",
         "W",
         "W",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -8053,23 +8053,23 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 7,
+      "mp": 24,
+      "w": 8,
       "d": 6,
       "l": 10,
-      "gf": 31,
-      "ga": 36,
-      "pts": 27,
-      "ppg": 1.17,
-      "gfAvg": 1.35,
-      "gaAvg": 1.57,
-      "homePpg": 1.17,
-      "awayPpg": 1.17,
+      "gf": 35,
+      "ga": 38,
+      "pts": 30,
+      "ppg": 1.25,
+      "gfAvg": 1.46,
+      "gaAvg": 1.58,
+      "homePpg": 1.25,
+      "awayPpg": 1.25,
       "form": [
+        "D",
+        "D",
+        "D",
         "W",
-        "D",
-        "D",
-        "D",
         "W"
       ]
     },
@@ -8080,24 +8080,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 9,
+      "mp": 24,
+      "w": 10,
       "d": 6,
       "l": 8,
-      "gf": 45,
+      "gf": 46,
       "ga": 34,
-      "pts": 33,
-      "ppg": 1.43,
-      "gfAvg": 1.96,
-      "gaAvg": 1.48,
-      "homePpg": 1.43,
-      "awayPpg": 1.43,
+      "pts": 36,
+      "ppg": 1.5,
+      "gfAvg": 1.92,
+      "gaAvg": 1.42,
+      "homePpg": 1.5,
+      "awayPpg": 1.5,
       "form": [
         "D",
         "D",
-        "D",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -8107,24 +8107,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 8,
       "d": 6,
-      "l": 9,
-      "gf": 27,
-      "ga": 28,
+      "l": 10,
+      "gf": 29,
+      "ga": 32,
       "pts": 30,
-      "ppg": 1.3,
-      "gfAvg": 1.17,
-      "gaAvg": 1.22,
-      "homePpg": 1.3,
-      "awayPpg": 1.3,
+      "ppg": 1.25,
+      "gfAvg": 1.21,
+      "gaAvg": 1.33,
+      "homePpg": 1.25,
+      "awayPpg": 1.25,
       "form": [
-        "L",
         "W",
         "L",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -8134,24 +8134,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 3,
+      "mp": 24,
+      "w": 4,
       "d": 7,
       "l": 13,
-      "gf": 23,
+      "gf": 29,
       "ga": 39,
-      "pts": 16,
-      "ppg": 0.7,
-      "gfAvg": 1.0,
-      "gaAvg": 1.7,
-      "homePpg": 0.7,
-      "awayPpg": 0.7,
+      "pts": 19,
+      "ppg": 0.79,
+      "gfAvg": 1.21,
+      "gaAvg": 1.62,
+      "homePpg": 0.79,
+      "awayPpg": 0.79,
       "form": [
-        "D",
         "L",
         "L",
         "D",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -8161,23 +8161,23 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 8,
-      "d": 9,
+      "d": 10,
       "l": 6,
-      "gf": 32,
-      "ga": 27,
-      "pts": 33,
-      "ppg": 1.43,
-      "gfAvg": 1.39,
-      "gaAvg": 1.17,
-      "homePpg": 1.43,
-      "awayPpg": 1.43,
+      "gf": 34,
+      "ga": 29,
+      "pts": 34,
+      "ppg": 1.42,
+      "gfAvg": 1.42,
+      "gaAvg": 1.21,
+      "homePpg": 1.42,
+      "awayPpg": 1.42,
       "form": [
-        "L",
         "L",
         "W",
         "L",
+        "D",
         "D"
       ]
     },
@@ -8188,24 +8188,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 9,
-      "d": 8,
+      "d": 9,
       "l": 6,
-      "gf": 34,
-      "ga": 26,
-      "pts": 35,
-      "ppg": 1.52,
-      "gfAvg": 1.48,
-      "gaAvg": 1.13,
-      "homePpg": 1.52,
-      "awayPpg": 1.52,
+      "gf": 36,
+      "ga": 28,
+      "pts": 36,
+      "ppg": 1.5,
+      "gfAvg": 1.5,
+      "gaAvg": 1.17,
+      "homePpg": 1.5,
+      "awayPpg": 1.5,
       "form": [
-        "D",
         "D",
         "W",
         "L",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -8215,23 +8215,23 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 11,
       "d": 6,
-      "l": 6,
+      "l": 7,
       "gf": 41,
-      "ga": 29,
+      "ga": 32,
       "pts": 39,
-      "ppg": 1.7,
-      "gfAvg": 1.78,
-      "gaAvg": 1.26,
-      "homePpg": 1.7,
-      "awayPpg": 1.7,
+      "ppg": 1.62,
+      "gfAvg": 1.71,
+      "gaAvg": 1.33,
+      "homePpg": 1.62,
+      "awayPpg": 1.62,
       "form": [
-        "L",
         "D",
         "L",
         "W",
+        "L",
         "L"
       ]
     },
@@ -8242,24 +8242,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 13,
+      "mp": 24,
+      "w": 14,
       "d": 3,
       "l": 7,
-      "gf": 33,
+      "gf": 36,
       "ga": 27,
-      "pts": 42,
-      "ppg": 1.83,
-      "gfAvg": 1.43,
-      "gaAvg": 1.17,
-      "homePpg": 1.83,
-      "awayPpg": 1.83,
+      "pts": 45,
+      "ppg": 1.88,
+      "gfAvg": 1.5,
+      "gaAvg": 1.12,
+      "homePpg": 1.88,
+      "awayPpg": 1.88,
       "form": [
-        "W",
         "L",
         "W",
         "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -8269,21 +8269,21 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 10,
-      "d": 6,
+      "d": 7,
       "l": 7,
-      "gf": 37,
-      "ga": 30,
-      "pts": 36,
-      "ppg": 1.57,
-      "gfAvg": 1.61,
-      "gaAvg": 1.3,
-      "homePpg": 1.57,
-      "awayPpg": 1.57,
+      "gf": 39,
+      "ga": 32,
+      "pts": 37,
+      "ppg": 1.54,
+      "gfAvg": 1.62,
+      "gaAvg": 1.33,
+      "homePpg": 1.54,
+      "awayPpg": 1.54,
       "form": [
-        "W",
         "L",
+        "D",
         "D",
         "D",
         "D"
@@ -8296,23 +8296,23 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 5,
-      "d": 6,
+      "d": 7,
       "l": 12,
       "gf": 26,
       "ga": 42,
-      "pts": 21,
-      "ppg": 0.91,
-      "gfAvg": 1.13,
-      "gaAvg": 1.83,
-      "homePpg": 0.91,
-      "awayPpg": 0.91,
+      "pts": 22,
+      "ppg": 0.92,
+      "gfAvg": 1.08,
+      "gaAvg": 1.75,
+      "homePpg": 0.92,
+      "awayPpg": 0.92,
       "form": [
-        "L",
         "D",
         "L",
         "W",
+        "D",
         "D"
       ]
     },
@@ -8323,24 +8323,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 12,
       "d": 7,
-      "l": 4,
+      "l": 5,
       "gf": 34,
-      "ga": 20,
+      "ga": 26,
       "pts": 43,
-      "ppg": 1.87,
-      "gfAvg": 1.48,
-      "gaAvg": 0.87,
-      "homePpg": 1.87,
-      "awayPpg": 1.87,
+      "ppg": 1.79,
+      "gfAvg": 1.42,
+      "gaAvg": 1.08,
+      "homePpg": 1.79,
+      "awayPpg": 1.79,
       "form": [
-        "W",
         "D",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -8350,24 +8350,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
-      "w": 9,
+      "mp": 24,
+      "w": 10,
       "d": 8,
       "l": 6,
-      "gf": 45,
+      "gf": 48,
       "ga": 29,
-      "pts": 35,
-      "ppg": 1.52,
-      "gfAvg": 1.96,
-      "gaAvg": 1.26,
-      "homePpg": 1.52,
-      "awayPpg": 1.52,
+      "pts": 38,
+      "ppg": 1.58,
+      "gfAvg": 2.0,
+      "gaAvg": 1.21,
+      "homePpg": 1.58,
+      "awayPpg": 1.58,
       "form": [
-        "D",
         "L",
         "W",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -8377,23 +8377,23 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 12,
-      "d": 7,
+      "d": 8,
       "l": 4,
       "gf": 40,
       "ga": 26,
-      "pts": 43,
-      "ppg": 1.87,
-      "gfAvg": 1.74,
-      "gaAvg": 1.13,
-      "homePpg": 1.87,
-      "awayPpg": 1.87,
+      "pts": 44,
+      "ppg": 1.83,
+      "gfAvg": 1.67,
+      "gaAvg": 1.08,
+      "homePpg": 1.83,
+      "awayPpg": 1.83,
       "form": [
-        "W",
         "W",
         "D",
         "L",
+        "D",
         "D"
       ]
     },
@@ -8404,24 +8404,24 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 23,
+      "mp": 24,
       "w": 9,
       "d": 8,
-      "l": 6,
+      "l": 7,
       "gf": 28,
-      "ga": 25,
+      "ga": 26,
       "pts": 35,
-      "ppg": 1.52,
-      "gfAvg": 1.22,
-      "gaAvg": 1.09,
-      "homePpg": 1.52,
-      "awayPpg": 1.52,
+      "ppg": 1.46,
+      "gfAvg": 1.17,
+      "gaAvg": 1.08,
+      "homePpg": 1.46,
+      "awayPpg": 1.46,
       "form": [
-        "D",
         "W",
         "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -8431,21 +8431,21 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 5,
       "d": 5,
-      "l": 10,
-      "gf": 16,
-      "ga": 33,
+      "l": 11,
+      "gf": 17,
+      "ga": 36,
       "pts": 20,
-      "ppg": 1.0,
-      "gfAvg": 0.8,
-      "gaAvg": 1.65,
-      "homePpg": 1.0,
-      "awayPpg": 1.0,
+      "ppg": 0.95,
+      "gfAvg": 0.81,
+      "gaAvg": 1.71,
+      "homePpg": 0.95,
+      "awayPpg": 0.95,
       "form": [
-        "W",
         "D",
+        "L",
         "L",
         "L",
         "L"
@@ -8458,23 +8458,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
-      "w": 3,
+      "mp": 22,
+      "w": 4,
       "d": 6,
       "l": 12,
-      "gf": 23,
-      "ga": 39,
-      "pts": 15,
-      "ppg": 0.71,
-      "gfAvg": 1.1,
-      "gaAvg": 1.86,
-      "homePpg": 0.71,
-      "awayPpg": 0.71,
+      "gf": 27,
+      "ga": 40,
+      "pts": 18,
+      "ppg": 0.82,
+      "gfAvg": 1.23,
+      "gaAvg": 1.82,
+      "homePpg": 0.82,
+      "awayPpg": 0.82,
       "form": [
         "D",
         "D",
-        "D",
         "L",
+        "W",
         "W"
       ]
     },
@@ -8485,24 +8485,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 3,
       "d": 6,
-      "l": 11,
+      "l": 12,
       "gf": 21,
-      "ga": 32,
+      "ga": 35,
       "pts": 15,
-      "ppg": 0.75,
-      "gfAvg": 1.05,
-      "gaAvg": 1.6,
-      "homePpg": 0.75,
-      "awayPpg": 0.75,
+      "ppg": 0.71,
+      "gfAvg": 1.0,
+      "gaAvg": 1.67,
+      "homePpg": 0.71,
+      "awayPpg": 0.71,
       "form": [
+        "L",
+        "L",
+        "L",
         "D",
-        "L",
-        "L",
-        "L",
-        "D"
+        "L"
       ]
     },
     {
@@ -8512,24 +8512,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
-      "w": 9,
+      "mp": 21,
+      "w": 10,
       "d": 7,
       "l": 4,
-      "gf": 21,
+      "gf": 24,
       "ga": 16,
-      "pts": 34,
-      "ppg": 1.7,
-      "gfAvg": 1.05,
-      "gaAvg": 0.8,
-      "homePpg": 1.7,
-      "awayPpg": 1.7,
+      "pts": 37,
+      "ppg": 1.76,
+      "gfAvg": 1.14,
+      "gaAvg": 0.76,
+      "homePpg": 1.76,
+      "awayPpg": 1.76,
       "form": [
         "D",
-        "D",
         "W",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -8539,24 +8539,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
-      "w": 3,
+      "mp": 21,
+      "w": 4,
       "d": 6,
       "l": 11,
-      "gf": 18,
-      "ga": 46,
-      "pts": 15,
-      "ppg": 0.75,
-      "gfAvg": 0.9,
-      "gaAvg": 2.3,
-      "homePpg": 0.75,
-      "awayPpg": 0.75,
+      "gf": 20,
+      "ga": 47,
+      "pts": 18,
+      "ppg": 0.86,
+      "gfAvg": 0.95,
+      "gaAvg": 2.24,
+      "homePpg": 0.86,
+      "awayPpg": 0.86,
       "form": [
-        "L",
         "D",
         "D",
         "L",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -8566,24 +8566,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
       "d": 7,
-      "l": 8,
-      "gf": 29,
-      "ga": 36,
+      "l": 9,
+      "gf": 30,
+      "ga": 40,
       "pts": 25,
-      "ppg": 1.19,
-      "gfAvg": 1.38,
-      "gaAvg": 1.71,
-      "homePpg": 1.19,
-      "awayPpg": 1.19,
+      "ppg": 1.14,
+      "gfAvg": 1.36,
+      "gaAvg": 1.82,
+      "homePpg": 1.14,
+      "awayPpg": 1.14,
       "form": [
-        "W",
         "D",
         "L",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -8593,24 +8593,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
-      "w": 8,
+      "mp": 21,
+      "w": 9,
       "d": 6,
       "l": 6,
-      "gf": 28,
+      "gf": 29,
       "ga": 31,
-      "pts": 30,
-      "ppg": 1.5,
-      "gfAvg": 1.4,
-      "gaAvg": 1.55,
-      "homePpg": 1.5,
-      "awayPpg": 1.5,
+      "pts": 33,
+      "ppg": 1.57,
+      "gfAvg": 1.38,
+      "gaAvg": 1.48,
+      "homePpg": 1.57,
+      "awayPpg": 1.57,
       "form": [
-        "W",
         "W",
         "L",
         "W",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -8620,24 +8620,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 7,
       "d": 5,
-      "l": 8,
+      "l": 9,
       "gf": 25,
-      "ga": 29,
+      "ga": 30,
       "pts": 26,
-      "ppg": 1.3,
-      "gfAvg": 1.25,
-      "gaAvg": 1.45,
-      "homePpg": 1.3,
-      "awayPpg": 1.3,
+      "ppg": 1.24,
+      "gfAvg": 1.19,
+      "gaAvg": 1.43,
+      "homePpg": 1.24,
+      "awayPpg": 1.24,
       "form": [
-        "W",
         "D",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -8647,23 +8647,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 12,
-      "d": 6,
+      "d": 7,
       "l": 2,
-      "gf": 38,
-      "ga": 19,
-      "pts": 42,
-      "ppg": 2.1,
-      "gfAvg": 1.9,
+      "gf": 39,
+      "ga": 20,
+      "pts": 43,
+      "ppg": 2.05,
+      "gfAvg": 1.86,
       "gaAvg": 0.95,
-      "homePpg": 2.1,
-      "awayPpg": 2.1,
+      "homePpg": 2.05,
+      "awayPpg": 2.05,
       "form": [
         "W",
         "W",
         "W",
-        "W",
+        "D",
         "D"
       ]
     },
@@ -8674,24 +8674,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 9,
-      "d": 5,
+      "d": 6,
       "l": 6,
-      "gf": 32,
-      "ga": 26,
-      "pts": 32,
-      "ppg": 1.6,
-      "gfAvg": 1.6,
-      "gaAvg": 1.3,
-      "homePpg": 1.6,
-      "awayPpg": 1.6,
+      "gf": 33,
+      "ga": 27,
+      "pts": 33,
+      "ppg": 1.57,
+      "gfAvg": 1.57,
+      "gaAvg": 1.29,
+      "homePpg": 1.57,
+      "awayPpg": 1.57,
       "form": [
-        "W",
         "L",
         "W",
         "L",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -8701,24 +8701,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 8,
-      "d": 3,
+      "d": 4,
       "l": 9,
-      "gf": 29,
-      "ga": 23,
-      "pts": 27,
-      "ppg": 1.35,
-      "gfAvg": 1.45,
-      "gaAvg": 1.15,
-      "homePpg": 1.35,
-      "awayPpg": 1.35,
+      "gf": 30,
+      "ga": 24,
+      "pts": 28,
+      "ppg": 1.33,
+      "gfAvg": 1.43,
+      "gaAvg": 1.14,
+      "homePpg": 1.33,
+      "awayPpg": 1.33,
       "form": [
-        "W",
         "L",
         "L",
         "D",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -8728,23 +8728,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
-      "w": 10,
+      "mp": 21,
+      "w": 11,
       "d": 5,
       "l": 5,
-      "gf": 40,
-      "ga": 28,
-      "pts": 35,
-      "ppg": 1.75,
-      "gfAvg": 2.0,
-      "gaAvg": 1.4,
-      "homePpg": 1.75,
-      "awayPpg": 1.75,
+      "gf": 43,
+      "ga": 29,
+      "pts": 38,
+      "ppg": 1.81,
+      "gfAvg": 2.05,
+      "gaAvg": 1.38,
+      "homePpg": 1.81,
+      "awayPpg": 1.81,
       "form": [
-        "D",
         "W",
         "L",
         "D",
+        "W",
         "W"
       ]
     },
@@ -8755,23 +8755,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 5,
       "d": 7,
-      "l": 8,
+      "l": 9,
       "gf": 25,
-      "ga": 29,
+      "ga": 34,
       "pts": 22,
-      "ppg": 1.1,
-      "gfAvg": 1.25,
-      "gaAvg": 1.45,
-      "homePpg": 1.1,
-      "awayPpg": 1.1,
+      "ppg": 1.05,
+      "gfAvg": 1.19,
+      "gaAvg": 1.62,
+      "homePpg": 1.05,
+      "awayPpg": 1.05,
       "form": [
         "L",
+        "D",
+        "D",
         "L",
-        "D",
-        "D",
         "L"
       ]
     },
@@ -8782,23 +8782,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
-      "w": 7,
+      "mp": 22,
+      "w": 8,
       "d": 10,
       "l": 4,
-      "gf": 38,
-      "ga": 29,
-      "pts": 31,
-      "ppg": 1.48,
-      "gfAvg": 1.81,
-      "gaAvg": 1.38,
-      "homePpg": 1.48,
-      "awayPpg": 1.48,
+      "gf": 40,
+      "ga": 30,
+      "pts": 34,
+      "ppg": 1.55,
+      "gfAvg": 1.82,
+      "gaAvg": 1.36,
+      "homePpg": 1.55,
+      "awayPpg": 1.55,
       "form": [
-        "D",
         "W",
         "D",
         "L",
+        "W",
         "W"
       ]
     },
@@ -8809,24 +8809,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 19,
+      "mp": 20,
       "w": 7,
-      "d": 7,
+      "d": 8,
       "l": 5,
-      "gf": 22,
-      "ga": 17,
-      "pts": 28,
-      "ppg": 1.47,
-      "gfAvg": 1.16,
-      "gaAvg": 0.89,
-      "homePpg": 1.47,
-      "awayPpg": 1.47,
+      "gf": 23,
+      "ga": 18,
+      "pts": 29,
+      "ppg": 1.45,
+      "gfAvg": 1.15,
+      "gaAvg": 0.9,
+      "homePpg": 1.45,
+      "awayPpg": 1.45,
       "form": [
-        "D",
         "W",
         "W",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -8836,23 +8836,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 11,
       "d": 7,
-      "l": 3,
-      "gf": 35,
-      "ga": 22,
+      "l": 4,
+      "gf": 36,
+      "ga": 24,
       "pts": 40,
-      "ppg": 1.9,
-      "gfAvg": 1.67,
-      "gaAvg": 1.05,
-      "homePpg": 1.9,
-      "awayPpg": 1.9,
+      "ppg": 1.82,
+      "gfAvg": 1.64,
+      "gaAvg": 1.09,
+      "homePpg": 1.82,
+      "awayPpg": 1.82,
       "form": [
-        "D",
         "W",
         "L",
         "W",
+        "L",
         "L"
       ]
     },
@@ -8863,23 +8863,23 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
-      "w": 4,
+      "mp": 22,
+      "w": 5,
       "d": 7,
       "l": 10,
-      "gf": 20,
-      "ga": 34,
-      "pts": 19,
-      "ppg": 0.9,
-      "gfAvg": 0.95,
-      "gaAvg": 1.62,
-      "homePpg": 0.9,
-      "awayPpg": 0.9,
+      "gf": 22,
+      "ga": 35,
+      "pts": 22,
+      "ppg": 1.0,
+      "gfAvg": 1.0,
+      "gaAvg": 1.59,
+      "homePpg": 1.0,
+      "awayPpg": 1.0,
       "form": [
-        "D",
         "D",
         "L",
         "D",
+        "W",
         "W"
       ]
     },
@@ -8890,24 +8890,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 8,
       "d": 5,
-      "l": 8,
-      "gf": 28,
-      "ga": 30,
+      "l": 9,
+      "gf": 29,
+      "ga": 32,
       "pts": 29,
-      "ppg": 1.38,
-      "gfAvg": 1.33,
-      "gaAvg": 1.43,
-      "homePpg": 1.38,
-      "awayPpg": 1.38,
+      "ppg": 1.32,
+      "gfAvg": 1.32,
+      "gaAvg": 1.45,
+      "homePpg": 1.32,
+      "awayPpg": 1.32,
       "form": [
-        "D",
         "D",
         "L",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -8917,24 +8917,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 10,
       "d": 4,
-      "l": 7,
-      "gf": 41,
-      "ga": 25,
+      "l": 8,
+      "gf": 42,
+      "ga": 27,
       "pts": 34,
-      "ppg": 1.62,
-      "gfAvg": 1.95,
-      "gaAvg": 1.19,
-      "homePpg": 1.62,
-      "awayPpg": 1.62,
+      "ppg": 1.55,
+      "gfAvg": 1.91,
+      "gaAvg": 1.23,
+      "homePpg": 1.55,
+      "awayPpg": 1.55,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -8944,24 +8944,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
-      "w": 7,
+      "mp": 22,
+      "w": 8,
       "d": 8,
       "l": 6,
-      "gf": 31,
+      "gf": 36,
       "ga": 25,
-      "pts": 29,
-      "ppg": 1.38,
-      "gfAvg": 1.48,
-      "gaAvg": 1.19,
-      "homePpg": 1.38,
-      "awayPpg": 1.38,
+      "pts": 32,
+      "ppg": 1.45,
+      "gfAvg": 1.64,
+      "gaAvg": 1.14,
+      "homePpg": 1.45,
+      "awayPpg": 1.45,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -8971,22 +8971,22 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 19,
+      "mp": 20,
       "w": 5,
       "d": 7,
-      "l": 7,
+      "l": 8,
       "gf": 19,
-      "ga": 19,
+      "ga": 23,
       "pts": 22,
-      "ppg": 1.16,
-      "gfAvg": 1.0,
-      "gaAvg": 1.0,
-      "homePpg": 1.16,
-      "awayPpg": 1.16,
+      "ppg": 1.1,
+      "gfAvg": 0.95,
+      "gaAvg": 1.15,
+      "homePpg": 1.1,
+      "awayPpg": 1.1,
       "form": [
-        "D",
         "L",
         "D",
+        "L",
         "L",
         "L"
       ]
@@ -8998,24 +8998,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 13,
-      "d": 3,
+      "d": 4,
       "l": 5,
-      "gf": 40,
-      "ga": 18,
-      "pts": 42,
-      "ppg": 2.0,
-      "gfAvg": 1.9,
+      "gf": 41,
+      "ga": 19,
+      "pts": 43,
+      "ppg": 1.95,
+      "gfAvg": 1.86,
       "gaAvg": 0.86,
-      "homePpg": 2.0,
-      "awayPpg": 2.0,
+      "homePpg": 1.95,
+      "awayPpg": 1.95,
       "form": [
-        "L",
         "W",
         "D",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -9025,24 +9025,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
-      "d": 5,
+      "d": 6,
       "l": 10,
-      "gf": 21,
-      "ga": 30,
-      "pts": 23,
-      "ppg": 1.1,
+      "gf": 22,
+      "ga": 31,
+      "pts": 24,
+      "ppg": 1.09,
       "gfAvg": 1.0,
-      "gaAvg": 1.43,
-      "homePpg": 1.1,
-      "awayPpg": 1.1,
+      "gaAvg": 1.41,
+      "homePpg": 1.09,
+      "awayPpg": 1.09,
       "form": [
-        "D",
         "D",
         "W",
         "D",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -9052,24 +9052,24 @@
       "league": "eng.3",
       "leagueName": "League One",
       "division": "D2",
-      "mp": 20,
-      "w": 5,
+      "mp": 21,
+      "w": 6,
       "d": 9,
       "l": 6,
-      "gf": 31,
+      "gf": 35,
       "ga": 35,
-      "pts": 24,
-      "ppg": 1.2,
-      "gfAvg": 1.55,
-      "gaAvg": 1.75,
-      "homePpg": 1.2,
-      "awayPpg": 1.2,
+      "pts": 27,
+      "ppg": 1.29,
+      "gfAvg": 1.67,
+      "gaAvg": 1.67,
+      "homePpg": 1.29,
+      "awayPpg": 1.29,
       "form": [
-        "D",
         "D",
         "W",
         "L",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -9079,24 +9079,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
-      "d": 9,
+      "d": 10,
       "l": 6,
-      "gf": 32,
-      "ga": 29,
-      "pts": 27,
-      "ppg": 1.29,
-      "gfAvg": 1.52,
-      "gaAvg": 1.38,
-      "homePpg": 1.29,
-      "awayPpg": 1.29,
+      "gf": 35,
+      "ga": 32,
+      "pts": 28,
+      "ppg": 1.27,
+      "gfAvg": 1.59,
+      "gaAvg": 1.45,
+      "homePpg": 1.27,
+      "awayPpg": 1.27,
       "form": [
-        "D",
         "L",
         "W",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -9106,24 +9106,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 11,
       "d": 7,
-      "l": 2,
-      "gf": 38,
-      "ga": 22,
+      "l": 3,
+      "gf": 39,
+      "ga": 25,
       "pts": 40,
-      "ppg": 2.0,
-      "gfAvg": 1.9,
-      "gaAvg": 1.1,
-      "homePpg": 2.0,
-      "awayPpg": 2.0,
+      "ppg": 1.9,
+      "gfAvg": 1.86,
+      "gaAvg": 1.19,
+      "homePpg": 1.9,
+      "awayPpg": 1.9,
       "form": [
-        "L",
         "W",
         "W",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9133,21 +9133,21 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
       "d": 2,
-      "l": 13,
+      "l": 14,
       "gf": 22,
-      "ga": 33,
+      "ga": 34,
       "pts": 20,
-      "ppg": 0.95,
-      "gfAvg": 1.05,
-      "gaAvg": 1.57,
-      "homePpg": 0.95,
-      "awayPpg": 0.95,
+      "ppg": 0.91,
+      "gfAvg": 1.0,
+      "gaAvg": 1.55,
+      "homePpg": 0.91,
+      "awayPpg": 0.91,
       "form": [
-        "L",
         "D",
+        "L",
         "L",
         "L",
         "L"
@@ -9160,24 +9160,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 8,
       "d": 4,
-      "l": 9,
+      "l": 10,
       "gf": 32,
-      "ga": 36,
+      "ga": 37,
       "pts": 28,
-      "ppg": 1.33,
-      "gfAvg": 1.52,
-      "gaAvg": 1.71,
-      "homePpg": 1.33,
-      "awayPpg": 1.33,
+      "ppg": 1.27,
+      "gfAvg": 1.45,
+      "gaAvg": 1.68,
+      "homePpg": 1.27,
+      "awayPpg": 1.27,
       "form": [
-        "W",
         "L",
         "W",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -9187,24 +9187,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 11,
       "d": 4,
-      "l": 6,
-      "gf": 38,
-      "ga": 25,
+      "l": 7,
+      "gf": 39,
+      "ga": 27,
       "pts": 37,
-      "ppg": 1.76,
-      "gfAvg": 1.81,
-      "gaAvg": 1.19,
-      "homePpg": 1.76,
-      "awayPpg": 1.76,
+      "ppg": 1.68,
+      "gfAvg": 1.77,
+      "gaAvg": 1.23,
+      "homePpg": 1.68,
+      "awayPpg": 1.68,
       "form": [
         "W",
         "W",
-        "W",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9214,24 +9214,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 5,
+      "mp": 22,
+      "w": 6,
       "d": 6,
       "l": 10,
-      "gf": 20,
+      "gf": 23,
       "ga": 29,
-      "pts": 21,
-      "ppg": 1.0,
-      "gfAvg": 0.95,
-      "gaAvg": 1.38,
-      "homePpg": 1.0,
-      "awayPpg": 1.0,
+      "pts": 24,
+      "ppg": 1.09,
+      "gfAvg": 1.05,
+      "gaAvg": 1.32,
+      "homePpg": 1.09,
+      "awayPpg": 1.09,
       "form": [
-        "L",
         "L",
         "W",
         "L",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -9241,24 +9241,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 4,
       "d": 7,
-      "l": 9,
+      "l": 10,
       "gf": 22,
-      "ga": 33,
+      "ga": 36,
       "pts": 19,
-      "ppg": 0.95,
-      "gfAvg": 1.1,
-      "gaAvg": 1.65,
-      "homePpg": 0.95,
-      "awayPpg": 0.95,
+      "ppg": 0.9,
+      "gfAvg": 1.05,
+      "gaAvg": 1.71,
+      "homePpg": 0.9,
+      "awayPpg": 0.9,
       "form": [
-        "L",
         "W",
         "D",
         "L",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -9268,24 +9268,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 6,
+      "mp": 22,
+      "w": 7,
       "d": 11,
       "l": 4,
-      "gf": 30,
+      "gf": 31,
       "ga": 31,
-      "pts": 29,
-      "ppg": 1.38,
-      "gfAvg": 1.43,
-      "gaAvg": 1.48,
-      "homePpg": 1.38,
-      "awayPpg": 1.38,
+      "pts": 32,
+      "ppg": 1.45,
+      "gfAvg": 1.41,
+      "gaAvg": 1.41,
+      "homePpg": 1.45,
+      "awayPpg": 1.45,
       "form": [
-        "L",
         "W",
         "L",
         "D",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -9295,24 +9295,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 7,
+      "mp": 22,
+      "w": 8,
       "d": 7,
       "l": 7,
-      "gf": 18,
+      "gf": 19,
       "ga": 17,
-      "pts": 28,
-      "ppg": 1.33,
+      "pts": 31,
+      "ppg": 1.41,
       "gfAvg": 0.86,
-      "gaAvg": 0.81,
-      "homePpg": 1.33,
-      "awayPpg": 1.33,
+      "gaAvg": 0.77,
+      "homePpg": 1.41,
+      "awayPpg": 1.41,
       "form": [
-        "D",
         "L",
         "W",
         "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -9322,23 +9322,23 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 8,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 26,
-      "ga": 22,
-      "pts": 31,
-      "ppg": 1.48,
-      "gfAvg": 1.24,
-      "gaAvg": 1.05,
-      "homePpg": 1.48,
-      "awayPpg": 1.48,
+      "gf": 28,
+      "ga": 24,
+      "pts": 32,
+      "ppg": 1.45,
+      "gfAvg": 1.27,
+      "gaAvg": 1.09,
+      "homePpg": 1.45,
+      "awayPpg": 1.45,
       "form": [
+        "W",
+        "W",
+        "W",
         "D",
-        "W",
-        "W",
-        "W",
         "D"
       ]
     },
@@ -9349,24 +9349,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 8,
+      "mp": 22,
+      "w": 9,
       "d": 7,
       "l": 6,
-      "gf": 30,
-      "ga": 30,
-      "pts": 31,
-      "ppg": 1.48,
-      "gfAvg": 1.43,
-      "gaAvg": 1.43,
-      "homePpg": 1.48,
-      "awayPpg": 1.48,
+      "gf": 33,
+      "ga": 31,
+      "pts": 34,
+      "ppg": 1.55,
+      "gfAvg": 1.5,
+      "gaAvg": 1.41,
+      "homePpg": 1.55,
+      "awayPpg": 1.55,
       "form": [
-        "W",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -9376,24 +9376,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 8,
+      "mp": 22,
+      "w": 9,
       "d": 8,
       "l": 5,
-      "gf": 35,
-      "ga": 25,
-      "pts": 32,
-      "ppg": 1.52,
-      "gfAvg": 1.67,
-      "gaAvg": 1.19,
-      "homePpg": 1.52,
-      "awayPpg": 1.52,
+      "gf": 37,
+      "ga": 26,
+      "pts": 35,
+      "ppg": 1.59,
+      "gfAvg": 1.68,
+      "gaAvg": 1.18,
+      "homePpg": 1.59,
+      "awayPpg": 1.59,
       "form": [
-        "W",
         "W",
         "L",
         "D",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -9403,24 +9403,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
-      "d": 10,
+      "d": 11,
       "l": 5,
       "gf": 32,
       "ga": 26,
-      "pts": 28,
-      "ppg": 1.33,
-      "gfAvg": 1.52,
-      "gaAvg": 1.24,
-      "homePpg": 1.33,
-      "awayPpg": 1.33,
+      "pts": 29,
+      "ppg": 1.32,
+      "gfAvg": 1.45,
+      "gaAvg": 1.18,
+      "homePpg": 1.32,
+      "awayPpg": 1.32,
       "form": [
-        "L",
         "D",
         "D",
         "D",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -9430,24 +9430,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 4,
+      "mp": 22,
+      "w": 5,
       "d": 8,
       "l": 9,
-      "gf": 16,
+      "gf": 17,
       "ga": 24,
-      "pts": 20,
-      "ppg": 0.95,
-      "gfAvg": 0.76,
-      "gaAvg": 1.14,
-      "homePpg": 0.95,
-      "awayPpg": 0.95,
+      "pts": 23,
+      "ppg": 1.05,
+      "gfAvg": 0.77,
+      "gaAvg": 1.09,
+      "homePpg": 1.05,
+      "awayPpg": 1.05,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "L"
+        "L",
+        "W"
       ]
     },
     {
@@ -9457,24 +9457,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
       "d": 6,
-      "l": 9,
-      "gf": 25,
-      "ga": 29,
+      "l": 10,
+      "gf": 26,
+      "ga": 31,
       "pts": 24,
-      "ppg": 1.14,
-      "gfAvg": 1.19,
-      "gaAvg": 1.38,
-      "homePpg": 1.14,
-      "awayPpg": 1.14,
+      "ppg": 1.09,
+      "gfAvg": 1.18,
+      "gaAvg": 1.41,
+      "homePpg": 1.09,
+      "awayPpg": 1.09,
       "form": [
-        "L",
         "D",
         "W",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9484,24 +9484,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
-      "w": 9,
+      "mp": 22,
+      "w": 10,
       "d": 5,
       "l": 7,
-      "gf": 30,
+      "gf": 31,
       "ga": 27,
-      "pts": 32,
-      "ppg": 1.52,
-      "gfAvg": 1.43,
-      "gaAvg": 1.29,
-      "homePpg": 1.52,
-      "awayPpg": 1.52,
+      "pts": 35,
+      "ppg": 1.59,
+      "gfAvg": 1.41,
+      "gaAvg": 1.23,
+      "homePpg": 1.59,
+      "awayPpg": 1.59,
       "form": [
-        "W",
         "W",
         "L",
         "W",
-        "D"
+        "D",
+        "W"
       ]
     },
     {
@@ -9511,24 +9511,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 8,
-      "d": 3,
+      "d": 4,
       "l": 10,
       "gf": 29,
       "ga": 37,
-      "pts": 27,
-      "ppg": 1.29,
-      "gfAvg": 1.38,
-      "gaAvg": 1.76,
-      "homePpg": 1.29,
-      "awayPpg": 1.29,
+      "pts": 28,
+      "ppg": 1.27,
+      "gfAvg": 1.32,
+      "gaAvg": 1.68,
+      "homePpg": 1.27,
+      "awayPpg": 1.27,
       "form": [
-        "W",
         "W",
         "L",
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -9538,24 +9538,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 20,
+      "mp": 21,
       "w": 3,
-      "d": 7,
+      "d": 8,
       "l": 10,
-      "gf": 26,
-      "ga": 36,
-      "pts": 16,
-      "ppg": 0.8,
-      "gfAvg": 1.3,
-      "gaAvg": 1.8,
-      "homePpg": 0.8,
-      "awayPpg": 0.8,
+      "gf": 29,
+      "ga": 39,
+      "pts": 17,
+      "ppg": 0.81,
+      "gfAvg": 1.38,
+      "gaAvg": 1.86,
+      "homePpg": 0.81,
+      "awayPpg": 0.81,
       "form": [
-        "W",
         "L",
         "L",
         "L",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -9565,22 +9565,22 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 11,
-      "d": 5,
+      "d": 6,
       "l": 5,
       "gf": 32,
       "ga": 23,
-      "pts": 38,
-      "ppg": 1.81,
-      "gfAvg": 1.52,
-      "gaAvg": 1.1,
-      "homePpg": 1.81,
-      "awayPpg": 1.81,
+      "pts": 39,
+      "ppg": 1.77,
+      "gfAvg": 1.45,
+      "gaAvg": 1.05,
+      "homePpg": 1.77,
+      "awayPpg": 1.77,
       "form": [
         "L",
-        "L",
         "W",
+        "D",
         "D",
         "D"
       ]
@@ -9592,24 +9592,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 7,
-      "d": 3,
+      "d": 4,
       "l": 11,
       "gf": 26,
       "ga": 39,
-      "pts": 24,
+      "pts": 25,
       "ppg": 1.14,
-      "gfAvg": 1.24,
-      "gaAvg": 1.86,
+      "gfAvg": 1.18,
+      "gaAvg": 1.77,
       "homePpg": 1.14,
       "awayPpg": 1.14,
       "form": [
         "L",
         "L",
-        "L",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -9619,24 +9619,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 6,
       "d": 5,
-      "l": 10,
+      "l": 11,
       "gf": 18,
-      "ga": 29,
+      "ga": 30,
       "pts": 23,
-      "ppg": 1.1,
-      "gfAvg": 0.86,
-      "gaAvg": 1.38,
-      "homePpg": 1.1,
-      "awayPpg": 1.1,
+      "ppg": 1.05,
+      "gfAvg": 0.82,
+      "gaAvg": 1.36,
+      "homePpg": 1.05,
+      "awayPpg": 1.05,
       "form": [
         "L",
         "L",
-        "L",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9646,24 +9646,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 9,
       "d": 8,
-      "l": 4,
+      "l": 5,
       "gf": 33,
-      "ga": 23,
+      "ga": 24,
       "pts": 35,
-      "ppg": 1.67,
-      "gfAvg": 1.57,
-      "gaAvg": 1.1,
-      "homePpg": 1.67,
-      "awayPpg": 1.67,
+      "ppg": 1.59,
+      "gfAvg": 1.5,
+      "gaAvg": 1.09,
+      "homePpg": 1.59,
+      "awayPpg": 1.59,
       "form": [
         "W",
         "W",
-        "W",
         "D",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9673,23 +9673,23 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 20,
-      "w": 8,
+      "mp": 21,
+      "w": 9,
       "d": 9,
       "l": 3,
-      "gf": 31,
-      "ga": 19,
-      "pts": 33,
-      "ppg": 1.65,
-      "gfAvg": 1.55,
+      "gf": 33,
+      "ga": 20,
+      "pts": 36,
+      "ppg": 1.71,
+      "gfAvg": 1.57,
       "gaAvg": 0.95,
-      "homePpg": 1.65,
-      "awayPpg": 1.65,
+      "homePpg": 1.71,
+      "awayPpg": 1.71,
       "form": [
-        "D",
         "L",
         "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -9700,24 +9700,24 @@
       "league": "eng.4",
       "leagueName": "League Two",
       "division": "D2",
-      "mp": 21,
+      "mp": 22,
       "w": 8,
-      "d": 6,
+      "d": 7,
       "l": 7,
-      "gf": 36,
-      "ga": 33,
-      "pts": 30,
-      "ppg": 1.43,
-      "gfAvg": 1.71,
-      "gaAvg": 1.57,
-      "homePpg": 1.43,
-      "awayPpg": 1.43,
+      "gf": 38,
+      "ga": 35,
+      "pts": 31,
+      "ppg": 1.41,
+      "gfAvg": 1.73,
+      "gaAvg": 1.59,
+      "homePpg": 1.41,
+      "awayPpg": 1.41,
       "form": [
-        "L",
         "W",
         "L",
         "W",
-        "L"
+        "L",
+        "D"
       ]
     },
     {
@@ -21748,6 +21748,76 @@
       22,
       7
     ],
+    "eng.1|hull|leeds": [
+      0,
+      0,
+      1,
+      5,
+      1
+    ],
+    "eng.1|brighton|tottenham": [
+      3,
+      3,
+      1,
+      29,
+      7
+    ],
+    "eng.1|everton|mancity": [
+      0,
+      3,
+      4,
+      18,
+      7
+    ],
+    "eng.1|brentford|coventry": [
+      1,
+      0,
+      0,
+      4,
+      1
+    ],
+    "eng.1|bournemouth|crystalpalace": [
+      4,
+      3,
+      0,
+      14,
+      7
+    ],
+    "eng.1|arsenal|fulham": [
+      4,
+      2,
+      1,
+      19,
+      7
+    ],
+    "eng.1|manunited|sunderland": [
+      2,
+      1,
+      0,
+      4,
+      3
+    ],
+    "eng.1|newcastle|nottmforest": [
+      4,
+      2,
+      1,
+      28,
+      7
+    ],
+    "eng.1|astonvilla|liverpool": [
+      1,
+      2,
+      4,
+      30,
+      7
+    ],
+    "eng.1|chelsea|ipswich": [
+      1,
+      1,
+      1,
+      10,
+      3
+    ],
     "esp.1|alaves|getafe": [
       2,
       1,
@@ -27845,6 +27915,27 @@
       11,
       5
     ],
+    "por.1|casapia|famalicao": [
+      1,
+      3,
+      3,
+      18,
+      7
+    ],
+    "por.1|benfica|splisbon": [
+      3,
+      2,
+      2,
+      18,
+      7
+    ],
+    "por.1|alverca|estoril": [
+      0,
+      2,
+      1,
+      9,
+      3
+    ],
     "bel.1|clubbrugge|kortrijk": [
       2,
       2,
@@ -31425,86 +31516,86 @@
     "eng.2|bolton|middlesbrough": [
       0,
       0,
-      1,
-      6,
-      1
+      2,
+      11,
+      2
     ],
     "eng.2|charlton|norwich": [
       0,
       0,
-      3,
-      6,
-      3
+      4,
+      7,
+      4
     ],
     "eng.2|millwall|portsmouth": [
-      2,
+      3,
       0,
       3,
-      15,
-      5
+      21,
+      6
     ],
     "eng.2|derby|sheffieldunited": [
       1,
-      1,
+      2,
       3,
-      11,
-      5
+      15,
+      6
     ],
     "eng.2|blackburn|wrexham": [
+      2,
       1,
       1,
-      1,
-      6,
-      3
+      7,
+      4
     ],
     "eng.2|birmingham|cardiff": [
       1,
       0,
-      2,
       3,
-      3
+      10,
+      4
     ],
     "eng.2|burnley|lincoln": [
-      0,
+      1,
       0,
       1,
-      5,
-      1
+      6,
+      2
     ],
     "eng.2|preston|westbrom": [
-      0,
+      1,
       2,
       5,
-      20,
-      7
+      26,
+      8
     ],
     "eng.2|qpr|swansea": [
       3,
-      1,
+      2,
       3,
-      18,
-      7
+      22,
+      8
     ],
     "eng.2|bristolcity|stoke": [
       2,
       2,
-      3,
-      23,
-      7
+      4,
+      26,
+      8
     ],
     "eng.2|southampton|westham": [
       1,
       0,
-      0,
-      5,
-      1
+      1,
+      8,
+      2
     ],
     "eng.2|watford|wolves": [
       0,
-      0,
       1,
       1,
-      1
+      1,
+      2
     ],
     "eng.2|sheffieldunited|wrexham": [
       1,
@@ -34138,6 +34229,90 @@
       12,
       7
     ],
+    "eng.3|afcwimbledon|luton": [
+      0,
+      0,
+      3,
+      8,
+      3
+    ],
+    "eng.3|barnsley|burton": [
+      5,
+      2,
+      0,
+      21,
+      7
+    ],
+    "eng.3|blackpool|bradford": [
+      0,
+      0,
+      3,
+      7,
+      3
+    ],
+    "eng.3|bromley|oxford": [
+      1,
+      0,
+      0,
+      3,
+      1
+    ],
+    "eng.3|cambridge|doncaster": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "eng.3|leicester|leytonorient": [
+      0,
+      1,
+      0,
+      2,
+      1
+    ],
+    "eng.3|miltonkeynesdons|plymouth": [
+      1,
+      0,
+      0,
+      3,
+      1
+    ],
+    "eng.3|mansfield|sheffieldweds": [
+      0,
+      0,
+      1,
+      5,
+      1
+    ],
+    "eng.3|huddersfield|stockport": [
+      1,
+      1,
+      3,
+      10,
+      5
+    ],
+    "eng.3|nottscounty|wigan": [
+      0,
+      1,
+      0,
+      2,
+      1
+    ],
+    "eng.3|stevenage|wycombe": [
+      3,
+      0,
+      4,
+      15,
+      7
+    ],
+    "eng.3|peterboro|reading": [
+      3,
+      2,
+      2,
+      20,
+      7
+    ],
     "eng.4|newportcounty|rochdale": [
       1,
       0,
@@ -35887,6 +36062,90 @@
       2,
       20,
       7
+    ],
+    "eng.4|accrington|rotherham": [
+      0,
+      1,
+      0,
+      6,
+      1
+    ],
+    "eng.4|colchester|crawleytown": [
+      2,
+      2,
+      1,
+      13,
+      5
+    ],
+    "eng.4|crewe|tranmere": [
+      5,
+      1,
+      1,
+      17,
+      7
+    ],
+    "eng.4|barnet|gillingham": [
+      1,
+      1,
+      1,
+      14,
+      3
+    ],
+    "eng.4|grimsby|oldham": [
+      1,
+      1,
+      1,
+      4,
+      3
+    ],
+    "eng.4|newportcounty|shrewsbury": [
+      1,
+      1,
+      1,
+      2,
+      3
+    ],
+    "eng.4|cheltenham|northampton": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "eng.4|bristolrvs|portvale": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "eng.4|rochdale|salford": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "eng.4|exeter|swindon": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "eng.4|chesterfield|walsall": [
+      0,
+      2,
+      3,
+      16,
+      5
+    ],
+    "eng.4|fleetwoodtown|york": [
+      0,
+      1,
+      0,
+      4,
+      1
     ],
     "ita.2|catanzaro|vicenza": [
       0,
@@ -38779,13 +39038,6 @@
       9,
       4
     ],
-    "eng.1|brighton|tottenham": [
-      3,
-      2,
-      1,
-      27,
-      6
-    ],
     "eng.1|burnley|nottmforest": [
       0,
       2,
@@ -38835,26 +39087,12 @@
       19,
       6
     ],
-    "eng.1|manunited|sunderland": [
-      1,
-      1,
-      0,
-      2,
-      2
-    ],
     "eng.1|astonvilla|burnley": [
       3,
       1,
       0,
       16,
       4
-    ],
-    "eng.1|newcastle|nottmforest": [
-      4,
-      1,
-      1,
-      24,
-      6
     ],
     "eng.1|brighton|wolves": [
       3,
@@ -38870,33 +39108,12 @@
       6,
       2
     ],
-    "eng.1|bournemouth|crystalpalace": [
-      3,
-      3,
-      0,
-      12,
-      6
-    ],
-    "eng.1|everton|mancity": [
-      0,
-      2,
-      4,
-      18,
-      6
-    ],
     "eng.1|sunderland|wolves": [
       1,
       1,
       0,
       4,
       2
-    ],
-    "eng.1|arsenal|fulham": [
-      3,
-      2,
-      1,
-      16,
-      6
     ],
     "eng.1|brentford|westham": [
       4,
@@ -38945,13 +39162,6 @@
       1,
       2,
       21,
-      6
-    ],
-    "eng.1|astonvilla|liverpool": [
-      1,
-      2,
-      3,
-      23,
       6
     ],
     "eng.1|newcastle|westham": [
@@ -41453,13 +41663,6 @@
       2,
       2
     ],
-    "por.1|casapia|famalicao": [
-      1,
-      2,
-      3,
-      14,
-      6
-    ],
     "por.1|santaclara|tondela": [
       0,
       1,
@@ -41565,13 +41768,6 @@
       5,
       2
     ],
-    "por.1|benfica|splisbon": [
-      2,
-      2,
-      2,
-      14,
-      6
-    ],
     "por.1|avs|rioave": [
       1,
       2,
@@ -41619,13 +41815,6 @@
       0,
       1,
       4,
-      2
-    ],
-    "por.1|alverca|estoril": [
-      0,
-      1,
-      1,
-      7,
       2
     ],
     "por.1|avs|porto": [
@@ -43217,13 +43406,6 @@
       14,
       6
     ],
-    "eng.3|afcwimbledon|luton": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
     "eng.3|cardiff|peterboro": [
       1,
       1,
@@ -43286,13 +43468,6 @@
       1,
       3,
       2
-    ],
-    "eng.3|barnsley|burton": [
-      4,
-      2,
-      0,
-      16,
-      6
     ],
     "eng.3|bolton|plymouth": [
       2,
@@ -43490,13 +43665,6 @@
       6,
       4
     ],
-    "eng.3|stevenage|wycombe": [
-      3,
-      0,
-      3,
-      11,
-      6
-    ],
     "eng.3|afcwimbledon|bolton": [
       0,
       0,
@@ -43637,13 +43805,6 @@
       14,
       4
     ],
-    "eng.3|blackpool|bradford": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
     "eng.3|exeter|huddersfield": [
       1,
       1,
@@ -43706,13 +43867,6 @@
       0,
       9,
       2
-    ],
-    "eng.3|huddersfield|stockport": [
-      1,
-      0,
-      3,
-      8,
-      4
     ],
     "eng.3|exeter|lincoln": [
       1,
@@ -44063,13 +44217,6 @@
       2,
       13,
       4
-    ],
-    "eng.3|peterboro|reading": [
-      2,
-      2,
-      2,
-      17,
-      6
     ],
     "eng.3|cardiff|stevenage": [
       2,
@@ -44568,13 +44715,6 @@
       12,
       4
     ],
-    "eng.4|chesterfield|walsall": [
-      0,
-      2,
-      2,
-      13,
-      4
-    ],
     "eng.4|bromley|gillingham": [
       3,
       1,
@@ -44939,20 +45079,6 @@
       3,
       2
     ],
-    "eng.4|newportcounty|shrewsbury": [
-      1,
-      0,
-      1,
-      2,
-      2
-    ],
-    "eng.4|barnet|gillingham": [
-      1,
-      1,
-      0,
-      10,
-      2
-    ],
     "eng.4|harrogate|walsall": [
       2,
       1,
@@ -45107,13 +45233,6 @@
       4,
       2
     ],
-    "eng.4|crewe|tranmere": [
-      4,
-      1,
-      1,
-      16,
-      6
-    ],
     "eng.4|barrow|cheltenham": [
       1,
       1,
@@ -45177,25 +45296,11 @@
       14,
       4
     ],
-    "eng.4|colchester|crawleytown": [
-      1,
-      2,
-      1,
-      10,
-      4
-    ],
     "eng.4|cambridge|gillingham": [
       1,
       1,
       0,
       7,
-      2
-    ],
-    "eng.4|grimsby|oldham": [
-      0,
-      1,
-      1,
-      1,
       2
     ],
     "eng.4|miltonkeynesdons|swindon": [
@@ -47275,13 +47380,6 @@
       1,
       0,
       5,
-      2
-    ],
-    "eng.1|chelsea|ipswich": [
-      0,
-      1,
-      1,
-      6,
       2
     ],
     "esp.1|laspalmas|sevilla": [
@@ -58913,35 +59011,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.32,
+        "avgGoals": 2.33,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "L",
           "W",
           "D",
           "W",
-          "L"
+          "L",
+          "W"
         ],
-        "ppg": 1.59,
-        "gfAvg": 1.29,
-        "gaAvg": 0.82
+        "ppg": 1.67,
+        "gfAvg": 1.5,
+        "gaAvg": 0.78
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "L",
           "D",
           "L",
           "L",
-          "L"
+          "L",
+          "D"
         ],
         "ppg": 1.06,
-        "gfAvg": 1.06,
-        "gaAvg": 1.47
+        "gfAvg": 1.0,
+        "gaAvg": 1.39
       }
     },
     {
@@ -59003,35 +59101,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 3.09,
+        "avgGoals": 3.03,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
           "D",
-          "D",
           "W",
           "W",
-          "W"
+          "W",
+          "D"
         ],
-        "ppg": 1.94,
-        "gfAvg": 2.12,
-        "gaAvg": 0.65
+        "ppg": 1.89,
+        "gfAvg": 2.06,
+        "gaAvg": 0.67
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "L",
           "W",
           "L",
           "L",
+          "W",
           "W"
         ],
-        "ppg": 0.82,
-        "gfAvg": 1.35,
-        "gaAvg": 2.06
+        "ppg": 0.94,
+        "gfAvg": 1.39,
+        "gaAvg": 1.94
       }
     },
     {
@@ -59138,35 +59236,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.85,
+        "avgGoals": 2.89,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
           "D",
+          "W",
+          "W",
           "D",
-          "W",
-          "W",
-          "D"
+          "W"
         ],
-        "ppg": 2.24,
-        "gfAvg": 1.71,
-        "gaAvg": 0.88
+        "ppg": 2.28,
+        "gfAvg": 1.72,
+        "gaAvg": 0.89
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
           "L",
           "L",
           "L",
-          "L",
-          "D"
+          "D",
+          "L"
         ],
-        "ppg": 0.76,
-        "gfAvg": 1.06,
-        "gaAvg": 2.06
+        "ppg": 0.72,
+        "gfAvg": 1.0,
+        "gaAvg": 2.17
       }
     },
     {
@@ -59188,30 +59286,30 @@
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "D",
           "D",
           "W",
           "L",
-          "D"
+          "D",
+          "W"
         ],
-        "ppg": 1.53,
-        "gfAvg": 1.71,
+        "ppg": 1.61,
+        "gfAvg": 1.78,
         "gaAvg": 1.0
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "L",
           "D",
           "W",
           "D",
-          "D"
+          "D",
+          "L"
         ],
-        "ppg": 0.76,
-        "gfAvg": 1.35,
-        "gaAvg": 2.29
+        "ppg": 0.72,
+        "gfAvg": 1.28,
+        "gaAvg": 2.28
       }
     },
     {
@@ -59228,35 +59326,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.83,
+        "avgGoals": 2.98,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "W",
           "L",
           "D",
           "W",
-          "D"
+          "D",
+          "W"
         ],
-        "ppg": 1.76,
-        "gfAvg": 1.41,
-        "gaAvg": 1.0
+        "ppg": 1.83,
+        "gfAvg": 1.61,
+        "gaAvg": 1.06
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "W",
           "L",
           "L",
           "D",
+          "L",
           "L"
         ],
-        "ppg": 0.94,
+        "ppg": 0.89,
         "gfAvg": 1.06,
-        "gaAvg": 2.18
+        "gaAvg": 2.22
       }
     },
     {
@@ -59273,35 +59371,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.41,
+        "avgGoals": 2.48,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "D",
           "D",
           "D",
           "W",
-          "L"
+          "L",
+          "D"
         ],
         "ppg": 1.06,
-        "gfAvg": 1.0,
-        "gaAvg": 1.35
+        "gfAvg": 1.06,
+        "gaAvg": 1.39
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
           "D",
-          "D",
+          "L",
           "L",
           "L",
           "L"
         ],
-        "ppg": 0.76,
-        "gfAvg": 0.88,
-        "gaAvg": 1.59
+        "ppg": 0.72,
+        "gfAvg": 0.89,
+        "gaAvg": 1.61
       }
     },
     {
@@ -59318,35 +59416,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.38,
+        "avgGoals": 2.44,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "L",
           "W",
           "D",
           "D",
-          "W"
+          "W",
+          "L"
         ],
-        "ppg": 1.0,
-        "gfAvg": 0.94,
-        "gaAvg": 1.47
+        "ppg": 0.94,
+        "gfAvg": 0.89,
+        "gaAvg": 1.5
       },
       "awayForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "D",
           "W",
           "W",
           "L",
-          "D"
+          "D",
+          "L"
         ],
-        "ppg": 1.47,
-        "gfAvg": 1.35,
-        "gaAvg": 1.0
+        "ppg": 1.39,
+        "gfAvg": 1.28,
+        "gaAvg": 1.22
       }
     },
     {
@@ -59543,35 +59641,35 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.91,
+        "avgGoals": 3.0,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 17,
+        "mp": 18,
         "form": [
-          "D",
           "L",
           "L",
           "D",
-          "L"
-        ],
-        "ppg": 1.35,
-        "gfAvg": 1.29,
-        "gaAvg": 1.35
-      },
-      "awayForm": {
-        "mp": 17,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "W",
+          "L",
           "W"
         ],
-        "ppg": 1.65,
-        "gfAvg": 1.82,
-        "gaAvg": 1.35
+        "ppg": 1.44,
+        "gfAvg": 1.33,
+        "gaAvg": 1.28
+      },
+      "awayForm": {
+        "mp": 18,
+        "form": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "ppg": 1.56,
+        "gfAvg": 1.83,
+        "gaAvg": 1.56
       }
     },
     {
@@ -59813,22 +59911,22 @@
         "homeWins": 0,
         "draws": 0,
         "awayWins": 0,
-        "avgGoals": 2.86,
+        "avgGoals": 2.88,
         "bttsPct": 0.0,
         "history": []
       },
       "homeForm": {
-        "mp": 15,
+        "mp": 16,
         "form": [
-          "W",
           "L",
           "W",
           "W",
-          "W"
+          "W",
+          "L"
         ],
-        "ppg": 2.2,
-        "gfAvg": 2.27,
-        "gaAvg": 1.07
+        "ppg": 2.06,
+        "gfAvg": 2.19,
+        "gaAvg": 1.19
       },
       "awayForm": {
         "mp": 16,
@@ -59845,13 +59943,13 @@
       }
     },
     {
-      "id": "eng.2-2627-0-blac-birm",
+      "id": "eng.2-2627-0-burn-linc",
       "league": "Championship",
       "leagueSlug": "eng.2",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Blackburn",
-      "away": "Birmingham",
+      "kickoff": "29/12/2026",
+      "home": "Burnley",
+      "away": "Lincoln",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -59863,130 +59961,40 @@
         "history": []
       },
       "homeForm": {
-        "mp": 23,
+        "mp": 24,
         "form": [
-          "L",
           "D",
           "L",
-          "L",
-          "L"
-        ],
-        "ppg": 1.26,
-        "gfAvg": 1.35,
-        "gaAvg": 1.57
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "L",
           "D",
-          "W",
           "L",
           "W"
         ],
-        "ppg": 1.7,
-        "gfAvg": 1.7,
-        "gaAvg": 1.13
-      }
-    },
-    {
-      "id": "eng.2-2627-1-card-mill",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Cardiff",
-      "away": "Millwall",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "W",
-          "L"
-        ],
-        "ppg": 1.22,
-        "gfAvg": 1.74,
-        "gaAvg": 1.83
+        "ppg": 0.83,
+        "gfAvg": 1.33,
+        "gaAvg": 1.88
       },
       "awayForm": {
-        "mp": 23,
+        "mp": 24,
         "form": [
           "W",
           "D",
           "D",
           "D",
-          "W"
-        ],
-        "ppg": 1.17,
-        "gfAvg": 1.35,
-        "gaAvg": 1.57
-      }
-    },
-    {
-      "id": "eng.2-2627-2-char-sout",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Charlton",
-      "away": "Southampton",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "W",
-          "L",
-          "D",
-          "D",
-          "W"
-        ],
-        "ppg": 1.22,
-        "gfAvg": 1.04,
-        "gaAvg": 1.39
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "L",
-          "D",
-          "L",
-          "W",
           "L"
         ],
-        "ppg": 1.7,
-        "gfAvg": 1.78,
-        "gaAvg": 1.26
+        "ppg": 0.92,
+        "gfAvg": 0.92,
+        "gaAvg": 1.58
       }
     },
     {
-      "id": "eng.2-2627-3-linc-west",
+      "id": "eng.2-2627-1-derb-shef",
       "league": "Championship",
       "leagueSlug": "eng.2",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Lincoln",
-      "away": "West Brom",
+      "kickoff": "29/12/2026",
+      "home": "Derby",
+      "away": "Sheffield United",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -59998,625 +60006,40 @@
         "history": []
       },
       "homeForm": {
-        "mp": 23,
+        "mp": 24,
         "form": [
-          "L",
+          "W",
           "W",
           "D",
           "D",
           "D"
         ],
-        "ppg": 0.96,
+        "ppg": 0.88,
         "gfAvg": 0.96,
-        "gaAvg": 1.61
+        "gaAvg": 1.67
       },
       "awayForm": {
-        "mp": 23,
+        "mp": 24,
         "form": [
-          "W",
           "D",
+          "W",
           "L",
           "W",
           "D"
-        ],
-        "ppg": 1.87,
-        "gfAvg": 1.48,
-        "gaAvg": 0.87
-      }
-    },
-    {
-      "id": "eng.2-2627-4-port-watf",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Portsmouth",
-      "away": "Watford",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "L",
-          "W",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 1.3,
-        "gfAvg": 1.17,
-        "gaAvg": 1.22
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "L",
-          "D",
-          "L",
-          "W",
-          "D"
-        ],
-        "ppg": 0.91,
-        "gfAvg": 1.13,
-        "gaAvg": 1.83
-      }
-    },
-    {
-      "id": "eng.2-2627-5-pres-derb",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Preston",
-      "away": "Derby",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "D",
-          "L",
-          "L",
-          "D",
-          "D"
-        ],
-        "ppg": 0.7,
-        "gfAvg": 1.0,
-        "gaAvg": 1.7
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "D",
-          "W",
-          "W",
-          "D",
-          "D"
-        ],
-        "ppg": 0.87,
-        "gfAvg": 0.91,
-        "gaAvg": 1.65
-      }
-    },
-    {
-      "id": "eng.2-2627-6-qpr-bris",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "QPR",
-      "away": "Bristol City",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "L",
-          "L",
-          "W",
-          "L",
-          "D"
-        ],
-        "ppg": 1.43,
-        "gfAvg": 1.39,
-        "gaAvg": 1.17
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "L",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 0.87,
-        "gfAvg": 0.91,
-        "gaAvg": 1.83
-      }
-    },
-    {
-      "id": "eng.2-2627-7-stok-wrex",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Stoke",
-      "away": "Wrexham",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "W",
-          "L",
-          "W",
-          "D",
-          "L"
-        ],
-        "ppg": 1.83,
-        "gfAvg": 1.43,
-        "gaAvg": 1.17
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "D",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "ppg": 1.52,
-        "gfAvg": 1.22,
-        "gaAvg": 1.09
-      }
-    },
-    {
-      "id": "eng.2-2627-8-west-norw",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "West Ham",
-      "away": "Norwich",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "D",
-          "L",
-          "W",
-          "W",
-          "D"
-        ],
-        "ppg": 1.52,
-        "gfAvg": 1.96,
-        "gaAvg": 1.26
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "D",
-          "D",
-          "D",
-          "W",
-          "D"
-        ],
-        "ppg": 1.43,
-        "gfAvg": 1.96,
-        "gaAvg": 1.48
-      }
-    },
-    {
-      "id": "eng.2-2627-9-wolv-swan",
-      "league": "Championship",
-      "leagueSlug": "eng.2",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Wolves",
-      "away": "Swansea",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 23,
-        "form": [
-          "W",
-          "W",
-          "D",
-          "L",
-          "D"
-        ],
-        "ppg": 1.87,
-        "gfAvg": 1.74,
-        "gaAvg": 1.13
-      },
-      "awayForm": {
-        "mp": 23,
-        "form": [
-          "W",
-          "L",
-          "D",
-          "D",
-          "D"
-        ],
-        "ppg": 1.57,
-        "gfAvg": 1.61,
-        "gaAvg": 1.3
-      }
-    },
-    {
-      "id": "eng.3-2627-0-donc-wiga",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Doncaster",
-      "away": "Wigan",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "W",
-          "W"
-        ],
-        "ppg": 1.3,
-        "gfAvg": 1.25,
-        "gaAvg": 1.45
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "D",
-          "D",
-          "W",
-          "D",
-          "L"
-        ],
-        "ppg": 1.1,
-        "gfAvg": 1.0,
-        "gaAvg": 1.43
-      }
-    },
-    {
-      "id": "eng.3-2627-1-hudd-blac",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Huddersfield",
-      "away": "Blackpool",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "W",
-          "W",
-          "W",
-          "D"
-        ],
-        "ppg": 2.1,
-        "gfAvg": 1.9,
-        "gaAvg": 0.95
-      },
-      "awayForm": {
-        "mp": 20,
-        "form": [
-          "D",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 0.75,
-        "gfAvg": 1.05,
-        "gaAvg": 1.6
-      }
-    },
-    {
-      "id": "eng.3-2627-2-leic-afc ",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Leicester",
-      "away": "AFC Wimbledon",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "L",
-          "W",
-          "L",
-          "W"
-        ],
-        "ppg": 1.6,
-        "gfAvg": 1.6,
-        "gaAvg": 1.3
-      },
-      "awayForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "D",
-          "L",
-          "L",
-          "L"
-        ],
-        "ppg": 1.0,
-        "gfAvg": 0.8,
-        "gaAvg": 1.65
-      }
-    },
-    {
-      "id": "eng.3-2627-3-luto-brom",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Luton",
-      "away": "Bromley",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 20,
-        "form": [
-          "D",
-          "W",
-          "L",
-          "D",
-          "W"
-        ],
-        "ppg": 1.75,
-        "gfAvg": 2.0,
-        "gaAvg": 1.4
-      },
-      "awayForm": {
-        "mp": 20,
-        "form": [
-          "L",
-          "D",
-          "D",
-          "L",
-          "L"
-        ],
-        "ppg": 0.75,
-        "gfAvg": 0.9,
-        "gaAvg": 2.3
-      }
-    },
-    {
-      "id": "eng.3-2627-4-mans-barn",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Mansfield",
-      "away": "Barnsley",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 20,
-        "form": [
-          "L",
-          "L",
-          "D",
-          "D",
-          "L"
-        ],
-        "ppg": 1.1,
-        "gfAvg": 1.25,
-        "gaAvg": 1.45
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "D",
-          "D",
-          "D",
-          "L",
-          "W"
-        ],
-        "ppg": 0.71,
-        "gfAvg": 1.1,
-        "gaAvg": 1.86
-      }
-    },
-    {
-      "id": "eng.3-2627-5-milt-leyt",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Milton Keynes Dons",
-      "away": "Leyton Orient",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 21,
-        "form": [
-          "D",
-          "W",
-          "D",
-          "L",
-          "W"
-        ],
-        "ppg": 1.48,
-        "gfAvg": 1.81,
-        "gaAvg": 1.38
-      },
-      "awayForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "L",
-          "L",
-          "D",
-          "L"
-        ],
-        "ppg": 1.35,
-        "gfAvg": 1.45,
-        "gaAvg": 1.15
-      }
-    },
-    {
-      "id": "eng.3-2627-6-nott-camb",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Notts County",
-      "away": "Cambridge",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 19,
-        "form": [
-          "D",
-          "W",
-          "W",
-          "W",
-          "W"
-        ],
-        "ppg": 1.47,
-        "gfAvg": 1.16,
-        "gaAvg": 0.89
-      },
-      "awayForm": {
-        "mp": 20,
-        "form": [
-          "W",
-          "W",
-          "L",
-          "W",
-          "L"
         ],
         "ppg": 1.5,
-        "gfAvg": 1.4,
-        "gaAvg": 1.55
+        "gfAvg": 1.5,
+        "gaAvg": 1.17
       }
     },
     {
-      "id": "eng.3-2627-7-oxfo-plym",
-      "league": "League One",
-      "leagueSlug": "eng.3",
+      "id": "eng.2-2627-2-midd-bolt",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Oxford",
-      "away": "Plymouth",
+      "kickoff": "29/12/2026",
+      "home": "Middlesbrough",
+      "away": "Bolton",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -60628,40 +60051,40 @@
         "history": []
       },
       "homeForm": {
-        "mp": 21,
+        "mp": 24,
         "form": [
-          "D",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "ppg": 2.0,
+        "gfAvg": 1.83,
+        "gaAvg": 1.12
+      },
+      "awayForm": {
+        "mp": 24,
+        "form": [
+          "W",
           "W",
           "L",
           "W",
           "L"
-        ],
-        "ppg": 1.9,
-        "gfAvg": 1.67,
-        "gaAvg": 1.05
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "D",
-          "D",
-          "L",
-          "D",
-          "W"
         ],
         "ppg": 1.38,
-        "gfAvg": 1.33,
-        "gaAvg": 1.43
+        "gfAvg": 1.58,
+        "gaAvg": 1.83
       }
     },
     {
-      "id": "eng.3-2627-8-pete-wyco",
-      "league": "League One",
-      "leagueSlug": "eng.3",
+      "id": "eng.2-2627-3-mill-port",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Peterboro",
-      "away": "Wycombe",
+      "kickoff": "29/12/2026",
+      "home": "Millwall",
+      "away": "Portsmouth",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -60673,85 +60096,310 @@
         "history": []
       },
       "homeForm": {
-        "mp": 21,
+        "mp": 24,
         "form": [
           "D",
           "D",
-          "L",
           "D",
+          "W",
           "W"
         ],
-        "ppg": 0.9,
-        "gfAvg": 0.95,
-        "gaAvg": 1.62
+        "ppg": 1.25,
+        "gfAvg": 1.46,
+        "gaAvg": 1.58
       },
       "awayForm": {
-        "mp": 20,
+        "mp": 24,
+        "form": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "ppg": 1.25,
+        "gfAvg": 1.21,
+        "gaAvg": 1.33
+      }
+    },
+    {
+      "id": "eng.2-2627-4-norw-char",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Norwich",
+      "away": "Charlton",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
         "form": [
           "D",
           "D",
           "W",
-          "L",
-          "L"
+          "D",
+          "W"
         ],
-        "ppg": 1.2,
-        "gfAvg": 1.55,
-        "gaAvg": 1.75
-      }
-    },
-    {
-      "id": "eng.3-2627-9-stev-read",
-      "league": "League One",
-      "leagueSlug": "eng.3",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Stevenage",
-      "away": "Reading",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
+        "ppg": 1.5,
+        "gfAvg": 1.92,
+        "gaAvg": 1.42
       },
-      "homeForm": {
-        "mp": 19,
+      "awayForm": {
+        "mp": 24,
         "form": [
-          "D",
           "L",
           "D",
-          "L",
+          "D",
+          "W",
           "L"
         ],
-        "ppg": 1.16,
+        "ppg": 1.17,
         "gfAvg": 1.0,
-        "gaAvg": 1.0
+        "gaAvg": 1.38
+      }
+    },
+    {
+      "id": "eng.2-2627-5-swan-qpr",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Swansea",
+      "away": "QPR",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
+        "form": [
+          "L",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "ppg": 1.54,
+        "gfAvg": 1.62,
+        "gaAvg": 1.33
       },
       "awayForm": {
-        "mp": 21,
+        "mp": 24,
         "form": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "D"
+        ],
+        "ppg": 1.42,
+        "gfAvg": 1.42,
+        "gaAvg": 1.21
+      }
+    },
+    {
+      "id": "eng.2-2627-6-watf-wolv",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Watford",
+      "away": "Wolves",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
+        "form": [
+          "D",
+          "L",
+          "W",
+          "D",
+          "D"
+        ],
+        "ppg": 0.92,
+        "gfAvg": 1.08,
+        "gaAvg": 1.75
+      },
+      "awayForm": {
+        "mp": 24,
+        "form": [
+          "W",
+          "D",
+          "L",
+          "D",
+          "D"
+        ],
+        "ppg": 1.83,
+        "gfAvg": 1.67,
+        "gaAvg": 1.08
+      }
+    },
+    {
+      "id": "eng.2-2627-7-west-pres",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "West Brom",
+      "away": "Preston",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
+        "form": [
+          "D",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "ppg": 1.79,
+        "gfAvg": 1.42,
+        "gaAvg": 1.08
+      },
+      "awayForm": {
+        "mp": 24,
+        "form": [
+          "L",
+          "L",
+          "D",
+          "D",
+          "W"
+        ],
+        "ppg": 0.79,
+        "gfAvg": 1.21,
+        "gaAvg": 1.62
+      }
+    },
+    {
+      "id": "eng.2-2627-8-birm-card",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Birmingham",
+      "away": "Cardiff",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
+        "form": [
+          "D",
           "W",
           "L",
           "W",
-          "W",
-          "W"
+          "L"
         ],
         "ppg": 1.62,
-        "gfAvg": 1.95,
-        "gaAvg": 1.19
+        "gfAvg": 1.75,
+        "gaAvg": 1.25
+      },
+      "awayForm": {
+        "mp": 24,
+        "form": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "ppg": 1.29,
+        "gfAvg": 1.83,
+        "gaAvg": 1.88
       }
     },
     {
-      "id": "eng.4-2627-0-chel-port",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
+      "id": "eng.2-2627-9-sout-west",
+      "league": "Championship",
+      "leagueSlug": "eng.2",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Cheltenham",
-      "away": "Port Vale",
+      "kickoff": "29/12/2026",
+      "home": "Southampton",
+      "away": "West Ham",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 24,
+        "form": [
+          "D",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "ppg": 1.62,
+        "gfAvg": 1.71,
+        "gaAvg": 1.33
+      },
+      "awayForm": {
+        "mp": 24,
+        "form": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "ppg": 1.58,
+        "gfAvg": 2.0,
+        "gaAvg": 1.21
+      }
+    },
+    {
+      "id": "eng.3-2627-0-blac-brad",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Blackpool",
+      "away": "Bradford",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -60765,83 +60413,38 @@
       "homeForm": {
         "mp": 21,
         "form": [
-          "W",
           "L",
-          "W",
           "L",
-          "D"
+          "L",
+          "D",
+          "L"
         ],
-        "ppg": 1.33,
-        "gfAvg": 1.52,
-        "gaAvg": 1.71
+        "ppg": 0.71,
+        "gfAvg": 1.0,
+        "gaAvg": 1.67
       },
       "awayForm": {
         "mp": 21,
         "form": [
-          "W",
-          "W",
-          "L",
-          "W",
-          "D"
-        ],
-        "ppg": 1.52,
-        "gfAvg": 1.43,
-        "gaAvg": 1.29
-      }
-    },
-    {
-      "id": "eng.4-2627-1-ches-nort",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Chesterfield",
-      "away": "Northampton",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 21,
-        "form": [
-          "W",
+          "D",
           "W",
           "W",
           "L",
           "W"
         ],
         "ppg": 1.76,
-        "gfAvg": 1.81,
-        "gaAvg": 1.19
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "L",
-          "L",
-          "L",
-          "D",
-          "L"
-        ],
-        "ppg": 0.95,
-        "gfAvg": 0.76,
-        "gaAvg": 1.14
+        "gfAvg": 1.14,
+        "gaAvg": 0.76
       }
     },
     {
-      "id": "eng.4-2627-2-craw-gill",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
+      "id": "eng.3-2627-1-brom-oxfo",
+      "league": "League One",
+      "leagueSlug": "eng.3",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Crawley Town",
-      "away": "Gillingham",
+      "kickoff": "29/12/2026",
+      "home": "Bromley",
+      "away": "Oxford",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -60853,40 +60456,85 @@
         "history": []
       },
       "homeForm": {
-        "mp": 20,
+        "mp": 21,
         "form": [
-          "L",
-          "W",
+          "D",
           "D",
           "L",
-          "D"
+          "L",
+          "W"
         ],
-        "ppg": 0.95,
-        "gfAvg": 1.1,
-        "gaAvg": 1.65
+        "ppg": 0.86,
+        "gfAvg": 0.95,
+        "gaAvg": 2.24
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "ppg": 1.82,
+        "gfAvg": 1.64,
+        "gaAvg": 1.09
+      }
+    },
+    {
+      "id": "eng.3-2627-2-camb-donc",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Cambridge",
+      "away": "Doncaster",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 21,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "ppg": 1.57,
+        "gfAvg": 1.38,
+        "gaAvg": 1.48
       },
       "awayForm": {
         "mp": 21,
         "form": [
+          "D",
           "W",
           "W",
-          "L",
           "W",
-          "D"
+          "L"
         ],
-        "ppg": 1.48,
-        "gfAvg": 1.43,
+        "ppg": 1.24,
+        "gfAvg": 1.19,
         "gaAvg": 1.43
       }
     },
     {
-      "id": "eng.4-2627-3-exet-newp",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
+      "id": "eng.3-2627-3-leyt-leic",
+      "league": "League One",
+      "leagueSlug": "eng.3",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Exeter",
-      "away": "Newport County",
+      "kickoff": "29/12/2026",
+      "home": "Leyton Orient",
+      "away": "Leicester",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -60900,105 +60548,15 @@
       "homeForm": {
         "mp": 21,
         "form": [
-          "D",
           "L",
-          "W",
-          "D",
-          "L"
-        ],
-        "ppg": 1.33,
-        "gfAvg": 0.86,
-        "gaAvg": 0.81
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
           "L",
           "D",
-          "D",
-          "D",
-          "W"
-        ],
-        "ppg": 1.33,
-        "gfAvg": 1.52,
-        "gaAvg": 1.24
-      }
-    },
-    {
-      "id": "eng.4-2627-4-flee-crew",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Fleetwood Town",
-      "away": "Crewe",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 21,
-        "form": [
-          "D",
-          "W",
-          "W",
-          "W",
+          "L",
           "D"
         ],
-        "ppg": 1.48,
-        "gfAvg": 1.24,
-        "gaAvg": 1.05
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "L",
-          "W",
-          "L",
-          "D",
-          "D"
-        ],
-        "ppg": 1.38,
+        "ppg": 1.33,
         "gfAvg": 1.43,
-        "gaAvg": 1.48
-      }
-    },
-    {
-      "id": "eng.4-2627-5-oldh-york",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
-      "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Oldham",
-      "away": "York",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.55,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 21,
-        "form": [
-          "L",
-          "D",
-          "W",
-          "D",
-          "W"
-        ],
-        "ppg": 1.14,
-        "gfAvg": 1.19,
-        "gaAvg": 1.38
+        "gaAvg": 1.14
       },
       "awayForm": {
         "mp": 21,
@@ -61007,21 +60565,21 @@
           "W",
           "L",
           "W",
-          "L"
+          "D"
         ],
-        "ppg": 1.43,
-        "gfAvg": 1.71,
-        "gaAvg": 1.57
+        "ppg": 1.57,
+        "gfAvg": 1.57,
+        "gaAvg": 1.29
       }
     },
     {
-      "id": "eng.4-2627-6-roth-roch",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
+      "id": "eng.3-2627-4-plym-milt",
+      "league": "League One",
+      "leagueSlug": "eng.3",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Rotherham",
-      "away": "Rochdale",
+      "kickoff": "29/12/2026",
+      "home": "Plymouth",
+      "away": "Milton Keynes Dons",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -61033,40 +60591,175 @@
         "history": []
       },
       "homeForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.32,
+        "gfAvg": 1.32,
+        "gaAvg": 1.45
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "D",
+          "L",
+          "W",
+          "W"
+        ],
+        "ppg": 1.55,
+        "gfAvg": 1.82,
+        "gaAvg": 1.36
+      }
+    },
+    {
+      "id": "eng.3-2627-5-shef-mans",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Sheffield Weds",
+      "away": "Mansfield",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "L",
+          "D",
+          "D",
+          "W"
+        ],
+        "ppg": 1.45,
+        "gfAvg": 1.64,
+        "gaAvg": 1.14
+      },
+      "awayForm": {
+        "mp": 21,
+        "form": [
+          "L",
+          "D",
+          "D",
+          "L",
+          "L"
+        ],
+        "ppg": 1.05,
+        "gfAvg": 1.19,
+        "gaAvg": 1.62
+      }
+    },
+    {
+      "id": "eng.3-2627-6-stoc-hudd",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Stockport",
+      "away": "Huddersfield",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "D"
+        ],
+        "ppg": 1.95,
+        "gfAvg": 1.86,
+        "gaAvg": 0.86
+      },
+      "awayForm": {
+        "mp": 21,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "D"
+        ],
+        "ppg": 2.05,
+        "gfAvg": 1.86,
+        "gaAvg": 0.95
+      }
+    },
+    {
+      "id": "eng.3-2627-7-wiga-nott",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Wigan",
+      "away": "Notts County",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "W",
+          "D",
+          "L",
+          "D"
+        ],
+        "ppg": 1.09,
+        "gfAvg": 1.0,
+        "gaAvg": 1.41
+      },
+      "awayForm": {
         "mp": 20,
         "form": [
           "W",
-          "L",
-          "L",
-          "L",
-          "L"
+          "W",
+          "W",
+          "W",
+          "D"
         ],
-        "ppg": 0.8,
-        "gfAvg": 1.3,
-        "gaAvg": 1.8
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "W",
-          "W",
-          "L",
-          "W",
-          "W"
-        ],
-        "ppg": 1.29,
-        "gfAvg": 1.38,
-        "gaAvg": 1.76
+        "ppg": 1.45,
+        "gfAvg": 1.15,
+        "gaAvg": 0.9
       }
     },
     {
-      "id": "eng.4-2627-7-salf-grim",
-      "league": "League Two",
-      "leagueSlug": "eng.4",
+      "id": "eng.3-2627-8-wyco-stev",
+      "league": "League One",
+      "leagueSlug": "eng.3",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Salford",
-      "away": "Grimsby",
+      "kickoff": "29/12/2026",
+      "home": "Wycombe",
+      "away": "Stevenage",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -61080,38 +60773,173 @@
       "homeForm": {
         "mp": 21,
         "form": [
+          "D",
+          "W",
           "L",
+          "L",
+          "W"
+        ],
+        "ppg": 1.29,
+        "gfAvg": 1.67,
+        "gaAvg": 1.67
+      },
+      "awayForm": {
+        "mp": 20,
+        "form": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "L"
+        ],
+        "ppg": 1.1,
+        "gfAvg": 0.95,
+        "gaAvg": 1.15
+      }
+    },
+    {
+      "id": "eng.3-2627-9-read-pete",
+      "league": "League One",
+      "leagueSlug": "eng.3",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Reading",
+      "away": "Peterboro",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "ppg": 1.55,
+        "gfAvg": 1.91,
+        "gaAvg": 1.23
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "L",
+          "D",
+          "W",
+          "W"
+        ],
+        "ppg": 1.0,
+        "gfAvg": 1.0,
+        "gaAvg": 1.59
+      }
+    },
+    {
+      "id": "eng.4-2627-0-crew-tran",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Crewe",
+      "away": "Tranmere",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "L",
+          "D",
+          "D",
+          "W"
+        ],
+        "ppg": 1.45,
+        "gfAvg": 1.41,
+        "gaAvg": 1.41
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.59,
+        "gfAvg": 1.5,
+        "gaAvg": 1.09
+      }
+    },
+    {
+      "id": "eng.4-2627-1-gill-barn",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Gillingham",
+      "away": "Barnet",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
           "L",
           "W",
           "D",
-          "D"
+          "W"
         ],
-        "ppg": 1.81,
-        "gfAvg": 1.52,
-        "gaAvg": 1.1
+        "ppg": 1.55,
+        "gfAvg": 1.5,
+        "gaAvg": 1.41
       },
       "awayForm": {
         "mp": 21,
         "form": [
           "W",
           "W",
-          "L",
           "D",
-          "D"
+          "W",
+          "L"
         ],
-        "ppg": 1.52,
-        "gfAvg": 1.67,
+        "ppg": 1.9,
+        "gfAvg": 1.86,
         "gaAvg": 1.19
       }
     },
     {
-      "id": "eng.4-2627-8-shre-swin",
+      "id": "eng.4-2627-2-grim-oldh",
       "league": "League Two",
       "leagueSlug": "eng.4",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Shrewsbury",
-      "away": "Swindon",
+      "kickoff": "29/12/2026",
+      "home": "Grimsby",
+      "away": "Oldham",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -61123,40 +60951,265 @@
         "history": []
       },
       "homeForm": {
-        "mp": 21,
+        "mp": 22,
         "form": [
-          "L",
-          "L",
-          "L",
           "W",
-          "L"
-        ],
-        "ppg": 1.14,
-        "gfAvg": 1.24,
-        "gaAvg": 1.86
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
           "L",
-          "L",
-          "L",
+          "D",
           "D",
           "W"
         ],
-        "ppg": 1.1,
-        "gfAvg": 0.86,
-        "gaAvg": 1.38
+        "ppg": 1.59,
+        "gfAvg": 1.68,
+        "gaAvg": 1.18
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "W",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.09,
+        "gfAvg": 1.18,
+        "gaAvg": 1.41
       }
     },
     {
-      "id": "eng.4-2627-9-tran-accr",
+      "id": "eng.4-2627-3-newp-shre",
       "league": "League Two",
       "leagueSlug": "eng.4",
       "division": "D2",
-      "kickoff": "26/12/2026",
-      "home": "Tranmere",
-      "away": "Accrington",
+      "kickoff": "29/12/2026",
+      "home": "Newport County",
+      "away": "Shrewsbury",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "D"
+        ],
+        "ppg": 1.32,
+        "gfAvg": 1.45,
+        "gaAvg": 1.18
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "ppg": 1.14,
+        "gfAvg": 1.18,
+        "gaAvg": 1.77
+      }
+    },
+    {
+      "id": "eng.4-2627-4-nort-chel",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Northampton",
+      "away": "Cheltenham",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "W"
+        ],
+        "ppg": 1.05,
+        "gfAvg": 0.77,
+        "gaAvg": 1.09
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "L"
+        ],
+        "ppg": 1.27,
+        "gfAvg": 1.45,
+        "gaAvg": 1.68
+      }
+    },
+    {
+      "id": "eng.4-2627-5-port-bris",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Port Vale",
+      "away": "Bristol Rvs",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ],
+        "ppg": 1.59,
+        "gfAvg": 1.41,
+        "gaAvg": 1.23
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "D",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "ppg": 0.91,
+        "gfAvg": 1.0,
+        "gaAvg": 1.55
+      }
+    },
+    {
+      "id": "eng.4-2627-6-roch-salf",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Rochdale",
+      "away": "Salford",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "D"
+        ],
+        "ppg": 1.27,
+        "gfAvg": 1.32,
+        "gaAvg": 1.68
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "W",
+          "D",
+          "D",
+          "D"
+        ],
+        "ppg": 1.77,
+        "gfAvg": 1.45,
+        "gaAvg": 1.05
+      }
+    },
+    {
+      "id": "eng.4-2627-7-swin-exet",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Swindon",
+      "away": "Exeter",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "L",
+          "D",
+          "W",
+          "L"
+        ],
+        "ppg": 1.05,
+        "gfAvg": 0.82,
+        "gaAvg": 1.36
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "L",
+          "W",
+          "D",
+          "L",
+          "W"
+        ],
+        "ppg": 1.41,
+        "gfAvg": 0.86,
+        "gaAvg": 0.77
+      }
+    },
+    {
+      "id": "eng.4-2627-8-wals-ches",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "Walsall",
+      "away": "Chesterfield",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -61170,28 +61223,73 @@
       "homeForm": {
         "mp": 21,
         "form": [
-          "W",
-          "W",
-          "W",
-          "D",
-          "W"
-        ],
-        "ppg": 1.67,
-        "gfAvg": 1.57,
-        "gaAvg": 1.1
-      },
-      "awayForm": {
-        "mp": 21,
-        "form": [
-          "D",
           "L",
           "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "ppg": 1.71,
+        "gfAvg": 1.57,
+        "gaAvg": 0.95
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "W",
+          "L",
           "W",
           "L"
         ],
-        "ppg": 1.29,
-        "gfAvg": 1.52,
-        "gaAvg": 1.38
+        "ppg": 1.68,
+        "gfAvg": 1.77,
+        "gaAvg": 1.23
+      }
+    },
+    {
+      "id": "eng.4-2627-9-york-flee",
+      "league": "League Two",
+      "leagueSlug": "eng.4",
+      "division": "D2",
+      "kickoff": "29/12/2026",
+      "home": "York",
+      "away": "Fleetwood Town",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 2.55,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "ppg": 1.41,
+        "gfAvg": 1.73,
+        "gaAvg": 1.59
+      },
+      "awayForm": {
+        "mp": 22,
+        "form": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "D"
+        ],
+        "ppg": 1.45,
+        "gfAvg": 1.27,
+        "gaAvg": 1.09
       }
     },
     {
