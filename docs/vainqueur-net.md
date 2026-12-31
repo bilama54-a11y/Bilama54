@@ -182,6 +182,12 @@ python3 -m unittest tests.test_vainqueurnet_collector
   par des données insuffisantes — jamais de vainqueur inventé.
 - L'OCR d'une capture FotMob dense peut mal lire un nom : le tableau est toujours
   corrigeable avant l'analyse, et le texte lu est montré tel quel.
+- **Comparaison avec FotMob** : FotMob affiche ses moyennes à **1 décimale**,
+  l'app calcule en exact à 2 décimales sur les mêmes totaux ESPN — d'où des
+  écarts apparents (ex. Hull City–Leeds, 31/12/2026 : 23 buts en 18 matchs =
+  1,28 affiché ici contre « 1,3 » chez FotMob ; Leeds 14 encaissés en 18 matchs
+  = 0,78 contre « 0,8 »). Chaque verdict affiche donc les totaux bruts
+  (marqués / encaissés / matchs joués) pour permettre le rapprochement ligne à ligne.
 - Le journal est conservé **sur l'appareil** pendant 7 jours puis purgé :
   exporte-le avant ce délai pour garder l'historique.
 - Modèle descriptif non calibré : aucune garantie de gain, 18+.
