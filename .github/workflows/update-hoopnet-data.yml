@@ -5,15 +5,8 @@ on:
   schedule:
     - cron: '20 */6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'hoopnet/**'
-      - 'scripts/update_hoopnet_data.py'
-      - 'scripts/build_hoopnet_fallback.py'
-      - 'scripts/generate_hoopnet_icons.py'
-      - 'tests/hoopnet/**'
-      - '.github/workflows/update-hoopnet-data.yml'
+  # La publication des fichiers est gérée par deploy-hoopnet-pages.yml.
+  # La collecte reste planifiée et manuelle pour éviter une double publication.
 
 permissions:
   contents: write
