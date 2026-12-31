@@ -14,6 +14,7 @@ on:
       - 'goalradar/**'
       - 'goalduel/**'
       - 'xgmatch/**'
+      - 'vainqueur-net/**'
       - 'hoopradar/**'
       - 'hoopradar2/**'
       - 'data/top10-europe.json'
@@ -21,6 +22,7 @@ on:
       - 'data/xgmatch-europe.json'
       - 'data/nba-hoopradar.json'
       - 'data/domination.json'
+      - 'data/vainqueurnet-europe.json'
       - 'scripts/build_matchlab_pages.py'
       - 'scripts/update_matchlab_free.py'
       - 'scripts/update_matchlab_goals.py'
@@ -40,6 +42,7 @@ on:
       - 'H2H × Forme Récente — collecte + publication PWA'
       - 'HoopRadar — NBA + publication PWA (MAJ auto)'
       - 'DominaRadar — domination H2H + publication PWA'
+      - 'Vainqueur Net — ESPN auto + publication PWA'
     types: [completed]
     branches: [main]
 
