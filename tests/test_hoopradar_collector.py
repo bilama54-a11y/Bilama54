@@ -38,6 +38,7 @@ class CollectorTests(unittest.TestCase):
     def run_main(self, out, teams_fn, fixtures_fn):
         with mock.patch.object(upd, 'OUT', out), \
              mock.patch.object(upd, 'collect_nba_api', teams_fn), \
+             mock.patch.object(upd, 'collect_espn_teams', boom), \
              mock.patch.object(upd, 'collect_bref_teams', boom), \
              mock.patch.object(upd, 'collect_cdn_schedule', fixtures_fn), \
              mock.patch.object(upd, 'collect_espn_fixtures', boom), \
