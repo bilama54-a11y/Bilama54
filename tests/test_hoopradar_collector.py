@@ -75,5 +75,63 @@ class CollectorTests(unittest.TestCase):
             self.assertFalse(out.exists())
 
 
+def espn_standings_payload():
+    """Forme réelle du classement ESPN : conférences imbriquées, stats par match."""
+    def entry(abbr, w, l, ppg, oppg):
+        return {'team': {'id': '1', 'abbreviation': abbr, 'displayName': abbr},
+                'stats': [{'name': 'wins', 'value': w}, {'name': 'losses', 'value': l},
+                          {'name': 'avgPointsFor', 'value': ppg}, {'name': 'avgPointsAgainst', 'value': oppg}]}
+    tris = [t[1] for t in upd.TEAMS]
+    east = [entry(a, 10, 5, 110.5, 105.25) for a in tris[:15]]
+    west = [entry(a, 10, 5, 111.0, 104.0) for a in tris[15:]]
+    # ESPN : abréviations alternatives (PHO/BRK/CHO)
+    for e in west:
+        if e['team']['abbreviation'] == 'PHX':
+            e['team']['abbreviation'] = 'PHO'
+        if e['team']['abbreviation'] == 'WAS':
+            e['team']['abbreviation'] = 'WSH'
+    return {'children': [{'standings': {'entries': east}}, {'children': [{'standings': {'entries': west}}]}]}
+
+
+class EspnTeamsTests(unittest.TestCase):
+    def test_parse_espn_standings_builds_totals(self):
+        with mock.patch.object(upd, 'fetch_json', lambda url, headers=None: espn_standings_payload()):
+            teams, source = upd.collect_espn_teams()
+        self.assertEqual(len(teams), 30)
+        by = {t['id']: t for t in teams}
+        self.assertIn('PHX', by)                       # PHO -> PHX
+        self.assertIn('WAS', by)                       # WSH -> WAS
+        self.assertEqual(by['BOS']['gp'], 15)
+        self.assertEqual(by['BOS']['pf'], round(110.5 * 15))
+        self.assertEqual(by['BOS']['pa'], round(105.25 * 15))
+        self.assertIn('ESPN', source)
+
+    def test_incomplete_espn_payload_is_rejected(self):
+        bad = {'children': [{'standings': {'entries': espn_standings_payload()['children'][0]['standings']['entries'][:3]}}]}
+        with mock.patch.object(upd, 'fetch_json', lambda url, headers=None: bad):
+            with self.assertRaises(ValueError):
+                upd.collect_espn_teams()
+
+    def test_cascade_uses_espn_when_nba_api_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'nba.json'
+            fixtures = lambda now: ([NEW_FIX] * 12, 'cdn')
+            with mock.patch.object(upd, 'OUT', out), \
+                 mock.patch.object(upd, 'collect_nba_api', boom), \
+                 mock.patch.object(upd, 'fetch_json', lambda url, headers=None: espn_standings_payload()), \
+                 mock.patch.object(upd, 'collect_cdn_schedule', fixtures), \
+                 mock.patch.object(upd, 'collect_bref_teams', boom), \
+                 mock.patch.object(upd, 'collect_espn_fixtures', boom), \
+                 mock.patch.object(upd, 'collect_bref_fixtures', boom), \
+                 mock.patch.object(upd, 'datetime') as dt:
+                dt.now.return_value = NOW
+                dt.strptime = datetime.strptime
+                self.assertEqual(upd.main(), 0)
+            data = json.loads(out.read_text(encoding='utf-8'))
+            self.assertEqual(len(data['teams']), 30)
+            self.assertFalse(data['teamsStale'])
+            self.assertIn('ESPN', data['source'])
+
+
 if __name__ == '__main__':
     unittest.main()
