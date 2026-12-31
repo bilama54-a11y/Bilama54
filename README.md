@@ -1,6 +1,45 @@
 # Bilama54
 Parieur sportif
 
+## Vainqueur Net — verdict 1X / X2 selon 6 conditions (ESPN auto)
+
+**https://bilama54-a11y.github.io/Bilama54/vainqueur-net/** — application PWA dans **[`vainqueur-net/`](vainqueur-net/)**.
+Pour une affiche A – B, avec BM/m = marqués, BE/m = encaissés, T = BM/m + BE/m et
+moyenne du championnat = **2μ** (μ = ΣBM ÷ Σ matchs joués des équipes), elle cherche une équipe **W**
+telle que : **T(W) < T(adversaire)**, **T(W) < 2μ**, **BE(W) < BE(adversaire)**,
+**BE(W) ≤ 1,2**, **T(adversaire) > 2μ** et **BE(adversaire) ≥ 1,7**. Si les six conditions
+sont réunies, verdict **vert** « Vainqueur Net : <équipe> » et l'on joue sa **victoire ou le match nul**
+(**1X** si elle reçoit, **X2** si elle se déplace) ; sinon verdict **rouge** « Pas de vainqueur Net ».
+Comparaisons exactes sur les compteurs entiers, jamais sur des moyennes arrondies.
+
+**Couverture** : les 20 meilleurs championnats d'Europe **+ Championship, League One et League Two**
+anglaises (22 ligues : Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Primeira Liga,
+Pro League, Süper Lig, Chance Liga, Super League GR/SUI, Bundesliga AUT, Ekstraklasa, Premier Liga RUS,
+Championship, League One, League Two, 2. Bundesliga, Liga 2, Ligue 2, Serie B), alimentée **automatiquement
+toutes les 6 h depuis l'API publique ESPN** (gratuite, sans clé — repli sur l'instantané précédent si ESPN
+est injoignable), plus un bouton « ESPN direct » qui recharge une ligue dans le navigateur.
+
+**Capture FotMob** : tu déposes une capture ; l'OCR **100 % local** (Tesseract embarqué, aucune image
+envoyée) retrouve ligue et équipes dans les données ESPN, montre le texte réellement lu, laisse toujours
+corriger, puis rend le verdict vert/rouge. **Mon duel** permet aussi de choisir deux équipes à la main
+et d'appliquer les mêmes six conditions.
+
+**Journal** : les rencontres évaluées (affiches, duel, capture) sont archivées avec leur verdict pendant
+**7 jours** ; au-delà, elles sont **supprimées automatiquement** (purge à chaque ouverture). Saisie du
+score final d'un verdict vert (bilan gagné/perdu, le nul du vainqueur net comptant comme gagné),
+export JSON/CSV avant la purge.
+
+```sh
+python3 scripts/update_vainqueurnet_data.py     # collecte ESPN réelle (réseau requis)
+python3 scripts/build_vainqueurnet_fallback.py  # instantané hors-ligne
+python3 -m http.server 8000                      # puis http://localhost:8000/vainqueur-net/
+node --test tests/vainqueurnet-engine.test.mjs tests/vainqueurnet-capture.test.mjs
+python3 -m unittest tests.test_vainqueurnet_collector
+```
+
+Méthode, exemple chiffré, couverture ESPN, schéma JSON et limites : **[`docs/vainqueur-net.md`](docs/vainqueur-net.md)**.
+Aucune garantie de gain, 18+.
+
 ## DominaRadar — domination H2H + écart au classement
 
 **https://bilama54-a11y.github.io/Bilama54/domination/** — application PWA dans **[`domination/`](domination/)**.
