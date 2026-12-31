@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/vainqueur-net/",
+  "name": "Vainqueur Net — verdict 1X / X2 (6 conditions)",
+  "short_name": "Vainqueur Net",
+  "description": "Verdict vert « Vainqueur Net » (victoire ou match nul, 1X/X2) ou rouge « Pas de vainqueur Net » dans 22 championnats européens, selon 6 conditions transparentes sur les totaux marqués + encaissés vs moyenne du championnat. Données ESPN gratuites, mise à jour automatique toutes les 6 h, lecture de capture FotMob, journal purgé après 7 jours.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
