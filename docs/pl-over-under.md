@@ -72,6 +72,7 @@ Le total de buts est modélisé par une loi de **Poisson** de paramètre `Projec
 
 ## 2. Les 4 étapes de l'app
 
+0. **Signaux détectés automatiquement** (en tête de l'onglet Tiers) — dès le chargement et à chaque synchronisation, l'app balaye **tous les matchs à venir du championnat sélectionné** (`detectSignals()` : le moteur `analysePair()` est appliqué à chaque affiche, dans le mode de l'analyseur), puis affiche directement les signaux : badge **OVER/UNDER léger ou fort** avec le score (−4…+4), projection de buts, filtres Tous / OVER / UNDER / Forts, tri « forts d'abord ». Un compteur rouge sur l'onglet Tiers indique le nombre de signaux. Le même badge est porté sur chaque ligne de « Prochains matchs ». Bouton **Analyser** = charge le match dans l'étape 2. Score 0 = NEUTRE, ce n'est pas un signal.
 1. **Classements & Tiers** — tableau des 20 clubs (J, BM/m, rang, tier, BE/m, rang, tier) avec bascule **Global / Domicile / Extérieur**, moyenne de buts de la ligue, et la liste des **prochains matchs** (1 tap = match chargé).
 2. **Analyseur Dom vs Ext** — sélection Domicile / Visiteuse (inversion en un tap) et affichage des **4 briques** avec leur rang et leur tier.
 3. **Score Global & Verdict** — jauge −4 → +4, verdict couleur, projection de buts vs moyenne de la ligue, puis **Projection vs Ligne & Cote** (ligne, cote, mise → edge, P(OVER), Kelly) et bouton **Enregistrer au Journal_Paris**.

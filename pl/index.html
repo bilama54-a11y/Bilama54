@@ -211,6 +211,17 @@
   .chip.alt{background:#152436;border-color:#25415e;color:#b7d7ff}
   .chip:active{transform:scale(.95)}
 
+  /* ---------- Signaux détectés automatiquement ---------- */
+  #signalsCard{border-color:#26543a}
+  .sig{display:inline-flex;align-items:center;border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:900;border:1px solid transparent;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sig-over2{background:var(--red-dk);border-color:#63262a;color:#ffd7d7}
+  .sig-over1{background:var(--orange-dk);border-color:#6a4a12;color:#ffe4b5}
+  .sig-neutral{background:var(--yellow-dk);border-color:#635114;color:#f6ecb4}
+  .sig-under1{background:var(--sky-dk);border-color:#16516a;color:#c4ecff}
+  .sig-under2{background:var(--blue-dk);border-color:#1f3f6e;color:#cfe0ff}
+  .sig-row .who .meta{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:2px}
+  .tabbar button .cnt{display:inline-block;background:#dc2626;color:#fff;border-radius:999px;padding:0 5px;font-size:9.5px;font-weight:900;line-height:15px;min-width:16px;margin-left:2px;vertical-align:top}
+
   /* ---------- Journal ---------- */
   .bet{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:9px}
   .bet .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
@@ -297,6 +308,19 @@
 
   <!-- ================= ÉTAPE 1 ================= -->
   <section id="tab-tiers">
+    <div class="card" id="signalsCard">
+      <h2>🚨 Signaux Over/Under détectés automatiquement</h2>
+      <p class="sub" id="sigSub">Balayage des matchs à venir du championnat sélectionné — aucun tap requis</p>
+      <div class="seg neutral" id="sigFilter" style="margin-bottom:6px">
+        <button data-sig="all" class="on">Tous</button>
+        <button data-sig="over">OVER</button>
+        <button data-sig="under">UNDER</button>
+        <button data-sig="fort">Forts</button>
+      </div>
+      <div id="signalsList"></div>
+      <p class="fine" style="margin-top:8px">Signal = verdict du modèle (score −4…+4) sur le match, dans le mode de l’analyseur (Split Dom/Ext ou Global). « Analyser » charge le match dans l’étape 2.</p>
+    </div>
+
     <div class="card">
       <h2><span class="step">1</span>Classements &amp; Tiers — 15 D1</h2>
       <p class="sub" id="tiersSub">50 % / 30 % / 20 % par championnat</p>
@@ -447,7 +471,7 @@
 
 <nav class="tabbar">
   <div class="tabbar-in">
-    <button data-tab="tiers" class="on"><span class="ico">📊</span>Tiers</button>
+    <button data-tab="tiers" class="on"><span class="ico">📊<span class="cnt hidden" id="sigCount">0</span></span>Tiers</button>
     <button data-tab="analyse"><span class="ico">⚖️</span>Analyse</button>
     <button data-tab="journal"><span class="ico">📒</span>Journal</button>
     <button data-tab="install" class="hidden"><span class="ico">⬇️</span>Installer</button>
@@ -496,6 +520,8 @@ const state = {
   stake: 10,
   oddsDC: 1.45,        // cote du double chance 1X ou X2
   stakeX12: 10,
+  sigFilter: 'all',     // filtre de la carte « Signaux détectés » : all | over | under | fort
+  signals: [],          // dernier balayage automatique (detectSignals)
   journal: [],
   sync: 'idle'
 };
@@ -640,14 +666,13 @@ function verdictOf(score) {
   return { cls: 'v-blue', label: 'UNDER 2.5 FORT', advice: 'Value UNDER — 2 unités', key: 'under2' };
 }
 
-function analyse() {
-  if (!state.data) return null;
-  const H = teamByKey(state.dom);
-  const A = teamByKey(state.ext);
+/* Analyse d'une paire domicile/extérieur donnée, dans un mode donné.
+   Fonction pure (ne dépend pas de la sélection courante) : réutilisée
+   par l'analyseur ET par la détection automatique des signaux. */
+function analysePair(H, A, mode) {
   if (!H || !A || H.key === A.key || H.league !== A.league) return null;
 
   const slug = H.league;
-  const mode = state.mode;
   const rMode = mode === 'global' ? 'global' : 'split';
 
   const build = (team, side, kind, label) => {
@@ -678,7 +703,124 @@ function analyse() {
   };
 }
 
+function analyse() {
+  if (!state.data) return null;
+  return analysePair(teamByKey(state.dom), teamByKey(state.ext), state.mode);
+}
+
 /* ----------------------- Poisson, 1X2, Kelly ----------------------- */
+/* ----------------------- détection automatique des signaux -----------------------
+   Balaye TOUS les matchs à venir du championnat sélectionné et calcule le
+   verdict du modèle pour chacun, sans aucune sélection manuelle.
+   Signal = score ≠ 0 (OVER/UNDER léger ou fort) dans le mode de l'analyseur. */
+function fixtureSortKey(f) {
+  return (f.date || '') + 'T' + (f.time || '99:99');
+}
+
+function detectSignals(slug) {
+  slug = slug || state.league;
+  const mode = state.mode;
+  const fx = ((state.data && state.data.fixtures) || []).filter(f => f.league === slug);
+  const out = [];
+  fx.forEach(f => {
+    const H = teamOfFixture(f, 'home'), A = teamOfFixture(f, 'away');
+    if (!H || !A || H.key === A.key) return;
+    const a = analysePair(H, A, mode);
+    if (!a) return;
+    out.push({
+      fixture: f, H, A, mode, score: a.score, proj: a.proj, verdict: a.verdict,
+      fort: Math.abs(a.score) >= 2, sort: fixtureSortKey(f)
+    });
+  });
+  // Signaux forts d'abord, puis |score| décroissant, puis date croissante
+  out.sort((x, y) => (y.fort - x.fort) || (Math.abs(y.score) - Math.abs(x.score)) || x.sort.localeCompare(y.sort));
+  return out;
+}
+
+function sigBadge(s) {
+  const txt = s.verdict.label.replace('2.5 ', '') + ' (' + sgn(s.score) + ')';
+  return '<span class="sig sig-' + s.verdict.key + '" title="' + esc(s.verdict.advice) + '">' + esc(txt) + '</span>';
+}
+
+function loadMatchInAnalyser(hKey, aKey, mode) {
+  if (!hKey || !aKey) return;
+  state.dom = hKey;
+  state.ext = aKey;
+  if (mode) state.mode = mode;
+  const sd = $('#selDom'), se = $('#selExt');
+  if (sd) sd.value = state.dom;
+  if (se) se.value = state.ext;
+  setModeButtons(state.mode);
+  renderAnalysis();
+  renderSignals();
+  renderFixtures();
+  savePrefs();
+  showTab('analyse');
+  toast('Match chargé : ' + ((teamByKey(state.dom) || {}).name || '') + ' vs ' + ((teamByKey(state.ext) || {}).name || ''));
+}
+
+function renderSignals() {
+  const box = $('#signalsList');
+  const sub = $('#sigSub');
+  if (!box) return;
+  const cnt = $('#sigCount');
+  if (!state.data) { box.innerHTML = '<div class="empty">Chargement…</div>'; return; }
+
+  const slug = state.league;
+  const all = detectSignals(slug);
+  state.signals = all;
+  const sigs = all.filter(s => s.score !== 0);
+  const forts = sigs.filter(s => s.fort);
+
+  if (cnt) {
+    cnt.textContent = sigs.length;
+    cnt.classList.toggle('hidden', !sigs.length);
+  }
+  if (sub) {
+    sub.textContent = leagueInfo(slug).name + ' · mode ' + (state.mode === 'global' ? 'Global' : 'Split Dom/Ext') +
+      ' · ' + sigs.length + ' signal(aux) / ' + all.length + ' match(s) analysé(s)' +
+      (forts.length ? ' · dont ' + forts.length + ' fort(s)' : '') +
+      ' — détection automatique, aucun tap requis';
+  }
+
+  let list = sigs;
+  if (state.sigFilter === 'over') list = list.filter(s => s.score > 0);
+  else if (state.sigFilter === 'under') list = list.filter(s => s.score < 0);
+  else if (state.sigFilter === 'fort') list = list.filter(s => s.fort);
+
+  $$('#sigFilter button').forEach(b => b.classList.toggle('on', b.dataset.sig === state.sigFilter));
+
+  if (!all.length) {
+    box.innerHTML = '<div class="empty">Aucun match à venir dans l’instantané pour ' + esc(leagueInfo(slug).name) + ' — les signaux apparaîtront dès que le calendrier sera synchronisé.</div>';
+    return;
+  }
+  if (!sigs.length) {
+    box.innerHTML = '<div class="empty">Aucun signal : les ' + all.length + ' match(s) analysé(s) sont tous NEUTRES (score 0) dans ce championnat et ce mode.</div>';
+    return;
+  }
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">Aucun signal pour ce filtre sur ' + sigs.length + ' signal(aux) détecté(s).</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(s => {
+    const f = s.fixture;
+    const d = f.date ? f.date.slice(8, 10) + '/' + f.date.slice(5, 7) : '';
+    const meta = [f.round, (s.proj != null ? 'Projection ' + fmt2(s.proj) + ' buts' : ''), s.verdict.advice].filter(Boolean).join(' · ');
+    return '<div class="fx sig-row">' +
+      '<div class="when">' + esc(d) + '<br>' + esc(f.time || '') + '</div>' +
+      '<div class="who">' + esc(s.H.name) + ' <span>vs</span> ' + esc(s.A.name) +
+        '<span class="meta">' + esc(meta) + '</span></div>' +
+      sigBadge(s) +
+      '<button class="chip" data-sig-h="' + esc(s.H.key) + '" data-sig-a="' + esc(s.A.key) + '" data-sig-mode="' + esc(s.mode) + '">Analyser</button>' +
+      '</div>';
+  }).join('');
+
+  $$('#signalsList .chip').forEach(b => b.addEventListener('click', () => {
+    loadMatchInAnalyser(b.dataset.sigH, b.dataset.sigA, b.dataset.sigMode);
+  }));
+}
+
 function poissonPmf(lambda, max) {
   const m = max || 30;
   const p = [Math.exp(-lambda)];
@@ -855,6 +997,7 @@ function selectLeague(slug) {
   fillSelects();
   renderTiers();
   renderFixtures();
+  renderSignals();
   renderAnalysis();
   savePrefs();
 }
@@ -1054,6 +1197,8 @@ function findTeam(slug, name) {
 function renderFixtures() {
   const box = $('#fixtures');
   const fx = ((state.data && state.data.fixtures) || []).filter(f => f.league === state.league);
+  const sigByKey = {};
+  detectSignals(state.league).forEach(s => { sigByKey[s.H.key + '|' + s.A.key] = s; });
   $('#fxSub').textContent = leagueInfo(state.league).name + ' · ' +
     (fx.length ? fx.length + ' match(s) à venir · 1 tap = match chargé' : 'aucun match à venir dans l\'instantané');
   if (!fx.length) { box.innerHTML = '<div class="empty">Aucun match à venir dans l\'instantané.</div>'; return; }
@@ -1062,10 +1207,12 @@ function renderFixtures() {
     const d = f.date ? f.date.slice(8, 10) + '/' + f.date.slice(5, 7) : '';
     const H = teamOfFixture(f, 'home'), A = teamOfFixture(f, 'away');
     const ok = H && A && H.key !== A.key;
+    const sig = ok ? sigByKey[H.key + '|' + A.key] : null;
     return '<div class="fx">' +
       '<div class="when">' + esc(d) + '<br>' + esc(f.time || '') + '</div>' +
       '<div class="who">' + esc(f.home) + ' <span>vs</span> ' + esc(f.away) +
       (f.round ? ' <span>· ' + esc(f.round) + '</span>' : '') + '</div>' +
+      (sig && sig.score !== 0 ? sigBadge(sig) : '') +
       (ok
         ? '<button class="chip" data-fx="split" data-h="' + esc(H.key) + '" data-a="' + esc(A.key) + '">Split</button>' +
           '<button class="chip alt" data-fx="global" data-h="' + esc(H.key) + '" data-a="' + esc(A.key) + '">Global</button>'
@@ -1074,16 +1221,7 @@ function renderFixtures() {
   }).join('');
 
   $$('#fixtures .chip').forEach(b => b.addEventListener('click', () => {
-    state.dom = b.dataset.h;
-    state.ext = b.dataset.a;
-    state.mode = b.dataset.fx;
-    $('#selDom').value = state.dom;
-    $('#selExt').value = state.ext;
-    setModeButtons(state.mode);
-    renderAnalysis();
-    savePrefs();
-    showTab('analyse');
-    toast('Match chargé : ' + (teamByKey(state.dom) || {}).name + ' vs ' + (teamByKey(state.ext) || {}).name);
+    loadMatchInAnalyser(b.dataset.h, b.dataset.a, b.dataset.fx);
   }));
 }
 
@@ -1272,7 +1410,7 @@ function exportJson() {
 function savePrefs() {
   try {
     localStorage.setItem(LS.prefs, JSON.stringify({
-      league: state.league, mode: state.mode, tiersMode: state.tiersMode, tab: state.tab,
+      league: state.league, mode: state.mode, tiersMode: state.tiersMode, tab: state.tab, sigFilter: state.sigFilter,
       dom: state.dom, ext: state.ext,
       line: state.line, odds: state.odds, stake: state.stake,
       oddsDC: state.oddsDC, stakeX12: state.stakeX12
@@ -1286,6 +1424,7 @@ function loadPrefs() {
     if (p.league) state.league = p.league;
     if (p.mode) state.mode = p.mode;
     if (p.tiersMode) state.tiersMode = p.tiersMode;
+    if (p.sigFilter) state.sigFilter = p.sigFilter;
     if (p.tab && p.tab !== 'install') state.tab = p.tab;
     if (p.dom) state.dom = p.dom;
     if (p.ext) state.ext = p.ext;
@@ -1341,6 +1480,7 @@ function setData(data, origin) {
   fillSelects();
   renderTiers();
   renderFixtures();
+  renderSignals();
   renderAnalysis();
   return true;
 }
@@ -1447,7 +1587,7 @@ function boot() {
   fillSelects();
   updateNetUi();
   showTab(state.tab || 'tiers');
-  renderTiers(); renderFixtures(); renderAnalysis(); renderJournal();
+  renderTiers(); renderFixtures(); renderSignals(); renderAnalysis(); renderJournal();
 
   // 4) réseau
   syncAll({ silent: true });
@@ -1481,6 +1621,14 @@ function boot() {
     state.mode = b.dataset.m;
     $$('#analyseMode button').forEach(x => x.classList.toggle('on', x === b));
     renderAnalysis();
+    renderSignals();
+    renderFixtures();
+    savePrefs();
+  }));
+
+  $$('#sigFilter button').forEach(b => b.addEventListener('click', () => {
+    state.sigFilter = b.dataset.sig;
+    renderSignals();
     savePrefs();
   }));
 
