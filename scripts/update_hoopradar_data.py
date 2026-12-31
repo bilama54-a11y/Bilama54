@@ -68,7 +68,10 @@ BY_TRICODE = {t[1]: t for t in TEAMS}
 BY_NAME = {t[2]: t for t in TEAMS}
 BY_BREF = {t[4]: t for t in TEAMS}
 ESPN_TO_TRICODE = {t[1]: t[1] for t in TEAMS}
-ESPN_TO_TRICODE.update({"PHO": "PHX", "BRK": "BKN", "CHO": "CHA"})
+# Abréviations ESPN différentes des tricodes NBA (vérifiées sur les réponses ESPN)
+ESPN_TO_TRICODE.update({"PHO": "PHX", "BRK": "BKN", "CHO": "CHA",
+                        "WSH": "WAS", "GS": "GSW", "NO": "NOP", "NY": "NYK",
+                        "SA": "SAS", "UTAH": "UTA"})
 
 
 def season_str(now: datetime) -> str:
@@ -174,6 +177,33 @@ def collect_cdn_schedule(now: datetime):
     if len(fixtures) < 10:
         raise ValueError(f"CDN NBA : seulement {len(fixtures)} affiches")
     return fixtures, "calendrier officiel NBA (cdn.nba.com)"
+
+
+def collect_espn_teams():
+    """Repli équipes : classement ESPN (points par match ; totaux reconstitués avec W+L)."""
+    payload = fetch_json("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings")
+    teams = []
+
+    def walk(node):
+        for e in (node.get("standings") or {}).get("entries", []):
+            stats = {s.get("name"): s.get("value") for s in e.get("stats", [])}
+            abbr = (e.get("team") or {}).get("abbreviation", "")
+            tri = ESPN_TO_TRICODE.get(abbr)
+            w, l = stats.get("wins"), stats.get("losses")
+            if not tri or w is None or l is None:
+                continue
+            gp = int(w) + int(l)
+            ppg, oppg = stats.get("avgPointsFor"), stats.get("avgPointsAgainst")
+            if gp <= 0 or ppg is None or oppg is None:
+                continue
+            teams.append(make_team(tri, gp, w, l, ppg * gp, oppg * gp))
+        for child in node.get("children", []) or []:
+            walk(child)
+
+    walk(payload)
+    if len({t["id"] for t in teams}) != 30:
+        raise ValueError(f"ESPN classement : {len(teams)} équipes exploitables sur 30")
+    return teams, "classement ESPN (points par match × matchs joués)"
 
 
 # ------------------------------------------------------- repli Basketball-Ref
@@ -398,6 +428,8 @@ def main() -> int:
     print(f"HoopRadar — collecte NBA {season} ({now.isoformat()})")
 
     teams, teams_source = try_cascade("équipes via NBA officiel", collect_nba_api, season)
+    if teams is None:
+        teams, teams_source = try_cascade("équipes via ESPN", collect_espn_teams)
     if teams is None:
         teams, teams_source = try_cascade(
             "équipes via Basketball-Reference", collect_bref_teams, year)
