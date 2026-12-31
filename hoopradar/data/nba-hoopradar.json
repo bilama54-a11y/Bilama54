@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "updatedAt": "2026-12-31T03:36:00Z",
+ "updatedAt": "2026-12-31T06:59:00Z",
  "source": "Équipes : classement ESPN (points par match × matchs joués) · Affiches : calendrier ESPN (scoreboard public) · Heures en UTC",
  "reference": "P = points marqués par match · PE = points encaissés par match · T = P+PE · moyenne NBA = moyenne des T des 30 équipes",
  "teams": [
@@ -108,22 +108,22 @@
    "name": "Golden State Warriors",
    "abbr": "GSW",
    "city": "Golden State",
-   "gp": 33,
-   "w": 16,
+   "gp": 34,
+   "w": 17,
    "l": 17,
-   "pf": 3717,
-   "pa": 3742
+   "pf": 3823,
+   "pa": 3847
   },
   {
    "id": "HOU",
    "name": "Houston Rockets",
    "abbr": "HOU",
    "city": "Houston",
-   "gp": 32,
+   "gp": 33,
    "w": 22,
-   "l": 10,
-   "pf": 3762,
-   "pa": 3521
+   "l": 11,
+   "pf": 3867,
+   "pa": 3627
   },
   {
    "id": "IND",
@@ -218,11 +218,11 @@
    "name": "New York Knicks",
    "abbr": "NYK",
    "city": "New York",
-   "gp": 32,
-   "w": 16,
+   "gp": 33,
+   "w": 17,
    "l": 16,
-   "pf": 3482,
-   "pa": 3417
+   "pf": 3597,
+   "pa": 3528
   },
   {
    "id": "OKC",
@@ -251,22 +251,22 @@
    "name": "Philadelphia 76ers",
    "abbr": "PHI",
    "city": "Philadelphia",
-   "gp": 33,
+   "gp": 34,
    "w": 22,
-   "l": 11,
-   "pf": 3681,
-   "pa": 3677
+   "l": 12,
+   "pf": 3798,
+   "pa": 3800
   },
   {
    "id": "PHX",
    "name": "Phoenix Suns",
    "abbr": "PHX",
    "city": "Phoenix",
-   "gp": 32,
-   "w": 16,
+   "gp": 33,
+   "w": 17,
    "l": 16,
-   "pf": 3580,
-   "pa": 3632
+   "pf": 3703,
+   "pa": 3749
   },
   {
    "id": "POR",
@@ -317,11 +317,11 @@
    "name": "Utah Jazz",
    "abbr": "UTA",
    "city": "Utah",
-   "gp": 33,
+   "gp": 34,
    "w": 9,
-   "l": 24,
-   "pf": 3688,
-   "pa": 3872
+   "l": 25,
+   "pf": 3799,
+   "pa": 3987
   },
   {
    "id": "WAS",
