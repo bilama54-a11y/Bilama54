@@ -1,0 +1,136 @@
+name: APK — Vainqueur Net 22 championnats (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'vainqueur-net/**'
+      - 'android-vainqueurnet/**'
+      - 'data/vainqueurnet-europe.json'
+      - '.github/workflows/build-apk-vainqueurnet.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-vainqueurnet
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9
+        run: |
+          curl -sL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q /tmp/gradle.zip -d /opt
+          /opt/gradle-8.9/bin/gradle --version | head -5
+
+      - name: Tests du moteur de règles et de la capture (22 ligues)
+        run: |
+          node --test tests/vainqueurnet-engine.test.mjs tests/vainqueurnet-capture.test.mjs
+          python3 -m unittest tests.test_vainqueurnet_collector
+
+      - name: Préparer les assets embarqués (repli hors-ligne 22 ligues + OCR FotMob)
+        run: |
+          mkdir -p android-vainqueurnet/app/src/main/assets/www/data
+          cp vainqueur-net/index.html vainqueur-net/app.mjs vainqueur-net/engine.mjs \
+             vainqueur-net/capture.mjs vainqueur-net/ocr.mjs \
+             vainqueur-net/fallback.js vainqueur-net/manifest.webmanifest vainqueur-net/sw.js \
+             vainqueur-net/style.css \
+             vainqueur-net/icon-192.png vainqueur-net/icon-512.png \
+             vainqueur-net/apple-touch-icon.png android-vainqueurnet/app/src/main/assets/www/
+          cp -r vainqueur-net/vendor android-vainqueurnet/app/src/main/assets/www/vendor
+          cp data/vainqueurnet-europe.json android-vainqueurnet/app/src/main/assets/www/data/
+          cp data/vainqueurnet-europe.json android-vainqueurnet/app/src/main/assets/www/data.json
+          ls -la android-vainqueurnet/app/src/main/assets/www
+
+      - name: Vérifier les assets et le JSON embarqué (22 championnats)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('android-vainqueurnet/app/src/main/assets/www')
+          for name in ('index.html', 'app.mjs', 'engine.mjs', 'capture.mjs', 'ocr.mjs',
+                       'fallback.js', 'sw.js', 'style.css', 'manifest.webmanifest',
+                       'data/vainqueurnet-europe.json', 'data.json',
+                       'vendor/tesseract/tesseract.esm.min.js',
+                       'vendor/tesseract/worker.min.js',
+                       'vendor/tesseract/lang/fra.traineddata.gz',
+                       'vendor/tesseract/core/tesseract-core-lstm.wasm.js',
+                       'vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js'):
+              assert (root / name).is_file(), f"asset manquant : {name}"
+          d = json.loads((root / 'data/vainqueurnet-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) == 22, f"{len(d['leagues'])} championnats seulement"
+          assert len(d['teams']) >= 380, f"{len(d['teams'])} équipes seulement"
+          assert len(d['fixtures']) >= 10, 'affiches insuffisantes'
+          print(f"OK — {len(d['leagues'])} championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches embarquées + instantané hors-ligne + OCR embarqué")
+          PY
+
+      - name: Construire l'APK (debug, signé)
+        run: /opt/gradle-8.9/bin/gradle -p android-vainqueurnet assembleDebug --no-daemon --stacktrace
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p dist
+          cp android-vainqueurnet/app/build/outputs/apk/debug/app-debug.apk \
+             "dist/VainqueurNet-22championnats-2026-27.apk"
+          ls -la dist
+
+      - name: Artifact (téléchargeable sur le run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-vainqueurnet
+          path: dist/VainqueurNet-22championnats-2026-27.apk
+          if-no-files-found: error
+
+      - name: Release (main uniquement)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            gh release view apk-vainqueurnet-v1.0.0 >/dev/null 2>&1 &&
+              gh release upload apk-vainqueurnet-v1.0.0 "dist/VainqueurNet-22championnats-2026-27.apk" --clobber
+          } || {
+            gh release create apk-vainqueurnet-v1.0.0 "dist/VainqueurNet-22championnats-2026-27.apk" \
+              --title "Vainqueur Net — APK v1.0.0" \
+              --notes "APK Android (debug signé) de la PWA Vainqueur Net — saison 2026-27.
+
+          - 📡 22 championnats via ESPN (gratuit, sans clé) : les 20 meilleurs championnats d'Europe + Championship, League One et League Two anglaises
+          - ✅ Vert « Vainqueur Net » : les 6 conditions sont réunies pour une équipe → on joue sa victoire ou le match nul (1X si elle reçoit, X2 si elle se déplace)
+          - ❌ Rouge « Pas de vainqueur Net » : sinon, aucun pari
+          - 📸 Lecture de capture FotMob 100 % locale (OCR embarqué, aucune image envoyée), tableau toujours corrigeable
+          - 📒 Journal des rencontres conservé 7 jours puis purgé automatiquement, export JSON/CSV
+          - Mises à jour automatiques dès connexion (données ESPN régénérées toutes les 6 h) ; repli hors-ligne embarqué (22 ligues)
+
+          Installation : télécharger l'APK, autoriser « Installer des applis inconnues », installer.
+          Signé en clé debug : une future mise à jour signée différemment peut demander une réinstallation.
+          Aucune garantie de gain — 18+."
+          }
+
+      - name: Publier l'APK sur la branche apk-dist-vainqueurnet (téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build_sha=$(git rev-parse --short HEAD)
+          build_date=$(date -u +%Y-%m-%dT%H:%MZ)
+          mkdir -p /tmp/apkpub
+          cp dist/VainqueurNet-22championnats-2026-27.apk /tmp/apkpub/
+          git checkout --orphan apk-dist-vainqueurnet
+          git rm -rf --quiet . 2>/dev/null || true
+          cp /tmp/apkpub/VainqueurNet-22championnats-2026-27.apk .
+          git add VainqueurNet-22championnats-2026-27.apk
+          git commit -m "apk(vainqueur-net): build ${build_date} depuis ${build_sha}"
+          git push -f origin apk-dist-vainqueurnet

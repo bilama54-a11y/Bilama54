@@ -1,0 +1,137 @@
+name: Vainqueur Net — ESPN auto + publication PWA
+
+on:
+  # Toutes les 6 h, décalé des autres workflows pour ne pas publier en même temps
+  schedule:
+    - cron: '35 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'vainqueur-net/**'
+      - 'scripts/update_vainqueurnet_data.py'
+      - 'scripts/build_vainqueurnet_fallback.py'
+      - 'tests/vainqueurnet-engine.test.mjs'
+      - 'tests/vainqueurnet-capture.test.mjs'
+      - '.github/workflows/update-vainqueurnet-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  # Groupe dédié : les workflows publient en parallèle sans s'annuler
+  group: deploy-vainqueurnet
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (branche main)
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collecter les 22 championnats depuis ESPN (gratuit, sans clé)
+        run: python3 scripts/update_vainqueurnet_data.py
+
+      - name: Vérifier le JSON produit (22 ligues, compteurs cohérents)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/vainqueurnet-europe.json').read_text(encoding='utf-8'))
+          assert len(d['leagues']) == 22, f"{len(d['leagues'])} championnats au lieu de 22"
+          for k in ('eng.1','eng.2','eng.3','eng.4','esp.1','esp.2','ita.1','ita.2',
+                    'ger.1','ger.2','fra.1','fra.2','ned.1','por.1','bel.1','tur.1',
+                    'cze.1','gre.1','aut.1','pol.1','rus.1','sui.1'):
+              assert k in d['leagues'], f"championnat manquant : {k}"
+          ids = [t['id'] for t in d['teams']]
+          assert len(set(ids)) == len(ids), "identifiants d'équipes dupliqués"
+          assert len(d['teams']) >= 380, f"{len(d['teams'])} équipes (attendu ≥ 380 pour 22 ligues)"
+          for lg in d['leagues'].values():
+              assert lg['teamsCount'] >= 10, f"championnat creux : {lg['name']}"
+              assert lg['matchesPlayed'] > 0, f"aucun match joué : {lg['name']}"
+              assert 0.7 < lg['mu'] < 2.4, f"μ aberrante : {lg['name']} ({lg['mu']})"
+          known = {(t['league'], t['id']) for t in d['teams']}
+          for f in d['fixtures']:
+              assert (f['league'], f['homeId']) in known and (f['league'], f['awayId']) in known, \
+                  f"affiche inconnue : {f['home']} - {f['away']}"
+          assert len(d['fixtures']) >= 10, f"seulement {len(d['fixtures'])} affiches à venir"
+          print(f"OK — {d['season']} · 22 championnats · {len(d['teams'])} clubs · "
+                f"{len(d['fixtures'])} affiches (14 jours) · frais ESPN : "
+                f"{d.get('reference', {}).get('freshLeagues')} ligue(s)")
+          PY
+
+      - name: Tests du moteur et de la lecture de capture
+        run: |
+          node --test tests/vainqueurnet-engine.test.mjs tests/vainqueurnet-capture.test.mjs
+          python3 -m unittest tests.test_vainqueurnet_collector
+
+      - name: Régénérer l'instantané hors-ligne (22 ligues)
+        run: python3 scripts/build_vainqueurnet_fallback.py
+
+      - name: Commit de l'instantané sur main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- data/vainqueurnet-europe.json vainqueur-net/fallback.js; then
+            git add data/vainqueurnet-europe.json vainqueur-net/fallback.js
+            git commit -m "chore(data): MAJ auto ESPN Vainqueur Net 22 championnats [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Données déjà à jour — pas de commit."
+          fi
+
+      - name: Checkout de la branche publiée (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: .deploy
+
+      - name: Publier l'app sur /vainqueur-net/
+        run: |
+          set -e
+          cd .deploy
+          mkdir -p vainqueur-net
+          cp ../vainqueur-net/index.html ../vainqueur-net/app.mjs ../vainqueur-net/engine.mjs \
+             ../vainqueur-net/capture.mjs ../vainqueur-net/ocr.mjs ../vainqueur-net/fallback.js \
+             ../vainqueur-net/manifest.webmanifest ../vainqueur-net/sw.js \
+             ../vainqueur-net/style.css \
+             ../vainqueur-net/icon-192.png ../vainqueur-net/icon-512.png \
+             ../vainqueur-net/apple-touch-icon.png vainqueur-net/
+          rm -rf vainqueur-net/vendor
+          cp -r ../vainqueur-net/vendor vainqueur-net/vendor
+          cp ../data/vainqueurnet-europe.json vainqueur-net/data.json
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site déjà à jour — rien à publier."
+          else
+            git commit -m "deploy(vainqueur-net): PWA Vainqueur Net $(date -u +%Y-%m-%dT%H:%MZ)"
+            published=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q origin gh-pages && git push -q origin HEAD:gh-pages; then
+                published=1; break
+              fi
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo 'Échec de la publication gh-pages' >&2; exit 1; }
+          fi
+
+      - name: Résumé
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          d = json.loads(pathlib.Path('data/vainqueurnet-europe.json').read_text(encoding='utf-8'))
+          print(f"### Vainqueur Net — {d['season']} · {len(d['leagues'])} championnats")
+          print(f"Source : {d['source']}")
+          for lg in d['leagues'].values():
+              print(f"- {lg['name']} : 2μ {2 * lg['mu']:.4f} ({lg['teamsCount']} clubs, {lg['matchesPlayed']:.0f} matchs)")
+          print(f"- {len(d['fixtures'])} affiches à venir (14 jours)")
+          print("Publié sur https://bilama54-a11y.github.io/Bilama54/vainqueur-net/")
+          PY
