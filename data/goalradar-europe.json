@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-30T07:15:57Z",
+  "updatedAt": "2026-12-31T07:20:13Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -13445,94 +13445,6 @@
   ],
   "fixtures": [
     {
-      "date": "2026-12-30",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Coventry",
-      "away": "Brentford",
-      "homeId": "coventry",
-      "awayId": "brentford"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Crystal Palace",
-      "away": "Bournemouth",
-      "homeId": "crystal-palace",
-      "awayId": "bournemouth"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Fulham",
-      "away": "Arsenal",
-      "homeId": "fulham",
-      "awayId": "arsenal"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Man Utd",
-      "away": "Sunderland",
-      "homeId": "man-utd",
-      "awayId": "sunderland"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "20:30",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Newcastle",
-      "away": "Nott'm Forest",
-      "homeId": "newcastle",
-      "awayId": "nott-m-forest"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "21:15",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Aston Villa",
-      "away": "Liverpool",
-      "homeId": "aston-villa",
-      "awayId": "liverpool"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "21:15",
-      "round": "J18",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Ipswich",
-      "away": "Chelsea",
-      "homeId": "ipswich",
-      "awayId": "chelsea"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "21:15",
-      "round": "J16",
-      "league": "por.1",
-      "leagueName": "Primeira Liga",
-      "home": "Estoril Praia",
-      "away": "FC Alverca",
-      "homeId": "estoril-praia",
-      "awayId": "fc-alverca"
-    },
-    {
       "date": "2027-01-01",
       "time": "13:30",
       "round": "J25",
@@ -15478,6 +15390,17 @@
       "away": "Hamburger SV",
       "homeId": "sc-freiburg",
       "awayId": "hamburger-sv"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "20:30",
+      "round": "J16",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "FC Schalke 04",
+      "away": "SV Werder Bremen",
+      "homeId": "fc-schalke-04",
+      "awayId": "sv-werder-bremen"
     }
   ]
 }
