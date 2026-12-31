@@ -83,12 +83,22 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/vainqueurnet-europe.json vainqueur-net/fallback.js; then
-            git add data/vainqueurnet-europe.json vainqueur-net/fallback.js
-            git commit -m "chore(data): MAJ auto ESPN Vainqueur Net 22 championnats [skip ci]"
-            git push origin HEAD:main
-          else
+          git add data/vainqueurnet-europe.json vainqueur-net/fallback.js
+          if git diff --cached --quiet; then
             echo "Données déjà à jour — pas de commit."
+          else
+            git commit -m "chore(data): MAJ auto ESPN Vainqueur Net 22 championnats [skip ci]"
+            # main a pu bouger pendant la collecte (~4 min) : rebase puis nouvel essai.
+            published=0
+            for i in 1 2 3 4 5; do
+              if git push origin HEAD:main; then
+                published=1; break
+              fi
+              echo "Push refusé (main a bougé) — rebase puis nouvel essai $i/5…"
+              git pull --rebase origin main || { git rebase --abort; exit 1; }
+              sleep 4
+            done
+            [ "$published" = "1" ] || { echo "Échec du push de l'instantané sur main" >&2; exit 1; }
           fi
 
       - name: Checkout de la branche publiée (gh-pages)
