@@ -230,71 +230,66 @@ def build_h2h_index_from_fd() -> tuple[dict[str, list[Any]], int]:
 def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], int]:
     """Construit les leagues/teams/matchs D2/D3 depuis football-data.co.uk (gratuit, sans clé).
 
-    Les CSV des 4 dernières saisons sont analysés pour calculer les statistiques
-    cumulées (mp, w/d/l, gf/ga, forme récente) et les affiches récentes à afficher.
-    Chaque league et équipe est ajoutée une seule fois (pas de doublon par saison).
+    Utilise uniquement la **saison en cours** pour déterminer la division actuelle de
+    chaque équipe (évite les doublons dus aux promotions/relégations sur 4 saisons).
+    Les stats et la forme sont calculées sur cette saison en cours.
     """
     out_leagues: list[dict[str, Any]] = []
     out_teams: list[dict[str, Any]] = []
     out_matches: list[dict[str, Any]] = []
     csv_files_ok = 0
 
-    # Accumulateur par league : stats cumulées + affiches récentes
-    league_stats: dict[str, dict[str, Any]] = {}
-    seen_leagues: set[str] = set()
-    seen_teams: set[str] = set()
+    # Saison en cours = saison la plus récente (première de fd_season_codes)
+    seasons = fd_season_codes(4)
+    current_season = seasons[0]
 
-    for season in fd_season_codes(4):
-        for slug, code, league_name in FD_LEAGUE_CODES_D2:
-            url = f"https://www.football-data.co.uk/mmz4281/{season}/{code}.csv"
-            text = fetch_text(url)
+    for slug, code, league_name in FD_LEAGUE_CODES_D2:
+        url = f"https://www.football-data.co.uk/mmz4281/{current_season}/{code}.csv"
+        text = fetch_text(url)
+        if not text:
+            # Fallback : saison précédente si la saison en cours n'est pas encore disponible
+            if len(seasons) > 1:
+                url = f"https://www.football-data.co.uk/mmz4281/{seasons[1]}/{code}.csv"
+                text = fetch_text(url)
             if not text:
                 continue
-            csv_files_ok += 1
-            reader = csv.DictReader(io.StringIO(text))
-            ls = league_stats.setdefault(slug, {"league_name": league_name, "stats": {}, "recent": []})
-            stats = ls["stats"]
-            for row in reader:
-                ht = (row.get("HomeTeam") or "").strip()
-                at = (row.get("AwayTeam") or "").strip()
-                hg_s = (row.get("FTHG") or "").strip()
-                ag_s = (row.get("FTAG") or "").strip()
-                date_s = (row.get("Date") or "").strip()
-                if not ht or not at or not hg_s or not ag_s:
-                    continue
-                try:
-                    hg = int(float(hg_s))
-                    ag = int(float(ag_s))
-                except ValueError:
-                    continue
-                for tn in (ht, at):
-                    stats.setdefault(tn, {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0, "form": []})
-                stats[ht]["mp"] += 1; stats[ht]["gf"] += hg; stats[ht]["ga"] += ag
-                stats[at]["mp"] += 1; stats[at]["gf"] += ag; stats[at]["ga"] += hg
-                if hg > ag:
-                    stats[ht]["w"] += 1; stats[ht]["pts"] += 3; stats[ht]["form"].append("W")
-                    stats[at]["l"] += 1; stats[at]["form"].append("L")
-                elif hg == ag:
-                    stats[ht]["d"] += 1; stats[ht]["pts"] += 1; stats[ht]["form"].append("D")
-                    stats[at]["d"] += 1; stats[at]["pts"] += 1; stats[at]["form"].append("D")
-                else:
-                    stats[at]["w"] += 1; stats[at]["pts"] += 3; stats[at]["form"].append("W")
-                    stats[ht]["l"] += 1; stats[ht]["form"].append("L")
-                ls["recent"].append({"date": date_s, "home": ht, "away": at, "hg": hg, "ag": ag})
+        csv_files_ok += 1
+        reader = csv.DictReader(io.StringIO(text))
+        stats: dict[str, dict[str, Any]] = {}
+        recent_rows: list[dict[str, Any]] = []
+        for row in reader:
+            ht = (row.get("HomeTeam") or "").strip()
+            at = (row.get("AwayTeam") or "").strip()
+            hg_s = (row.get("FTHG") or "").strip()
+            ag_s = (row.get("FTAG") or "").strip()
+            date_s = (row.get("Date") or "").strip()
+            if not ht or not at or not hg_s or not ag_s:
+                continue
+            try:
+                hg = int(float(hg_s))
+                ag = int(float(ag_s))
+            except ValueError:
+                continue
+            for tn in (ht, at):
+                stats.setdefault(tn, {"mp": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "pts": 0, "form": []})
+            stats[ht]["mp"] += 1; stats[ht]["gf"] += hg; stats[ht]["ga"] += ag
+            stats[at]["mp"] += 1; stats[at]["gf"] += ag; stats[at]["ga"] += hg
+            if hg > ag:
+                stats[ht]["w"] += 1; stats[ht]["pts"] += 3; stats[ht]["form"].append("W")
+                stats[at]["l"] += 1; stats[at]["form"].append("L")
+            elif hg == ag:
+                stats[ht]["d"] += 1; stats[ht]["pts"] += 1; stats[ht]["form"].append("D")
+                stats[at]["d"] += 1; stats[at]["pts"] += 1; stats[at]["form"].append("D")
+            else:
+                stats[at]["w"] += 1; stats[at]["pts"] += 3; stats[at]["form"].append("W")
+                stats[ht]["l"] += 1; stats[ht]["form"].append("L")
+            recent_rows.append({"date": date_s, "home": ht, "away": at, "hg": hg, "ag": ag})
 
-    for slug, ls in sorted(league_stats.items()):
-        league_name = ls["league_name"]
-        stats = ls["stats"]
         if not stats:
             continue
-        if slug not in seen_leagues:
-            seen_leagues.add(slug)
-            out_leagues.append({"slug": slug, "name": league_name, "division": "D2", "teamCount": len(stats)})
+        out_leagues.append({"slug": slug, "name": league_name, "division": "D2", "teamCount": len(stats)})
         for tn, s in sorted(stats.items()):
             team_id = f"{slug}-{tn.lower().replace(' ', '-')}"
-            if team_id in seen_teams:
-                continue
-            seen_teams.add(team_id)
             display_name = D2_TEAM_NAMES.get(tn, tn)
             mp = s["mp"]
             out_teams.append({
@@ -318,7 +313,7 @@ def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
                 "awayPpg": round(s["pts"] / mp, 2) if mp else 0.0,
                 "form": s["form"][-5:],
             })
-        for idx, m in enumerate(ls["recent"][-10:]):
+        for idx, m in enumerate(recent_rows[-10:]):
             s1, s2 = stats[m["home"]], stats[m["away"]]
             out_matches.append({
                 "id": f"{slug}-{idx}-{m['home'][:4].lower()}-{m['away'][:4].lower()}",
