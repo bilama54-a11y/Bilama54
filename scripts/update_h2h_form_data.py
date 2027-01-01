@@ -66,6 +66,87 @@ FD_LEAGUE_CODES_D2 = [
 ]
 
 
+# Noms complets pour équipes D2/D3 (CSV football-data.co.uk très abrégés pour les clubs anglais)
+D2_TEAM_NAMES = {
+    # Championship
+    "Birmingham": "Birmingham City",
+    "Blackburn": "Blackburn Rovers",
+    "Bolton": "Bolton Wanderers",
+    "Cardiff": "Cardiff City",
+    "Charlton": "Charlton Athletic",
+    "Coventry": "Coventry City",
+    "Derby": "Derby County",
+    "Huddersfield": "Huddersfield Town",
+    "Hull": "Hull City",
+    "Ipswich": "Ipswich Town",
+    "Leeds": "Leeds United",
+    "Leicester": "Leicester City",
+    "Lincoln": "Lincoln City",
+    "Luton": "Luton Town",
+    "Norwich": "Norwich City",
+    "Oxford": "Oxford United",
+    "Plymouth": "Plymouth Argyle",
+    "Preston": "Preston North End",
+    "QPR": "Queens Park Rangers",
+    "Rotherham": "Rotherham United",
+    "Sheffield Weds": "Sheffield Wednesday",
+    "Stoke": "Stoke City",
+    "Swansea": "Swansea City",
+    "West Brom": "West Bromwich Albion",
+    "West Ham": "West Ham United",
+    "Wolves": "Wolverhampton Wanderers",
+    # League One / League Two
+    "AFC Wimbledon": "AFC Wimbledon",
+    "Barnsley": "Barnsley",
+    "Blackpool": "Blackpool",
+    "Bradford": "Bradford City",
+    "Bristol Rvs": "Bristol Rovers",
+    "Bromley": "Bromley",
+    "Burton": "Burton Albion",
+    "Cambridge": "Cambridge United",
+    "Carlisle": "Carlisle United",
+    "Cheltenham": "Cheltenham Town",
+    "Crawley Town": "Crawley Town",
+    "Doncaster": "Doncaster Rovers",
+    "Exeter": "Exeter City",
+    "Fleetwood Town": "Fleetwood Town",
+    "Leyton Orient": "Leyton Orient",
+    "Mansfield": "Mansfield Town",
+    "Milton Keynes Dons": "Milton Keynes Dons",
+    "Northampton": "Northampton Town",
+    "Notts County": "Notts County",
+    "Peterboro": "Peterborough United",
+    "Port Vale": "Port Vale",
+    "Reading": "Reading",
+    "Shrewsbury": "Shrewsbury Town",
+    "Stevenage": "Stevenage",
+    "Stockport": "Stockport County",
+    "Wigan": "Wigan Athletic",
+    "Wycombe": "Wycombe Wanderers",
+    # League Two
+    "Accrington": "Accrington Stanley",
+    "Barnet": "Barnet",
+    "Barrow": "Barrow",
+    "Chesterfield": "Chesterfield",
+    "Colchester": "Colchester United",
+    "Crewe": "Crewe Alexandra",
+    "Forest Green": "Forest Green Rovers",
+    "Gillingham": "Gillingham",
+    "Grimsby": "Grimsby Town",
+    "Harrogate": "Harrogate Town",
+    "Morecambe": "Morecambe",
+    "Newport County": "Newport County",
+    "Oldham": "Oldham Athletic",
+    "Rochdale": "Rochdale",
+    "Salford": "Salford City",
+    "Sutton": "Sutton United",
+    "Swindon": "Swindon Town",
+    "Tranmere": "Tranmere Rovers",
+    "Walsall": "Walsall",
+    "York": "York City",
+}
+
+
 def fd_season_codes(count: int = 4) -> list[str]:
     """Retourne les N dernières saisons au format football-data.co.uk (ex. '2627', '2526')."""
     now = datetime.now(timezone.utc)
@@ -214,10 +295,11 @@ def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
             if team_id in seen_teams:
                 continue
             seen_teams.add(team_id)
+            display_name = D2_TEAM_NAMES.get(tn, tn)
             mp = s["mp"]
             out_teams.append({
                 "id": team_id,
-                "name": tn,
+                "name": display_name,
                 "csvName": tn,
                 "league": slug,
                 "leagueName": league_name,
@@ -244,8 +326,8 @@ def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
                 "leagueSlug": slug,
                 "division": "D2",
                 "kickoff": m["date"],
-                "home": m["home"],
-                "away": m["away"],
+                "home": D2_TEAM_NAMES.get(m["home"], m["home"]),
+                "away": D2_TEAM_NAMES.get(m["away"], m["away"]),
                 "odds": None,
                 "h2h": {
                     "total": 0,
