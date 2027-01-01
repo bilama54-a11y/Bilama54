@@ -1,6 +1,25 @@
 # Bilama54
 Parieur sportif
 
+## Cages Over 1.5 — « Over 1.5 but » selon 3 conditions (open-matchday auto)
+
+**https://bilama54-a11y.github.io/Bilama54/cages-over15/** — application PWA dans **[`cages-over15/`](cages-over15/)**.
+Mêmes 22 championnats, mêmes fonctions que Vainqueur Net (affiches à venir, « Mon duel », capture FotMob,
+journal 7 jours, mise à jour automatique), avec la règle suivante : pour une affiche A – B, si
+**BM/m(A) > 1,4**, **BM/m(B) > 1,4** et **X + Y < Z** (X, Y = cages inviolées par match de A et B ;
+Z = cages inviolées par match du championnat), verdict **vert** « Over 1.5 but » ; sinon **rouge** « Pas de pari ».
+Les cages inviolées viennent des scores match par match d'open-matchday (ESPN ne les publie pas).
+
+```sh
+python3 scripts/update_cages_over15_data.py       # collecte open-matchday (réseau requis)
+python3 scripts/build_cages_over15_fallback.py    # instantané hors-ligne
+node --test tests/cages-over15-engine.test.mjs tests/cages-over15-capture.test.mjs
+python3 tests/test_cages_over15_collector.py
+```
+
+Méthode, exemple chiffré, interprétation de X/Y/Z et limites : **[`docs/cages-over15.md`](docs/cages-over15.md)**.
+Aucune garantie de gain, 18+.
+
 ## Vainqueur Net — verdict 1X / X2 selon 6 conditions (ESPN auto)
 
 **https://bilama54-a11y.github.io/Bilama54/vainqueur-net/** — application PWA dans **[`vainqueur-net/`](vainqueur-net/)**.
