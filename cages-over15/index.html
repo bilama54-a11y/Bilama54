@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="description" content="Cages Over 1.5 — verdict « Over 1.5 but » ou pas de pari dans 22 championnats européens, selon 3 conditions : BM/m de chaque équipe supérieur à 1,4 et X + Y < Z (cages inviolées par match). Données open-matchday gratuites, mise à jour automatique, lecture de capture FotMob, journal 7 jours." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Cages Over 1.5 — Over 1.5 but selon les 3 conditions</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⚽</span>
+      <div class="brand-text">
+        <h1>Cages Over 1.5</h1>
+        <p id="dataStatus">Chargement…</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="ghost-btn" type="button" title="Recharger les données publiées">⟳</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="verdicts" role="tab">Verdicts</button>
+    <button class="tab" data-tab="duel" role="tab">Mon duel</button>
+    <button class="tab" data-tab="capture" role="tab">Capture FotMob</button>
+    <button class="tab" data-tab="journal" role="tab">Journal <span id="journalBadge" class="badge" hidden>0</span></button>
+    <button class="tab" data-tab="ligues" role="tab">Ligues</button>
+    <button class="tab" data-tab="install" role="tab">Install</button>
+  </nav>
+
+  <main>
+    <!-- ============ VERDICTS (affiches à venir) ============ -->
+    <section id="tab-verdicts" class="panel active" role="tabpanel">
+      <div class="controls">
+        <label>Championnat
+          <select id="fixtureLeague">
+            <option value="">Tous (22)</option>
+          </select>
+        </label>
+        <label>Fenêtre
+          <select id="fixtureWindow">
+            <option value="7">7 jours</option>
+            <option value="14" selected>14 jours</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="onlyBets" />
+          « Over 1.5 but » uniquement
+        </label>
+      </div>
+      <div id="fixturesSummary" class="summary"></div>
+      <p class="hint">Chaque affiche A (domicile) – B (extérieur) est évaluée sur les 3 conditions :
+        <strong>vert</strong> = « Over 1.5 but » (les 3 conditions sont réunies) ;
+        <strong>rouge</strong> = « Pas de pari ». Détail dans chaque carte.</p>
+      <div id="fixturesList" class="cards"></div>
+    </section>
+
+    <!-- ============ MON DUEL (manuel) ============ -->
+    <section id="tab-duel" class="panel" role="tabpanel">
+      <p class="hint">Choisis deux équipes du même championnat (A reçoit, B visite), puis <strong>Analyser</strong>.
+        Conditions : BM/m de A <strong>&gt; 1,4</strong>, BM/m de B <strong>&gt; 1,4</strong>, et
+        <strong>X + Y &lt; Z</strong> (X = cages inviolées par match de A, Y = de B, Z = moyenne du championnat).</p>
+      <div class="controls">
+        <label>Championnat
+          <select id="duelLeague"></select>
+        </label>
+        <label>Équipe A (domicile)
+          <select id="duelHome"></select>
+        </label>
+        <label>Équipe B (extérieur)
+          <select id="duelAway"></select>
+        </label>
+      </div>
+      <div class="controls">
+        <button id="duelSwap" class="ghost-btn" type="button">⇄ Inverser A / B</button>
+        <button id="duelRun" class="primary-btn" type="button">Analyser</button>
+      </div>
+      <div id="duelVerdict"></div>
+      <div id="duelDetail"></div>
+    </section>
+
+    <!-- ============ CAPTURE FOTMOB ============ -->
+    <section id="tab-capture" class="panel" role="tabpanel">
+      <p class="hint">Dépose une <strong>capture d'écran FotMob</strong> (affiche ou page de match) :
+        la lecture se fait <strong>sur ton appareil</strong> (OCR local, aucune image envoyée, aucune clé).
+        L'app retrouve le championnat et les deux équipes dans les données, te montre le texte réellement lu,
+        et te laisse toujours corriger avant l'analyse.</p>
+      <div id="dropZone" class="dropzone" tabindex="0">
+        <p>📸 Glisse une capture ici, ou</p>
+        <label class="ghost-btn file-btn">Choisir une image
+          <input id="captureFile" type="file" accept="image/*" hidden />
+        </label>
+        <p id="captureProgress" class="muted"></p>
+        <progress id="captureBar" value="0" max="1" hidden></progress>
+      </div>
+      <div class="controls">
+        <label>Championnat
+          <select id="capLeague"></select>
+        </label>
+        <label>Équipe A (domicile)
+          <select id="capHome"></select>
+        </label>
+        <label>Équipe B (extérieur)
+          <select id="capAway"></select>
+        </label>
+      </div>
+      <div class="controls">
+        <button id="capRun" class="primary-btn" type="button">Analyser la capture</button>
+        <span class="muted">Lecture illisible ? Corrige les sélections ci-dessus puis analyse.</span>
+      </div>
+      <div id="capVerdict"></div>
+      <div id="capDetail"></div>
+      <details id="capRawWrap" hidden>
+        <summary>Texte réellement lu par l'OCR</summary>
+        <pre id="capRaw"></pre>
+      </details>
+    </section>
+
+    <!-- ============ JOURNAL (7 jours) ============ -->
+    <section id="tab-journal" class="panel" role="tabpanel">
+      <p class="hint">Le journal archive les rencontres évaluées et leur verdict pendant
+        <strong>7 jours</strong>. Passé ce délai, les entrées sont <strong>supprimées automatiquement</strong>
+        (purge à chaque ouverture de l'app). Tu peux saisir le score final d'un « Over 1.5 but » pour suivre
+        le bilan — exporte avant la purge si tu veux conserver l'historique.</p>
+      <div id="journalSummary" class="summary"></div>
+      <div class="controls">
+        <button id="journalExportJson" class="ghost-btn" type="button">Exporter JSON</button>
+        <button id="journalExportCsv" class="ghost-btn" type="button">Exporter CSV</button>
+        <button id="journalClear" class="ghost-btn danger" type="button">Vider le journal</button>
+      </div>
+      <div id="journalList" class="cards"></div>
+    </section>
+
+    <!-- ============ LIGUES ============ -->
+    <section id="tab-ligues" class="panel" role="tabpanel">
+      <p class="hint">Z = Σ cages inviolées ÷ matchs joués du championnat (moyenne de cages inviolées par match,
+        toutes équipes confondues). Données publiques gratuites, rafraîchies automatiquement toutes les 6 h.</p>
+      <div id="leaguesList" class="cards"></div>
+    </section>
+
+    <!-- ============ INSTALL / RÈGLES ============ -->
+    <section id="tab-install" class="panel" role="tabpanel">
+      <div class="cards">
+        <article class="card">
+          <h2>Installer Cages Over 1.5</h2>
+          <p>Android : menu du navigateur → <strong>« Installer l'app »</strong>. L'app s'ouvre en plein écran et récupère les données à jour à chaque connexion.</p>
+          <p>iPhone/iPad : Partager → <strong>Ajouter à l'écran d'accueil</strong>.</p>
+          <button id="installBtn" class="primary-btn" type="button" hidden>Installer maintenant</button>
+        </article>
+        <article class="card">
+          <h2>Les 3 conditions du « Over 1.5 but »</h2>
+          <p>Pour une affiche A – B du même championnat :</p>
+          <ol class="rules">
+            <li>BM/m de A <strong>&gt; 1,4</strong> but/match (buts marqués ÷ matchs joués) ;</li>
+            <li>BM/m de B <strong>&gt; 1,4</strong> but/match ;</li>
+            <li><strong>X + Y &lt; Z</strong> : X = cages inviolées par match de A, Y = cages inviolées par match de B,
+              Z = nombre moyen de cages inviolées par match dans le championnat (Σ cages inviolées ÷ matchs joués).</li>
+          </ol>
+          <p>Si les 3 conditions sont réunies : <strong>Over 1.5 but</strong> dans ce match — verdict <span class="ok">vert</span>.
+            Sinon : <strong>Pas de pari</strong> — verdict <span class="no">rouge</span>.</p>
+          <p class="muted">Comparaisons exactes sur les compteurs entiers (sans arrondi des moyennes). Aucune garantie de gain — réservé aux adultes (18+), jouez responsable.</p>
+        </article>
+        <article class="card">
+          <h2>Couverture — 22 championnats</h2>
+          <p id="coverageText">Premier League, Championship, League One, League Two, LaLiga, Liga 2, Serie A, Serie B, Bundesliga,
+            2. Bundesliga, Ligue 1, Ligue 2, Eredivisie, Primeira Liga, Pro League, Süper Lig, Chance Liga,
+            Super League (Grèce), Bundesliga (Autriche), Ekstraklasa, Premier Liga (Russie), Super League (Suisse).</p>
+          <p class="muted" id="installSource"></p>
+        </article>
+        <article class="card">
+          <h2>Mise à jour automatique</h2>
+          <p>Un robot recalcule les cages inviolées et les affiches à venir des 22 championnats <strong>toutes les 6 heures</strong>
+            (à partir des scores match par match publiés sur open-matchday) ; l'app récupère le nouvel instantané dès qu'elle est connectée.</p>
+          <p>Le <strong>journal</strong> est conservé sur ton appareil et <strong>purgé automatiquement après 7 jours</strong>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="footStatus"></span>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
