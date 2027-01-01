@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-31T19:48:50Z",
+  "updatedAt": "2027-01-01T06:50:01Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -11622,6 +11622,83 @@
       "away": "SV Werder Bremen",
       "homeId": "fc-schalke-04",
       "awayId": "sv-werder-bremen"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:00",
+      "round": "J17",
+      "league": "tur.1",
+      "leagueName": "Süper Lig",
+      "home": "Gaziantep",
+      "away": "Galatasaray",
+      "homeId": "gaziantep",
+      "awayId": "galatasaray"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:30",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Parma",
+      "away": "Internazionale",
+      "homeId": "parma",
+      "awayId": "inter-milan"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "VfB Stuttgart",
+      "away": "1. FSV Mainz 05",
+      "homeId": "vfb-stuttgart",
+      "awayId": "1-fsv-mainz-05"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "Olympique de Marseille",
+      "away": "LOSC Lille",
+      "homeId": "olympique-de-marseille",
+      "awayId": "losc-lille"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Waasland-Beveren",
+      "away": "Club Brugge",
+      "homeId": "waasland-beveren",
+      "awayId": "club-brugge"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Atalanta",
+      "away": "Roma",
+      "homeId": "atalanta",
+      "awayId": "roma"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "21:15",
+      "round": "J18",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "FC Alverca",
+      "away": "FC Porto",
+      "homeId": "fc-alverca",
+      "awayId": "fc-porto"
     }
   ]
 }
