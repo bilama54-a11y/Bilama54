@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "updatedAt": "2027-01-01T06:59:00Z",
+ "updatedAt": "2027-01-01T19:54:00Z",
  "source": "ESPN API gratuite — standings (pointsFor / pointsAgainst, repli avgPointsFor / avgPointsAgainst × GP) · ESPN API gratuite — scoreboard (repli jour par jour, heures UTC)",
  "provider": "ESPN (API publique gratuite, sans clé)",
  "reference": "P = points marqués/match · PE = points encaissés/match · T = P+PE",
@@ -1516,32 +1516,6 @@
   }
  ],
  "results": [
-  {
-   "id": "20261225-SAS@NYK",
-   "homeId": "NYK",
-   "awayId": "SAS",
-   "home": "New York Knicks",
-   "away": "San Antonio Spurs",
-   "date": "2026-12-25",
-   "time": "17:00",
-   "kickoffUtc": "2026-12-25T17:00:00Z",
-   "homeScore": 91,
-   "awayScore": 93,
-   "winnerId": "SAS"
-  },
-  {
-   "id": "20261225-MIA@BOS",
-   "homeId": "BOS",
-   "awayId": "MIA",
-   "home": "Boston Celtics",
-   "away": "Miami Heat",
-   "date": "2026-12-25",
-   "time": "19:30",
-   "kickoffUtc": "2026-12-25T19:30:00Z",
-   "homeScore": 131,
-   "awayScore": 85,
-   "winnerId": "BOS"
-  },
   {
    "id": "20261225-PHI@LAL",
    "homeId": "LAL",
