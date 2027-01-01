@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T08:52:36Z",
-  "source": "22 championnats D1/D2 (490 équipes) — top10-europe.json + OpenLigaDB + football-data.co.uk · 5434 paires H2H (59 CSV football-data)",
+  "updatedAt": "2027-01-01T09:08:16Z",
+  "source": "22 championnats D1/D2 (486 équipes) — top10-europe.json + OpenLigaDB + football-data.co.uk · 5345 paires H2H (58 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
     "formDefault": 0.35,
@@ -107,7 +107,7 @@
       "slug": "eng.2",
       "name": "Championship",
       "division": "D2",
-      "teamCount": 36
+      "teamCount": 32
     },
     {
       "slug": "eng.3",
@@ -7688,23 +7688,23 @@
     },
     {
       "id": "eng.2-birmingham",
-      "name": "Birmingham",
+      "name": "Birmingham City",
       "csvName": "Birmingham",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 41,
-      "d": 30,
-      "l": 45,
-      "gf": 149,
-      "ga": 151,
-      "pts": 153,
-      "ppg": 1.32,
-      "gfAvg": 1.28,
-      "gaAvg": 1.3,
-      "homePpg": 1.32,
-      "awayPpg": 1.32,
+      "mp": 92,
+      "w": 30,
+      "d": 24,
+      "l": 38,
+      "gf": 107,
+      "ga": 121,
+      "pts": 114,
+      "ppg": 1.24,
+      "gfAvg": 1.16,
+      "gaAvg": 1.32,
+      "homePpg": 1.24,
+      "awayPpg": 1.24,
       "form": [
         "L",
         "W",
@@ -7715,23 +7715,23 @@
     },
     {
       "id": "eng.2-blackburn",
-      "name": "Blackburn",
+      "name": "Blackburn Rovers",
       "csvName": "Blackburn",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 55,
-      "d": 38,
-      "l": 69,
-      "gf": 187,
-      "ga": 214,
-      "pts": 203,
-      "ppg": 1.25,
-      "gfAvg": 1.15,
-      "gaAvg": 1.32,
-      "homePpg": 1.25,
-      "awayPpg": 1.25,
+      "mp": 138,
+      "w": 46,
+      "d": 33,
+      "l": 59,
+      "gf": 155,
+      "ga": 178,
+      "pts": 171,
+      "ppg": 1.24,
+      "gfAvg": 1.12,
+      "gaAvg": 1.29,
+      "homePpg": 1.24,
+      "awayPpg": 1.24,
       "form": [
         "L",
         "W",
@@ -7741,51 +7741,24 @@
       ]
     },
     {
-      "id": "eng.2-bolton",
-      "name": "Bolton",
-      "csvName": "Bolton",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "division": "D2",
-      "mp": 24,
-      "w": 10,
-      "d": 3,
-      "l": 11,
-      "gf": 38,
-      "ga": 44,
-      "pts": 33,
-      "ppg": 1.38,
-      "gfAvg": 1.58,
-      "gaAvg": 1.83,
-      "homePpg": 1.38,
-      "awayPpg": 1.38,
-      "form": [
-        "W",
-        "W",
-        "L",
-        "W",
-        "L"
-      ]
-    },
-    {
       "id": "eng.2-bristol-city",
       "name": "Bristol City",
       "csvName": "Bristol City",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 56,
-      "d": 44,
-      "l": 62,
-      "gf": 192,
-      "ga": 210,
-      "pts": 212,
-      "ppg": 1.31,
-      "gfAvg": 1.19,
-      "gaAvg": 1.3,
-      "homePpg": 1.31,
-      "awayPpg": 1.31,
+      "mp": 138,
+      "w": 51,
+      "d": 39,
+      "l": 48,
+      "gf": 171,
+      "ga": 165,
+      "pts": 192,
+      "ppg": 1.39,
+      "gfAvg": 1.24,
+      "gaAvg": 1.2,
+      "homePpg": 1.39,
+      "awayPpg": 1.39,
       "form": [
         "W",
         "D",
@@ -7801,18 +7774,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 70,
-      "w": 31,
-      "d": 27,
-      "l": 12,
-      "gf": 101,
-      "ga": 61,
-      "pts": 120,
-      "ppg": 1.71,
-      "gfAvg": 1.44,
-      "gaAvg": 0.87,
-      "homePpg": 1.71,
-      "awayPpg": 1.71,
+      "mp": 46,
+      "w": 28,
+      "d": 16,
+      "l": 2,
+      "gf": 69,
+      "ga": 16,
+      "pts": 100,
+      "ppg": 2.17,
+      "gfAvg": 1.5,
+      "gaAvg": 0.35,
+      "homePpg": 2.17,
+      "awayPpg": 2.17,
       "form": [
         "W",
         "W",
@@ -7823,23 +7796,23 @@
     },
     {
       "id": "eng.2-cardiff",
-      "name": "Cardiff",
+      "name": "Cardiff City",
       "csvName": "Cardiff",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 36,
-      "d": 29,
-      "l": 51,
-      "gf": 145,
-      "ga": 188,
-      "pts": 137,
-      "ppg": 1.18,
-      "gfAvg": 1.25,
-      "gaAvg": 1.62,
-      "homePpg": 1.18,
-      "awayPpg": 1.18,
+      "mp": 92,
+      "w": 28,
+      "d": 22,
+      "l": 42,
+      "gf": 101,
+      "ga": 143,
+      "pts": 106,
+      "ppg": 1.15,
+      "gfAvg": 1.1,
+      "gaAvg": 1.55,
+      "homePpg": 1.15,
+      "awayPpg": 1.15,
       "form": [
         "W",
         "L",
@@ -7850,23 +7823,23 @@
     },
     {
       "id": "eng.2-charlton",
-      "name": "Charlton",
+      "name": "Charlton Athletic",
       "csvName": "Charlton",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 70,
-      "w": 20,
-      "d": 21,
-      "l": 29,
-      "gf": 68,
-      "ga": 91,
-      "pts": 81,
-      "ppg": 1.16,
-      "gfAvg": 0.97,
-      "gaAvg": 1.3,
-      "homePpg": 1.16,
-      "awayPpg": 1.16,
+      "mp": 46,
+      "w": 13,
+      "d": 14,
+      "l": 19,
+      "gf": 44,
+      "ga": 58,
+      "pts": 53,
+      "ppg": 1.15,
+      "gfAvg": 0.96,
+      "gaAvg": 1.26,
+      "homePpg": 1.15,
+      "awayPpg": 1.15,
       "form": [
         "L",
         "D",
@@ -7877,7 +7850,7 @@
     },
     {
       "id": "eng.2-coventry",
-      "name": "Coventry",
+      "name": "Coventry City",
       "csvName": "Coventry",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -7904,23 +7877,23 @@
     },
     {
       "id": "eng.2-derby",
-      "name": "Derby",
+      "name": "Derby County",
       "csvName": "Derby",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 37,
-      "d": 29,
-      "l": 50,
-      "gf": 138,
-      "ga": 155,
-      "pts": 140,
-      "ppg": 1.21,
-      "gfAvg": 1.19,
-      "gaAvg": 1.34,
-      "homePpg": 1.21,
-      "awayPpg": 1.21,
+      "mp": 92,
+      "w": 33,
+      "d": 20,
+      "l": 39,
+      "gf": 115,
+      "ga": 115,
+      "pts": 119,
+      "ppg": 1.29,
+      "gfAvg": 1.25,
+      "gaAvg": 1.25,
+      "homePpg": 1.29,
+      "awayPpg": 1.29,
       "form": [
         "D",
         "L",
@@ -7931,7 +7904,7 @@
     },
     {
       "id": "eng.2-huddersfield",
-      "name": "Huddersfield",
+      "name": "Huddersfield Town",
       "csvName": "Huddersfield",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -7958,7 +7931,7 @@
     },
     {
       "id": "eng.2-hull",
-      "name": "Hull",
+      "name": "Hull City",
       "csvName": "Hull",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -7985,7 +7958,7 @@
     },
     {
       "id": "eng.2-ipswich",
-      "name": "Ipswich",
+      "name": "Ipswich Town",
       "csvName": "Ipswich",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8012,7 +7985,7 @@
     },
     {
       "id": "eng.2-leeds",
-      "name": "Leeds",
+      "name": "Leeds United",
       "csvName": "Leeds",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8039,7 +8012,7 @@
     },
     {
       "id": "eng.2-leicester",
-      "name": "Leicester",
+      "name": "Leicester City",
       "csvName": "Leicester",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8065,35 +8038,8 @@
       ]
     },
     {
-      "id": "eng.2-lincoln",
-      "name": "Lincoln",
-      "csvName": "Lincoln",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "division": "D2",
-      "mp": 24,
-      "w": 5,
-      "d": 7,
-      "l": 12,
-      "gf": 22,
-      "ga": 38,
-      "pts": 22,
-      "ppg": 0.92,
-      "gfAvg": 0.92,
-      "gaAvg": 1.58,
-      "homePpg": 0.92,
-      "awayPpg": 0.92,
-      "form": [
-        "W",
-        "D",
-        "D",
-        "D",
-        "L"
-      ]
-    },
-    {
       "id": "eng.2-luton",
-      "name": "Luton",
+      "name": "Luton Town",
       "csvName": "Luton",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8125,18 +8071,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 74,
-      "d": 39,
-      "l": 49,
-      "gf": 251,
-      "ga": 192,
-      "pts": 261,
-      "ppg": 1.61,
-      "gfAvg": 1.55,
-      "gaAvg": 1.19,
-      "homePpg": 1.61,
-      "awayPpg": 1.61,
+      "mp": 138,
+      "w": 60,
+      "d": 33,
+      "l": 45,
+      "gf": 207,
+      "ga": 165,
+      "pts": 213,
+      "ppg": 1.54,
+      "gfAvg": 1.5,
+      "gaAvg": 1.2,
+      "homePpg": 1.54,
+      "awayPpg": 1.54,
       "form": [
         "D",
         "D",
@@ -8152,18 +8098,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 66,
-      "d": 40,
-      "l": 56,
-      "gf": 191,
-      "ga": 191,
-      "pts": 238,
-      "ppg": 1.47,
-      "gfAvg": 1.18,
-      "gaAvg": 1.18,
-      "homePpg": 1.47,
-      "awayPpg": 1.47,
+      "mp": 138,
+      "w": 58,
+      "d": 34,
+      "l": 46,
+      "gf": 156,
+      "ga": 153,
+      "pts": 208,
+      "ppg": 1.51,
+      "gfAvg": 1.13,
+      "gaAvg": 1.11,
+      "homePpg": 1.51,
+      "awayPpg": 1.51,
       "form": [
         "W",
         "W",
@@ -8174,23 +8120,23 @@
     },
     {
       "id": "eng.2-norwich",
-      "name": "Norwich",
+      "name": "Norwich City",
       "csvName": "Norwich",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 64,
-      "d": 39,
-      "l": 59,
-      "gf": 259,
-      "ga": 222,
-      "pts": 231,
-      "ppg": 1.43,
-      "gfAvg": 1.6,
-      "gaAvg": 1.37,
-      "homePpg": 1.43,
-      "awayPpg": 1.43,
+      "mp": 138,
+      "w": 54,
+      "d": 33,
+      "l": 51,
+      "gf": 213,
+      "ga": 188,
+      "pts": 195,
+      "ppg": 1.41,
+      "gfAvg": 1.54,
+      "gaAvg": 1.36,
+      "homePpg": 1.41,
+      "awayPpg": 1.41,
       "form": [
         "D",
         "W",
@@ -8201,7 +8147,7 @@
     },
     {
       "id": "eng.2-oxford",
-      "name": "Oxford",
+      "name": "Oxford United",
       "csvName": "Oxford",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8228,7 +8174,7 @@
     },
     {
       "id": "eng.2-plymouth",
-      "name": "Plymouth",
+      "name": "Plymouth Argyle",
       "csvName": "Plymouth",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8260,18 +8206,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 36,
-      "d": 31,
-      "l": 49,
-      "gf": 136,
-      "ga": 167,
-      "pts": 139,
-      "ppg": 1.2,
-      "gfAvg": 1.17,
-      "gaAvg": 1.44,
-      "homePpg": 1.2,
-      "awayPpg": 1.2,
+      "mp": 92,
+      "w": 28,
+      "d": 25,
+      "l": 39,
+      "gf": 107,
+      "ga": 135,
+      "pts": 109,
+      "ppg": 1.18,
+      "gfAvg": 1.16,
+      "gaAvg": 1.47,
+      "homePpg": 1.18,
+      "awayPpg": 1.18,
       "form": [
         "D",
         "W",
@@ -8282,23 +8228,23 @@
     },
     {
       "id": "eng.2-preston",
-      "name": "Preston",
+      "name": "Preston North End",
       "csvName": "Preston",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 47,
-      "d": 51,
-      "l": 64,
-      "gf": 188,
-      "ga": 227,
-      "pts": 192,
-      "ppg": 1.19,
-      "gfAvg": 1.16,
-      "gaAvg": 1.4,
-      "homePpg": 1.19,
-      "awayPpg": 1.19,
+      "mp": 138,
+      "w": 43,
+      "d": 44,
+      "l": 51,
+      "gf": 159,
+      "ga": 188,
+      "pts": 173,
+      "ppg": 1.25,
+      "gfAvg": 1.15,
+      "gaAvg": 1.36,
+      "homePpg": 1.25,
+      "awayPpg": 1.25,
       "form": [
         "L",
         "L",
@@ -8309,23 +8255,23 @@
     },
     {
       "id": "eng.2-qpr",
-      "name": "QPR",
+      "name": "Queens Park Rangers",
       "csvName": "QPR",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 53,
-      "d": 45,
-      "l": 64,
-      "gf": 195,
-      "ga": 223,
-      "pts": 204,
-      "ppg": 1.26,
-      "gfAvg": 1.2,
-      "gaAvg": 1.38,
-      "homePpg": 1.26,
-      "awayPpg": 1.26,
+      "mp": 138,
+      "w": 45,
+      "d": 35,
+      "l": 58,
+      "gf": 161,
+      "ga": 194,
+      "pts": 170,
+      "ppg": 1.23,
+      "gfAvg": 1.17,
+      "gaAvg": 1.41,
+      "homePpg": 1.23,
+      "awayPpg": 1.23,
       "form": [
         "D",
         "L",
@@ -8336,7 +8282,7 @@
     },
     {
       "id": "eng.2-rotherham",
-      "name": "Rotherham",
+      "name": "Rotherham United",
       "csvName": "Rotherham",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8368,18 +8314,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 55,
-      "d": 23,
-      "l": 38,
-      "gf": 165,
-      "ga": 130,
-      "pts": 188,
-      "ppg": 1.62,
-      "gfAvg": 1.42,
-      "gaAvg": 1.12,
-      "homePpg": 1.62,
-      "awayPpg": 1.62,
+      "mp": 92,
+      "w": 46,
+      "d": 14,
+      "l": 32,
+      "gf": 129,
+      "ga": 102,
+      "pts": 152,
+      "ppg": 1.65,
+      "gfAvg": 1.4,
+      "gaAvg": 1.11,
+      "homePpg": 1.65,
+      "awayPpg": 1.65,
       "form": [
         "L",
         "W",
@@ -8390,7 +8336,7 @@
     },
     {
       "id": "eng.2-sheffield-weds",
-      "name": "Sheffield Weds",
+      "name": "Sheffield Wednesday",
       "csvName": "Sheffield Weds",
       "league": "eng.2",
       "leagueName": "Championship",
@@ -8422,18 +8368,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 116,
-      "w": 59,
-      "d": 29,
-      "l": 28,
-      "gf": 210,
-      "ga": 151,
-      "pts": 206,
-      "ppg": 1.78,
-      "gfAvg": 1.81,
-      "gaAvg": 1.3,
-      "homePpg": 1.78,
-      "awayPpg": 1.78,
+      "mp": 92,
+      "w": 48,
+      "d": 23,
+      "l": 21,
+      "gf": 169,
+      "ga": 119,
+      "pts": 167,
+      "ppg": 1.82,
+      "gfAvg": 1.84,
+      "gaAvg": 1.29,
+      "homePpg": 1.82,
+      "awayPpg": 1.82,
       "form": [
         "W",
         "L",
@@ -8444,23 +8390,23 @@
     },
     {
       "id": "eng.2-stoke",
-      "name": "Stoke",
+      "name": "Stoke City",
       "csvName": "Stoke",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 56,
-      "d": 39,
-      "l": 67,
-      "gf": 181,
-      "ga": 205,
-      "pts": 207,
-      "ppg": 1.28,
-      "gfAvg": 1.12,
-      "gaAvg": 1.27,
-      "homePpg": 1.28,
-      "awayPpg": 1.28,
+      "mp": 138,
+      "w": 42,
+      "d": 36,
+      "l": 60,
+      "gf": 145,
+      "ga": 178,
+      "pts": 162,
+      "ppg": 1.17,
+      "gfAvg": 1.05,
+      "gaAvg": 1.29,
+      "homePpg": 1.17,
+      "awayPpg": 1.17,
       "form": [
         "L",
         "D",
@@ -8498,23 +8444,23 @@
     },
     {
       "id": "eng.2-swansea",
-      "name": "Swansea",
+      "name": "Swansea City",
       "csvName": "Swansea",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 60,
-      "d": 39,
-      "l": 63,
-      "gf": 206,
-      "ga": 212,
-      "pts": 219,
-      "ppg": 1.35,
-      "gfAvg": 1.27,
-      "gaAvg": 1.31,
-      "homePpg": 1.35,
-      "awayPpg": 1.35,
+      "mp": 138,
+      "w": 50,
+      "d": 32,
+      "l": 56,
+      "gf": 167,
+      "ga": 180,
+      "pts": 182,
+      "ppg": 1.32,
+      "gfAvg": 1.21,
+      "gaAvg": 1.3,
+      "homePpg": 1.32,
+      "awayPpg": 1.32,
       "form": [
         "W",
         "W",
@@ -8530,18 +8476,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 48,
-      "d": 48,
-      "l": 66,
-      "gf": 193,
-      "ga": 229,
-      "pts": 192,
-      "ppg": 1.19,
-      "gfAvg": 1.19,
-      "gaAvg": 1.41,
-      "homePpg": 1.19,
-      "awayPpg": 1.19,
+      "mp": 138,
+      "w": 43,
+      "d": 41,
+      "l": 54,
+      "gf": 167,
+      "ga": 187,
+      "pts": 170,
+      "ppg": 1.23,
+      "gfAvg": 1.21,
+      "gaAvg": 1.36,
+      "homePpg": 1.23,
+      "awayPpg": 1.23,
       "form": [
         "D",
         "L",
@@ -8552,83 +8498,29 @@
     },
     {
       "id": "eng.2-west-brom",
-      "name": "West Brom",
+      "name": "West Bromwich Albion",
       "csvName": "West Brom",
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 162,
-      "w": 61,
-      "d": 52,
-      "l": 49,
-      "gf": 209,
-      "ga": 178,
-      "pts": 235,
-      "ppg": 1.45,
-      "gfAvg": 1.29,
+      "mp": 138,
+      "w": 49,
+      "d": 45,
+      "l": 44,
+      "gf": 175,
+      "ga": 152,
+      "pts": 192,
+      "ppg": 1.39,
+      "gfAvg": 1.27,
       "gaAvg": 1.1,
-      "homePpg": 1.45,
-      "awayPpg": 1.45,
+      "homePpg": 1.39,
+      "awayPpg": 1.39,
       "form": [
         "W",
         "L",
         "L",
         "L",
         "W"
-      ]
-    },
-    {
-      "id": "eng.2-west-ham",
-      "name": "West Ham",
-      "csvName": "West Ham",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "division": "D2",
-      "mp": 24,
-      "w": 10,
-      "d": 8,
-      "l": 6,
-      "gf": 48,
-      "ga": 29,
-      "pts": 38,
-      "ppg": 1.58,
-      "gfAvg": 2.0,
-      "gaAvg": 1.21,
-      "homePpg": 1.58,
-      "awayPpg": 1.58,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "D",
-        "W"
-      ]
-    },
-    {
-      "id": "eng.2-wolves",
-      "name": "Wolves",
-      "csvName": "Wolves",
-      "league": "eng.2",
-      "leagueName": "Championship",
-      "division": "D2",
-      "mp": 24,
-      "w": 12,
-      "d": 8,
-      "l": 4,
-      "gf": 40,
-      "ga": 26,
-      "pts": 44,
-      "ppg": 1.83,
-      "gfAvg": 1.67,
-      "gaAvg": 1.08,
-      "homePpg": 1.83,
-      "awayPpg": 1.83,
-      "form": [
-        "W",
-        "D",
-        "L",
-        "D",
-        "D"
       ]
     },
     {
@@ -8638,18 +8530,18 @@
       "league": "eng.2",
       "leagueName": "Championship",
       "division": "D2",
-      "mp": 70,
-      "w": 28,
-      "d": 22,
-      "l": 20,
-      "gf": 97,
-      "ga": 91,
-      "pts": 106,
-      "ppg": 1.51,
-      "gfAvg": 1.39,
-      "gaAvg": 1.3,
-      "homePpg": 1.51,
-      "awayPpg": 1.51,
+      "mp": 46,
+      "w": 19,
+      "d": 14,
+      "l": 13,
+      "gf": 69,
+      "ga": 65,
+      "pts": 71,
+      "ppg": 1.54,
+      "gfAvg": 1.5,
+      "gaAvg": 1.41,
+      "homePpg": 1.54,
+      "awayPpg": 1.54,
       "form": [
         "L",
         "W",
@@ -8714,7 +8606,7 @@
     },
     {
       "id": "eng.3-birmingham",
-      "name": "Birmingham",
+      "name": "Birmingham City",
       "csvName": "Birmingham",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8768,7 +8660,7 @@
     },
     {
       "id": "eng.3-bolton",
-      "name": "Bolton",
+      "name": "Bolton Wanderers",
       "csvName": "Bolton",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8795,7 +8687,7 @@
     },
     {
       "id": "eng.3-bradford",
-      "name": "Bradford",
+      "name": "Bradford City",
       "csvName": "Bradford",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8822,7 +8714,7 @@
     },
     {
       "id": "eng.3-bristol-rvs",
-      "name": "Bristol Rvs",
+      "name": "Bristol Rovers",
       "csvName": "Bristol Rvs",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8876,7 +8768,7 @@
     },
     {
       "id": "eng.3-burton",
-      "name": "Burton",
+      "name": "Burton Albion",
       "csvName": "Burton",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8903,7 +8795,7 @@
     },
     {
       "id": "eng.3-cambridge",
-      "name": "Cambridge",
+      "name": "Cambridge United",
       "csvName": "Cambridge",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8930,7 +8822,7 @@
     },
     {
       "id": "eng.3-cardiff",
-      "name": "Cardiff",
+      "name": "Cardiff City",
       "csvName": "Cardiff",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8957,7 +8849,7 @@
     },
     {
       "id": "eng.3-carlisle",
-      "name": "Carlisle",
+      "name": "Carlisle United",
       "csvName": "Carlisle",
       "league": "eng.3",
       "leagueName": "League One",
@@ -8984,7 +8876,7 @@
     },
     {
       "id": "eng.3-charlton",
-      "name": "Charlton",
+      "name": "Charlton Athletic",
       "csvName": "Charlton",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9011,7 +8903,7 @@
     },
     {
       "id": "eng.3-cheltenham",
-      "name": "Cheltenham",
+      "name": "Cheltenham Town",
       "csvName": "Cheltenham",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9065,7 +8957,7 @@
     },
     {
       "id": "eng.3-derby",
-      "name": "Derby",
+      "name": "Derby County",
       "csvName": "Derby",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9092,7 +8984,7 @@
     },
     {
       "id": "eng.3-doncaster",
-      "name": "Doncaster",
+      "name": "Doncaster Rovers",
       "csvName": "Doncaster",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9119,7 +9011,7 @@
     },
     {
       "id": "eng.3-exeter",
-      "name": "Exeter",
+      "name": "Exeter City",
       "csvName": "Exeter",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9173,7 +9065,7 @@
     },
     {
       "id": "eng.3-huddersfield",
-      "name": "Huddersfield",
+      "name": "Huddersfield Town",
       "csvName": "Huddersfield",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9200,7 +9092,7 @@
     },
     {
       "id": "eng.3-leicester",
-      "name": "Leicester",
+      "name": "Leicester City",
       "csvName": "Leicester",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9254,7 +9146,7 @@
     },
     {
       "id": "eng.3-lincoln",
-      "name": "Lincoln",
+      "name": "Lincoln City",
       "csvName": "Lincoln",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9281,7 +9173,7 @@
     },
     {
       "id": "eng.3-luton",
-      "name": "Luton",
+      "name": "Luton Town",
       "csvName": "Luton",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9308,7 +9200,7 @@
     },
     {
       "id": "eng.3-mansfield",
-      "name": "Mansfield",
+      "name": "Mansfield Town",
       "csvName": "Mansfield",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9362,7 +9254,7 @@
     },
     {
       "id": "eng.3-northampton",
-      "name": "Northampton",
+      "name": "Northampton Town",
       "csvName": "Northampton",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9416,7 +9308,7 @@
     },
     {
       "id": "eng.3-oxford",
-      "name": "Oxford",
+      "name": "Oxford United",
       "csvName": "Oxford",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9443,7 +9335,7 @@
     },
     {
       "id": "eng.3-peterboro",
-      "name": "Peterboro",
+      "name": "Peterborough United",
       "csvName": "Peterboro",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9470,7 +9362,7 @@
     },
     {
       "id": "eng.3-plymouth",
-      "name": "Plymouth",
+      "name": "Plymouth Argyle",
       "csvName": "Plymouth",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9578,7 +9470,7 @@
     },
     {
       "id": "eng.3-rotherham",
-      "name": "Rotherham",
+      "name": "Rotherham United",
       "csvName": "Rotherham",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9605,7 +9497,7 @@
     },
     {
       "id": "eng.3-sheffield-weds",
-      "name": "Sheffield Weds",
+      "name": "Sheffield Wednesday",
       "csvName": "Sheffield Weds",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9632,7 +9524,7 @@
     },
     {
       "id": "eng.3-shrewsbury",
-      "name": "Shrewsbury",
+      "name": "Shrewsbury Town",
       "csvName": "Shrewsbury",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9686,7 +9578,7 @@
     },
     {
       "id": "eng.3-stockport",
-      "name": "Stockport",
+      "name": "Stockport County",
       "csvName": "Stockport",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9713,7 +9605,7 @@
     },
     {
       "id": "eng.3-wigan",
-      "name": "Wigan",
+      "name": "Wigan Athletic",
       "csvName": "Wigan",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9767,7 +9659,7 @@
     },
     {
       "id": "eng.3-wycombe",
-      "name": "Wycombe",
+      "name": "Wycombe Wanderers",
       "csvName": "Wycombe",
       "league": "eng.3",
       "leagueName": "League One",
@@ -9821,7 +9713,7 @@
     },
     {
       "id": "eng.4-accrington",
-      "name": "Accrington",
+      "name": "Accrington Stanley",
       "csvName": "Accrington",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -9902,7 +9794,7 @@
     },
     {
       "id": "eng.4-bradford",
-      "name": "Bradford",
+      "name": "Bradford City",
       "csvName": "Bradford",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -9929,7 +9821,7 @@
     },
     {
       "id": "eng.4-bristol-rvs",
-      "name": "Bristol Rvs",
+      "name": "Bristol Rovers",
       "csvName": "Bristol Rvs",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -9983,7 +9875,7 @@
     },
     {
       "id": "eng.4-cambridge",
-      "name": "Cambridge",
+      "name": "Cambridge United",
       "csvName": "Cambridge",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10010,7 +9902,7 @@
     },
     {
       "id": "eng.4-carlisle",
-      "name": "Carlisle",
+      "name": "Carlisle United",
       "csvName": "Carlisle",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10037,7 +9929,7 @@
     },
     {
       "id": "eng.4-cheltenham",
-      "name": "Cheltenham",
+      "name": "Cheltenham Town",
       "csvName": "Cheltenham",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10091,7 +9983,7 @@
     },
     {
       "id": "eng.4-colchester",
-      "name": "Colchester",
+      "name": "Colchester United",
       "csvName": "Colchester",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10145,7 +10037,7 @@
     },
     {
       "id": "eng.4-crewe",
-      "name": "Crewe",
+      "name": "Crewe Alexandra",
       "csvName": "Crewe",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10172,7 +10064,7 @@
     },
     {
       "id": "eng.4-doncaster",
-      "name": "Doncaster",
+      "name": "Doncaster Rovers",
       "csvName": "Doncaster",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10199,7 +10091,7 @@
     },
     {
       "id": "eng.4-exeter",
-      "name": "Exeter",
+      "name": "Exeter City",
       "csvName": "Exeter",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10253,7 +10145,7 @@
     },
     {
       "id": "eng.4-forest-green",
-      "name": "Forest Green",
+      "name": "Forest Green Rovers",
       "csvName": "Forest Green",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10307,7 +10199,7 @@
     },
     {
       "id": "eng.4-grimsby",
-      "name": "Grimsby",
+      "name": "Grimsby Town",
       "csvName": "Grimsby",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10334,7 +10226,7 @@
     },
     {
       "id": "eng.4-harrogate",
-      "name": "Harrogate",
+      "name": "Harrogate Town",
       "csvName": "Harrogate",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10361,7 +10253,7 @@
     },
     {
       "id": "eng.4-mansfield",
-      "name": "Mansfield",
+      "name": "Mansfield Town",
       "csvName": "Mansfield",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10469,7 +10361,7 @@
     },
     {
       "id": "eng.4-northampton",
-      "name": "Northampton",
+      "name": "Northampton Town",
       "csvName": "Northampton",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10523,7 +10415,7 @@
     },
     {
       "id": "eng.4-oldham",
-      "name": "Oldham",
+      "name": "Oldham Athletic",
       "csvName": "Oldham",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10604,7 +10496,7 @@
     },
     {
       "id": "eng.4-rotherham",
-      "name": "Rotherham",
+      "name": "Rotherham United",
       "csvName": "Rotherham",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10631,7 +10523,7 @@
     },
     {
       "id": "eng.4-salford",
-      "name": "Salford",
+      "name": "Salford City",
       "csvName": "Salford",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10658,7 +10550,7 @@
     },
     {
       "id": "eng.4-shrewsbury",
-      "name": "Shrewsbury",
+      "name": "Shrewsbury Town",
       "csvName": "Shrewsbury",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10685,7 +10577,7 @@
     },
     {
       "id": "eng.4-stockport",
-      "name": "Stockport",
+      "name": "Stockport County",
       "csvName": "Stockport",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10712,7 +10604,7 @@
     },
     {
       "id": "eng.4-sutton",
-      "name": "Sutton",
+      "name": "Sutton United",
       "csvName": "Sutton",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10739,7 +10631,7 @@
     },
     {
       "id": "eng.4-swindon",
-      "name": "Swindon",
+      "name": "Swindon Town",
       "csvName": "Swindon",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10766,7 +10658,7 @@
     },
     {
       "id": "eng.4-tranmere",
-      "name": "Tranmere",
+      "name": "Tranmere Rovers",
       "csvName": "Tranmere",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -10847,7 +10739,7 @@
     },
     {
       "id": "eng.4-york",
-      "name": "York",
+      "name": "York City",
       "csvName": "York",
       "league": "eng.4",
       "leagueName": "League Two",
@@ -13356,10 +13248,10 @@
     ],
     "eng.1|crystalpalace|everton": [
       0,
-      2,
-      5,
-      22,
-      7
+      1,
+      4,
+      15,
+      5
     ],
     "eng.1|ipswich|sunderland": [
       1,
@@ -13377,59 +13269,59 @@
     ],
     "eng.1|brentford|tottenham": [
       1,
-      2,
-      4,
-      20,
-      7
+      1,
+      3,
+      11,
+      5
     ],
     "eng.1|astonvilla|brighton": [
-      4,
+      3,
       1,
-      2,
-      27,
-      7
+      1,
+      19,
+      5
     ],
     "eng.1|bournemouth|mancity": [
       1,
       1,
-      5,
-      24,
-      7
+      3,
+      16,
+      5
     ],
     "eng.1|liverpool|newcastle": [
-      5,
+      3,
       2,
       0,
-      31,
-      7
+      22,
+      5
     ],
     "eng.1|chelsea|fulham": [
-      5,
+      3,
       0,
       2,
-      19,
-      7
+      16,
+      5
     ],
     "eng.1|crystalpalace|mancity": [
       0,
-      2,
-      5,
-      32,
-      7
+      1,
+      4,
+      22,
+      5
     ],
     "eng.1|liverpool|nottmforest": [
-      3,
-      2,
-      2,
-      15,
-      7
-    ],
-    "eng.1|bournemouth|everton": [
-      4,
       1,
       2,
-      18,
-      7
+      2,
+      11,
+      5
+    ],
+    "eng.1|bournemouth|everton": [
+      3,
+      1,
+      1,
+      12,
+      5
     ],
     "eng.1|coventry|hull": [
       0,
@@ -13439,18 +13331,18 @@
       1
     ],
     "eng.1|newcastle|tottenham": [
-      5,
+      4,
       1,
-      1,
-      24,
-      7
+      0,
+      15,
+      5
     ],
     "eng.1|brighton|chelsea": [
       3,
       0,
-      4,
-      31,
-      7
+      2,
+      23,
+      5
     ],
     "eng.1|brentford|leeds": [
       0,
@@ -13476,9 +13368,9 @@
     "eng.1|arsenal|astonvilla": [
       3,
       1,
-      3,
-      18,
-      7
+      1,
+      15,
+      5
     ],
     "eng.1|ipswich|liverpool": [
       0,
@@ -13488,11 +13380,11 @@
       3
     ],
     "eng.1|bournemouth|newcastle": [
+      2,
       3,
-      4,
       0,
-      20,
-      7
+      14,
+      5
     ],
     "eng.1|brentford|sunderland": [
       1,
@@ -13510,10 +13402,10 @@
     ],
     "eng.1|crystalpalace|fulham": [
       3,
-      3,
       1,
-      16,
-      7
+      1,
+      14,
+      5
     ],
     "eng.1|coventry|mancity": [
       0,
@@ -13525,9 +13417,9 @@
     "eng.1|nottmforest|tottenham": [
       4,
       1,
-      2,
-      16,
-      7
+      0,
+      10,
+      5
     ],
     "eng.1|astonvilla|hull": [
       0,
@@ -13539,30 +13431,30 @@
     "eng.1|everton|manunited": [
       1,
       2,
-      4,
-      19,
-      7
+      2,
+      14,
+      5
     ],
     "eng.1|arsenal|chelsea": [
-      4,
       3,
+      2,
       0,
-      20,
-      7
+      11,
+      5
     ],
     "eng.1|astonvilla|nottmforest": [
-      3,
+      2,
       1,
-      3,
-      23,
-      7
+      2,
+      15,
+      5
     ],
     "eng.1|bournemouth|brentford": [
       0,
+      2,
       3,
-      4,
-      24,
-      7
+      17,
+      5
     ],
     "eng.1|chelsea|hull": [
       0,
@@ -13581,16 +13473,16 @@
     "eng.1|fulham|liverpool": [
       1,
       3,
-      3,
-      26,
-      7
+      1,
+      15,
+      5
     ],
     "eng.1|everton|tottenham": [
       1,
-      2,
-      4,
-      20,
-      7
+      1,
+      3,
+      13,
+      5
     ],
     "eng.1|arsenal|sunderland": [
       2,
@@ -13607,11 +13499,11 @@
       1
     ],
     "eng.1|mancity|manunited": [
-      4,
+      2,
       1,
       2,
-      16,
-      7
+      9,
+      5
     ],
     "eng.1|leeds|newcastle": [
       1,
@@ -13621,25 +13513,25 @@
       3
     ],
     "eng.1|brentford|chelsea": [
+      1,
       2,
-      3,
       2,
-      18,
-      7
+      12,
+      5
     ],
     "eng.1|astonvilla|tottenham": [
-      4,
-      0,
       3,
-      25,
-      7
+      0,
+      2,
+      18,
+      5
     ],
     "eng.1|arsenal|brighton": [
-      4,
+      2,
       2,
       1,
-      16,
-      7
+      11,
+      5
     ],
     "eng.1|everton|ipswich": [
       2,
@@ -13665,9 +13557,9 @@
     "eng.1|bournemouth|liverpool": [
       1,
       0,
-      6,
-      25,
-      7
+      4,
+      17,
+      5
     ],
     "eng.1|crystalpalace|leeds": [
       0,
@@ -13684,11 +13576,11 @@
       3
     ],
     "eng.1|fulham|manunited": [
-      1,
+      0,
       2,
-      4,
-      15,
-      7
+      3,
+      11,
+      5
     ],
     "eng.1|arsenal|leeds": [
       3,
@@ -13698,18 +13590,18 @@
       3
     ],
     "eng.1|astonvilla|brentford": [
-      3,
       2,
+      1,
       2,
-      20,
-      7
+      11,
+      5
     ],
     "eng.1|bournemouth|chelsea": [
       0,
-      4,
       3,
-      18,
-      7
+      2,
+      15,
+      5
     ],
     "eng.1|fulham|ipswich": [
       0,
@@ -13727,17 +13619,17 @@
     ],
     "eng.1|manunited|tottenham": [
       1,
-      3,
-      3,
-      18,
-      7
+      2,
+      2,
+      12,
+      5
     ],
     "eng.1|crystalpalace|nottmforest": [
       1,
-      5,
+      3,
       1,
-      13,
-      7
+      11,
+      5
     ],
     "eng.1|everton|hull": [
       0,
@@ -13748,10 +13640,10 @@
     ],
     "eng.1|liverpool|mancity": [
       2,
-      2,
+      0,
       3,
-      17,
-      7
+      13,
+      5
     ],
     "eng.1|coventry|newcastle": [
       1,
@@ -13761,18 +13653,18 @@
       1
     ],
     "eng.1|chelsea|everton": [
-      4,
+      3,
       1,
-      2,
-      16,
-      7
+      1,
+      8,
+      5
     ],
     "eng.1|brentford|liverpool": [
       1,
       1,
-      5,
-      22,
-      7
+      3,
+      14,
+      5
     ],
     "eng.1|fulham|hull": [
       1,
@@ -13791,9 +13683,9 @@
     "eng.1|astonvilla|newcastle": [
       3,
       1,
-      3,
-      21,
-      7
+      1,
+      11,
+      5
     ],
     "eng.1|bournemouth|sunderland": [
       1,
@@ -13803,11 +13695,11 @@
       3
     ],
     "eng.1|brighton|crystalpalace": [
-      2,
-      2,
+      1,
+      1,
       3,
-      20,
-      7
+      13,
+      5
     ],
     "eng.1|leeds|manunited": [
       1,
@@ -13817,11 +13709,11 @@
       3
     ],
     "eng.1|arsenal|nottmforest": [
-      5,
+      3,
       2,
       0,
-      13,
-      7
+      7,
+      5
     ],
     "eng.1|coventry|tottenham": [
       0,
@@ -13838,18 +13730,18 @@
       3
     ],
     "eng.1|astonvilla|mancity": [
-      5,
+      4,
       0,
-      2,
-      19,
-      7
+      1,
+      13,
+      5
     ],
     "eng.1|arsenal|everton": [
-      5,
+      3,
       2,
       0,
-      11,
-      7
+      7,
+      5
     ],
     "eng.1|coventry|fulham": [
       0,
@@ -13859,18 +13751,18 @@
       1
     ],
     "eng.1|chelsea|tottenham": [
-      6,
+      4,
       0,
       1,
-      21,
-      7
+      14,
+      5
     ],
     "eng.1|crystalpalace|newcastle": [
-      2,
       1,
-      4,
-      20,
-      7
+      1,
+      3,
+      14,
+      5
     ],
     "eng.1|brentford|hull": [
       0,
@@ -13881,17 +13773,17 @@
     ],
     "eng.1|brighton|liverpool": [
       2,
-      1,
-      4,
-      22,
-      7
+      0,
+      3,
+      15,
+      5
     ],
     "eng.1|bournemouth|manunited": [
+      2,
       3,
-      4,
       0,
-      27,
-      7
+      20,
+      5
     ],
     "eng.1|leeds|sunderland": [
       0,
@@ -13901,11 +13793,11 @@
       3
     ],
     "eng.1|chelsea|manunited": [
-      3,
+      2,
       1,
-      3,
-      19,
-      7
+      2,
+      9,
+      5
     ],
     "eng.1|bournemouth|leeds": [
       1,
@@ -13915,11 +13807,11 @@
       3
     ],
     "eng.1|brentford|nottmforest": [
+      2,
+      0,
       3,
-      1,
-      3,
-      19,
-      7
+      12,
+      5
     ],
     "eng.1|coventry|sunderland": [
       1,
@@ -13938,37 +13830,37 @@
     "eng.1|brighton|mancity": [
       3,
       2,
-      2,
-      20,
-      7
+      0,
+      13,
+      5
     ],
     "eng.1|crystalpalace|tottenham": [
       3,
       0,
-      4,
-      17,
-      7
+      2,
+      10,
+      5
     ],
     "eng.1|astonvilla|fulham": [
-      5,
+      3,
       1,
       1,
-      19,
-      7
+      12,
+      5
     ],
     "eng.1|arsenal|liverpool": [
-      2,
-      4,
       1,
-      16,
-      7
+      3,
+      1,
+      10,
+      5
     ],
     "eng.1|everton|newcastle": [
-      4,
-      2,
+      3,
       1,
-      17,
-      7
+      1,
+      12,
+      5
     ],
     "eng.1|coventry|everton": [
       0,
@@ -13994,30 +13886,30 @@
     "eng.1|fulham|newcastle": [
       3,
       1,
-      3,
-      18,
-      7
+      1,
+      14,
+      5
     ],
     "eng.1|mancity|nottmforest": [
-      4,
+      2,
       1,
       2,
-      19,
-      7
+      15,
+      5
     ],
     "eng.1|brentford|brighton": [
       1,
-      2,
-      4,
-      16,
-      7
+      1,
+      3,
+      13,
+      5
     ],
     "eng.1|crystalpalace|liverpool": [
-      2,
       1,
-      4,
-      18,
-      7
+      1,
+      3,
+      14,
+      5
     ],
     "eng.1|bournemouth|ipswich": [
       2,
@@ -14036,16 +13928,16 @@
     "eng.1|astonvilla|manunited": [
       1,
       2,
-      4,
-      25,
-      7
+      2,
+      17,
+      5
     ],
     "eng.1|fulham|mancity": [
       0,
       1,
-      6,
-      31,
-      7
+      4,
+      21,
+      5
     ],
     "eng.1|astonvilla|sunderland": [
       1,
@@ -14055,11 +13947,11 @@
       3
     ],
     "eng.1|bournemouth|nottmforest": [
-      4,
       3,
+      2,
       0,
-      20,
-      7
+      13,
+      5
     ],
     "eng.1|chelsea|leeds": [
       0,
@@ -14083,11 +13975,11 @@
       3
     ],
     "eng.1|arsenal|newcastle": [
-      4,
+      3,
       1,
-      2,
-      16,
-      7
+      1,
+      10,
+      5
     ],
     "eng.1|brighton|hull": [
       0,
@@ -14098,24 +13990,24 @@
     ],
     "eng.1|liverpool|manunited": [
       2,
-      3,
+      1,
       2,
-      23,
-      7
+      19,
+      5
     ],
     "eng.1|brentford|everton": [
       2,
       3,
-      2,
-      21,
-      7
+      0,
+      16,
+      5
     ],
     "eng.1|chelsea|nottmforest": [
-      3,
+      2,
       1,
-      3,
-      21,
-      7
+      2,
+      15,
+      5
     ],
     "eng.1|coventry|leeds": [
       0,
@@ -14126,10 +14018,10 @@
     ],
     "eng.1|brentford|manunited": [
       3,
-      1,
-      3,
-      26,
-      7
+      0,
+      2,
+      21,
+      5
     ],
     "eng.1|astonvilla|ipswich": [
       0,
@@ -14139,18 +14031,18 @@
       3
     ],
     "eng.1|everton|liverpool": [
-      1,
+      0,
       2,
-      4,
-      17,
-      7
+      3,
+      13,
+      5
     ],
     "eng.1|brighton|newcastle": [
-      3,
       2,
+      1,
       2,
-      17,
-      7
+      11,
+      5
     ],
     "eng.1|crystalpalace|hull": [
       0,
@@ -14160,11 +14052,11 @@
       1
     ],
     "eng.1|bournemouth|fulham": [
-      5,
+      4,
       1,
-      1,
-      20,
-      7
+      0,
+      13,
+      5
     ],
     "eng.1|sunderland|tottenham": [
       1,
@@ -14174,11 +14066,11 @@
       3
     ],
     "eng.1|arsenal|mancity": [
-      2,
-      4,
       1,
-      20,
-      7
+      3,
+      1,
+      19,
+      5
     ],
     "eng.1|coventry|ipswich": [
       1,
@@ -14188,11 +14080,11 @@
       1
     ],
     "eng.1|chelsea|crystalpalace": [
-      4,
+      2,
       3,
       0,
-      18,
-      7
+      11,
+      5
     ],
     "eng.1|hull|nottmforest": [
       0,
@@ -14216,53 +14108,53 @@
       3
     ],
     "eng.1|astonvilla|everton": [
-      4,
-      2,
+      3,
       1,
-      14,
-      7
+      1,
+      10,
+      5
     ],
     "eng.1|bournemouth|brighton": [
+      1,
       2,
       2,
-      3,
-      18,
-      7
+      11,
+      5
     ],
     "eng.1|arsenal|brentford": [
-      4,
+      2,
       3,
       0,
-      16,
-      7
+      12,
+      5
     ],
     "eng.1|manunited|newcastle": [
-      2,
+      1,
       0,
-      5,
-      20,
-      7
+      4,
+      14,
+      5
     ],
     "eng.1|fulham|tottenham": [
-      4,
+      3,
       2,
-      1,
-      17,
-      7
+      0,
+      12,
+      5
     ],
     "eng.1|chelsea|liverpool": [
       3,
-      2,
-      2,
-      22,
-      7
+      1,
+      1,
+      15,
+      5
     ],
     "eng.1|astonvilla|crystalpalace": [
-      1,
+      0,
       3,
-      3,
-      27,
-      7
+      2,
+      18,
+      5
     ],
     "eng.1|bournemouth|hull": [
       0,
@@ -14286,25 +14178,25 @@
       1
     ],
     "eng.1|brighton|nottmforest": [
-      4,
+      2,
       2,
       1,
-      22,
-      7
+      16,
+      5
     ],
     "eng.1|brentford|mancity": [
       0,
       2,
-      5,
-      18,
-      7
+      3,
+      13,
+      5
     ],
     "eng.1|everton|fulham": [
       3,
-      3,
-      1,
-      16,
-      7
+      2,
+      0,
+      15,
+      5
     ],
     "eng.1|newcastle|sunderland": [
       0,
@@ -14314,18 +14206,18 @@
       3
     ],
     "eng.1|arsenal|tottenham": [
-      5,
-      2,
+      4,
+      1,
       0,
-      25,
-      7
+      16,
+      5
     ],
     "eng.1|brentford|fulham": [
-      2,
-      2,
+      1,
+      1,
       3,
-      17,
-      7
+      14,
+      5
     ],
     "eng.1|ipswich|newcastle": [
       0,
@@ -14343,24 +14235,24 @@
     ],
     "eng.1|chelsea|mancity": [
       0,
-      4,
+      2,
       3,
-      27,
-      7
+      17,
+      5
     ],
     "eng.1|arsenal|bournemouth": [
-      4,
+      2,
       0,
       3,
-      25,
-      7
+      18,
+      5
     ],
     "eng.1|brighton|everton": [
       2,
-      3,
+      1,
       2,
-      15,
-      7
+      11,
+      5
     ],
     "eng.1|nottmforest|sunderland": [
       1,
@@ -14377,11 +14269,11 @@
       1
     ],
     "eng.1|crystalpalace|manunited": [
-      4,
+      2,
       1,
       2,
-      16,
-      7
+      11,
+      5
     ],
     "eng.1|hull|tottenham": [
       1,
@@ -14393,9 +14285,9 @@
     "eng.1|brentford|newcastle": [
       3,
       0,
-      4,
-      30,
-      7
+      2,
+      23,
+      5
     ],
     "eng.1|bournemouth|coventry": [
       0,
@@ -14419,11 +14311,11 @@
       1
     ],
     "eng.1|liverpool|tottenham": [
-      5,
+      4,
       1,
-      1,
-      32,
-      7
+      0,
+      23,
+      5
     ],
     "eng.1|brighton|ipswich": [
       2,
@@ -14433,11 +14325,11 @@
       3
     ],
     "eng.1|everton|nottmforest": [
-      5,
+      3,
       0,
       2,
-      14,
-      7
+      11,
+      5
     ],
     "eng.1|crystalpalace|sunderland": [
       0,
@@ -14447,18 +14339,18 @@
       3
     ],
     "eng.1|arsenal|manunited": [
-      5,
+      3,
       1,
       1,
-      20,
-      7
+      15,
+      5
     ],
     "eng.1|astonvilla|chelsea": [
-      4,
-      1,
+      3,
+      0,
       2,
-      21,
-      7
+      16,
+      5
     ],
     "eng.1|astonvilla|leeds": [
       2,
@@ -14476,10 +14368,10 @@
     ],
     "eng.1|brighton|fulham": [
       2,
+      1,
       2,
-      3,
-      21,
-      7
+      16,
+      5
     ],
     "eng.1|brentford|ipswich": [
       2,
@@ -14491,9 +14383,9 @@
     "eng.1|bournemouth|tottenham": [
       3,
       1,
-      3,
-      18,
-      7
+      1,
+      12,
+      5
     ],
     "eng.1|hull|liverpool": [
       0,
@@ -14503,11 +14395,11 @@
       1
     ],
     "eng.1|mancity|newcastle": [
-      5,
+      3,
       1,
       1,
-      21,
-      7
+      15,
+      5
     ],
     "eng.1|chelsea|coventry": [
       1,
@@ -14517,18 +14409,18 @@
       1
     ],
     "eng.1|manunited|nottmforest": [
-      3,
+      2,
       1,
-      3,
-      25,
-      7
+      2,
+      17,
+      5
     ],
     "eng.1|arsenal|crystalpalace": [
-      5,
+      3,
       2,
       0,
-      22,
-      7
+      16,
+      5
     ],
     "eng.1|hull|leeds": [
       0,
@@ -14538,18 +14430,18 @@
       1
     ],
     "eng.1|brighton|tottenham": [
+      2,
       3,
-      3,
-      1,
-      29,
-      7
+      0,
+      20,
+      5
     ],
     "eng.1|everton|mancity": [
       0,
       3,
-      4,
-      18,
-      7
+      2,
+      12,
+      5
     ],
     "eng.1|brentford|coventry": [
       1,
@@ -14559,18 +14451,18 @@
       1
     ],
     "eng.1|bournemouth|crystalpalace": [
-      4,
+      2,
       3,
       0,
-      14,
-      7
+      11,
+      5
     ],
     "eng.1|arsenal|fulham": [
       4,
-      2,
       1,
-      19,
-      7
+      0,
+      12,
+      5
     ],
     "eng.1|manunited|sunderland": [
       2,
@@ -14580,18 +14472,18 @@
       3
     ],
     "eng.1|newcastle|nottmforest": [
-      4,
+      3,
       2,
-      1,
-      28,
-      7
+      0,
+      19,
+      5
     ],
     "eng.1|astonvilla|liverpool": [
       1,
-      2,
-      4,
-      30,
-      7
+      1,
+      3,
+      21,
+      5
     ],
     "eng.1|chelsea|ipswich": [
       1,
@@ -21734,25 +21626,25 @@
       1
     ],
     "tur.1|kasimpasa|trabzonspor": [
-      0,
+      1,
       3,
-      2,
-      12,
-      5
+      3,
+      23,
+      7
     ],
     "tur.1|konyaspor|rizespor": [
       1,
-      2,
-      2,
-      13,
-      5
+      3,
+      3,
+      16,
+      7
     ],
     "tur.1|alanyaspor|gaziantep": [
-      2,
       3,
-      0,
-      8,
-      5
+      3,
+      1,
+      14,
+      7
     ],
     "tur.1|fenerbahce|genclerbirligi": [
       2,
@@ -21804,18 +21696,18 @@
       1
     ],
     "tur.1|rizespor|samsunspor": [
-      2,
+      3,
       1,
-      2,
-      15,
-      5
+      3,
+      19,
+      7
     ],
     "tur.1|fenerbahce|konyaspor": [
-      5,
+      6,
+      1,
       0,
-      0,
-      21,
-      5
+      29,
+      7
     ],
     "tur.1|eyupspor|gaziantep": [
       3,
@@ -21826,17 +21718,17 @@
     ],
     "tur.1|buyuksehyr|trabzonspor": [
       0,
-      1,
-      4,
-      16,
-      5
+      2,
+      5,
+      19,
+      7
     ],
     "tur.1|alanyaspor|besiktas": [
-      2,
       3,
+      4,
       0,
-      11,
-      5
+      17,
+      7
     ],
     "tur.1|genclerbirligi|goztep": [
       1,
@@ -21874,11 +21766,11 @@
       5
     ],
     "tur.1|gaziantep|rizespor": [
+      2,
       1,
-      1,
-      3,
-      13,
-      5
+      4,
+      19,
+      7
     ],
     "tur.1|alanyaspor|eyupspor": [
       0,
@@ -21888,18 +21780,18 @@
       5
     ],
     "tur.1|buyuksehyr|kasimpasa": [
-      3,
+      5,
       2,
       0,
-      19,
-      5
+      27,
+      7
     ],
     "tur.1|fenerbahce|samsunspor": [
-      2,
       3,
+      4,
       0,
-      11,
-      5
+      15,
+      7
     ],
     "tur.1|amedspor|trabzonspor": [
       1,
@@ -21918,9 +21810,9 @@
     "tur.1|buyuksehyr|galatasaray": [
       0,
       0,
-      5,
-      16,
-      5
+      7,
+      21,
+      7
     ],
     "tur.1|erzurumspor|konyaspor": [
       1,
@@ -21932,9 +21824,9 @@
     "tur.1|besiktas|fenerbahce": [
       3,
       0,
-      2,
-      11,
-      5
+      4,
+      18,
+      7
     ],
     "tur.1|corum|eyupspor": [
       1,
@@ -21972,11 +21864,11 @@
       5
     ],
     "tur.1|alanyaspor|rizespor": [
-      2,
-      2,
+      3,
+      3,
       1,
-      8,
-      5
+      11,
+      7
     ],
     "tur.1|besiktas|erzurumspor": [
       1,
@@ -22009,9 +21901,9 @@
     "tur.1|konyaspor|trabzonspor": [
       3,
       0,
-      2,
-      14,
-      5
+      4,
+      21,
+      7
     ],
     "tur.1|genclerbirligi|kasimpasa": [
       1,
@@ -22035,18 +21927,18 @@
       3
     ],
     "tur.1|fenerbahce|gaziantep": [
-      4,
+      6,
       1,
       0,
-      17,
-      5
+      21,
+      7
     ],
     "tur.1|kasimpasa|konyaspor": [
       0,
       4,
-      1,
-      15,
-      5
+      3,
+      19,
+      7
     ],
     "tur.1|alanyaspor|corum": [
       1,
@@ -22070,11 +21962,11 @@
       3
     ],
     "tur.1|galatasaray|trabzonspor": [
-      2,
+      4,
       1,
       2,
-      16,
-      5
+      24,
+      7
     ],
     "tur.1|erzurumspor|samsunspor": [
       1,
@@ -22105,11 +21997,11 @@
       5
     ],
     "tur.1|galatasaray|kasimpasa": [
-      2,
+      4,
       2,
       1,
-      20,
-      5
+      30,
+      7
     ],
     "tur.1|amedspor|genclerbirligi": [
       0,
@@ -22126,25 +22018,25 @@
       1
     ],
     "tur.1|samsunspor|trabzonspor": [
-      1,
       2,
       2,
-      15,
-      5
+      3,
+      22,
+      7
     ],
     "tur.1|fenerbahce|rizespor": [
-      4,
+      6,
       1,
       0,
-      24,
-      5
+      33,
+      7
     ],
     "tur.1|buyuksehyr|konyaspor": [
-      2,
+      3,
       1,
-      2,
-      11,
-      5
+      3,
+      17,
+      7
     ],
     "tur.1|corum|gaziantep": [
       1,
@@ -22197,17 +22089,17 @@
     ],
     "tur.1|alanyaspor|fenerbahce": [
       0,
-      1,
-      4,
-      17,
-      5
+      2,
+      5,
+      22,
+      7
     ],
     "tur.1|kasimpasa|samsunspor": [
-      2,
+      3,
       1,
-      2,
-      13,
-      5
+      3,
+      20,
+      7
     ],
     "tur.1|goztep|kocaelispor": [
       1,
@@ -22217,18 +22109,18 @@
       3
     ],
     "tur.1|buyuksehyr|gaziantep": [
-      4,
+      6,
       0,
       1,
-      18,
-      5
+      22,
+      7
     ],
     "tur.1|besiktas|trabzonspor": [
-      1,
       2,
       2,
-      16,
-      5
+      3,
+      21,
+      7
     ],
     "tur.1|alanyaspor|kocaelispor": [
       1,
@@ -22273,32 +22165,32 @@
       1
     ],
     "tur.1|besiktas|buyuksehyr": [
-      3,
+      4,
+      2,
       1,
-      1,
-      12,
-      5
+      15,
+      7
     ],
     "tur.1|rizespor|trabzonspor": [
-      1,
+      3,
       0,
       4,
-      17,
-      5
+      23,
+      7
     ],
     "tur.1|fenerbahce|galatasaray": [
-      0,
-      2,
+      1,
       3,
-      12,
-      5
+      3,
+      13,
+      7
     ],
     "tur.1|galatasaray|konyaspor": [
-      4,
+      6,
       0,
       1,
-      14,
-      5
+      21,
+      7
     ],
     "tur.1|corum|erzurumspor": [
       1,
@@ -22329,25 +22221,25 @@
       1
     ],
     "tur.1|buyuksehyr|samsunspor": [
-      4,
-      0,
+      5,
       1,
-      18,
-      5
+      1,
+      19,
+      7
     ],
     "tur.1|gaziantep|trabzonspor": [
       0,
       2,
-      3,
-      12,
-      5
+      5,
+      22,
+      7
     ],
     "tur.1|besiktas|kasimpasa": [
       1,
       3,
-      1,
-      15,
-      5
+      3,
+      22,
+      7
     ],
     "tur.1|alanyaspor|genclerbirligi": [
       0,
@@ -22357,11 +22249,11 @@
       3
     ],
     "tur.1|gaziantep|kasimpasa": [
+      3,
       2,
       2,
-      1,
-      18,
-      5
+      26,
+      7
     ],
     "tur.1|eyupspor|kocaelispor": [
       0,
@@ -22371,11 +22263,11 @@
       3
     ],
     "tur.1|konyaspor|samsunspor": [
-      1,
-      1,
+      2,
+      2,
       3,
-      11,
-      5
+      16,
+      7
     ],
     "tur.1|amedspor|galatasaray": [
       0,
@@ -22406,11 +22298,11 @@
       1
     ],
     "tur.1|alanyaspor|trabzonspor": [
-      1,
       2,
       2,
-      16,
-      5
+      3,
+      21,
+      7
     ],
     "tur.1|besiktas|genclerbirligi": [
       2,
@@ -22434,11 +22326,11 @@
       1
     ],
     "tur.1|galatasaray|samsunspor": [
-      4,
+      6,
       0,
       1,
-      20,
-      5
+      28,
+      7
     ],
     "tur.1|fenerbahce|kocaelispor": [
       2,
@@ -22456,17 +22348,17 @@
     ],
     "tur.1|alanyaspor|kasimpasa": [
       0,
-      0,
-      5,
-      13,
-      5
+      1,
+      6,
+      22,
+      7
     ],
     "tur.1|besiktas|konyaspor": [
-      4,
+      6,
       0,
       1,
-      14,
-      5
+      18,
+      7
     ],
     "tur.1|eyupspor|trabzonspor": [
       0,
@@ -22483,18 +22375,18 @@
       1
     ],
     "tur.1|alanyaspor|konyaspor": [
-      4,
-      0,
+      5,
       1,
-      15,
-      5
+      1,
+      21,
+      7
     ],
     "tur.1|kasimpasa|rizespor": [
       3,
-      0,
       2,
-      17,
-      5
+      2,
+      21,
+      7
     ],
     "tur.1|genclerbirligi|samsunspor": [
       0,
@@ -22541,23 +22433,23 @@
     "tur.1|besiktas|galatasaray": [
       1,
       2,
-      2,
-      11,
-      5
+      4,
+      15,
+      7
     ],
     "tur.1|galatasaray|rizespor": [
-      5,
+      7,
       0,
       0,
-      20,
-      5
+      29,
+      7
     ],
     "tur.1|gaziantep|konyaspor": [
       1,
-      1,
-      3,
-      12,
-      5
+      2,
+      4,
+      16,
+      7
     ],
     "tur.1|alanyaspor|amedspor": [
       0,
@@ -22569,9 +22461,9 @@
     "tur.1|buyuksehyr|fenerbahce": [
       0,
       2,
-      3,
-      19,
-      5
+      5,
+      24,
+      7
     ],
     "tur.1|erzurumspor|kocaelispor": [
       0,
@@ -22581,11 +22473,11 @@
       1
     ],
     "tur.1|besiktas|samsunspor": [
-      2,
-      2,
+      3,
+      3,
       1,
-      15,
-      5
+      20,
+      7
     ],
     "tur.1|eyupspor|genclerbirligi": [
       1,
@@ -22623,11 +22515,11 @@
       1
     ],
     "tur.1|alanyaspor|samsunspor": [
-      1,
       2,
+      3,
       2,
-      13,
-      5
+      19,
+      7
     ],
     "tur.1|eyupspor|galatasaray": [
       0,
@@ -22651,25 +22543,25 @@
       5
     ],
     "tur.1|buyuksehyr|rizespor": [
-      1,
+      2,
       3,
-      1,
-      10,
-      5
+      2,
+      17,
+      7
     ],
     "tur.1|fenerbahce|trabzonspor": [
-      5,
+      6,
       0,
-      0,
-      20,
-      5
+      1,
+      30,
+      7
     ],
     "tur.1|besiktas|gaziantep": [
+      3,
       2,
       2,
-      1,
-      15,
-      5
+      19,
+      7
     ],
     "tur.1|amedspor|goztep": [
       1,
@@ -22679,11 +22571,11 @@
       1
     ],
     "tur.1|fenerbahce|kasimpasa": [
-      2,
+      4,
       3,
       0,
-      10,
-      5
+      15,
+      7
     ],
     "tur.1|eyupspor|konyaspor": [
       1,
@@ -22702,9 +22594,9 @@
     "tur.1|alanyaspor|galatasaray": [
       0,
       1,
-      4,
-      11,
-      5
+      6,
+      19,
+      7
     ],
     "tur.1|corum|genclerbirligi": [
       0,
@@ -22714,18 +22606,18 @@
       1
     ],
     "tur.1|gaziantep|samsunspor": [
-      0,
-      3,
+      1,
+      4,
       2,
-      10,
-      5
+      15,
+      7
     ],
     "tur.1|besiktas|rizespor": [
-      2,
+      4,
       2,
       1,
-      13,
-      5
+      22,
+      7
     ],
     "tur.1|kocaelispor|trabzonspor": [
       1,
@@ -27111,10 +27003,10 @@
     ],
     "eng.4|accrington|colchester": [
       2,
-      3,
       2,
-      15,
-      7
+      1,
+      12,
+      5
     ],
     "eng.4|barnet|salford": [
       1,
@@ -27140,16 +27032,16 @@
     "eng.4|crawleytown|crewe": [
       0,
       0,
-      5,
-      10,
-      5
+      3,
+      3,
+      3
     ],
     "eng.4|gillingham|walsall": [
       1,
-      4,
-      2,
-      17,
-      7
+      3,
+      1,
+      10,
+      5
     ],
     "eng.4|exeter|grimsby": [
       0,
@@ -27195,10 +27087,10 @@
     ],
     "eng.4|grimsby|walsall": [
       2,
-      3,
       2,
-      23,
-      7
+      1,
+      14,
+      5
     ],
     "eng.4|colchester|oldham": [
       1,
@@ -27315,9 +27207,9 @@
     "eng.4|newportcounty|tranmere": [
       1,
       2,
-      4,
-      24,
-      7
+      2,
+      18,
+      5
     ],
     "eng.4|oldham|swindon": [
       1,
@@ -27334,11 +27226,11 @@
       3
     ],
     "eng.4|accrington|walsall": [
+      1,
       2,
       2,
-      3,
-      16,
-      7
+      10,
+      5
     ],
     "eng.4|exeter|york": [
       0,
@@ -27348,11 +27240,11 @@
       1
     ],
     "eng.4|accrington|grimsby": [
+      1,
       2,
-      3,
       2,
-      21,
-      7
+      19,
+      5
     ],
     "eng.4|bristolrvs|colchester": [
       1,
@@ -27377,10 +27269,10 @@
     ],
     "eng.4|crewe|walsall": [
       0,
+      2,
       3,
-      4,
-      17,
-      7
+      11,
+      5
     ],
     "eng.4|barnet|exeter": [
       0,
@@ -27413,9 +27305,9 @@
     "eng.4|newportcounty|salford": [
       2,
       1,
-      4,
-      18,
-      7
+      2,
+      14,
+      5
     ],
     "eng.4|portvale|swindon": [
       1,
@@ -27448,9 +27340,9 @@
     "eng.4|accrington|crawleytown": [
       1,
       2,
-      2,
-      18,
-      5
+      0,
+      13,
+      3
     ],
     "eng.4|bristolrvs|rotherham": [
       1,
@@ -27502,11 +27394,11 @@
       1
     ],
     "eng.4|colchester|swindon": [
-      3,
       2,
+      1,
       2,
-      24,
-      7
+      16,
+      5
     ],
     "eng.4|oldham|tranmere": [
       2,
@@ -27538,17 +27430,17 @@
     ],
     "eng.4|colchester|crewe": [
       0,
+      4,
+      1,
       5,
-      2,
-      10,
-      7
+      5
     ],
     "eng.4|gillingham|tranmere": [
       3,
-      3,
-      1,
-      18,
-      7
+      2,
+      0,
+      12,
+      5
     ],
     "eng.4|fleetwoodtown|newportcounty": [
       2,
@@ -27614,11 +27506,11 @@
       3
     ],
     "eng.4|accrington|newportcounty": [
-      4,
+      2,
       1,
       2,
-      22,
-      7
+      15,
+      5
     ],
     "eng.4|barnet|fleetwoodtown": [
       2,
@@ -27663,11 +27555,11 @@
       3
     ],
     "eng.4|crawleytown|grimsby": [
-      2,
+      0,
       0,
       3,
-      14,
-      5
+      7,
+      3
     ],
     "eng.4|northampton|rotherham": [
       0,
@@ -27678,10 +27570,10 @@
     ],
     "eng.4|salford|swindon": [
       4,
-      3,
+      1,
       0,
-      24,
-      7
+      18,
+      5
     ],
     "eng.4|bristolrvs|exeter": [
       1,
@@ -27705,11 +27597,11 @@
       1
     ],
     "eng.4|grimsby|newportcounty": [
-      3,
-      3,
+      2,
+      2,
       1,
-      10,
-      7
+      7,
+      5
     ],
     "eng.4|crewe|rotherham": [
       0,
@@ -27726,18 +27618,18 @@
       3
     ],
     "eng.4|accrington|swindon": [
-      2,
-      4,
       1,
-      24,
-      7
+      4,
+      0,
+      14,
+      5
     ],
     "eng.4|tranmere|walsall": [
       1,
       1,
-      5,
-      24,
-      7
+      3,
+      19,
+      5
     ],
     "eng.4|gillingham|york": [
       0,
@@ -27784,9 +27676,9 @@
     "eng.4|gillingham|newportcounty": [
       2,
       1,
-      4,
-      18,
-      7
+      2,
+      15,
+      5
     ],
     "eng.4|grimsby|shrewsbury": [
       1,
@@ -27817,11 +27709,11 @@
       3
     ],
     "eng.4|crewe|swindon": [
-      3,
-      3,
+      2,
+      2,
       1,
-      14,
-      7
+      7,
+      5
     ],
     "eng.4|barnet|bristolrvs": [
       3,
@@ -27852,11 +27744,11 @@
       5
     ],
     "eng.4|colchester|newportcounty": [
-      4,
+      3,
       1,
-      2,
-      17,
-      7
+      1,
+      11,
+      5
     ],
     "eng.4|grimsby|portvale": [
       1,
@@ -27910,9 +27802,9 @@
     "eng.4|accrington|gillingham": [
       2,
       2,
-      3,
-      17,
-      7
+      1,
+      13,
+      5
     ],
     "eng.4|colchester|exeter": [
       0,
@@ -27958,17 +27850,17 @@
     ],
     "eng.4|crawleytown|salford": [
       0,
+      1,
       2,
-      3,
-      13,
-      5
+      10,
+      3
     ],
     "eng.4|swindon|walsall": [
-      3,
+      2,
       1,
-      3,
-      18,
-      7
+      2,
+      13,
+      5
     ],
     "eng.4|barnet|tranmere": [
       3,
@@ -28097,11 +27989,11 @@
       5
     ],
     "eng.4|crawleytown|tranmere": [
-      2,
+      0,
       1,
       2,
-      15,
-      5
+      6,
+      3
     ],
     "eng.4|exeter|fleetwoodtown": [
       1,
@@ -28112,10 +28004,10 @@
     ],
     "eng.4|gillingham|grimsby": [
       0,
-      2,
-      5,
-      18,
-      7
+      1,
+      4,
+      14,
+      5
     ],
     "eng.4|accrington|rochdale": [
       1,
@@ -28141,9 +28033,9 @@
     "eng.4|salford|walsall": [
       2,
       1,
-      4,
-      20,
-      7
+      2,
+      14,
+      5
     ],
     "eng.4|barnet|york": [
       1,
@@ -28182,10 +28074,10 @@
     ],
     "eng.4|colchester|walsall": [
       2,
+      1,
       2,
-      3,
-      18,
-      7
+      15,
+      5
     ],
     "eng.4|barnet|crewe": [
       1,
@@ -28258,18 +28150,18 @@
       3
     ],
     "eng.4|colchester|gillingham": [
+      2,
       3,
-      3,
-      1,
-      12,
-      7
+      0,
+      8,
+      5
     ],
     "eng.4|crewe|newportcounty": [
-      1,
+      0,
+      2,
       3,
-      3,
-      24,
-      7
+      16,
+      5
     ],
     "eng.4|accrington|portvale": [
       0,
@@ -28300,11 +28192,11 @@
       3
     ],
     "eng.4|grimsby|swindon": [
-      3,
+      2,
       1,
-      3,
-      26,
-      7
+      2,
+      21,
+      5
     ],
     "eng.4|fleetwoodtown|tranmere": [
       1,
@@ -28314,25 +28206,25 @@
       5
     ],
     "eng.4|crewe|gillingham": [
-      3,
-      3,
+      2,
+      2,
       1,
-      12,
-      7
+      10,
+      5
     ],
     "eng.4|newportcounty|swindon": [
-      2,
+      1,
       0,
-      5,
-      17,
-      7
+      4,
+      12,
+      5
     ],
     "eng.4|accrington|salford": [
-      4,
+      2,
       1,
       2,
-      17,
-      7
+      11,
+      5
     ],
     "eng.4|barnet|portvale": [
       1,
@@ -28384,11 +28276,11 @@
       1
     ],
     "eng.4|colchester|tranmere": [
-      4,
-      2,
+      3,
       1,
-      17,
-      7
+      1,
+      13,
+      5
     ],
     "eng.4|walsall|york": [
       0,
@@ -28435,9 +28327,9 @@
     "eng.4|crewe|grimsby": [
       3,
       0,
-      4,
-      25,
-      7
+      2,
+      19,
+      5
     ],
     "eng.4|accrington|fleetwoodtown": [
       0,
@@ -28468,11 +28360,11 @@
       1
     ],
     "eng.4|gillingham|salford": [
-      4,
+      2,
       2,
       1,
-      17,
-      7
+      11,
+      5
     ],
     "eng.4|cheltenham|shrewsbury": [
       3,
@@ -28497,10 +28389,10 @@
     ],
     "eng.4|accrington|crewe": [
       2,
-      2,
+      0,
       3,
-      14,
-      7
+      8,
+      5
     ],
     "eng.4|barnet|rotherham": [
       1,
@@ -28531,25 +28423,25 @@
       1
     ],
     "eng.4|gillingham|swindon": [
+      1,
       2,
-      3,
       2,
-      14,
-      7
+      9,
+      5
     ],
     "eng.4|colchester|grimsby": [
-      4,
+      2,
       0,
       3,
-      18,
-      7
+      11,
+      5
     ],
     "eng.4|newportcounty|walsall": [
-      1,
+      0,
+      2,
       3,
-      3,
-      24,
-      7
+      15,
+      5
     ],
     "eng.4|fleetwoodtown|northampton": [
       1,
@@ -28573,18 +28465,18 @@
       1
     ],
     "eng.4|salford|tranmere": [
-      4,
+      3,
       1,
-      2,
-      24,
-      7
+      1,
+      11,
+      5
     ],
     "eng.4|crawleytown|walsall": [
       1,
-      4,
+      2,
       0,
-      8,
-      5
+      4,
+      3
     ],
     "eng.4|chesterfield|grimsby": [
       4,
@@ -28622,11 +28514,11 @@
       5
     ],
     "eng.4|crawleytown|newportcounty": [
-      3,
       1,
       1,
-      18,
-      5
+      1,
+      9,
+      3
     ],
     "eng.4|exeter|rochdale": [
       1,
@@ -28657,11 +28549,11 @@
       1
     ],
     "eng.4|colchester|salford": [
-      1,
-      1,
+      0,
+      0,
       5,
-      22,
-      7
+      17,
+      5
     ],
     "eng.4|portvale|shrewsbury": [
       1,
@@ -28680,9 +28572,9 @@
     "eng.4|crewe|salford": [
       2,
       3,
-      2,
-      22,
-      7
+      0,
+      11,
+      5
     ],
     "eng.4|exeter|northampton": [
       0,
@@ -28734,11 +28626,11 @@
       1
     ],
     "eng.4|swindon|tranmere": [
-      4,
+      3,
       2,
-      1,
-      19,
-      7
+      0,
+      12,
+      5
     ],
     "eng.4|shrewsbury|walsall": [
       1,
@@ -28790,11 +28682,11 @@
       1
     ],
     "eng.4|crawleytown|gillingham": [
-      2,
-      2,
       1,
-      13,
-      5
+      2,
+      0,
+      10,
+      3
     ],
     "eng.4|exeter|newportcounty": [
       0,
@@ -28825,11 +28717,11 @@
       1
     ],
     "eng.4|grimsby|salford": [
-      5,
+      3,
       1,
       1,
-      17,
-      7
+      12,
+      5
     ],
     "eng.4|shrewsbury|swindon": [
       1,
@@ -28839,11 +28731,11 @@
       3
     ],
     "eng.4|accrington|tranmere": [
-      3,
       2,
       2,
-      20,
-      7
+      1,
+      13,
+      5
     ],
     "eng.4|accrington|rotherham": [
       0,
@@ -28853,18 +28745,18 @@
       1
     ],
     "eng.4|colchester|crawleytown": [
-      2,
-      2,
       1,
-      13,
-      5
+      2,
+      0,
+      5,
+      3
     ],
     "eng.4|crewe|tranmere": [
-      5,
+      4,
+      0,
       1,
-      1,
-      17,
-      7
+      15,
+      5
     ],
     "eng.4|barnet|gillingham": [
       1,
@@ -31732,16 +31624,16 @@
     "eng.1|burnley|tottenham": [
       0,
       1,
-      3,
-      17,
-      4
+      1,
+      7,
+      2
     ],
     "eng.1|mancity|wolves": [
-      5,
+      4,
       0,
-      1,
-      19,
-      6
+      0,
+      10,
+      4
     ],
     "eng.1|everton|leeds": [
       0,
@@ -31751,25 +31643,25 @@
       2
     ],
     "eng.1|chelsea|westham": [
-      5,
-      0,
-      1,
-      26,
-      6
-    ],
-    "eng.1|mancity|tottenham": [
-      2,
-      2,
-      2,
-      19,
-      6
-    ],
-    "eng.1|bournemouth|wolves": [
       4,
       0,
+      0,
+      17,
+      4
+    ],
+    "eng.1|mancity|tottenham": [
+      1,
+      1,
       2,
-      14,
-      6
+      11,
+      4
+    ],
+    "eng.1|bournemouth|wolves": [
+      3,
+      0,
+      1,
+      10,
+      4
     ],
     "eng.1|burnley|sunderland": [
       1,
@@ -31780,59 +31672,59 @@
     ],
     "eng.1|burnley|manunited": [
       0,
-      2,
-      2,
-      12,
-      4
+      1,
+      1,
+      9,
+      2
     ],
     "eng.1|everton|wolves": [
       2,
       2,
-      2,
-      17,
-      6
+      0,
+      13,
+      4
     ],
     "eng.1|nottmforest|westham": [
-      4,
+      3,
       0,
-      2,
-      19,
-      6
+      1,
+      12,
+      4
     ],
     "eng.1|newcastle|wolves": [
-      4,
-      2,
+      3,
+      1,
       0,
-      14,
-      6
+      7,
+      4
     ],
     "eng.1|tottenham|westham": [
       2,
-      2,
-      2,
-      18,
-      6
+      1,
+      1,
+      13,
+      4
     ],
     "eng.1|burnley|liverpool": [
       0,
       1,
+      1,
       3,
-      9,
-      4
+      2
     ],
     "eng.1|burnley|nottmforest": [
       0,
-      2,
-      2,
-      12,
-      4
+      1,
+      1,
+      7,
+      2
     ],
     "eng.1|crystalpalace|westham": [
-      3,
       2,
       1,
-      16,
-      6
+      1,
+      7,
+      4
     ],
     "eng.1|leeds|wolves": [
       2,
@@ -31844,44 +31736,44 @@
     "eng.1|burnley|mancity": [
       0,
       0,
-      4,
-      14,
-      4
+      2,
+      7,
+      2
     ],
     "eng.1|tottenham|wolves": [
       1,
       2,
-      3,
-      19,
-      6
-    ],
-    "eng.1|everton|westham": [
       1,
-      3,
-      2,
-      12,
-      6
-    ],
-    "eng.1|arsenal|westham": [
-      4,
-      0,
-      2,
-      19,
-      6
-    ],
-    "eng.1|astonvilla|burnley": [
-      3,
-      1,
-      0,
-      16,
+      13,
       4
     ],
-    "eng.1|brighton|wolves": [
+    "eng.1|everton|westham": [
+      0,
       3,
+      1,
+      7,
+      4
+    ],
+    "eng.1|arsenal|westham": [
       3,
       0,
-      16,
-      6
+      1,
+      11,
+      4
+    ],
+    "eng.1|astonvilla|burnley": [
+      1,
+      1,
+      0,
+      7,
+      2
+    ],
+    "eng.1|brighton|wolves": [
+      2,
+      2,
+      0,
+      11,
+      4
     ],
     "eng.1|burnley|leeds": [
       1,
@@ -31898,11 +31790,11 @@
       2
     ],
     "eng.1|brentford|westham": [
-      4,
+      3,
       1,
-      1,
-      19,
-      6
+      0,
+      8,
+      4
     ],
     "eng.1|leeds|westham": [
       1,
@@ -31912,242 +31804,242 @@
       2
     ],
     "eng.1|brighton|manunited": [
-      3,
+      2,
       0,
-      3,
-      22,
-      6
+      2,
+      16,
+      4
     ],
     "eng.1|burnley|wolves": [
       1,
-      2,
       1,
-      10,
-      4
+      0,
+      7,
+      2
     ],
     "eng.1|arsenal|burnley": [
-      4,
+      2,
       0,
       0,
-      12,
-      4
+      3,
+      2
     ],
     "eng.1|brentford|crystalpalace": [
       2,
-      2,
-      2,
-      18,
-      6
+      1,
+      1,
+      12,
+      4
     ],
     "eng.1|fulham|wolves": [
-      3,
-      1,
       2,
-      21,
-      6
+      1,
+      1,
+      13,
+      4
     ],
     "eng.1|newcastle|westham": [
-      3,
-      1,
       2,
-      22,
-      6
+      0,
+      2,
+      11,
+      4
     ],
     "eng.1|burnley|westham": [
       0,
-      1,
-      3,
-      14,
-      4
+      0,
+      2,
+      7,
+      2
     ],
     "eng.1|chelsea|wolves": [
       4,
       0,
-      2,
-      28,
-      6
+      0,
+      19,
+      4
     ],
     "eng.1|astonvilla|bournemouth": [
-      3,
-      3,
+      2,
+      2,
       0,
-      17,
-      6
+      9,
+      4
     ],
     "eng.1|burnley|chelsea": [
       0,
-      2,
-      2,
-      13,
-      4
+      1,
+      1,
+      4,
+      2
     ],
     "eng.1|bournemouth|westham": [
       0,
-      6,
+      4,
       0,
-      14,
-      6
-    ],
-    "eng.1|crystalpalace|wolves": [
-      5,
-      1,
-      0,
-      22,
-      6
-    ],
-    "eng.1|brentford|burnley": [
-      3,
-      0,
-      1,
-      17,
+      10,
       4
     ],
-    "eng.1|astonvilla|wolves": [
+    "eng.1|crystalpalace|wolves": [
       3,
       1,
-      2,
+      0,
       13,
-      6
+      4
+    ],
+    "eng.1|brentford|burnley": [
+      2,
+      0,
+      0,
+      11,
+      2
+    ],
+    "eng.1|astonvilla|wolves": [
+      2,
+      0,
+      2,
+      9,
+      4
     ],
     "eng.1|liverpool|westham": [
-      5,
-      1,
+      4,
       0,
-      25,
-      6
+      0,
+      17,
+      4
     ],
     "eng.1|burnley|crystalpalace": [
       1,
       0,
-      3,
-      11,
-      4
+      1,
+      6,
+      2
     ],
     "eng.1|nottmforest|wolves": [
       2,
-      4,
+      2,
       0,
-      12,
-      6
+      6,
+      4
     ],
     "eng.1|manunited|westham": [
-      1,
+      0,
       2,
-      3,
-      14,
-      6
+      2,
+      9,
+      4
     ],
     "eng.1|burnley|newcastle": [
       0,
       0,
-      4,
-      14,
-      4
+      2,
+      7,
+      2
     ],
     "eng.1|brighton|westham": [
       1,
-      4,
-      1,
-      17,
-      6
+      3,
+      0,
+      13,
+      4
     ],
     "eng.1|manunited|wolves": [
-      3,
+      1,
       1,
       2,
-      18,
-      6
+      10,
+      4
     ],
     "eng.1|burnley|fulham": [
-      1,
-      1,
+      0,
+      0,
       2,
-      15,
-      4
+      9,
+      2
     ],
     "eng.1|arsenal|wolves": [
-      5,
-      1,
-      0,
-      15,
-      6
-    ],
-    "eng.1|astonvilla|westham": [
-      4,
-      2,
-      0,
-      19,
-      6
-    ],
-    "eng.1|chelsea|newcastle": [
-      2,
-      1,
       3,
-      20,
-      6
-    ],
-    "eng.1|bournemouth|burnley": [
-      2,
-      2,
+      1,
       0,
-      7,
+      10,
       4
     ],
-    "eng.1|mancity|westham": [
-      5,
+    "eng.1|astonvilla|westham": [
+      3,
       1,
       0,
-      22,
-      6
+      12,
+      4
+    ],
+    "eng.1|chelsea|newcastle": [
+      1,
+      1,
+      2,
+      10,
+      4
+    ],
+    "eng.1|bournemouth|burnley": [
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "eng.1|mancity|westham": [
+      3,
+      1,
+      0,
+      14,
+      4
     ],
     "eng.1|brentford|wolves": [
-      3,
       2,
-      1,
-      23,
-      6
+      2,
+      0,
+      16,
+      4
     ],
     "eng.1|fulham|nottmforest": [
-      4,
+      3,
       1,
-      1,
-      14,
-      6
+      0,
+      5,
+      4
     ],
     "eng.1|burnley|everton": [
       0,
       1,
-      3,
-      5,
-      4
-    ],
-    "eng.1|liverpool|wolves": [
-      5,
-      0,
-      1,
-      18,
-      6
-    ],
-    "eng.1|fulham|westham": [
-      3,
       1,
       2,
-      16,
-      6
+      2
+    ],
+    "eng.1|liverpool|wolves": [
+      3,
+      0,
+      1,
+      12,
+      4
+    ],
+    "eng.1|fulham|westham": [
+      1,
+      1,
+      2,
+      9,
+      4
     ],
     "eng.1|brighton|burnley": [
       2,
-      2,
       0,
-      8,
-      4
+      0,
+      4,
+      2
     ],
     "eng.1|westham|wolves": [
-      4,
+      2,
       0,
       2,
-      17,
-      6
+      11,
+      4
     ],
     "esp.1|girona|vallecano": [
       2,
@@ -34775,25 +34667,25 @@
       4
     ],
     "tur.1|galatasaray|gaziantep": [
-      3,
+      5,
       1,
       0,
-      10,
-      4
+      16,
+      6
     ],
     "tur.1|antalyaspor|kasimpasa": [
       2,
-      2,
-      0,
-      6,
-      4
+      3,
+      1,
+      10,
+      6
     ],
     "tur.1|galatasaray|karagumruk": [
-      2,
+      4,
       0,
       0,
-      7,
-      2
+      13,
+      4
     ],
     "tur.1|antalyaspor|genclerbirligi": [
       2,
@@ -34804,10 +34696,10 @@
     ],
     "tur.1|buyuksehyr|kayserispor": [
       1,
+      3,
       2,
-      1,
-      11,
-      4
+      16,
+      6
     ],
     "tur.1|goztep|karagumruk": [
       2,
@@ -34818,17 +34710,17 @@
     ],
     "tur.1|antalyaspor|trabzonspor": [
       0,
-      1,
-      3,
-      10,
-      4
+      2,
+      4,
+      13,
+      6
     ],
     "tur.1|galatasaray|kayserispor": [
-      4,
+      5,
+      1,
       0,
-      0,
-      17,
-      4
+      20,
+      6
     ],
     "tur.1|kayserispor|kocaelispor": [
       0,
@@ -34838,25 +34730,25 @@
       2
     ],
     "tur.1|antalyaspor|karagumruk": [
+      1,
       0,
-      0,
-      2,
-      4,
-      2
+      3,
+      12,
+      4
     ],
     "tur.1|karagumruk|kasimpasa": [
       0,
-      0,
-      2,
-      6,
-      2
+      1,
+      3,
+      13,
+      4
     ],
     "tur.1|antalyaspor|samsunspor": [
-      3,
+      4,
       0,
-      1,
-      12,
-      4
+      2,
+      16,
+      6
     ],
     "tur.1|goztep|kayserispor": [
       1,
@@ -34874,10 +34766,10 @@
     ],
     "tur.1|buyuksehyr|karagumruk": [
       2,
-      0,
-      0,
-      5,
-      2
+      1,
+      1,
+      9,
+      4
     ],
     "tur.1|besiktas|goztep": [
       1,
@@ -34888,45 +34780,45 @@
     ],
     "tur.1|antalyaspor|kayserispor": [
       1,
-      1,
+      3,
       2,
-      9,
-      4
+      13,
+      6
     ],
     "tur.1|alanyaspor|buyuksehyr": [
+      2,
+      1,
+      3,
+      27,
+      6
+    ],
+    "tur.1|karagumruk|samsunspor": [
       1,
       1,
       2,
-      20,
-      4
-    ],
-    "tur.1|karagumruk|samsunspor": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "tur.1|besiktas|kayserispor": [
-      4,
-      0,
-      0,
       10,
       4
     ],
+    "tur.1|besiktas|kayserispor": [
+      5,
+      1,
+      0,
+      13,
+      6
+    ],
     "tur.1|karagumruk|trabzonspor": [
       0,
-      0,
-      2,
-      11,
-      2
+      1,
+      3,
+      17,
+      4
     ],
     "tur.1|antalyaspor|fenerbahce": [
       0,
       1,
-      3,
-      11,
-      4
+      5,
+      18,
+      6
     ],
     "tur.1|genclerbirligi|kayserispor": [
       0,
@@ -34937,66 +34829,66 @@
     ],
     "tur.1|antalyaspor|rizespor": [
       1,
-      0,
+      1,
+      4,
+      17,
+      6
+    ],
+    "tur.1|kayserispor|trabzonspor": [
+      1,
+      2,
       3,
+      16,
+      6
+    ],
+    "tur.1|gaziantep|karagumruk": [
+      3,
+      1,
+      0,
+      11,
+      4
+    ],
+    "tur.1|kayserispor|samsunspor": [
+      1,
+      0,
+      5,
+      16,
+      6
+    ],
+    "tur.1|antalyaspor|gaziantep": [
+      1,
+      1,
+      4,
+      14,
+      6
+    ],
+    "tur.1|fenerbahce|karagumruk": [
+      3,
+      0,
+      1,
+      11,
+      4
+    ],
+    "tur.1|karagumruk|kayserispor": [
+      1,
+      2,
+      1,
       14,
       4
     ],
-    "tur.1|kayserispor|trabzonspor": [
-      0,
-      2,
-      2,
-      12,
-      4
-    ],
-    "tur.1|gaziantep|karagumruk": [
-      1,
-      1,
-      0,
-      4,
-      2
-    ],
-    "tur.1|kayserispor|samsunspor": [
-      0,
-      0,
-      4,
-      11,
-      4
-    ],
-    "tur.1|antalyaspor|gaziantep": [
-      0,
-      1,
-      3,
-      12,
-      4
-    ],
-    "tur.1|fenerbahce|karagumruk": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
-    "tur.1|karagumruk|kayserispor": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
     "tur.1|antalyaspor|buyuksehyr": [
-      0,
+      1,
       2,
-      2,
-      11,
-      4
+      3,
+      13,
+      6
     ],
     "tur.1|kasimpasa|kayserispor": [
-      1,
+      2,
       0,
-      3,
-      11,
-      4
+      4,
+      20,
+      6
     ],
     "tur.1|antalyaspor|eyupspor": [
       2,
@@ -35006,32 +34898,32 @@
       4
     ],
     "tur.1|karagumruk|rizespor": [
-      1,
+      2,
       0,
-      1,
-      4,
-      2
+      2,
+      9,
+      4
     ],
     "tur.1|antalyaspor|besiktas": [
-      0,
+      2,
       1,
       3,
-      18,
-      4
+      26,
+      6
     ],
     "tur.1|karagumruk|konyaspor": [
       1,
-      0,
+      2,
       1,
-      5,
-      2
+      9,
+      4
     ],
     "tur.1|fenerbahce|kayserispor": [
-      3,
+      5,
       1,
       0,
-      24,
-      4
+      34,
+      6
     ],
     "tur.1|eyupspor|samsunspor": [
       1,
@@ -35042,10 +34934,10 @@
     ],
     "tur.1|gaziantep|kayserispor": [
       3,
+      2,
       1,
-      0,
-      11,
-      4
+      15,
+      6
     ],
     "tur.1|eyupspor|karagumruk": [
       1,
@@ -35056,17 +34948,17 @@
     ],
     "tur.1|antalyaspor|konyaspor": [
       1,
-      2,
+      4,
       1,
-      5,
-      4
+      9,
+      6
     ],
     "tur.1|kayserispor|rizespor": [
-      3,
+      4,
       0,
-      1,
-      7,
-      4
+      2,
+      14,
+      6
     ],
     "tur.1|antalyaspor|goztep": [
       0,
@@ -35076,11 +34968,11 @@
       4
     ],
     "tur.1|besiktas|karagumruk": [
-      1,
+      3,
       1,
       0,
-      2,
-      2
+      6,
+      4
     ],
     "tur.1|eyupspor|kayserispor": [
       0,
@@ -35105,24 +34997,24 @@
     ],
     "tur.1|alanyaspor|antalyaspor": [
       0,
+      4,
       2,
-      2,
-      6,
-      4
+      8,
+      6
     ],
     "tur.1|alanyaspor|kayserispor": [
-      1,
       2,
-      1,
-      8,
-      4
+      2,
+      2,
+      10,
+      6
     ],
     "tur.1|antalyaspor|galatasaray": [
       0,
       0,
-      4,
-      18,
-      4
+      6,
+      23,
+      6
     ],
     "tur.1|karagumruk|kocaelispor": [
       1,
@@ -35140,17 +35032,17 @@
     ],
     "tur.1|kayserispor|konyaspor": [
       2,
-      2,
-      0,
-      10,
-      4
+      3,
+      1,
+      16,
+      6
     ],
     "tur.1|alanyaspor|karagumruk": [
+      2,
       1,
-      0,
       1,
-      5,
-      2
+      10,
+      4
     ],
     "gre.1|aek|panserraikos": [
       3,
@@ -37276,23 +37168,23 @@
     "eng.4|newportcounty|nottscounty": [
       0,
       2,
-      4,
-      15,
-      6
+      2,
+      8,
+      4
     ],
     "eng.4|nottscounty|salford": [
-      1,
       0,
-      5,
-      18,
-      6
+      0,
+      4,
+      13,
+      4
     ],
     "eng.4|barrow|miltonkeynesdons": [
-      3,
       2,
       1,
-      13,
-      6
+      1,
+      8,
+      4
     ],
     "eng.4|barnet|bromley": [
       0,
@@ -37304,9 +37196,9 @@
     "eng.4|grimsby|harrogate": [
       1,
       2,
-      3,
-      21,
-      6
+      1,
+      17,
+      4
     ],
     "eng.4|cambridge|swindon": [
       0,
@@ -37324,10 +37216,10 @@
     ],
     "eng.4|barrow|nottscounty": [
       2,
-      3,
       1,
-      15,
-      6
+      1,
+      11,
+      4
     ],
     "eng.4|bromley|fleetwoodtown": [
       2,
@@ -37365,18 +37257,18 @@
       2
     ],
     "eng.4|crawleytown|miltonkeynesdons": [
-      1,
+      0,
       2,
-      1,
-      7,
-      4
+      0,
+      2,
+      2
     ],
     "eng.4|barrow|harrogate": [
-      2,
       1,
+      0,
       3,
-      6,
-      6
+      5,
+      4
     ],
     "eng.4|nottscounty|shrewsbury": [
       1,
@@ -37386,11 +37278,11 @@
       2
     ],
     "eng.4|miltonkeynesdons|newportcounty": [
-      3,
       2,
       1,
-      16,
-      6
+      1,
+      13,
+      4
     ],
     "eng.4|bristolrvs|cambridge": [
       1,
@@ -37400,11 +37292,11 @@
       2
     ],
     "eng.4|barrow|colchester": [
-      4,
+      2,
       2,
       0,
-      12,
-      6
+      5,
+      4
     ],
     "eng.4|chesterfield|harrogate": [
       1,
@@ -37442,11 +37334,11 @@
       2
     ],
     "eng.4|miltonkeynesdons|walsall": [
-      3,
-      1,
       2,
-      15,
-      6
+      0,
+      2,
+      10,
+      4
     ],
     "eng.4|accrington|shrewsbury": [
       0,
@@ -37456,18 +37348,18 @@
       2
     ],
     "eng.4|nottscounty|tranmere": [
-      4,
+      3,
       1,
-      1,
-      20,
-      6
+      0,
+      11,
+      4
     ],
     "eng.4|barrow|swindon": [
+      0,
       1,
-      1,
-      4,
-      17,
-      6
+      3,
+      12,
+      4
     ],
     "eng.4|cambridge|oldham": [
       1,
@@ -37477,18 +37369,18 @@
       2
     ],
     "eng.4|crawleytown|harrogate": [
-      4,
+      2,
       0,
       0,
-      9,
-      4
+      3,
+      2
     ],
     "eng.4|grimsby|miltonkeynesdons": [
-      2,
-      3,
       1,
-      16,
-      6
+      2,
+      1,
+      13,
+      4
     ],
     "eng.4|fleetwoodtown|nottscounty": [
       0,
@@ -37519,11 +37411,11 @@
       4
     ],
     "eng.4|gillingham|nottscounty": [
-      3,
+      2,
       0,
-      3,
-      13,
-      6
+      2,
+      6,
+      4
     ],
     "eng.4|cambridge|grimsby": [
       0,
@@ -37541,10 +37433,10 @@
     ],
     "eng.4|harrogate|swindon": [
       1,
-      3,
+      1,
       2,
-      10,
-      6
+      6,
+      4
     ],
     "eng.4|cambridge|fleetwoodtown": [
       2,
@@ -37561,11 +37453,11 @@
       2
     ],
     "eng.4|barrow|crewe": [
-      3,
+      2,
       0,
-      3,
-      17,
-      6
+      2,
+      9,
+      4
     ],
     "eng.4|bromley|chesterfield": [
       0,
@@ -37575,39 +37467,39 @@
       4
     ],
     "eng.4|accrington|miltonkeynesdons": [
-      3,
+      2,
       0,
-      3,
-      14,
-      6
+      2,
+      10,
+      4
     ],
     "eng.4|crawleytown|nottscounty": [
-      1,
       0,
-      3,
-      14,
-      4
+      0,
+      2,
+      7,
+      2
     ],
     "eng.4|crewe|nottscounty": [
-      4,
-      1,
-      1,
-      11,
-      6
-    ],
-    "eng.4|barrow|crawleytown": [
       2,
       1,
       1,
-      7,
+      6,
       4
     ],
-    "eng.4|gillingham|harrogate": [
-      2,
+    "eng.4|barrow|crawleytown": [
       1,
-      3,
-      16,
-      6
+      0,
+      1,
+      4,
+      2
+    ],
+    "eng.4|gillingham|harrogate": [
+      1,
+      1,
+      2,
+      9,
+      4
     ],
     "eng.4|miltonkeynesdons|shrewsbury": [
       2,
@@ -37631,11 +37523,11 @@
       2
     ],
     "eng.4|gillingham|miltonkeynesdons": [
-      3,
+      2,
       0,
-      3,
-      19,
-      6
+      2,
+      13,
+      4
     ],
     "eng.4|barrow|shrewsbury": [
       0,
@@ -37666,11 +37558,11 @@
       2
     ],
     "eng.4|crewe|harrogate": [
-      3,
-      3,
+      2,
+      2,
       0,
-      11,
-      6
+      10,
+      4
     ],
     "eng.4|bristolrvs|miltonkeynesdons": [
       0,
@@ -37724,30 +37616,30 @@
     "eng.4|colchester|harrogate": [
       1,
       1,
-      4,
-      10,
-      6
+      2,
+      6,
+      4
     ],
     "eng.4|crewe|miltonkeynesdons": [
+      0,
       1,
-      1,
-      4,
-      19,
-      6
+      3,
+      11,
+      4
     ],
     "eng.4|barrow|walsall": [
-      3,
-      1,
       2,
-      14,
-      6
+      0,
+      2,
+      10,
+      4
     ],
     "eng.4|nottscounty|swindon": [
-      4,
+      3,
       1,
-      1,
-      19,
-      6
+      0,
+      12,
+      4
     ],
     "eng.4|cheltenham|walsall": [
       2,
@@ -37771,11 +37663,11 @@
       4
     ],
     "eng.4|harrogate|newportcounty": [
-      2,
+      1,
       0,
-      4,
-      18,
-      6
+      3,
+      10,
+      4
     ],
     "eng.4|cambridge|nottscounty": [
       1,
@@ -37799,11 +37691,11 @@
       2
     ],
     "eng.4|barrow|grimsby": [
-      3,
-      1,
       2,
-      22,
-      6
+      1,
+      1,
+      15,
+      4
     ],
     "eng.4|harrogate|oldham": [
       0,
@@ -37841,18 +37733,18 @@
       2
     ],
     "eng.4|miltonkeynesdons|salford": [
-      3,
+      1,
       0,
       3,
-      15,
-      6
+      5,
+      4
     ],
     "eng.4|harrogate|nottscounty": [
+      0,
       1,
-      1,
-      4,
-      16,
-      6
+      3,
+      9,
+      4
     ],
     "eng.4|crewe|oldham": [
       1,
@@ -37862,11 +37754,11 @@
       2
     ],
     "eng.4|harrogate|walsall": [
-      2,
       1,
-      3,
-      13,
-      6
+      1,
+      2,
+      10,
+      4
     ],
     "eng.4|barrow|cambridge": [
       0,
@@ -37883,25 +37775,25 @@
       4
     ],
     "eng.4|colchester|nottscounty": [
-      3,
-      1,
       2,
-      18,
-      6
+      1,
+      1,
+      8,
+      4
     ],
     "eng.4|miltonkeynesdons|tranmere": [
-      3,
+      1,
       3,
       0,
-      15,
-      6
+      11,
+      4
     ],
     "eng.4|grimsby|tranmere": [
       1,
-      3,
       2,
-      15,
-      6
+      1,
+      8,
+      4
     ],
     "eng.4|fleetwoodtown|miltonkeynesdons": [
       2,
@@ -37932,11 +37824,11 @@
       2
     ],
     "eng.4|barrow|newportcounty": [
+      1,
+      1,
       2,
-      2,
-      2,
-      13,
-      6
+      10,
+      4
     ],
     "eng.4|bromley|walsall": [
       1,
@@ -37946,11 +37838,11 @@
       4
     ],
     "eng.4|barrow|tranmere": [
-      3,
+      1,
       2,
       1,
-      13,
-      6
+      9,
+      4
     ],
     "eng.4|bromley|crawleytown": [
       2,
@@ -37967,18 +37859,18 @@
       2
     ],
     "eng.4|accrington|harrogate": [
-      3,
-      1,
       2,
-      18,
-      6
+      1,
+      1,
+      12,
+      4
     ],
     "eng.4|miltonkeynesdons|nottscounty": [
       0,
+      1,
       3,
-      3,
-      20,
-      6
+      12,
+      4
     ],
     "eng.4|accrington|bromley": [
       0,
@@ -37995,18 +37887,18 @@
       4
     ],
     "eng.4|barrow|gillingham": [
-      2,
       1,
-      3,
-      15,
-      6
+      1,
+      2,
+      10,
+      4
     ],
     "eng.4|grimsby|nottscounty": [
       1,
-      1,
-      4,
-      25,
-      6
+      0,
+      3,
+      10,
+      4
     ],
     "eng.4|cambridge|miltonkeynesdons": [
       0,
@@ -38037,32 +37929,32 @@
       4
     ],
     "eng.4|nottscounty|walsall": [
-      2,
       1,
-      3,
-      18,
-      6
+      1,
+      2,
+      11,
+      4
     ],
     "eng.4|harrogate|miltonkeynesdons": [
-      1,
       0,
-      5,
-      27,
-      6
+      0,
+      4,
+      18,
+      4
     ],
     "eng.4|crawleytown|swindon": [
+      0,
       1,
       1,
-      2,
-      15,
-      4
+      5,
+      2
     ],
     "eng.4|accrington|barrow": [
       2,
-      3,
       1,
-      10,
-      6
+      1,
+      6,
+      4
     ],
     "eng.4|bristolrvs|bromley": [
       0,
@@ -38086,11 +37978,11 @@
       2
     ],
     "eng.4|miltonkeynesdons|swindon": [
-      5,
+      3,
       1,
       0,
-      16,
-      6
+      8,
+      4
     ],
     "eng.4|barnet|newportcounty": [
       0,
@@ -38100,18 +37992,18 @@
       2
     ],
     "eng.4|harrogate|salford": [
-      1,
-      1,
+      0,
+      0,
       4,
-      15,
-      6
+      6,
+      4
     ],
     "eng.4|barrow|salford": [
       0,
-      2,
-      4,
-      20,
-      6
+      1,
+      3,
+      12,
+      4
     ],
     "eng.4|bromley|newportcounty": [
       3,
@@ -38130,23 +38022,23 @@
     "eng.4|colchester|miltonkeynesdons": [
       3,
       0,
-      3,
-      11,
-      6
+      1,
+      5,
+      4
     ],
     "eng.4|harrogate|tranmere": [
       2,
       0,
-      4,
-      18,
-      6
+      2,
+      13,
+      4
     ],
     "eng.4|accrington|nottscounty": [
       1,
-      1,
-      4,
-      18,
-      6
+      0,
+      3,
+      10,
+      4
     ],
     "ita.2|cesena|pescara": [
       2,
@@ -41887,25 +41779,25 @@
       4
     ],
     "tur.1|galatasaray|hatayspor": [
+      2,
       1,
       1,
-      0,
-      5,
-      2
+      9,
+      4
     ],
     "tur.1|addemirspor|fenerbahce": [
       0,
-      0,
-      2,
-      5,
-      2
+      1,
+      3,
+      11,
+      4
     ],
     "tur.1|sivasspor|trabzonspor": [
-      0,
       1,
+      2,
       1,
-      4,
-      2
+      11,
+      4
     ],
     "tur.1|bodrumspor|gaziantep": [
       0,
@@ -41917,16 +41809,16 @@
     "tur.1|kayserispor|sivasspor": [
       0,
       0,
-      2,
-      10,
-      2
+      4,
+      17,
+      4
     ],
     "tur.1|addemirspor|rizespor": [
+      1,
       0,
-      0,
-      2,
-      8,
-      2
+      3,
+      12,
+      4
     ],
     "tur.1|bodrumspor|eyupspor": [
       0,
@@ -41937,10 +41829,10 @@
     ],
     "tur.1|hatayspor|kasimpasa": [
       0,
-      1,
-      1,
-      11,
-      2
+      2,
+      2,
+      14,
+      4
     ],
     "tur.1|eyupspor|sivasspor": [
       2,
@@ -41959,23 +41851,23 @@
     "tur.1|addemirspor|kasimpasa": [
       0,
       1,
-      1,
-      12,
-      2
+      3,
+      19,
+      4
     ],
     "tur.1|antalyaspor|hatayspor": [
-      2,
+      3,
+      1,
       0,
-      0,
-      10,
-      2
+      19,
+      4
     ],
     "tur.1|addemirspor|galatasaray": [
       0,
       0,
-      2,
-      9,
-      2
+      4,
+      16,
+      4
     ],
     "tur.1|bodrumspor|goztep": [
       0,
@@ -41985,25 +41877,25 @@
       2
     ],
     "tur.1|besiktas|sivasspor": [
-      2,
+      3,
       0,
-      0,
-      4,
-      2
+      1,
+      7,
+      4
     ],
     "tur.1|hatayspor|samsunspor": [
+      1,
       0,
-      0,
-      2,
-      5,
-      2
+      3,
+      11,
+      4
     ],
     "tur.1|gaziantep|sivasspor": [
       1,
-      0,
       1,
-      8,
-      2
+      2,
+      16,
+      4
     ],
     "tur.1|bodrumspor|buyuksehyr": [
       1,
@@ -42014,17 +41906,17 @@
     ],
     "tur.1|alanyaspor|hatayspor": [
       0,
+      3,
       1,
-      1,
-      1,
-      2
+      3,
+      4
     ],
     "tur.1|addemirspor|antalyaspor": [
-      0,
       1,
       1,
-      5,
-      2
+      2,
+      11,
+      4
     ],
     "tur.1|bodrumspor|hatayspor": [
       2,
@@ -42036,23 +41928,23 @@
     "tur.1|konyaspor|sivasspor": [
       0,
       2,
-      0,
       2,
-      2
+      4,
+      4
     ],
     "tur.1|addemirspor|alanyaspor": [
-      0,
-      0,
+      1,
+      1,
       2,
-      7,
-      2
+      17,
+      4
     ],
     "tur.1|buyuksehyr|sivasspor": [
-      2,
-      0,
-      0,
       4,
-      2
+      0,
+      0,
+      9,
+      4
     ],
     "tur.1|addemirspor|bodrumspor": [
       0,
@@ -42076,25 +41968,25 @@
       2
     ],
     "tur.1|hatayspor|trabzonspor": [
+      2,
       1,
       1,
-      0,
-      5,
-      2
+      12,
+      4
     ],
     "tur.1|addemirspor|samsunspor": [
       0,
-      0,
-      2,
-      9,
-      2
+      1,
+      3,
+      16,
+      4
     ],
     "tur.1|hatayspor|sivasspor": [
       1,
-      0,
+      2,
       1,
-      10,
-      2
+      12,
+      4
     ],
     "tur.1|bodrumspor|rizespor": [
       1,
@@ -42104,18 +41996,18 @@
       2
     ],
     "tur.1|addemirspor|sivasspor": [
-      0,
-      0,
+      1,
+      1,
       2,
-      12,
-      2
+      19,
+      4
     ],
     "tur.1|hatayspor|kayserispor": [
       0,
-      0,
-      2,
-      6,
-      2
+      1,
+      3,
+      11,
+      4
     ],
     "tur.1|bodrumspor|fenerbahce": [
       0,
@@ -42126,17 +42018,17 @@
     ],
     "tur.1|rizespor|sivasspor": [
       0,
-      1,
-      1,
-      5,
-      2
+      2,
+      2,
+      8,
+      4
     ],
     "tur.1|addemirspor|kayserispor": [
       0,
+      3,
       1,
-      1,
-      2,
-      2
+      4,
+      4
     ],
     "tur.1|alanyaspor|bodrumspor": [
       0,
@@ -42161,10 +42053,10 @@
     ],
     "tur.1|gaziantep|hatayspor": [
       1,
-      0,
+      2,
       1,
-      7,
-      2
+      9,
+      4
     ],
     "tur.1|addemirspor|eyupspor": [
       0,
@@ -42174,11 +42066,11 @@
       2
     ],
     "tur.1|fenerbahce|sivasspor": [
-      2,
+      3,
+      1,
       0,
-      0,
-      8,
-      2
+      17,
+      4
     ],
     "tur.1|bodrumspor|galatasaray": [
       0,
@@ -42188,32 +42080,32 @@
       2
     ],
     "tur.1|kasimpasa|sivasspor": [
-      1,
-      1,
+      2,
+      2,
       0,
-      4,
-      2
+      5,
+      4
     ],
     "tur.1|hatayspor|konyaspor": [
-      0,
       1,
       1,
-      7,
-      2
+      2,
+      13,
+      4
     ],
     "tur.1|addemirspor|trabzonspor": [
+      1,
       0,
-      0,
-      2,
-      6,
-      2
+      3,
+      8,
+      4
     ],
     "tur.1|antalyaspor|sivasspor": [
+      2,
       1,
-      0,
       1,
-      5,
-      2
+      10,
+      4
     ],
     "tur.1|bodrumspor|samsunspor": [
       0,
@@ -42223,18 +42115,18 @@
       2
     ],
     "tur.1|addemirspor|konyaspor": [
-      0,
-      0,
+      1,
+      1,
       2,
-      5,
-      2
+      12,
+      4
     ],
     "tur.1|besiktas|hatayspor": [
-      1,
-      1,
+      2,
+      2,
       0,
-      8,
-      2
+      15,
+      4
     ],
     "tur.1|addemirspor|goztep": [
       0,
@@ -42244,18 +42136,18 @@
       2
     ],
     "tur.1|galatasaray|sivasspor": [
-      2,
+      3,
+      1,
       0,
-      0,
-      10,
-      2
+      19,
+      4
     ],
     "tur.1|buyuksehyr|hatayspor": [
-      2,
+      4,
       0,
       0,
-      9,
-      2
+      13,
+      4
     ],
     "tur.1|bodrumspor|sivasspor": [
       1,
@@ -42272,18 +42164,18 @@
       2
     ],
     "tur.1|addemirspor|besiktas": [
+      2,
       1,
-      0,
       1,
-      8,
-      2
+      14,
+      4
     ],
     "tur.1|samsunspor|sivasspor": [
-      1,
-      1,
+      2,
+      2,
       0,
-      1,
-      2
+      5,
+      4
     ],
     "tur.1|bodrumspor|trabzonspor": [
       0,
@@ -42294,17 +42186,17 @@
     ],
     "tur.1|addemirspor|hatayspor": [
       1,
-      0,
       1,
-      9,
-      2
+      2,
+      16,
+      4
     ],
     "tur.1|addemirspor|buyuksehyr": [
       1,
-      0,
       1,
-      6,
-      2
+      2,
+      14,
+      4
     ],
     "tur.1|bodrumspor|kayserispor": [
       0,
@@ -42314,18 +42206,18 @@
       2
     ],
     "tur.1|fenerbahce|hatayspor": [
-      1,
+      3,
       0,
       1,
-      9,
-      2
+      17,
+      4
     ],
     "tur.1|hatayspor|rizespor": [
+      1,
       0,
-      0,
-      2,
-      10,
-      2
+      3,
+      14,
+      4
     ],
     "tur.1|besiktas|bodrumspor": [
       2,
@@ -42335,18 +42227,18 @@
       2
     ],
     "tur.1|alanyaspor|sivasspor": [
+      2,
       1,
       1,
-      0,
-      4,
-      2
+      10,
+      4
     ],
     "tur.1|addemirspor|gaziantep": [
       0,
-      1,
-      1,
-      5,
-      2
+      2,
+      2,
+      16,
+      4
     ],
     "gre.1|athenskallithea|levadeiakos": [
       0,
@@ -44085,18 +43977,18 @@
       4
     ],
     "eng.4|afcwimbledon|colchester": [
-      3,
+      1,
       1,
       0,
-      18,
-      4
+      8,
+      2
     ],
     "eng.4|accrington|doncaster": [
       0,
-      1,
-      3,
-      12,
-      4
+      0,
+      2,
+      8,
+      2
     ],
     "eng.4|carlisle|gillingham": [
       0,
@@ -44106,18 +43998,18 @@
       2
     ],
     "eng.4|bradford|miltonkeynesdons": [
-      3,
+      2,
       0,
-      1,
-      14,
-      4
+      0,
+      5,
+      2
     ],
     "eng.4|morecambe|walsall": [
-      1,
       0,
+      0,
+      2,
       3,
-      9,
-      4
+      2
     ],
     "eng.4|afcwimbledon|bromley": [
       0,
@@ -44134,25 +44026,25 @@
       2
     ],
     "eng.4|bradford|salford": [
-      2,
-      2,
+      1,
+      1,
       0,
-      8,
-      4
+      3,
+      2
     ],
     "eng.4|gillingham|morecambe": [
-      4,
+      2,
       0,
       0,
-      10,
-      4
+      2,
+      2
     ],
     "eng.4|doncaster|newportcounty": [
       1,
       0,
-      3,
-      12,
-      4
+      1,
+      7,
+      2
     ],
     "eng.4|barrow|portvale": [
       2,
@@ -44176,11 +44068,11 @@
       2
     ],
     "eng.4|doncaster|morecambe": [
-      3,
+      2,
       0,
-      1,
-      10,
-      4
+      0,
+      2,
+      2
     ],
     "eng.4|carlisle|miltonkeynesdons": [
       0,
@@ -44212,17 +44104,17 @@
     ],
     "eng.4|bradford|grimsby": [
       1,
-      2,
+      0,
       1,
-      11,
-      4
+      7,
+      2
     ],
     "eng.4|morecambe|newportcounty": [
       0,
       0,
+      2,
       4,
-      15,
-      4
+      2
     ],
     "eng.4|bradford|carlisle": [
       2,
@@ -44232,32 +44124,32 @@
       2
     ],
     "eng.4|crewe|morecambe": [
-      3,
+      2,
       0,
-      1,
-      8,
-      4
+      0,
+      2,
+      2
     ],
     "eng.4|doncaster|gillingham": [
-      3,
-      1,
+      2,
       0,
-      9,
-      4
+      0,
+      2,
+      2
     ],
     "eng.4|doncaster|harrogate": [
       1,
       0,
+      1,
       3,
-      8,
-      4
+      2
     ],
     "eng.4|afcwimbledon|miltonkeynesdons": [
-      2,
       1,
       1,
-      8,
-      4
+      0,
+      3,
+      2
     ],
     "eng.4|carlisle|fleetwoodtown": [
       1,
@@ -44267,32 +44159,32 @@
       2
     ],
     "eng.4|colchester|morecambe": [
-      2,
       1,
       1,
-      12,
-      4
+      0,
+      7,
+      2
     ],
     "eng.4|bradford|walsall": [
-      2,
+      1,
       0,
-      2,
-      15,
-      4
+      1,
+      6,
+      2
     ],
     "eng.4|afcwimbledon|bradford": [
       1,
-      2,
       1,
-      2,
-      4
+      0,
+      1,
+      2
     ],
     "eng.4|doncaster|miltonkeynesdons": [
-      2,
       1,
       1,
-      11,
-      4
+      0,
+      5,
+      2
     ],
     "eng.4|carlisle|swindon": [
       1,
@@ -44310,10 +44202,10 @@
     ],
     "eng.4|bradford|harrogate": [
       1,
+      0,
       1,
-      2,
-      9,
-      4
+      4,
+      2
     ],
     "eng.4|carlisle|grimsby": [
       0,
@@ -44331,10 +44223,10 @@
     ],
     "eng.4|morecambe|nottscounty": [
       0,
-      2,
-      2,
-      9,
-      4
+      1,
+      1,
+      4,
+      2
     ],
     "eng.4|carlisle|nottscounty": [
       0,
@@ -44344,32 +44236,32 @@
       2
     ],
     "eng.4|barrow|doncaster": [
-      1,
       0,
-      3,
-      16,
-      4
+      0,
+      2,
+      5,
+      2
     ],
     "eng.4|bradford|morecambe": [
       1,
-      2,
       1,
-      10,
-      4
+      0,
+      3,
+      2
     ],
     "eng.4|doncaster|grimsby": [
-      3,
+      1,
       0,
       1,
-      13,
-      4
+      6,
+      2
     ],
     "eng.4|accrington|morecambe": [
       1,
+      0,
       1,
-      2,
-      10,
-      4
+      5,
+      2
     ],
     "eng.4|carlisle|colchester": [
       0,
@@ -44386,18 +44278,18 @@
       2
     ],
     "eng.4|afcwimbledon|salford": [
-      2,
-      1,
-      1,
-      3,
-      4
-    ],
-    "eng.4|bradford|newportcounty": [
-      3,
       1,
       0,
-      14,
-      4
+      1,
+      2,
+      2
+    ],
+    "eng.4|bradford|newportcounty": [
+      1,
+      1,
+      0,
+      4,
+      2
     ],
     "eng.4|afcwimbledon|carlisle": [
       2,
@@ -44407,18 +44299,18 @@
       2
     ],
     "eng.4|barrow|morecambe": [
+      0,
       1,
       1,
-      2,
-      9,
-      4
+      5,
+      2
     ],
     "eng.4|crewe|doncaster": [
-      1,
+      0,
       2,
-      1,
-      11,
-      4
+      0,
+      4,
+      2
     ],
     "eng.4|miltonkeynesdons|portvale": [
       0,
@@ -44428,18 +44320,18 @@
       2
     ],
     "eng.4|bradford|tranmere": [
-      2,
-      0,
-      2,
-      8,
-      4
-    ],
-    "eng.4|bradford|gillingham": [
-      3,
+      1,
       0,
       1,
-      7,
-      4
+      3,
+      2
+    ],
+    "eng.4|bradford|gillingham": [
+      1,
+      0,
+      1,
+      4,
+      2
     ],
     "eng.4|carlisle|harrogate": [
       0,
@@ -44449,18 +44341,18 @@
       2
     ],
     "eng.4|miltonkeynesdons|morecambe": [
-      3,
+      2,
       0,
-      1,
-      14,
-      4
+      0,
+      7,
+      2
     ],
     "eng.4|afcwimbledon|nottscounty": [
-      3,
+      1,
       0,
       1,
-      11,
-      4
+      3,
+      2
     ],
     "eng.4|fleetwoodtown|portvale": [
       0,
@@ -44470,18 +44362,18 @@
       2
     ],
     "eng.4|doncaster|swindon": [
-      2,
-      2,
+      1,
+      1,
       0,
-      10,
-      4
+      7,
+      2
     ],
     "eng.4|afcwimbledon|morecambe": [
       1,
+      0,
       1,
-      2,
-      11,
-      4
+      4,
+      2
     ],
     "eng.4|bradford|cheltenham": [
       1,
@@ -44519,11 +44411,11 @@
       2
     ],
     "eng.4|bradford|doncaster": [
-      1,
-      1,
+      0,
+      0,
       2,
-      12,
-      4
+      6,
+      2
     ],
     "eng.4|carlisle|cheltenham": [
       0,
@@ -44540,11 +44432,11 @@
       2
     ],
     "eng.4|harrogate|morecambe": [
-      2,
       1,
+      0,
       1,
-      12,
-      4
+      6,
+      2
     ],
     "eng.4|carlisle|salford": [
       1,
@@ -44555,17 +44447,17 @@
     ],
     "eng.4|afcwimbledon|grimsby": [
       1,
-      2,
+      0,
       1,
       2,
-      4
+      2
     ],
     "eng.4|doncaster|nottscounty": [
       1,
       1,
-      2,
-      12,
-      4
+      0,
+      5,
+      2
     ],
     "eng.4|bradford|fleetwoodtown": [
       1,
@@ -44575,11 +44467,11 @@
       2
     ],
     "eng.4|afcwimbledon|barrow": [
-      2,
-      2,
+      1,
+      1,
       0,
-      10,
-      4
+      8,
+      2
     ],
     "eng.4|bromley|carlisle": [
       0,
@@ -44589,18 +44481,18 @@
       2
     ],
     "eng.4|bradford|colchester": [
-      2,
-      2,
+      1,
+      1,
       0,
-      12,
-      4
+      7,
+      2
     ],
     "eng.4|doncaster|salford": [
       0,
-      3,
-      1,
-      11,
-      4
+      2,
+      0,
+      4,
+      2
     ],
     "eng.4|morecambe|portvale": [
       0,
@@ -44610,18 +44502,18 @@
       2
     ],
     "eng.4|accrington|afcwimbledon": [
-      2,
+      0,
       2,
       0,
-      12,
-      4
+      4,
+      2
     ],
     "eng.4|afcwimbledon|walsall": [
-      2,
+      0,
       1,
       1,
-      13,
-      4
+      3,
+      2
     ],
     "eng.4|carlisle|doncaster": [
       0,
@@ -44632,17 +44524,17 @@
     ],
     "eng.4|morecambe|swindon": [
       2,
-      2,
       0,
-      16,
-      4
+      0,
+      6,
+      2
     ],
     "eng.4|afcwimbledon|tranmere": [
-      3,
+      2,
       0,
-      1,
-      14,
-      4
+      0,
+      4,
+      2
     ],
     "eng.4|carlisle|crewe": [
       0,
@@ -44653,24 +44545,24 @@
     ],
     "eng.4|afcwimbledon|newportcounty": [
       1,
-      2,
-      1,
-      13,
-      4
-    ],
-    "eng.4|barrow|bradford": [
-      1,
-      2,
-      1,
-      12,
-      4
-    ],
-    "eng.4|morecambe|tranmere": [
-      3,
       1,
       0,
-      12,
-      4
+      7,
+      2
+    ],
+    "eng.4|barrow|bradford": [
+      0,
+      2,
+      0,
+      6,
+      2
+    ],
+    "eng.4|morecambe|tranmere": [
+      1,
+      1,
+      0,
+      6,
+      2
     ],
     "eng.4|doncaster|fleetwoodtown": [
       2,
@@ -44680,11 +44572,11 @@
       2
     ],
     "eng.4|bradford|crewe": [
-      2,
       1,
       1,
-      6,
-      4
+      0,
+      4,
+      2
     ],
     "eng.4|cheltenham|doncaster": [
       0,
@@ -44694,32 +44586,32 @@
       2
     ],
     "eng.4|afcwimbledon|harrogate": [
-      3,
-      1,
+      2,
       0,
-      7,
-      4
+      0,
+      4,
+      2
     ],
     "eng.4|grimsby|morecambe": [
-      3,
-      1,
+      2,
       0,
-      14,
-      4
+      0,
+      7,
+      2
     ],
     "eng.4|afcwimbledon|doncaster": [
-      2,
       1,
       1,
-      6,
-      4
+      0,
+      3,
+      2
     ],
     "eng.4|bradford|swindon": [
-      2,
+      1,
       0,
-      2,
-      13,
-      4
+      1,
+      10,
+      2
     ],
     "eng.4|bromley|portvale": [
       0,
@@ -44743,11 +44635,11 @@
       2
     ],
     "eng.4|doncaster|tranmere": [
-      4,
+      2,
       0,
       0,
-      13,
-      4
+      7,
+      2
     ],
     "eng.4|afcwimbledon|chesterfield": [
       0,
@@ -44766,9 +44658,9 @@
     "eng.4|bradford|nottscounty": [
       0,
       1,
-      3,
-      14,
-      4
+      1,
+      5,
+      2
     ],
     "eng.4|carlisle|portvale": [
       1,
@@ -44778,11 +44670,11 @@
       2
     ],
     "eng.4|afcwimbledon|swindon": [
+      0,
       1,
       1,
-      2,
-      14,
-      4
+      5,
+      2
     ],
     "eng.4|bradford|portvale": [
       1,
@@ -44799,11 +44691,11 @@
       2
     ],
     "eng.4|doncaster|walsall": [
+      0,
       1,
       1,
-      2,
-      13,
-      4
+      6,
+      2
     ],
     "eng.4|accrington|carlisle": [
       0,
@@ -44822,37 +44714,37 @@
     "eng.4|colchester|doncaster": [
       0,
       1,
-      3,
-      14,
-      4
+      1,
+      5,
+      2
     ],
     "eng.4|morecambe|salford": [
-      1,
       0,
-      3,
-      10,
-      4
-    ],
-    "eng.4|afcwimbledon|gillingham": [
-      2,
       0,
       2,
       5,
-      4
+      2
+    ],
+    "eng.4|afcwimbledon|gillingham": [
+      1,
+      0,
+      1,
+      2,
+      2
     ],
     "eng.4|afcwimbledon|crewe": [
       1,
-      3,
+      1,
       0,
-      11,
-      4
+      5,
+      2
     ],
     "eng.4|accrington|bradford": [
       0,
       1,
-      3,
-      5,
-      4
+      1,
+      1,
+      2
     ],
     "eng.4|carlisle|newportcounty": [
       1,
@@ -46196,265 +46088,6 @@
       2,
       0,
       0,
-      2
-    ],
-    "eng.1|brighton|luton": [
-      1,
-      0,
-      1,
-      9,
-      2
-    ],
-    "eng.1|crystalpalace|sheffieldunited": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
-    "eng.1|nottmforest|sheffieldunited": [
-      2,
-      0,
-      0,
-      7,
-      2
-    ],
-    "eng.1|chelsea|luton": [
-      2,
-      0,
-      0,
-      8,
-      2
-    ],
-    "eng.1|mancity|sheffieldunited": [
-      2,
-      0,
-      0,
-      5,
-      2
-    ],
-    "eng.1|luton|westham": [
-      0,
-      0,
-      2,
-      7,
-      2
-    ],
-    "eng.1|everton|sheffieldunited": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
-    "eng.1|fulham|luton": [
-      2,
-      0,
-      0,
-      7,
-      2
-    ],
-    "eng.1|sheffieldunited|tottenham": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.1|luton|wolves": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.1|newcastle|sheffieldunited": [
-      2,
-      0,
-      0,
-      14,
-      2
-    ],
-    "eng.1|everton|luton": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.1|sheffieldunited|westham": [
-      0,
-      1,
-      1,
-      6,
-      2
-    ],
-    "eng.1|burnley|luton": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
-    "eng.1|luton|tottenham": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.1|fulham|sheffieldunited": [
-      1,
-      1,
-      0,
-      10,
-      2
-    ],
-    "eng.1|luton|nottmforest": [
-      0,
-      2,
-      0,
-      6,
-      2
-    ],
-    "eng.1|manunited|sheffieldunited": [
-      2,
-      0,
-      0,
-      9,
-      2
-    ],
-    "eng.1|arsenal|sheffieldunited": [
-      2,
-      0,
-      0,
-      11,
-      2
-    ],
-    "eng.1|astonvilla|luton": [
-      2,
-      0,
-      0,
-      9,
-      2
-    ],
-    "eng.1|sheffieldunited|wolves": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.1|liverpool|luton": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.1|luton|manunited": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.1|brighton|sheffieldunited": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.1|crystalpalace|luton": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.1|bournemouth|sheffieldunited": [
-      1,
-      1,
-      0,
-      8,
-      2
-    ],
-    "eng.1|brentford|luton": [
-      2,
-      0,
-      0,
-      10,
-      2
-    ],
-    "eng.1|burnley|sheffieldunited": [
-      2,
-      0,
-      0,
-      10,
-      2
-    ],
-    "eng.1|arsenal|luton": [
-      2,
-      0,
-      0,
-      9,
-      2
-    ],
-    "eng.1|liverpool|sheffieldunited": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
-    "eng.1|brentford|sheffieldunited": [
-      1,
-      0,
-      1,
-      3,
-      2
-    ],
-    "eng.1|luton|mancity": [
-      0,
-      0,
-      2,
-      9,
-      2
-    ],
-    "eng.1|chelsea|sheffieldunited": [
-      1,
-      1,
-      0,
-      6,
-      2
-    ],
-    "eng.1|astonvilla|sheffieldunited": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.1|luton|newcastle": [
-      1,
-      1,
-      0,
-      9,
-      2
-    ],
-    "eng.1|luton|sheffieldunited": [
-      1,
-      0,
-      1,
-      9,
-      2
-    ],
-    "eng.1|bournemouth|luton": [
-      1,
-      0,
-      1,
-      10,
       2
     ],
     "esp.1|almeria|vallecano": [
@@ -47969,6 +47602,405 @@
       6,
       2
     ],
+    "tur.1|ankaragucu|kasimpasa": [
+      1,
+      0,
+      1,
+      9,
+      2
+    ],
+    "tur.1|istanbulspor|konyaspor": [
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "tur.1|hatayspor|pendikspor": [
+      1,
+      1,
+      0,
+      8,
+      2
+    ],
+    "tur.1|istanbulspor|kayserispor": [
+      1,
+      1,
+      0,
+      3,
+      2
+    ],
+    "tur.1|besiktas|pendikspor": [
+      0,
+      1,
+      1,
+      6,
+      2
+    ],
+    "tur.1|addemirspor|ankaragucu": [
+      0,
+      2,
+      0,
+      4,
+      2
+    ],
+    "tur.1|kasimpasa|pendikspor": [
+      0,
+      1,
+      1,
+      7,
+      2
+    ],
+    "tur.1|ankaragucu|karagumruk": [
+      1,
+      1,
+      0,
+      4,
+      2
+    ],
+    "tur.1|alanyaspor|pendikspor": [
+      0,
+      2,
+      0,
+      4,
+      2
+    ],
+    "tur.1|ankaragucu|fenerbahce": [
+      0,
+      0,
+      2,
+      4,
+      2
+    ],
+    "tur.1|addemirspor|pendikspor": [
+      1,
+      0,
+      1,
+      6,
+      2
+    ],
+    "tur.1|buyuksehyr|istanbulspor": [
+      2,
+      0,
+      0,
+      4,
+      2
+    ],
+    "tur.1|hatayspor|karagumruk": [
+      1,
+      1,
+      0,
+      4,
+      2
+    ],
+    "tur.1|ankaragucu|sivasspor": [
+      1,
+      1,
+      0,
+      4,
+      2
+    ],
+    "tur.1|gaziantep|istanbulspor": [
+      2,
+      0,
+      0,
+      6,
+      2
+    ],
+    "tur.1|karagumruk|pendikspor": [
+      1,
+      1,
+      0,
+      4,
+      2
+    ],
+    "tur.1|ankaragucu|konyaspor": [
+      0,
+      1,
+      1,
+      3,
+      2
+    ],
+    "tur.1|galatasaray|istanbulspor": [
+      2,
+      0,
+      0,
+      5,
+      2
+    ],
+    "tur.1|antalyaspor|istanbulspor": [
+      1,
+      1,
+      0,
+      7,
+      2
+    ],
+    "tur.1|pendikspor|trabzonspor": [
+      0,
+      0,
+      2,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|galatasaray": [
+      0,
+      0,
+      2,
+      6,
+      2
+    ],
+    "tur.1|pendikspor|sivasspor": [
+      0,
+      0,
+      2,
+      10,
+      2
+    ],
+    "tur.1|ankaragucu|kayserispor": [
+      1,
+      0,
+      1,
+      8,
+      2
+    ],
+    "tur.1|besiktas|istanbulspor": [
+      2,
+      0,
+      0,
+      4,
+      2
+    ],
+    "tur.1|konyaspor|pendikspor": [
+      1,
+      0,
+      1,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|istanbulspor": [
+      0,
+      1,
+      1,
+      5,
+      2
+    ],
+    "tur.1|addemirspor|karagumruk": [
+      1,
+      0,
+      1,
+      3,
+      2
+    ],
+    "tur.1|istanbulspor|kasimpasa": [
+      0,
+      0,
+      2,
+      7,
+      2
+    ],
+    "tur.1|ankaragucu|samsunspor": [
+      1,
+      0,
+      1,
+      5,
+      2
+    ],
+    "tur.1|fenerbahce|pendikspor": [
+      2,
+      0,
+      0,
+      10,
+      2
+    ],
+    "tur.1|istanbulspor|pendikspor": [
+      0,
+      0,
+      2,
+      7,
+      2
+    ],
+    "tur.1|ankaragucu|buyuksehyr": [
+      1,
+      1,
+      0,
+      9,
+      2
+    ],
+    "tur.1|istanbulspor|samsunspor": [
+      0,
+      1,
+      1,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|antalyaspor": [
+      0,
+      1,
+      1,
+      6,
+      2
+    ],
+    "tur.1|karagumruk|sivasspor": [
+      1,
+      0,
+      1,
+      4,
+      2
+    ],
+    "tur.1|pendikspor|samsunspor": [
+      1,
+      1,
+      0,
+      1,
+      2
+    ],
+    "tur.1|istanbulspor|rizespor": [
+      0,
+      0,
+      2,
+      5,
+      2
+    ],
+    "tur.1|hatayspor|istanbulspor": [
+      0,
+      0,
+      2,
+      6,
+      2
+    ],
+    "tur.1|ankaragucu|gaziantep": [
+      2,
+      0,
+      0,
+      5,
+      2
+    ],
+    "tur.1|buyuksehyr|pendikspor": [
+      2,
+      0,
+      0,
+      10,
+      2
+    ],
+    "tur.1|istanbulspor|karagumruk": [
+      0,
+      0,
+      2,
+      6,
+      2
+    ],
+    "tur.1|galatasaray|pendikspor": [
+      2,
+      0,
+      0,
+      7,
+      2
+    ],
+    "tur.1|ankaragucu|besiktas": [
+      0,
+      1,
+      1,
+      4,
+      2
+    ],
+    "tur.1|alanyaspor|istanbulspor": [
+      2,
+      0,
+      0,
+      7,
+      2
+    ],
+    "tur.1|kayserispor|pendikspor": [
+      2,
+      0,
+      0,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|rizespor": [
+      0,
+      2,
+      0,
+      6,
+      2
+    ],
+    "tur.1|istanbulspor|trabzonspor": [
+      0,
+      0,
+      2,
+      6,
+      2
+    ],
+    "tur.1|pendikspor|rizespor": [
+      1,
+      0,
+      1,
+      9,
+      2
+    ],
+    "tur.1|ankaragucu|hatayspor": [
+      0,
+      1,
+      1,
+      3,
+      2
+    ],
+    "tur.1|istanbulspor|sivasspor": [
+      0,
+      0,
+      2,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|pendikspor": [
+      0,
+      2,
+      0,
+      2,
+      2
+    ],
+    "tur.1|gaziantep|pendikspor": [
+      1,
+      1,
+      0,
+      5,
+      2
+    ],
+    "tur.1|ankaragucu|trabzonspor": [
+      0,
+      0,
+      2,
+      7,
+      2
+    ],
+    "tur.1|fenerbahce|istanbulspor": [
+      2,
+      0,
+      0,
+      12,
+      2
+    ],
+    "tur.1|alanyaspor|ankaragucu": [
+      0,
+      2,
+      0,
+      4,
+      2
+    ],
+    "tur.1|antalyaspor|pendikspor": [
+      1,
+      0,
+      1,
+      4,
+      2
+    ],
+    "tur.1|addemirspor|istanbulspor": [
+      1,
+      1,
+      0,
+      5,
+      2
+    ],
     "gre.1|giannina|kifisia": [
       2,
       0,
@@ -49304,769 +49336,6 @@
       1,
       1,
       3,
-      2
-    ],
-    "eng.4|bradford|crawleytown": [
-      0,
-      0,
-      2,
-      7,
-      2
-    ],
-    "eng.4|crewe|mansfield": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
-    "eng.4|forestgreen|salford": [
-      0,
-      1,
-      1,
-      6,
-      2
-    ],
-    "eng.4|gillingham|stockport": [
-      1,
-      1,
-      0,
-      1,
-      2
-    ],
-    "eng.4|nottscounty|sutton": [
-      0,
-      0,
-      2,
-      13,
-      2
-    ],
-    "eng.4|miltonkeynesdons|wrexham": [
-      1,
-      1,
-      0,
-      10,
-      2
-    ],
-    "eng.4|afcwimbledon|wrexham": [
-      0,
-      1,
-      1,
-      4,
-      2
-    ],
-    "eng.4|barrow|sutton": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.4|forestgreen|harrogate": [
-      1,
-      0,
-      1,
-      3,
-      2
-    ],
-    "eng.4|mansfield|morecambe": [
-      1,
-      1,
-      0,
-      5,
-      2
-    ],
-    "eng.4|stockport|walsall": [
-      1,
-      0,
-      1,
-      7,
-      2
-    ],
-    "eng.4|doncaster|mansfield": [
-      0,
-      2,
-      0,
-      6,
-      2
-    ],
-    "eng.4|forestgreen|swindon": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.4|bradford|stockport": [
-      0,
-      2,
-      0,
-      2,
-      2
-    ],
-    "eng.4|gillingham|sutton": [
-      2,
-      0,
-      0,
-      2,
-      2
-    ],
-    "eng.4|walsall|wrexham": [
-      1,
-      0,
-      1,
-      10,
-      2
-    ],
-    "eng.4|forestgreen|newportcounty": [
-      0,
-      0,
-      2,
-      9,
-      2
-    ],
-    "eng.4|grimsby|mansfield": [
-      0,
-      1,
-      1,
-      4,
-      2
-    ],
-    "eng.4|barrow|stockport": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.4|afcwimbledon|sutton": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|swindon|wrexham": [
-      0,
-      1,
-      1,
-      11,
-      2
-    ],
-    "eng.4|afcwimbledon|forestgreen": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|barrow|wrexham": [
-      0,
-      1,
-      1,
-      7,
-      2
-    ],
-    "eng.4|mansfield|stockport": [
-      2,
-      0,
-      0,
-      7,
-      2
-    ],
-    "eng.4|newportcounty|sutton": [
-      1,
-      1,
-      0,
-      6,
-      2
-    ],
-    "eng.4|tranmere|wrexham": [
-      1,
-      0,
-      1,
-      2,
-      2
-    ],
-    "eng.4|bradford|mansfield": [
-      0,
-      1,
-      1,
-      6,
-      2
-    ],
-    "eng.4|crawleytown|stockport": [
-      0,
-      2,
-      0,
-      8,
-      2
-    ],
-    "eng.4|forestgreen|sutton": [
-      1,
-      0,
-      1,
-      2,
-      2
-    ],
-    "eng.4|accrington|mansfield": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.4|afcwimbledon|stockport": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.4|crewe|forestgreen": [
-      1,
-      0,
-      1,
-      8,
-      2
-    ],
-    "eng.4|sutton|swindon": [
-      1,
-      0,
-      1,
-      12,
-      2
-    ],
-    "eng.4|doncaster|wrexham": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|accrington|sutton": [
-      1,
-      0,
-      1,
-      9,
-      2
-    ],
-    "eng.4|colchester|mansfield": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|doncaster|forestgreen": [
-      2,
-      0,
-      0,
-      5,
-      2
-    ],
-    "eng.4|miltonkeynesdons|stockport": [
-      0,
-      0,
-      2,
-      8,
-      2
-    ],
-    "eng.4|grimsby|wrexham": [
-      0,
-      0,
-      2,
-      7,
-      2
-    ],
-    "eng.4|barrow|mansfield": [
-      0,
-      1,
-      1,
-      3,
-      2
-    ],
-    "eng.4|forestgreen|nottscounty": [
-      1,
-      0,
-      1,
-      8,
-      2
-    ],
-    "eng.4|stockport|wrexham": [
-      1,
-      0,
-      1,
-      8,
-      2
-    ],
-    "eng.4|miltonkeynesdons|sutton": [
-      0,
-      2,
-      0,
-      10,
-      2
-    ],
-    "eng.4|accrington|stockport": [
-      0,
-      0,
-      2,
-      10,
-      2
-    ],
-    "eng.4|crawleytown|sutton": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.4|forestgreen|morecambe": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "eng.4|gillingham|mansfield": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.4|crewe|wrexham": [
-      0,
-      1,
-      1,
-      9,
-      2
-    ],
-    "eng.4|crawleytown|doncaster": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.4|mansfield|wrexham": [
-      0,
-      1,
-      1,
-      2,
-      2
-    ],
-    "eng.4|forestgreen|stockport": [
-      0,
-      0,
-      2,
-      5,
-      2
-    ],
-    "eng.4|salford|sutton": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
-    "eng.4|accrington|forestgreen": [
-      2,
-      0,
-      0,
-      4,
-      2
-    ],
-    "eng.4|crawleytown|wrexham": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.4|afcwimbledon|mansfield": [
-      1,
-      1,
-      0,
-      3,
-      2
-    ],
-    "eng.4|doncaster|stockport": [
-      0,
-      0,
-      2,
-      7,
-      2
-    ],
-    "eng.4|sutton|walsall": [
-      1,
-      1,
-      0,
-      6,
-      2
-    ],
-    "eng.4|mansfield|nottscounty": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
-    "eng.4|doncaster|sutton": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.4|colchester|forestgreen": [
-      0,
-      1,
-      1,
-      11,
-      2
-    ],
-    "eng.4|harrogate|stockport": [
-      0,
-      1,
-      1,
-      6,
-      2
-    ],
-    "eng.4|salford|wrexham": [
-      1,
-      0,
-      1,
-      9,
-      2
-    ],
-    "eng.4|bradford|wrexham": [
-      1,
-      1,
-      0,
-      3,
-      2
-    ],
-    "eng.4|grimsby|stockport": [
-      0,
-      0,
-      2,
-      9,
-      2
-    ],
-    "eng.4|morecambe|sutton": [
-      2,
-      0,
-      0,
-      6,
-      2
-    ],
-    "eng.4|crewe|stockport": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "eng.4|barrow|forestgreen": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
-    "eng.4|harrogate|mansfield": [
-      0,
-      0,
-      2,
-      16,
-      2
-    ],
-    "eng.4|sutton|wrexham": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.4|crawleytown|forestgreen": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
-    "eng.4|mansfield|walsall": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "eng.4|nottscounty|wrexham": [
-      0,
-      0,
-      2,
-      3,
-      2
-    ],
-    "eng.4|stockport|tranmere": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "eng.4|bradford|sutton": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|colchester|sutton": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|mansfield|salford": [
-      2,
-      0,
-      0,
-      9,
-      2
-    ],
-    "eng.4|stockport|swindon": [
-      1,
-      1,
-      0,
-      6,
-      2
-    ],
-    "eng.4|forestgreen|tranmere": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|gillingham|wrexham": [
-      1,
-      0,
-      1,
-      3,
-      2
-    ],
-    "eng.4|accrington|wrexham": [
-      1,
-      0,
-      1,
-      6,
-      2
-    ],
-    "eng.4|forestgreen|grimsby": [
-      0,
-      1,
-      1,
-      5,
-      2
-    ],
-    "eng.4|mansfield|newportcounty": [
-      2,
-      0,
-      0,
-      3,
-      2
-    ],
-    "eng.4|colchester|stockport": [
-      0,
-      0,
-      2,
-      5,
-      2
-    ],
-    "eng.4|sutton|tranmere": [
-      0,
-      1,
-      1,
-      3,
-      2
-    ],
-    "eng.4|grimsby|sutton": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|newportcounty|stockport": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|mansfield|swindon": [
-      1,
-      0,
-      1,
-      8,
-      2
-    ],
-    "eng.4|forestgreen|walsall": [
-      1,
-      1,
-      0,
-      2,
-      2
-    ],
-    "eng.4|morecambe|wrexham": [
-      0,
-      0,
-      2,
-      10,
-      2
-    ],
-    "eng.4|bradford|forestgreen": [
-      1,
-      0,
-      1,
-      5,
-      2
-    ],
-    "eng.4|harrogate|wrexham": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|mansfield|tranmere": [
-      0,
-      1,
-      1,
-      7,
-      2
-    ],
-    "eng.4|salford|stockport": [
-      0,
-      2,
-      0,
-      4,
-      2
-    ],
-    "eng.4|crewe|sutton": [
-      1,
-      1,
-      0,
-      3,
-      2
-    ],
-    "eng.4|morecambe|stockport": [
-      0,
-      1,
-      1,
-      4,
-      2
-    ],
-    "eng.4|crawleytown|mansfield": [
-      1,
-      0,
-      1,
-      9,
-      2
-    ],
-    "eng.4|forestgreen|miltonkeynesdons": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.4|stockport|sutton": [
-      2,
-      0,
-      0,
-      12,
-      2
-    ],
-    "eng.4|colchester|wrexham": [
-      0,
-      0,
-      2,
-      6,
-      2
-    ],
-    "eng.4|forestgreen|gillingham": [
-      0,
-      2,
-      0,
-      2,
-      2
-    ],
-    "eng.4|afcwimbledon|crawleytown": [
-      1,
-      0,
-      1,
-      4,
-      2
-    ],
-    "eng.4|nottscounty|stockport": [
-      0,
-      0,
-      2,
-      10,
-      2
-    ],
-    "eng.4|mansfield|sutton": [
-      1,
-      1,
-      0,
-      4,
-      2
-    ],
-    "eng.4|newportcounty|wrexham": [
-      1,
-      0,
-      1,
-      3,
-      2
-    ],
-    "eng.4|harrogate|sutton": [
-      1,
-      1,
-      0,
-      7,
-      2
-    ],
-    "eng.4|crawleytown|morecambe": [
-      0,
-      0,
-      2,
-      4,
-      2
-    ],
-    "eng.4|forestgreen|mansfield": [
-      0,
-      0,
-      2,
-      5,
-      2
-    ],
-    "eng.4|forestgreen|wrexham": [
-      0,
-      1,
-      1,
-      8,
-      2
-    ],
-    "eng.4|mansfield|miltonkeynesdons": [
-      1,
-      0,
-      1,
-      8,
       2
     ],
     "ita.2|ascoli|cosenza": [
@@ -52331,8 +51600,8 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Ipswich",
-      "away": "Huddersfield",
+      "home": "Ipswich Town",
+      "away": "Huddersfield Town",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52376,7 +51645,7 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Leeds",
+      "home": "Leeds United",
       "away": "Southampton",
       "odds": null,
       "h2h": {
@@ -52402,7 +51671,7 @@
         "gaAvg": 0.79
       },
       "awayForm": {
-        "mp": 116,
+        "mp": 92,
         "form": [
           "W",
           "L",
@@ -52410,9 +51679,9 @@
           "L",
           "W"
         ],
-        "ppg": 1.78,
-        "gfAvg": 1.81,
-        "gaAvg": 1.3
+        "ppg": 1.82,
+        "gfAvg": 1.84,
+        "gaAvg": 1.29
       }
     },
     {
@@ -52421,8 +51690,8 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Leicester",
-      "away": "Blackburn",
+      "home": "Leicester City",
+      "away": "Blackburn Rovers",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52447,7 +51716,7 @@
         "gaAvg": 1.18
       },
       "awayForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "L",
           "W",
@@ -52455,9 +51724,9 @@
           "D",
           "W"
         ],
-        "ppg": 1.25,
-        "gfAvg": 1.15,
-        "gaAvg": 1.32
+        "ppg": 1.24,
+        "gfAvg": 1.12,
+        "gaAvg": 1.29
       }
     },
     {
@@ -52479,7 +51748,7 @@
         "history": []
       },
       "homeForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "D",
           "D",
@@ -52487,12 +51756,12 @@
           "W",
           "W"
         ],
-        "ppg": 1.61,
-        "gfAvg": 1.55,
-        "gaAvg": 1.19
+        "ppg": 1.54,
+        "gfAvg": 1.5,
+        "gaAvg": 1.2
       },
       "awayForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "D",
           "L",
@@ -52500,9 +51769,9 @@
           "W",
           "L"
         ],
-        "ppg": 1.19,
-        "gfAvg": 1.19,
-        "gaAvg": 1.41
+        "ppg": 1.23,
+        "gfAvg": 1.21,
+        "gaAvg": 1.36
       }
     },
     {
@@ -52511,8 +51780,8 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Plymouth",
-      "away": "Hull",
+      "home": "Plymouth Argyle",
+      "away": "Hull City",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52556,8 +51825,8 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Rotherham",
-      "away": "Cardiff",
+      "home": "Rotherham United",
+      "away": "Cardiff City",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52582,7 +51851,7 @@
         "gaAvg": 1.93
       },
       "awayForm": {
-        "mp": 116,
+        "mp": 92,
         "form": [
           "W",
           "L",
@@ -52590,9 +51859,9 @@
           "L",
           "L"
         ],
-        "ppg": 1.18,
-        "gfAvg": 1.25,
-        "gaAvg": 1.62
+        "ppg": 1.15,
+        "gfAvg": 1.1,
+        "gaAvg": 1.55
       }
     },
     {
@@ -52601,7 +51870,7 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Stoke",
+      "home": "Stoke City",
       "away": "Bristol City",
       "odds": null,
       "h2h": {
@@ -52614,7 +51883,7 @@
         "history": []
       },
       "homeForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "L",
           "D",
@@ -52622,12 +51891,12 @@
           "W",
           "W"
         ],
-        "ppg": 1.28,
-        "gfAvg": 1.12,
-        "gaAvg": 1.27
+        "ppg": 1.17,
+        "gfAvg": 1.05,
+        "gaAvg": 1.29
       },
       "awayForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "W",
           "D",
@@ -52635,9 +51904,9 @@
           "W",
           "L"
         ],
-        "ppg": 1.31,
-        "gfAvg": 1.19,
-        "gaAvg": 1.3
+        "ppg": 1.39,
+        "gfAvg": 1.24,
+        "gaAvg": 1.2
       }
     },
     {
@@ -52647,7 +51916,7 @@
       "division": "D2",
       "kickoff": "04/05/2024",
       "home": "Sunderland",
-      "away": "Sheffield Weds",
+      "away": "Sheffield Wednesday",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52691,7 +51960,7 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "Swansea",
+      "home": "Swansea City",
       "away": "Millwall",
       "odds": null,
       "h2h": {
@@ -52704,7 +51973,7 @@
         "history": []
       },
       "homeForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "W",
           "W",
@@ -52712,12 +51981,12 @@
           "D",
           "L"
         ],
-        "ppg": 1.35,
-        "gfAvg": 1.27,
-        "gaAvg": 1.31
+        "ppg": 1.32,
+        "gfAvg": 1.21,
+        "gaAvg": 1.3
       },
       "awayForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "W",
           "W",
@@ -52725,9 +51994,9 @@
           "W",
           "W"
         ],
-        "ppg": 1.47,
-        "gfAvg": 1.18,
-        "gaAvg": 1.18
+        "ppg": 1.51,
+        "gfAvg": 1.13,
+        "gaAvg": 1.11
       }
     },
     {
@@ -52736,8 +52005,8 @@
       "leagueSlug": "eng.2",
       "division": "D2",
       "kickoff": "04/05/2024",
-      "home": "West Brom",
-      "away": "Preston",
+      "home": "West Bromwich Albion",
+      "away": "Preston North End",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52749,7 +52018,7 @@
         "history": []
       },
       "homeForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "W",
           "L",
@@ -52757,12 +52026,12 @@
           "L",
           "W"
         ],
-        "ppg": 1.45,
-        "gfAvg": 1.29,
+        "ppg": 1.39,
+        "gfAvg": 1.27,
         "gaAvg": 1.1
       },
       "awayForm": {
-        "mp": 162,
+        "mp": 138,
         "form": [
           "L",
           "L",
@@ -52770,9 +52039,9 @@
           "L",
           "L"
         ],
-        "ppg": 1.19,
-        "gfAvg": 1.16,
-        "gaAvg": 1.4
+        "ppg": 1.25,
+        "gfAvg": 1.15,
+        "gaAvg": 1.36
       }
     },
     {
@@ -52781,8 +52050,8 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Exeter",
-      "away": "Oxford",
+      "home": "Exeter City",
+      "away": "Oxford United",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52827,7 +52096,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Fleetwood Town",
-      "away": "Burton",
+      "away": "Burton Albion",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52871,7 +52140,7 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Lincoln",
+      "home": "Lincoln City",
       "away": "Portsmouth",
       "odds": null,
       "h2h": {
@@ -52916,8 +52185,8 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Peterboro",
-      "away": "Bolton",
+      "home": "Peterborough United",
+      "away": "Bolton Wanderers",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -52962,7 +52231,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Port Vale",
-      "away": "Cambridge",
+      "away": "Cambridge United",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53051,7 +52320,7 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Shrewsbury",
+      "home": "Shrewsbury Town",
       "away": "Leyton Orient",
       "odds": null,
       "h2h": {
@@ -53097,7 +52366,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Stevenage",
-      "away": "Cheltenham",
+      "away": "Cheltenham Town",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53141,8 +52410,8 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Wigan",
-      "away": "Bristol Rvs",
+      "home": "Wigan Athletic",
+      "away": "Bristol Rovers",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53186,8 +52455,8 @@
       "leagueSlug": "eng.3",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Wycombe",
-      "away": "Charlton",
+      "home": "Wycombe Wanderers",
+      "away": "Charlton Athletic",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53232,7 +52501,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Barrow",
-      "away": "Mansfield",
+      "away": "Mansfield Town",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53276,7 +52545,7 @@
       "leagueSlug": "eng.4",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Bradford",
+      "home": "Bradford City",
       "away": "Newport County",
       "odds": null,
       "h2h": {
@@ -53321,8 +52590,8 @@
       "leagueSlug": "eng.4",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Colchester",
-      "away": "Crewe",
+      "home": "Colchester United",
+      "away": "Crewe Alexandra",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53367,7 +52636,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Crawley Town",
-      "away": "Grimsby",
+      "away": "Grimsby Town",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53411,7 +52680,7 @@
       "leagueSlug": "eng.4",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Forest Green",
+      "home": "Forest Green Rovers",
       "away": "Notts County",
       "odds": null,
       "h2h": {
@@ -53457,7 +52726,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Gillingham",
-      "away": "Doncaster",
+      "away": "Doncaster Rovers",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53502,7 +52771,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Milton Keynes Dons",
-      "away": "Sutton",
+      "away": "Sutton United",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53546,8 +52815,8 @@
       "leagueSlug": "eng.4",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Salford",
-      "away": "Harrogate",
+      "home": "Salford City",
+      "away": "Harrogate Town",
       "odds": null,
       "h2h": {
         "total": 0,
@@ -53591,7 +52860,7 @@
       "leagueSlug": "eng.4",
       "division": "D2",
       "kickoff": "27/04/2024",
-      "home": "Swindon",
+      "home": "Swindon Town",
       "away": "Morecambe",
       "odds": null,
       "h2h": {
@@ -53637,7 +52906,7 @@
       "division": "D2",
       "kickoff": "27/04/2024",
       "home": "Wrexham",
-      "away": "Stockport",
+      "away": "Stockport County",
       "odds": null,
       "h2h": {
         "total": 0,
