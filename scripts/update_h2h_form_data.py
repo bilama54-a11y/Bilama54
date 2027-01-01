@@ -149,14 +149,20 @@ def build_h2h_index_from_fd() -> tuple[dict[str, list[Any]], int]:
 def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], int]:
     """Construit les leagues/teams/matchs D2/D3 depuis football-data.co.uk (gratuit, sans clé).
 
-    Utilise les CSV des 4 dernières saisons déjà téléchargées pour l'index H2H afin de
-    générer les statistiques complètes (mp, w/d/l, gf/ga, forme récente) et des affiches
-    récentes à afficher dans l'application.
+    Les CSV des 4 dernières saisons sont analysés pour calculer les statistiques
+    cumulées (mp, w/d/l, gf/ga, forme récente) et les affiches récentes à afficher.
+    Chaque league et équipe est ajoutée une seule fois (pas de doublon par saison).
     """
     out_leagues: list[dict[str, Any]] = []
     out_teams: list[dict[str, Any]] = []
     out_matches: list[dict[str, Any]] = []
     csv_files_ok = 0
+
+    # Accumulateur par league : stats cumulées + affiches récentes
+    league_stats: dict[str, dict[str, Any]] = {}
+    seen_leagues: set[str] = set()
+    seen_teams: set[str] = set()
+
     for season in fd_season_codes(4):
         for slug, code, league_name in FD_LEAGUE_CODES_D2:
             url = f"https://www.football-data.co.uk/mmz4281/{season}/{code}.csv"
@@ -165,8 +171,8 @@ def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
                 continue
             csv_files_ok += 1
             reader = csv.DictReader(io.StringIO(text))
-            stats: dict[str, dict[str, Any]] = {}
-            recent_rows: list[dict[str, Any]] = []
+            ls = league_stats.setdefault(slug, {"league_name": league_name, "stats": {}, "recent": []})
+            stats = ls["stats"]
             for row in reader:
                 ht = (row.get("HomeTeam") or "").strip()
                 at = (row.get("AwayTeam") or "").strip()
@@ -193,61 +199,67 @@ def build_d2_from_fd() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list
                 else:
                     stats[at]["w"] += 1; stats[at]["pts"] += 3; stats[at]["form"].append("W")
                     stats[ht]["l"] += 1; stats[ht]["form"].append("L")
-                recent_rows.append({"date": date_s, "home": ht, "away": at, "hg": hg, "ag": ag})
+                ls["recent"].append({"date": date_s, "home": ht, "away": at, "hg": hg, "ag": ag})
 
-            if not stats:
-                continue
-            # Équipes et statistiques
+    for slug, ls in sorted(league_stats.items()):
+        league_name = ls["league_name"]
+        stats = ls["stats"]
+        if not stats:
+            continue
+        if slug not in seen_leagues:
+            seen_leagues.add(slug)
             out_leagues.append({"slug": slug, "name": league_name, "division": "D2", "teamCount": len(stats)})
-            for tn, s in sorted(stats.items()):
-                mp = s["mp"]
-                out_teams.append({
-                    "id": f"{slug}-{tn.lower().replace(' ', '-')}",
-                    "name": tn,
-                    "csvName": tn,
-                    "league": slug,
-                    "leagueName": league_name,
-                    "division": "D2",
-                    "mp": mp,
-                    "w": s["w"],
-                    "d": s["d"],
-                    "l": s["l"],
-                    "gf": s["gf"],
-                    "ga": s["ga"],
-                    "pts": s["pts"],
-                    "ppg": round(s["pts"] / mp, 2) if mp else 0.0,
-                    "gfAvg": round(s["gf"] / mp, 2) if mp else 0.0,
-                    "gaAvg": round(s["ga"] / mp, 2) if mp else 0.0,
-                    "homePpg": round(s["pts"] / mp, 2) if mp else 0.0,
-                    "awayPpg": round(s["pts"] / mp, 2) if mp else 0.0,
-                    "form": s["form"][-5:],
-                })
-            # Affiches : 10 matchs les plus récents du championnat (suffisamment clairs pour le test)
-            for idx, m in enumerate(recent_rows[-10:]):
-                s1, s2 = stats[m["home"]], stats[m["away"]]
-                out_matches.append({
-                    "id": f"{slug}-{season}-{idx}-{m['home'][:4].lower()}-{m['away'][:4].lower()}",
-                    "league": league_name,
-                    "leagueSlug": slug,
-                    "division": "D2",
-                    "kickoff": m["date"],
-                    "home": m["home"],
-                    "away": m["away"],
-                    "odds": None,
-                    "h2h": {
-                        "total": 0,
-                        "homeWins": 0,
-                        "draws": 0,
-                        "awayWins": 0,
-                        "avgGoals": 2.55,
-                        "bttsPct": 0.0,
-                        "history": [],
-                    },
-                    "homeForm": {"mp": s1["mp"], "form": s1["form"][-5:], "ppg": round(s1["pts"] / s1["mp"], 2) if s1["mp"] else 0.0, "gfAvg": round(s1["gf"] / s1["mp"], 2) if s1["mp"] else 0.0, "gaAvg": round(s1["ga"] / s1["mp"], 2) if s1["mp"] else 0.0},
-                    "awayForm": {"mp": s2["mp"], "form": s2["form"][-5:], "ppg": round(s2["pts"] / s2["mp"], 2) if s2["mp"] else 0.0, "gfAvg": round(s2["gf"] / s2["mp"], 2) if s2["mp"] else 0.0, "gaAvg": round(s2["ga"] / s2["mp"], 2) if s2["mp"] else 0.0},
-                })
+        for tn, s in sorted(stats.items()):
+            team_id = f"{slug}-{tn.lower().replace(' ', '-')}"
+            if team_id in seen_teams:
+                continue
+            seen_teams.add(team_id)
+            mp = s["mp"]
+            out_teams.append({
+                "id": team_id,
+                "name": tn,
+                "csvName": tn,
+                "league": slug,
+                "leagueName": league_name,
+                "division": "D2",
+                "mp": mp,
+                "w": s["w"],
+                "d": s["d"],
+                "l": s["l"],
+                "gf": s["gf"],
+                "ga": s["ga"],
+                "pts": s["pts"],
+                "ppg": round(s["pts"] / mp, 2) if mp else 0.0,
+                "gfAvg": round(s["gf"] / mp, 2) if mp else 0.0,
+                "gaAvg": round(s["ga"] / mp, 2) if mp else 0.0,
+                "homePpg": round(s["pts"] / mp, 2) if mp else 0.0,
+                "awayPpg": round(s["pts"] / mp, 2) if mp else 0.0,
+                "form": s["form"][-5:],
+            })
+        for idx, m in enumerate(ls["recent"][-10:]):
+            s1, s2 = stats[m["home"]], stats[m["away"]]
+            out_matches.append({
+                "id": f"{slug}-{idx}-{m['home'][:4].lower()}-{m['away'][:4].lower()}",
+                "league": league_name,
+                "leagueSlug": slug,
+                "division": "D2",
+                "kickoff": m["date"],
+                "home": m["home"],
+                "away": m["away"],
+                "odds": None,
+                "h2h": {
+                    "total": 0,
+                    "homeWins": 0,
+                    "draws": 0,
+                    "awayWins": 0,
+                    "avgGoals": 2.55,
+                    "bttsPct": 0.0,
+                    "history": [],
+                },
+                "homeForm": {"mp": s1["mp"], "form": s1["form"][-5:], "ppg": round(s1["pts"] / s1["mp"], 2) if s1["mp"] else 0.0, "gfAvg": round(s1["gf"] / s1["mp"], 2) if s1["mp"] else 0.0, "gaAvg": round(s1["ga"] / s1["mp"], 2) if s1["mp"] else 0.0},
+                "awayForm": {"mp": s2["mp"], "form": s2["form"][-5:], "ppg": round(s2["pts"] / s2["mp"], 2) if s2["mp"] else 0.0, "gfAvg": round(s2["gf"] / s2["mp"], 2) if s2["mp"] else 0.0, "gaAvg": round(s2["ga"] / s2["mp"], 2) if s2["mp"] else 0.0},
+            })
     return out_leagues, out_teams, out_matches, csv_files_ok
-
 
 # Catalogue D2 (extensible par OpenLigaDB / sources gratuites sans clé dans GitHub Actions)
 OPENLIGADB_D2_LEAGUES = [
