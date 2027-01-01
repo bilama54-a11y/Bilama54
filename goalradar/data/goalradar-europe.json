@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2026-12-31T20:13:10Z",
+  "updatedAt": "2027-01-01T07:38:21Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "μ = Σ buts marqués ÷ Σ matchs joués par équipe (buts / équipe / match) de chaque championnat",
   "leagues": {
@@ -15401,6 +15401,193 @@
       "away": "SV Werder Bremen",
       "homeId": "fc-schalke-04",
       "awayId": "sv-werder-bremen"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:00",
+      "round": "J17",
+      "league": "tur.1",
+      "leagueName": "Süper Lig",
+      "home": "Gaziantep",
+      "away": "Galatasaray",
+      "homeId": "gaziantep",
+      "awayId": "galatasaray"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:30",
+      "round": "J17",
+      "league": "ger.2",
+      "leagueName": "2. Bundesliga",
+      "home": "DSC Arminia Bielefeld",
+      "away": "Hannover 96",
+      "homeId": "dsc-arminia-bielefeld",
+      "awayId": "hannover-96"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:30",
+      "round": "J17",
+      "league": "ger.2",
+      "leagueName": "2. Bundesliga",
+      "home": "SpVgg Greuther Fürth",
+      "away": "Karlsruher SC",
+      "homeId": "spvgg-greuther-furth",
+      "awayId": "karlsruher-sc"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "18:30",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Parma",
+      "away": "Internazionale",
+      "homeId": "parma",
+      "awayId": "internazionale"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "round": "J17",
+      "league": "fra.2",
+      "leagueName": "Ligue 2",
+      "home": "AS Nancy Lorraine",
+      "away": "Grenoble Foot 38",
+      "homeId": "as-nancy-lorraine",
+      "awayId": "grenoble-foot-38"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "round": "J17",
+      "league": "fra.2",
+      "leagueName": "Ligue 2",
+      "home": "Dijon FCO",
+      "away": "USL Dunkerque",
+      "homeId": "dijon-fco",
+      "awayId": "usl-dunkerque"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "round": "J17",
+      "league": "fra.2",
+      "leagueName": "Ligue 2",
+      "home": "FC Sochaux-Montbéliard",
+      "away": "Rodez Aveyron Football",
+      "homeId": "fc-sochaux-montbeliard",
+      "awayId": "rodez-aveyron-football"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "round": "J17",
+      "league": "fra.2",
+      "leagueName": "Ligue 2",
+      "home": "Montpellier Hérault SC",
+      "away": "Clermont Foot 63",
+      "homeId": "montpellier-herault-sc",
+      "awayId": "clermont-foot-63"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:00",
+      "round": "J17",
+      "league": "fra.2",
+      "leagueName": "Ligue 2",
+      "home": "Stade Lavallois MFC",
+      "away": "En Avant Guingamp",
+      "homeId": "stade-lavallois-mfc",
+      "awayId": "en-avant-guingamp"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "VfB Stuttgart",
+      "away": "1. FSV Mainz 05",
+      "homeId": "vfb-stuttgart",
+      "awayId": "1-fsv-mainz-05"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:30",
+      "round": "J23",
+      "league": "esp.2",
+      "leagueName": "Liga 2 (Segunda División)",
+      "home": "Cádiz",
+      "away": "Mallorca",
+      "homeId": "cadiz",
+      "awayId": "mallorca"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:30",
+      "round": "J18",
+      "league": "ita.2",
+      "leagueName": "Serie B",
+      "home": "Sampdoria",
+      "away": "Mantova",
+      "homeId": "sampdoria",
+      "awayId": "mantova"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "Olympique de Marseille",
+      "away": "LOSC Lille",
+      "homeId": "olympique-de-marseille",
+      "awayId": "losc-lille"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Waasland-Beveren",
+      "away": "Club Brugge",
+      "homeId": "waasland-beveren",
+      "awayId": "club-brugge"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "20:45",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Atalanta",
+      "away": "Roma",
+      "homeId": "atalanta",
+      "awayId": "roma"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "21:00",
+      "round": "J26",
+      "league": "eng.2",
+      "leagueName": "Championship",
+      "home": "West Ham United",
+      "away": "Swansea City",
+      "homeId": "west-ham-united",
+      "awayId": "swansea-city"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "21:15",
+      "round": "J18",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "FC Alverca",
+      "away": "FC Porto",
+      "homeId": "fc-alverca",
+      "awayId": "fc-porto"
     }
   ]
 }
