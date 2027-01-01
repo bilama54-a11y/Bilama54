@@ -1,0 +1,21 @@
+{
+  "id": "/Bilama54/cages-over15/",
+  "name": "Cages Over 1.5 — Over 1.5 but (3 conditions)",
+  "short_name": "Cages Over 1.5",
+  "description": "Verdict « Over 1.5 but » ou pas de pari dans 22 championnats européens, selon 3 conditions : BM/m de chaque équipe supérieur à 1,4 et X + Y < Z (cages inviolées par match). Données gratuites, mise à jour automatique, lecture de capture FotMob, journal purgé après 7 jours.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
