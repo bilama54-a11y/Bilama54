@@ -2,10 +2,10 @@
   "season": "2026-27",
   "league": "Premier League",
   "slug": "eng.1",
-  "updatedAt": "2026-12-30T23:33:38Z",
-  "matchday": 18,
-  "source": "Fantasy Premier League officiel (J18)",
-  "matchesPlayed": 180,
+  "updatedAt": "2027-01-02T05:58:38Z",
+  "matchday": 19,
+  "source": "Fantasy Premier League officiel (J19)",
+  "matchesPlayed": 181,
   "totalCleanSheets": 99,
   "teams": [
     {
@@ -114,10 +114,45 @@
       "form": "DWWWD"
     },
     {
+      "id": "leeds",
+      "name": "Leeds United",
+      "short": "LEE",
+      "pos": 4,
+      "mp": 19,
+      "w": 9,
+      "d": 6,
+      "l": 4,
+      "gf": 30,
+      "ga": 15,
+      "pts": 33,
+      "cs": 8,
+      "home": {
+        "mp": 9,
+        "w": 6,
+        "d": 3,
+        "l": 0,
+        "gf": 18,
+        "ga": 5,
+        "pts": 21,
+        "cs": 4
+      },
+      "away": {
+        "mp": 10,
+        "w": 3,
+        "d": 3,
+        "l": 4,
+        "gf": 12,
+        "ga": 10,
+        "pts": 12,
+        "cs": 4
+      },
+      "form": "DWLWW"
+    },
+    {
       "id": "liverpool",
       "name": "Liverpool",
       "short": "LIV",
-      "pos": 4,
+      "pos": 5,
       "mp": 18,
       "w": 9,
       "d": 6,
@@ -147,41 +182,6 @@
         "cs": 2
       },
       "form": "LDWDW"
-    },
-    {
-      "id": "leeds",
-      "name": "Leeds United",
-      "short": "LEE",
-      "pos": 5,
-      "mp": 18,
-      "w": 8,
-      "d": 6,
-      "l": 4,
-      "gf": 27,
-      "ga": 14,
-      "pts": 30,
-      "cs": 8,
-      "home": {
-        "mp": 8,
-        "w": 5,
-        "d": 3,
-        "l": 0,
-        "gf": 15,
-        "ga": 4,
-        "pts": 18,
-        "cs": 4
-      },
-      "away": {
-        "mp": 10,
-        "w": 3,
-        "d": 3,
-        "l": 4,
-        "gf": 12,
-        "ga": 10,
-        "pts": 12,
-        "cs": 4
-      },
-      "form": "WDWLW"
     },
     {
       "id": "brentford",
@@ -468,12 +468,12 @@
       "name": "Everton",
       "short": "EVE",
       "pos": 14,
-      "mp": 18,
+      "mp": 19,
       "w": 4,
       "d": 7,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
+      "l": 8,
+      "gf": 19,
+      "ga": 28,
       "pts": 19,
       "cs": 5,
       "home": {
@@ -487,16 +487,16 @@
         "cs": 3
       },
       "away": {
-        "mp": 9,
+        "mp": 10,
         "w": 1,
         "d": 3,
-        "l": 5,
-        "gf": 7,
-        "ga": 15,
+        "l": 6,
+        "gf": 8,
+        "ga": 18,
         "pts": 6,
         "cs": 2
       },
-      "form": "DLLLD"
+      "form": "LLLDL"
     },
     {
       "id": "man-utd",
@@ -711,13 +711,6 @@
   ],
   "fixtures": [
     {
-      "date": "2027-01-01",
-      "time": "20:00",
-      "round": "J19",
-      "home": "Leeds United",
-      "away": "Everton"
-    },
-    {
       "date": "2027-01-02",
       "time": "12:30",
       "round": "J19",
@@ -849,6 +842,13 @@
       "round": "J20",
       "home": "Manchester United",
       "away": "Newcastle United"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "12:30",
+      "round": "J21",
+      "home": "Coventry City",
+      "away": "Everton"
     }
   ]
 }
