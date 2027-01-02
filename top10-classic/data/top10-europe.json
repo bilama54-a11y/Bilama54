@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updatedAt": "2027-01-01T06:50:01Z",
+  "updatedAt": "2027-01-02T06:06:03Z",
   "source": "open-matchday (GitHub, quotidien) — secours football-data.co.uk et miroir GitHub des CSV",
   "reference": "moyenne CS/match de chaque championnat (ΣCS ÷ matchs joués)",
   "leagues": {
@@ -9,9 +9,9 @@
       "name": "Premier League",
       "country": "Angleterre",
       "teamsCount": 20,
-      "matchesPlayed": 180,
+      "matchesPlayed": 181,
       "totalCleanSheets": 99,
-      "csPerMatch": 0.55,
+      "csPerMatch": 0.547,
       "source": "open-matchday"
     },
     "esp.1": {
@@ -1900,21 +1900,21 @@
       "name": "Leeds",
       "csvName": "Leeds",
       "rank": null,
-      "mp": 18,
-      "w": 8,
+      "mp": 19,
+      "w": 9,
       "d": 6,
       "l": 4,
-      "gf": 27,
-      "ga": 14,
-      "pts": 30,
+      "gf": 30,
+      "ga": 15,
+      "pts": 33,
       "cs": 8,
       "home": {
-        "mp": 8,
-        "w": 5,
+        "mp": 9,
+        "w": 6,
         "d": 3,
         "l": 0,
-        "gf": 15,
-        "ga": 4,
+        "gf": 18,
+        "ga": 5,
         "pts": 0,
         "cs": 4
       },
@@ -1928,7 +1928,7 @@
         "pts": 0,
         "cs": 4
       },
-      "form": "WDWLW"
+      "form": "DWLWW"
     },
     {
       "id": "arsenal",
@@ -2219,42 +2219,6 @@
       "form": "WDDWL"
     },
     {
-      "id": "everton",
-      "league": "eng.1",
-      "name": "Everton",
-      "csvName": "Everton",
-      "rank": null,
-      "mp": 18,
-      "w": 4,
-      "d": 7,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
-      "pts": 19,
-      "cs": 5,
-      "home": {
-        "mp": 9,
-        "w": 3,
-        "d": 4,
-        "l": 2,
-        "gf": 11,
-        "ga": 10,
-        "pts": 0,
-        "cs": 3
-      },
-      "away": {
-        "mp": 9,
-        "w": 1,
-        "d": 3,
-        "l": 5,
-        "gf": 7,
-        "ga": 15,
-        "pts": 0,
-        "cs": 2
-      },
-      "form": "DLLLD"
-    },
-    {
       "id": "manchester-city",
       "league": "eng.1",
       "name": "Manchester City",
@@ -2289,6 +2253,42 @@
         "cs": 3
       },
       "form": "DDWWD"
+    },
+    {
+      "id": "everton",
+      "league": "eng.1",
+      "name": "Everton",
+      "csvName": "Everton",
+      "rank": null,
+      "mp": 19,
+      "w": 4,
+      "d": 7,
+      "l": 8,
+      "gf": 19,
+      "ga": 28,
+      "pts": 19,
+      "cs": 5,
+      "home": {
+        "mp": 9,
+        "w": 3,
+        "d": 4,
+        "l": 2,
+        "gf": 11,
+        "ga": 10,
+        "pts": 0,
+        "cs": 3
+      },
+      "away": {
+        "mp": 10,
+        "w": 1,
+        "d": 3,
+        "l": 6,
+        "gf": 8,
+        "ga": 18,
+        "pts": 0,
+        "cs": 2
+      },
+      "form": "LLLDL"
     },
     {
       "id": "chelsea",
@@ -10249,17 +10249,6 @@
   ],
   "fixtures": [
     {
-      "date": "2027-01-01",
-      "time": "21:00",
-      "round": "J19",
-      "league": "eng.1",
-      "leagueName": "Premier League",
-      "home": "Leeds",
-      "away": "Everton",
-      "homeId": "leeds",
-      "awayId": "everton"
-    },
-    {
       "date": "2027-01-02",
       "time": "12:30",
       "round": "J17",
@@ -11699,6 +11688,457 @@
       "away": "FC Porto",
       "homeId": "fc-alverca",
       "awayId": "fc-porto"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "11:30",
+      "round": "J17",
+      "league": "tur.1",
+      "leagueName": "Süper Lig",
+      "home": "Çaykur Rizespor",
+      "away": "Gençlerbirligi",
+      "homeId": "caykur-rizespor",
+      "awayId": "genclerbirligi"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "13:30",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Coventry",
+      "away": "Everton",
+      "homeId": "coventry",
+      "awayId": "everton"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "14:00",
+      "round": "J17",
+      "league": "tur.1",
+      "leagueName": "Süper Lig",
+      "home": "Çorum",
+      "away": "Konyaspor",
+      "homeId": "corum",
+      "awayId": "konyaspor"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:00",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Cagliari",
+      "away": "Como",
+      "homeId": "cagliari",
+      "awayId": "como"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Borussia Dortmund",
+      "away": "SC Freiburg",
+      "homeId": "borussia-dortmund",
+      "awayId": "sc-freiburg"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Borussia Mönchengladbach",
+      "away": "1. FC Union Berlin",
+      "homeId": "borussia-monchengladbach",
+      "awayId": "1-fc-union-berlin"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Hamburger SV",
+      "away": "FC Augsburg",
+      "homeId": "hamburger-sv",
+      "awayId": "fc-augsburg"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "SC Paderborn 07",
+      "away": "1. FC Köln",
+      "homeId": "sc-paderborn-07",
+      "awayId": "1-fc-koln"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "15:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "TSG Hoffenheim",
+      "away": "RB Leipzig",
+      "homeId": "tsg-hoffenheim",
+      "awayId": "rb-leipzig"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Chelsea",
+      "away": "Sunderland",
+      "homeId": "chelsea",
+      "awayId": "sunderland"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Hull",
+      "away": "Arsenal",
+      "homeId": "hull",
+      "awayId": "arsenal"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Liverpool",
+      "away": "Crystal Palace",
+      "homeId": "liverpool",
+      "awayId": "crystal-palace"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Man City",
+      "away": "Nott'm Forest",
+      "homeId": "manchester-city",
+      "awayId": "nott-m-forest"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Newcastle",
+      "away": "Fulham",
+      "homeId": "newcastle",
+      "awayId": "fulham"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Lommel SK",
+      "away": "Anderlecht",
+      "homeId": "lommel-sk",
+      "awayId": "anderlecht"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:00",
+      "round": "J18",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "Levadiakos",
+      "away": "Iraklis",
+      "homeId": "levadiakos",
+      "awayId": "iraklis"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:30",
+      "round": "J19",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "Telstar",
+      "away": "N.E.C. Nijmegen",
+      "homeId": "telstar",
+      "awayId": "n-e-c-nijmegen"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "16:30",
+      "round": "J18",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "CD Nacional",
+      "away": "Santa Clara",
+      "homeId": "cd-nacional",
+      "awayId": "santa-clara"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "17:00",
+      "round": "J17",
+      "league": "tur.1",
+      "leagueName": "Süper Lig",
+      "home": "Fenerbahçe",
+      "away": "Amedspor",
+      "homeId": "fenerbahce",
+      "awayId": "amedspor"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "17:15",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "Angers SCO",
+      "away": "Paris Saint-Germain",
+      "homeId": "angers-sco",
+      "awayId": "paris-saint-germain"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Lazio",
+      "away": "Bologna",
+      "homeId": "lazio",
+      "awayId": "bologna"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "round": "J19",
+      "league": "sui.1",
+      "leagueName": "Super League (Suisse)",
+      "home": "Basel",
+      "away": "Vaduz",
+      "homeId": "basel",
+      "awayId": "vaduz"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:00",
+      "round": "J19",
+      "league": "sui.1",
+      "leagueName": "Super League (Suisse)",
+      "home": "Servette",
+      "away": "Thun",
+      "homeId": "servette",
+      "awayId": "thun"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:15",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Union St.-Gilloise",
+      "away": "RAAL La Louvière",
+      "homeId": "union-st-gilloise",
+      "awayId": "raal-la-louviere"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:30",
+      "round": "J17",
+      "league": "ger.1",
+      "leagueName": "Bundesliga",
+      "home": "Eintracht Frankfurt",
+      "away": "FC Bayern München",
+      "homeId": "eintracht-frankfurt",
+      "awayId": "bayern-munich"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:30",
+      "round": "J21",
+      "league": "eng.1",
+      "leagueName": "Premier League",
+      "home": "Aston Villa",
+      "away": "Man Utd",
+      "homeId": "aston-villa",
+      "awayId": "man-utd"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:30",
+      "round": "J18",
+      "league": "gre.1",
+      "leagueName": "Super League (Grèce)",
+      "home": "AEK Athens",
+      "away": "Kalamata",
+      "homeId": "aek-athens",
+      "awayId": "kalamata"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "18:45",
+      "round": "J19",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "Excelsior Rotterdam",
+      "away": "Feyenoord",
+      "homeId": "excelsior-rotterdam",
+      "awayId": "feyenoord"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "19:00",
+      "round": "J18",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "SC Braga",
+      "away": "Moreirense FC",
+      "homeId": "sc-braga",
+      "awayId": "moreirense-fc"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:00",
+      "round": "J19",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "ADO Den Haag",
+      "away": "PEC Zwolle",
+      "homeId": "ado-den-haag",
+      "awayId": "pec-zwolle"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:00",
+      "round": "J19",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "sc Heerenveen",
+      "away": "Sparta Rotterdam",
+      "homeId": "sc-heerenveen",
+      "awayId": "sparta-rotterdam"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:30",
+      "round": "J19",
+      "league": "sui.1",
+      "leagueName": "Super League (Suisse)",
+      "home": "Young Boys",
+      "away": "Lugano",
+      "homeId": "young-boys",
+      "awayId": "lugano"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "AJ Auxerre",
+      "away": "ESTAC Troyes",
+      "homeId": "aj-auxerre",
+      "awayId": "estac-troyes"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "OGC Nice",
+      "away": "Havre Athletic Club",
+      "homeId": "ogc-nice",
+      "awayId": "havre-athletic-club"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "RC Strasbourg Alsace",
+      "away": "Le Mans FC",
+      "homeId": "rc-strasbourg-alsace",
+      "awayId": "le-mans-fc"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J16",
+      "league": "fra.1",
+      "leagueName": "Ligue 1",
+      "home": "Stade Rennais FC",
+      "away": "RC Lens",
+      "homeId": "stade-rennais-fc",
+      "awayId": "rc-lens"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "Antwerp",
+      "away": "KV Mechelen",
+      "homeId": "antwerp",
+      "awayId": "kv-mechelen"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J17",
+      "league": "bel.1",
+      "leagueName": "Pro League",
+      "home": "KVC Westerlo",
+      "away": "KV Kortrijk",
+      "homeId": "kvc-westerlo",
+      "awayId": "kv-kortrijk"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "20:45",
+      "round": "J20",
+      "league": "ita.1",
+      "leagueName": "Serie A",
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "homeId": "napoli",
+      "awayId": "fiorentina"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "21:00",
+      "round": "J19",
+      "league": "ned.1",
+      "leagueName": "Eredivisie",
+      "home": "Fortuna Sittard",
+      "away": "PSV",
+      "homeId": "fortuna-sittard",
+      "awayId": "psv"
+    },
+    {
+      "date": "2027-01-16",
+      "time": "21:30",
+      "round": "J18",
+      "league": "por.1",
+      "leagueName": "Primeira Liga",
+      "home": "Sporting CP",
+      "away": "Estrela Amadora",
+      "homeId": "sporting-cp",
+      "awayId": "estrela-amadora"
     }
   ]
 }
