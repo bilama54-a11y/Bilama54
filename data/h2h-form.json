@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:04:34Z",
+  "updatedAt": "2027-01-02T06:47:24Z",
   "source": "22 championnats D1/D2 (412 équipes) — top10-europe.json + OpenLigaDB + football-data.co.uk · 5491 paires H2H (60 CSV football-data)",
   "weighting": {
     "h2hDefault": 0.65,
@@ -4059,24 +4059,24 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 18,
+      "mp": 19,
       "w": 4,
       "d": 7,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
+      "l": 8,
+      "gf": 19,
+      "ga": 28,
       "pts": 19,
-      "ppg": 1.06,
+      "ppg": 1.0,
       "gfAvg": 1.0,
-      "gaAvg": 1.39,
+      "gaAvg": 1.47,
       "homePpg": 1.44,
-      "awayPpg": 0.67,
+      "awayPpg": 0.6,
       "form": [
+        "L",
+        "L",
+        "L",
         "D",
-        "L",
-        "L",
-        "L",
-        "D"
+        "L"
       ]
     },
     {
@@ -4167,23 +4167,23 @@
       "league": "eng.1",
       "leagueName": "Premier League",
       "division": "D1",
-      "mp": 18,
-      "w": 8,
+      "mp": 19,
+      "w": 9,
       "d": 6,
       "l": 4,
-      "gf": 27,
-      "ga": 14,
-      "pts": 30,
-      "ppg": 1.67,
-      "gfAvg": 1.5,
-      "gaAvg": 0.78,
-      "homePpg": 2.25,
+      "gf": 30,
+      "ga": 15,
+      "pts": 33,
+      "ppg": 1.74,
+      "gfAvg": 1.58,
+      "gaAvg": 0.79,
+      "homePpg": 2.33,
       "awayPpg": 1.2,
       "form": [
-        "W",
         "D",
         "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -49674,52 +49674,7 @@
   },
   "matches": [
     {
-      "id": "fx-0-leeds-everto",
-      "league": "Premier League",
-      "leagueSlug": "eng.1",
-      "division": "D1",
-      "kickoff": "2027-01-01",
-      "home": "Leeds",
-      "away": "Everton",
-      "odds": null,
-      "h2h": {
-        "total": 0,
-        "homeWins": 0,
-        "draws": 0,
-        "awayWins": 0,
-        "avgGoals": 2.33,
-        "bttsPct": 0.0,
-        "history": []
-      },
-      "homeForm": {
-        "mp": 18,
-        "form": [
-          "W",
-          "D",
-          "W",
-          "L",
-          "W"
-        ],
-        "ppg": 1.67,
-        "gfAvg": 1.5,
-        "gaAvg": 0.78
-      },
-      "awayForm": {
-        "mp": 18,
-        "form": [
-          "D",
-          "L",
-          "L",
-          "L",
-          "D"
-        ],
-        "ppg": 1.06,
-        "gfAvg": 1.0,
-        "gaAvg": 1.39
-      }
-    },
-    {
-      "id": "fx-1-caglia-genoa",
+      "id": "fx-0-caglia-genoa",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -49764,7 +49719,7 @@
       }
     },
     {
-      "id": "fx-2-bright-man-ut",
+      "id": "fx-1-bright-man-ut",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -49809,7 +49764,7 @@
       }
     },
     {
-      "id": "fx-4-fioren-lazio",
+      "id": "fx-3-fioren-lazio",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -49854,7 +49809,7 @@
       }
     },
     {
-      "id": "fx-5-torino-venezi",
+      "id": "fx-4-torino-venezi",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -49899,7 +49854,7 @@
       }
     },
     {
-      "id": "fx-6-arsena-ipswic",
+      "id": "fx-5-arsena-ipswic",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -49944,7 +49899,7 @@
       }
     },
     {
-      "id": "fx-7-brentf-crysta",
+      "id": "fx-6-brentf-crysta",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -49989,7 +49944,7 @@
       }
     },
     {
-      "id": "fx-8-liverp-covent",
+      "id": "fx-7-liverp-covent",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -50034,7 +49989,7 @@
       }
     },
     {
-      "id": "fx-9-nott-m-fulham",
+      "id": "fx-8-nott-m-fulham",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -50079,7 +50034,7 @@
       }
     },
     {
-      "id": "fx-10-sunder-hull",
+      "id": "fx-9-sunder-hull",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -50124,7 +50079,7 @@
       }
     },
     {
-      "id": "fx-11-levant-valenc",
+      "id": "fx-10-levant-valenc",
       "league": "LaLiga",
       "leagueSlug": "esp.1",
       "division": "D1",
@@ -50169,7 +50124,7 @@
       }
     },
     {
-      "id": "fx-12-stade--olympi",
+      "id": "fx-11-stade--olympi",
       "league": "Ligue 1",
       "leagueSlug": "fra.1",
       "division": "D1",
@@ -50214,7 +50169,7 @@
       }
     },
     {
-      "id": "fx-13-roma-frosin",
+      "id": "fx-12-roma-frosin",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -50259,7 +50214,7 @@
       }
     },
     {
-      "id": "fx-14-real-s-ca-osa",
+      "id": "fx-13-real-s-ca-osa",
       "league": "LaLiga",
       "leagueSlug": "esp.1",
       "division": "D1",
@@ -50304,7 +50259,7 @@
       }
     },
     {
-      "id": "fx-15-bourne-aston-",
+      "id": "fx-14-bourne-aston-",
       "league": "Premier League",
       "leagueSlug": "eng.1",
       "division": "D1",
@@ -50349,7 +50304,7 @@
       }
     },
     {
-      "id": "fx-16-monza-milan",
+      "id": "fx-15-monza-milan",
       "league": "Serie A",
       "leagueSlug": "ita.1",
       "division": "D1",
@@ -50394,7 +50349,7 @@
       }
     },
     {
-      "id": "fx-18-as-mon-ogc-ni",
+      "id": "fx-17-as-mon-ogc-ni",
       "league": "Ligue 1",
       "leagueSlug": "fra.1",
       "division": "D1",
@@ -50439,7 +50394,7 @@
       }
     },
     {
-      "id": "fx-19-estac--stade-",
+      "id": "fx-18-estac--stade-",
       "league": "Ligue 1",
       "leagueSlug": "fra.1",
       "division": "D1",
@@ -50484,7 +50439,7 @@
       }
     },
     {
-      "id": "fx-20-fc-lor-aj-aux",
+      "id": "fx-19-fc-lor-aj-aux",
       "league": "Ligue 1",
       "leagueSlug": "fra.1",
       "division": "D1",
@@ -50529,7 +50484,7 @@
       }
     },
     {
-      "id": "fx-21-toulou-angers",
+      "id": "fx-20-toulou-angers",
       "league": "Ligue 1",
       "leagueSlug": "fra.1",
       "division": "D1",
@@ -50574,7 +50529,7 @@
       }
     },
     {
-      "id": "fx-22-sporti-santa-",
+      "id": "fx-21-sporti-santa-",
       "league": "Primeira Liga",
       "leagueSlug": "por.1",
       "division": "D1",
@@ -50616,6 +50571,51 @@
         "ppg": 1.81,
         "gfAvg": 1.56,
         "gaAvg": 0.81
+      }
+    },
+    {
+      "id": "fx-23-villar-sevill",
+      "league": "LaLiga",
+      "leagueSlug": "esp.1",
+      "division": "D1",
+      "kickoff": "2027-01-03",
+      "home": "Villarreal CF",
+      "away": "Sevilla FC",
+      "odds": null,
+      "h2h": {
+        "total": 0,
+        "homeWins": 0,
+        "draws": 0,
+        "awayWins": 0,
+        "avgGoals": 3.09,
+        "bttsPct": 0.0,
+        "history": []
+      },
+      "homeForm": {
+        "mp": 17,
+        "form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "ppg": 1.59,
+        "gfAvg": 1.71,
+        "gaAvg": 1.24
+      },
+      "awayForm": {
+        "mp": 17,
+        "form": [
+          "D",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "ppg": 1.71,
+        "gfAvg": 1.88,
+        "gaAvg": 1.35
       }
     },
     {
