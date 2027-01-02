@@ -1,6 +1,6 @@
 {
  "season": "2026-27",
- "updatedAt": "2027-01-01T20:13:00Z",
+ "updatedAt": "2027-01-02T06:54:00Z",
  "source": "Équipes : classement ESPN (points par match × matchs joués) · Affiches : calendrier ESPN (scoreboard public) · Heures en UTC",
  "reference": "P = points marqués par match · PE = points encaissés par match · T = P+PE · moyenne NBA = moyenne des T des 30 équipes",
  "teams": [
@@ -20,11 +20,11 @@
    "name": "Boston Celtics",
    "abbr": "BOS",
    "city": "Boston",
-   "gp": 33,
-   "w": 25,
+   "gp": 34,
+   "w": 26,
    "l": 8,
-   "pf": 3788,
-   "pa": 3440
+   "pf": 3909,
+   "pa": 3547
   },
   {
    "id": "BKN",
@@ -75,11 +75,11 @@
    "name": "Dallas Mavericks",
    "abbr": "DAL",
    "city": "Dallas",
-   "gp": 31,
-   "w": 20,
+   "gp": 32,
+   "w": 21,
    "l": 11,
-   "pf": 3548,
-   "pa": 3452
+   "pf": 3662,
+   "pa": 3556
   },
   {
    "id": "DEN",
@@ -97,11 +97,11 @@
    "name": "Detroit Pistons",
    "abbr": "DET",
    "city": "Detroit",
-   "gp": 33,
-   "w": 20,
+   "gp": 34,
+   "w": 21,
    "l": 13,
-   "pf": 3672,
-   "pa": 3550
+   "pf": 3791,
+   "pa": 3654
   },
   {
    "id": "GSW",
@@ -119,11 +119,11 @@
    "name": "Houston Rockets",
    "abbr": "HOU",
    "city": "Houston",
-   "gp": 33,
+   "gp": 34,
    "w": 22,
-   "l": 11,
-   "pf": 3867,
-   "pa": 3627
+   "l": 12,
+   "pf": 3971,
+   "pa": 3741
   },
   {
    "id": "IND",
@@ -141,11 +141,11 @@
    "name": "LA Clippers",
    "abbr": "LAC",
    "city": "Los Angeles",
-   "gp": 33,
+   "gp": 34,
    "w": 6,
-   "l": 27,
-   "pf": 3600,
-   "pa": 3855
+   "l": 28,
+   "pf": 3695,
+   "pa": 3985
   },
   {
    "id": "LAL",
@@ -185,11 +185,11 @@
    "name": "Milwaukee Bucks",
    "abbr": "MIL",
    "city": "Milwaukee",
-   "gp": 35,
+   "gp": 36,
    "w": 5,
-   "l": 30,
-   "pf": 3801,
-   "pa": 4193
+   "l": 31,
+   "pf": 3902,
+   "pa": 4306
   },
   {
    "id": "MIN",
@@ -240,22 +240,22 @@
    "name": "Orlando Magic",
    "abbr": "ORL",
    "city": "Orlando",
-   "gp": 33,
+   "gp": 34,
    "w": 18,
-   "l": 15,
-   "pf": 3599,
-   "pa": 3556
+   "l": 16,
+   "pf": 3703,
+   "pa": 3675
   },
   {
    "id": "PHI",
    "name": "Philadelphia 76ers",
    "abbr": "PHI",
    "city": "Philadelphia",
-   "gp": 34,
-   "w": 22,
+   "gp": 35,
+   "w": 23,
    "l": 12,
-   "pf": 3798,
-   "pa": 3800
+   "pf": 3911,
+   "pa": 3901
   },
   {
    "id": "PHX",
@@ -295,95 +295,47 @@
    "name": "San Antonio Spurs",
    "abbr": "SAS",
    "city": "San Antonio",
-   "gp": 36,
-   "w": 30,
+   "gp": 37,
+   "w": 31,
    "l": 6,
-   "pf": 4161,
-   "pa": 3765
+   "pf": 4281,
+   "pa": 3866
   },
   {
    "id": "TOR",
    "name": "Toronto Raptors",
    "abbr": "TOR",
    "city": "Toronto",
-   "gp": 33,
-   "w": 14,
+   "gp": 34,
+   "w": 15,
    "l": 19,
-   "pf": 3644,
-   "pa": 3661
+   "pf": 3774,
+   "pa": 3756
   },
   {
    "id": "UTA",
    "name": "Utah Jazz",
    "abbr": "UTA",
    "city": "Utah",
-   "gp": 34,
+   "gp": 35,
    "w": 9,
-   "l": 25,
-   "pf": 3799,
-   "pa": 3987
+   "l": 26,
+   "pf": 3906,
+   "pa": 4108
   },
   {
    "id": "WAS",
    "name": "Washington Wizards",
    "abbr": "WAS",
    "city": "Washington",
-   "gp": 34,
+   "gp": 35,
    "w": 12,
-   "l": 22,
-   "pf": 3703,
-   "pa": 3916
+   "l": 23,
+   "pf": 3804,
+   "pa": 4036
   }
  ],
  "fixtures": [
-  {
-   "homeId": "WAS",
-   "awayId": "SAS",
-   "home": "Washington Wizards",
-   "away": "San Antonio Spurs",
-   "date": "2027-01-01",
-   "time": "22:00"
-  },
-  {
-   "homeId": "DET",
-   "awayId": "ORL",
-   "home": "Detroit Pistons",
-   "away": "Orlando Magic",
-   "date": "2027-01-02",
-   "time": "00:30"
-  },
-  {
-   "homeId": "TOR",
-   "awayId": "LAC",
-   "home": "Toronto Raptors",
-   "away": "LA Clippers",
-   "date": "2027-01-02",
-   "time": "00:30"
-  },
-  {
-   "homeId": "MIL",
-   "awayId": "PHI",
-   "home": "Milwaukee Bucks",
-   "away": "Philadelphia 76ers",
-   "date": "2027-01-02",
-   "time": "01:00"
-  },
-  {
-   "homeId": "HOU",
-   "awayId": "DAL",
-   "home": "Houston Rockets",
-   "away": "Dallas Mavericks",
-   "date": "2027-01-02",
-   "time": "01:30"
-  },
-  {
-   "homeId": "UTA",
-   "awayId": "BOS",
-   "home": "Utah Jazz",
-   "away": "Boston Celtics",
-   "date": "2027-01-02",
-   "time": "02:30"
-  },
   {
    "homeId": "CHA",
    "awayId": "CLE",
@@ -1199,6 +1151,70 @@
    "away": "LA Clippers",
    "date": "2027-01-15",
    "time": "03:00"
+  },
+  {
+   "homeId": "ATL",
+   "awayId": "GSW",
+   "home": "Atlanta Hawks",
+   "away": "Golden State Warriors",
+   "date": "2027-01-16",
+   "time": "00:00"
+  },
+  {
+   "homeId": "IND",
+   "awayId": "PHX",
+   "home": "Indiana Pacers",
+   "away": "Phoenix Suns",
+   "date": "2027-01-16",
+   "time": "00:00"
+  },
+  {
+   "homeId": "TOR",
+   "awayId": "MIA",
+   "home": "Toronto Raptors",
+   "away": "Miami Heat",
+   "date": "2027-01-16",
+   "time": "00:30"
+  },
+  {
+   "homeId": "MIL",
+   "awayId": "CLE",
+   "home": "Milwaukee Bucks",
+   "away": "Cleveland Cavaliers",
+   "date": "2027-01-16",
+   "time": "01:00"
+  },
+  {
+   "homeId": "OKC",
+   "awayId": "UTA",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "date": "2027-01-16",
+   "time": "01:00"
+  },
+  {
+   "homeId": "HOU",
+   "awayId": "WAS",
+   "home": "Houston Rockets",
+   "away": "Washington Wizards",
+   "date": "2027-01-16",
+   "time": "01:30"
+  },
+  {
+   "homeId": "POR",
+   "awayId": "SAC",
+   "home": "Portland Trail Blazers",
+   "away": "Sacramento Kings",
+   "date": "2027-01-16",
+   "time": "03:00"
+  },
+  {
+   "homeId": "LAC",
+   "awayId": "ORL",
+   "home": "LA Clippers",
+   "away": "Orlando Magic",
+   "date": "2027-01-16",
+   "time": "03:30"
   }
  ],
  "teamsStale": false
